@@ -18,21 +18,22 @@ New milestones and tasks can leave out the {#id}; Horizon adds one.
 - [x] Scripts: dev, build, typecheck, validate, test, preview {tags:setup}
 - [x] vercel.json + .gitattributes {tags:setup}
 
-## M1 · App shell + ported components {status:active}
+## M1 · App shell + ported components {status:done}
 
-- [ ] ProgressStore core + localStorage adapter
-- [ ] AppShell: sidebar, drawer, bottom tabs
-- [ ] SubjectSidebar with collapse ([ key)
-- [ ] Theme toggle (light default, black dark)
-- [ ] Port content components (Callout, Solution, Compare, Figure, Widget)
-- [ ] Kitchen-sink page
-- [ ] Root DESIGN.md from the built shell
+- [x] ProgressStore core + localStorage adapter
+- [x] AppShell: sidebar, drawer, bottom tabs
+- [x] SubjectSidebar with collapse ([ key)
+- [x] Theme toggle (light default, black dark)
+- [x] Port content components (Callout, Solution, Compare, Figure, Widget)
+- [x] Kitchen-sink page
+- [x] Root DESIGN.md from the built shell
 
-## M2 · Store + subject system {status:planned}
+## M2 · Store + subject system {status:active}
 
 - [ ] ProgressStore + localStorage adapter + migrations
 - [ ] Export / import progress
-- [ ] defineSubject + auto-discovery
+- [x] defineSubject + auto-discovery
+  Done early in M1: the sidebar needs real subject configs.
 - [ ] zod content schemas
 - [ ] npm run validate + content index
 - [ ] TOEIC skeleton

@@ -1,0 +1,56 @@
+.box {
+  border-radius: var(--radius-m);
+  background: var(--soft);
+  padding: 14px 18px;
+  margin: 18px 0;
+  border: 1px solid color-mix(in srgb, var(--c) 22%, transparent);
+}
+.title {
+  font-size: var(--step-0);
+  font-weight: 700;
+  color: var(--c);
+  margin-bottom: 2px;
+}
+.body > :first-child {
+  margin-top: 2px;
+}
+.body > :last-child {
+  margin-bottom: 0;
+}
+
+.def {
+  --c: var(--def);
+  --soft: var(--def-soft);
+}
+.ex {
+  --c: var(--ex);
+  --soft: var(--ex-soft);
+}
+.warn {
+  --c: var(--warn);
+  --soft: var(--warn-soft);
+}
+.tip {
+  --c: var(--tip);
+  --soft: var(--tip-soft);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 12px;
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.legend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--c);
+}

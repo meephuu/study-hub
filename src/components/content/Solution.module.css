@@ -1,0 +1,14 @@
+.details {
+  margin-top: 8px;
+  border-top: 1px dashed color-mix(in srgb, var(--c, var(--ex)) 35%, transparent);
+  padding-top: 8px;
+}
+.summary {
+  cursor: pointer;
+  font-size: var(--step-0);
+  font-weight: 500;
+  color: var(--c, var(--ex));
+}
+.body > :last-child {
+  margin-bottom: 0;
+}

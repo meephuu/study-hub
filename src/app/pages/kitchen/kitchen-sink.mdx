@@ -1,0 +1,84 @@
+---
+title: Kitchen sink
+subtitle: Every shared component
+---
+
+This page shows every shared content component, so a change to one of them can be checked in one place, in light and dark, at 1280 px and 390 px. **Bold text** gets the highlighter band when the subject's style asks for it; <mark>mark</mark> always does.
+
+## Callouts
+
+<Def>
+
+A **definition** box. Inline math works: $e^{i\pi} + 1 = 0$.
+
+</Def>
+
+<Example title="Worked example">
+
+Solve $x^2 - 5x + 6 = 0$.
+
+<Solution>
+
+$(x-2)(x-3) = 0$, so $x = 2$ or $x = 3$.
+
+</Solution>
+
+</Example>
+
+<Warn>
+
+A **common mistake** box.
+
+</Warn>
+
+<Tip>
+
+An exam tip box.
+
+</Tip>
+
+## Math and tables
+
+Display math scrolls sideways on a phone instead of widening the page:
+
+$$
+\hat{\beta} = (X^\top X)^{-1} X^\top y, \qquad \Pr(A \mid B) = \frac{\Pr(B \mid A)\,\Pr(A)}{\Pr(B)} = \frac{0.9 \times 0.01}{0.9 \times 0.01 + 0.05 \times 0.99} \approx 0.154
+$$
+
+| Part | What you do | Questions |
+|---|---|---|
+| **Part 1** | Photographs | 6 |
+| Part 5 | Incomplete sentences, a long cell that wraps on a phone without pushing the page sideways | 30 |
+| Math cell | $\sqrt{a^2 + b^2}$ | – |
+
+### Lists and code
+
+- One
+- Two, with `inline code`
+
+```ts
+const longLine = 'a code block that is longer than a phone screen scrolls inside its own box, not the page'
+```
+
+## Compare
+
+<Compare>
+<CompareItem title="Left">
+
+Side-by-side cards stack on phones.
+
+</CompareItem>
+<CompareItem title="Right">
+
+Each one is a small sheet.
+
+</CompareItem>
+</Compare>
+
+## Widget
+
+<ExampleWidget />
+
+## Missing figure
+
+<Figure src="does-not-exist" caption="A missing picture shows a note instead of breaking the page" />

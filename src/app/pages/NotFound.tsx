@@ -1,20 +1,14 @@
-import { useEffect } from 'react'
-import { Link, useLocation } from 'react-router'
-import { app } from '../app.config'
+import { useLocation } from 'react-router'
+import { ComingSoon } from '@/components/layout/ComingSoon'
+import { usePageTitle } from '../title'
 
-/** Unknown path. Later milestones add "not in this subject" and unknown chapter / set / deck variants. */
+/** Unknown path (inside the shell). Subjects add their own "not in this subject" variants. */
 export function NotFound() {
   const { pathname } = useLocation()
-  useEffect(() => {
-    document.title = `Not found · ${app.name}`
-  }, [])
+  usePageTitle('Not found')
   return (
-    <main style={{ padding: 'var(--space-7) var(--space-4)', maxWidth: 'var(--content-w)', margin: '0 auto' }}>
-      <h1 style={{ fontSize: 'var(--step-4)', margin: 0 }}>Page not found</h1>
-      <p className="muted">
-        Nothing lives at <code>{pathname}</code>.
-      </p>
-      <Link to="/">Back to Home</Link>
-    </main>
+    <ComingSoon title="Page not found" back={{ to: '/', label: 'Back to Home' }}>
+      Nothing lives at <code>{pathname}</code>.
+    </ComingSoon>
   )
 }

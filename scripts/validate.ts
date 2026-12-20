@@ -23,10 +23,17 @@ function walk(dir: string, out: string[] = []): string[] {
 }
 
 /* ---------- storage guard ---------- */
+/** Blanks out comments (keeping line numbers) so a comment may name the API it warns about. Same rule as ESLint. */
+function stripComments(src: string): string {
+  return src
+    .replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, ' '))
+    .replace(/(^|[^:'"`])\/\/.*$/gm, '$1')
+}
+
 const ADAPTERS = join(SRC, 'lib', 'store', 'adapters') + sep
 for (const file of walk(SRC)) {
   if (file.startsWith(ADAPTERS)) continue
-  const lines = readFileSync(file, 'utf8').split('\n')
+  const lines = stripComments(readFileSync(file, 'utf8')).split('\n')
   lines.forEach((line, i) => {
     if (/\b(localStorage|sessionStorage)\b/.test(line)) {
       errors.push(`${relative(ROOT, file)}:${i + 1} › uses browser storage directly; go through src/lib/store`)

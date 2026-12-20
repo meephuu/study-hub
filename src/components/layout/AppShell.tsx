@@ -1,0 +1,142 @@
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useLocation, useMatches, useNavigate } from 'react-router'
+import { useSidebarCollapsed } from '@/app/ui'
+import { findSubject } from '@/lib/content/registry'
+import { useAutoHideScrollbar } from '@/lib/hooks'
+import { sectionFromPath } from '@/modules/registry'
+import { Icon } from '../ui/Icon'
+import { TabMark } from '../ui/SubjectBits'
+import { ShortcutSheet } from './ShortcutSheet'
+import { BottomTabs, SectionTabs } from './SubjectMenu'
+import { SubjectSidebar } from './SubjectSidebar'
+import styles from './AppShell.module.css'
+
+/* Adapted from exam-summary-template src/components/layout/AppShell.tsx: same idea (one sidebar that is a
+ * sticky column on desktop and a drawer below it, `[` collapses it, auto-hiding scrollbars), now with two
+ * navigation levels (DESIGN §2.2): desktop ≥ 1100 sidebar with the current subject expanded; tablet top bar +
+ * drawer + section tabs; phone top bar + drawer + bottom tabs. Collapse state goes through the store.
+ * Routes with `handle: { focus: true }` (review session, quiz set) hide all chrome. */
+
+export interface RouteHandle {
+  /** full-screen task: no sidebar, top bar or bottom tabs */
+  focus?: boolean
+}
+
+const PAGE_TITLES: Record<string, string> = { '/settings': 'Settings', '/kitchen-sink': 'Kitchen sink' }
+
+function isTyping(t: EventTarget | null) {
+  const el = t as HTMLElement | null
+  return !!el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))
+}
+
+export function AppShell({ children }: { children: ReactNode }) {
+  const { pathname } = useLocation()
+  const navigate = useNavigate()
+  const matches = useMatches()
+  const focus = matches.some((m) => (m.handle as RouteHandle | undefined)?.focus)
+  const subject = findSubject(pathname.split('/')[1]) ?? null
+  const section = subject ? sectionFromPath(subject, pathname) : undefined
+
+  const [drawer, setDrawer] = useState(false)
+  const [collapsed, setCollapsed] = useSidebarCollapsed()
+  const [shortcuts, setShortcuts] = useState(false)
+  const sidebarRef = useRef<HTMLElement>(null)
+  useAutoHideScrollbar(sidebarRef)
+  useAutoHideScrollbar('document')
+
+  // close the drawer on navigation
+  useEffect(() => setDrawer(false), [pathname])
+
+  // drawer: Esc closes, page behind doesn't scroll
+  useEffect(() => {
+    if (!drawer) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setDrawer(false)
+    window.addEventListener('keydown', onKey)
+    document.body.style.overflow = 'hidden'
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.body.style.overflow = ''
+    }
+  }, [drawer])
+
+  // keyboard: [ collapse, g h / g s, ?
+  const collapsedRef = useRef(collapsed)
+  collapsedRef.current = collapsed
+  useEffect(() => {
+    let g = 0
+    const onKey = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || isTyping(e.target)) return
+      if (e.key === '[') setCollapsed(!collapsedRef.current)
+      else if (e.key === '?') setShortcuts(true)
+      else if (e.key === 'g') g = Date.now()
+      else if (Date.now() - g < 1200 && (e.key === 'h' || e.key === 's')) {
+        g = 0
+        if (e.key === 'h') navigate('/')
+        else if (subject) navigate(`/${subject.id}`)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [navigate, setCollapsed, subject])
+
+  if (focus) return <div className={styles.focus}>{children}</div>
+
+  const title = subject ? (section && section.path ? section.title : subject.shortTitle) : (PAGE_TITLES[pathname] ?? 'Study Hub')
+  const hasBottom = Boolean(subject)
+
+  return (
+    <div
+      className={`${styles.shell} ${collapsed ? styles.collapsed : ''} ${hasBottom ? styles.hasBottom : ''}`}
+      style={{ '--bottom-offset': hasBottom ? 'var(--bottombar-h)' : '0px' } as CSSProperties}
+    >
+      <aside ref={sidebarRef} className={`${styles.sidebar} ${drawer ? styles.open : ''}`} aria-hidden={undefined}>
+        <SubjectSidebar
+          current={subject}
+          onNavigate={() => setDrawer(false)}
+          onCollapse={() => setCollapsed(true)}
+          onShortcuts={() => setShortcuts(true)}
+        />
+      </aside>
+      {drawer && <div className={styles.scrim} onClick={() => setDrawer(false)} aria-hidden />}
+
+      {collapsed && (
+        <button className={styles.expand} onClick={() => setCollapsed(false)} aria-label="Expand sidebar" title="Expand sidebar ( [ )">
+          Menu <Icon name="right" size={16} />
+        </button>
+      )}
+
+      <div className={styles.column}>
+        <header className={styles.topbar} data-topbar>
+          <button className={styles.iconBtn} onClick={() => setDrawer(true)} aria-label="Open menu" aria-expanded={drawer}>
+            <Icon name="menu" />
+          </button>
+          <span className={styles.topTitle}>
+            {subject && <TabMark />}
+            {subject && section?.path ? (
+              <>
+                <span className="muted">{subject.shortTitle} ·</span> {title}
+              </>
+            ) : (
+              title
+            )}
+          </span>
+        </header>
+        {subject && (
+          <div className={styles.sectionTabs}>
+            <SectionTabs subject={subject} />
+          </div>
+        )}
+        <main className={styles.main} id="main">
+          {children}
+        </main>
+      </div>
+
+      {subject && (
+        <div className={styles.bottomTabs}>
+          <BottomTabs subject={subject} />
+        </div>
+      )}
+      <ShortcutSheet open={shortcuts} onClose={() => setShortcuts(false)} />
+    </div>
+  )
+}

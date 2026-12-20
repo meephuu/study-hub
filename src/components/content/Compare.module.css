@@ -1,0 +1,20 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 14px;
+  margin: 16px 0;
+}
+.item {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  padding: 14px 16px;
+}
+.item > :last-child {
+  margin-bottom: 0;
+}
+.title {
+  margin: 0 0 6px;
+  font-size: var(--step-1);
+  font-weight: 500;
+}
