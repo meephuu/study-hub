@@ -3,7 +3,7 @@
 **Study Hub** is the personal study web app of Meephu (Phu, Computer Engineering, Chulalongkorn University).
 One site for everything Phu studies: university courses (midterms / finals) and self-learning goals (first one: **TOEIC**).
 It replaces the one-site-per-course sites built from `exam-summary-template` with one app, one shared component library and more study tools than summaries.
-Talk to Phu in **Thai** · latest status is in `HANDOFF.md` (always read both) · longer background in `docs/`
+Talk to Phu in **English** · latest status is in `HANDOFF.md` (always read both) · longer background in `docs/`
 
 - Local folder: `D:\Work-Uni\hobby\study-hub\web`
 - GitHub: https://github.com/meephuu/study-hub · Deploy: **Vercel** (Phu has an account; project not linked yet)
@@ -12,6 +12,9 @@ Talk to Phu in **Thai** · latest status is in `HANDOFF.md` (always read both) �
 | Doc | What's in it |
 |---|---|
 | `docs/VISION.md` | goals, daily use, user stories per module, non-goals, success |
+| `docs/DESIGN.md` | architecture: stack, routes, subject system, schemas, modules, storage, visual direction, build plan |
+| `docs/mockup/index.html` | static mockup of the chosen look (open in a browser; desktop + phone + dark) |
+| `PRODUCT.md` | product brief for design work (impeccable) |
 | `docs/TEMPLATE-NOTES.md` | every template component/feature: keep / adapt / drop, and why |
 | `HANDOFF.md` | status, next step, open questions, session log |
 
@@ -83,7 +86,8 @@ Talk to Phu in **Thai** · latest status is in `HANDOFF.md` (always read both) �
 
 ## Coding conventions
 
-- React + TypeScript (strict) + MDX + KaTeX. **Next.js is allowed** (Phu's OK); the exact framework, router and folder layout are decided in the **Design** step; record them here when decided.
+- **Vite + React 19 + TypeScript (strict) + MDX + KaTeX, client-side SPA with React Router v7**, on Vercel with an SPA rewrite (Next.js was allowed but not chosen: see `docs/DESIGN.md` §1). Folder layout: `docs/DESIGN.md` §3. Content checked by zod schemas; SRS = FSRS (`ts-fsrs`).
+- Look: **Highlighted Sheet** (`docs/DESIGN.md` §7): subjects as sheet-cards with a highlighter index tab, highlighter used sparingly, Google Sans everywhere.
 - **Modules never know about a specific subject.** A subject never contains generic UI; only an optional `widgets/` folder for custom widgets.
 - **Feature code never touches `localStorage`.** Always go through the storage layer; keys are namespaced per subject and module (replaces the old per-site `storagePrefix`).
 - Real URLs (one per subject section), not hash routes; they must work on refresh and when shared to the phone.
@@ -96,12 +100,12 @@ Talk to Phu in **Thai** · latest status is in `HANDOFF.md` (always read both) �
 
 ## Commands
 
-TBD – filled in after the Design step (expected: `dev`, `build`, `typecheck`, `validate` for content schemas, `preview`).
+Planned (created in milestone M0, see `docs/DESIGN.md` §9): `npm run dev` · `npm run build` (= validate → typecheck → vite build) · `npm run typecheck` · `npm run validate` (content schemas + cross-refs) · `npm test` (vitest) · `npm run preview`.
 Unlike the template, Claude runs directly on Phu's Windows machine, so plain `npm` scripts are fine (no VM `--no-bin-links` workaround).
 
 ## Claude workflow
 
-1. Read `HANDOFF.md` first. Talk to Phu in Thai; keep summaries short.
+1. Read `HANDOFF.md` first. Talk to Phu in English; keep summaries short.
 2. Don't guess on anything that changes the design: ask, and write the answer into the right doc.
 3. Content work: read sources (course) or research with citations (skill) → write → run validation/build → check pages at desktop 1280 px and phone 390 px (no `.katex-error`, no horizontal scroll, widgets look right, numbers match the source).
 4. **Git: commit locally first, then push** (Phu doesn't want to pull). Commit only files you changed; leave files Phu is editing alone. End messages with the `Co-Authored-By` line. Push only once a remote exists and the work is verified.

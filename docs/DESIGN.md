@@ -1,0 +1,654 @@
+# Study Hub – Design
+
+Status: **draft, waiting for Phu's approval**. Nothing here is built yet. Look: **Highlighted Sheet** (§7.1).
+Read with `CLAUDE.md` (rules), `docs/VISION.md` (why and user stories), `docs/TEMPLATE-NOTES.md` (what we port). The look is chosen in §7; the clickable mockup is `docs/mockup/index.html`.
+
+> Two "design" files: this one (`docs/DESIGN.md`) is the **architecture and product design**. A root `DESIGN.md` may appear later: that is impeccable's **visual-system record** (tokens, components), written from the built app at the end of milestone M1. `PRODUCT.md` (root) is impeccable's product brief.
+
+---
+
+## 1. Stack and build
+
+**Decision: React 19 + Vite + TypeScript + MDX + KaTeX, as a client-side SPA with React Router, on Vercel.**
+
+| | Vite SPA (chosen) | Next.js (App Router) |
+|---|---|---|
+| Reuse of template code | Near 1:1: canvas widgets, `useSyncExternalStore` stores, `window`/`localStorage` code all run as-is | Every widget, store and layout piece needs `'use client'`; server components add nothing for client-only progress |
+| What we'd gain | – | SSR/SEO (not needed: one user, private study), server actions/API (not needed until sync, and Supabase is called from the client anyway) |
+| MDX + KaTeX | `@mdx-js/rollup` + `remark-math`/`rehype-katex`, exactly the template's pipeline | `@next/mdx`, same plugins, works, but a second config to keep in step |
+| Per-subject code splitting | `import.meta.glob` lazy chunks per chapter / set / deck | Route-based splitting, also fine |
+| Real URLs on Vercel | one SPA rewrite | native |
+| Dev speed / complexity | fast HMR, small config | more moving parts (RSC boundaries, caching rules) |
+
+Next.js would only pay off with server rendering or server-side data, and v1 has neither; cloud sync later is a client-side Supabase call. Vite keeps the template code reusable and the mental model small.
+
+**Libraries**
+
+| Need | Choice | Why |
+|---|---|---|
+| Router | `react-router` v7 (library mode, `createBrowserRouter`, `lazy` routes) | real URLs, nested layouts, route-level code splitting |
+| Content schemas | `zod` | one schema for TS types, runtime checks and `npm run validate` |
+| Frontmatter | `remark-frontmatter` + `remark-mdx-frontmatter` | chapter metadata exported from the MDX module |
+| Markdown inside JSON (quiz, cards) | compiled at **build time** by a small Vite plugin using the same unified pipeline (remark-gfm, remark-math, rehype-katex) | same rendering as chapters, zero runtime markdown/KaTeX JS |
+| Spaced repetition | `ts-fsrs` | see §5.3 |
+| Dates | `date-fns` + `date-fns-tz` (Asia/Bangkok) | day boundaries, countdowns |
+| Fonts | `@fontsource/google-sans` (+ the direction's label face, self-hosted) | Thai + Latin + Greek |
+| Tests | `vitest` for pure logic (scheduler, plan generator, store, migrations) | the risky parts are pure functions |
+
+**Build**
+
+- Single-file build, `base: './'`, hash routing: **dropped** (TEMPLATE-NOTES §1).
+- `katex` pinned 0.16.x; `katexWoff2Only` plugin kept.
+- `npm run build` = `validate` → `typecheck` → `vite build`. Bad content fails the deploy.
+- **First load stays flat as subjects grow:** the app shell, router, theme and *subject configs* (tiny objects) are in the entry chunk. Chapters, quiz sets, decks, roadmaps and subject widgets are separate lazy chunks loaded by `import.meta.glob` (non-eager). A generated **content index** (§4.6) gives Home the counts it needs without loading any deck or set.
+
+## 2. Navigation and routes
+
+### 2.1 Route map
+
+| Path | Page | Notes |
+|---|---|---|
+| `/` | Home | all subjects at a glance (§2.3) |
+| `/settings` | Settings | theme, export / import / reset progress, day-start hour |
+| `/:subject` | Subject overview | target/exam, countdown, format, progress, today |
+| `/:subject/summary` | Chapter list | groups: lessons, extra (cheat sheet) |
+| `/:subject/summary/:chapter` | Chapter page | template reading page |
+| `/:subject/quiz` | Quiz overview | sets, per-topic stats, retry wrong |
+| `/:subject/quiz/:set` | One question set | |
+| `/:subject/quiz/retry` | Retry session | questions whose last attempt was wrong (filterable by topic) |
+| `/:subject/flashcards` | Deck list | due / new / learned per deck, "Review all" |
+| `/:subject/flashcards/review` | Review session | all decks; `?deck=<id>` for one deck |
+| `/:subject/flashcards/:deck` | Deck browser | card list, search, per-card state |
+| `/:subject/roadmap` | Roadmap | stages → topics with completion |
+| `/:subject/plan` | Study plan | today + days list, edit, reschedule |
+| `/:subject/links` | Resources | external links (e.g. TOEIC listening videos); only when the subject has `links.json` |
+| *later* `/:subject/mock`, `/:subject/mock/:exam` | Mock exam | reserved |
+| *later* `/dashboard`, `/:subject/notes` | Dashboard, notes | reserved |
+
+- Subject ids are kebab-case and may not be a reserved word: `settings`, `dashboard`, `about`, `api`, `assets`, `login`.
+- A section route exists only when the subject enables that module; otherwise it 404s to a friendly "not in this subject" page.
+- Unknown chapter / set / deck ids show the 404 page with a link back to the list (the template's "[not found]" spirit).
+- Each page sets `document.title` = `<page> · <subject short title> · Study Hub`.
+- "Continue where I left off": the app stores the last path per subject (`app/nav` namespace); opening `/:subject/summary` with no chapter offers "Continue: 4.3 IP addressing".
+
+### 2.2 Two-level navigation
+
+The global level is **Home + subjects**; the subject level is **that subject's sections**. They live in one sidebar on large screens instead of two side-by-side rails.
+
+| Width | Global (subjects) | Subject sections | Chapter TOC |
+|---|---|---|---|
+| **Desktop ≥ 1100 px** | Left sidebar 264 px: name, Home, subjects ranked by nearest deadline (highlighter tab mark + days left) | The current subject expands in place under its name, showing its sections; the current section is highlighted | Chapter pages: right column ≥ 1280 px; 1100–1279 px: inside the sidebar under "Summary" (like the template) |
+| **Tablet 768–1099 px** | Sidebar becomes a drawer (☰ in the top bar) | Horizontal section tabs under the top bar (scrollable) | Collapsible "On this page" at the top of the chapter |
+| **Phone < 768 px (designed at 390)** | Drawer from the top bar | **Bottom tab bar** with up to 4 sections + "More" (order from the subject config, so TOEIC shows Today/Cards/Quiz/Plan first) | "On this page" sheet from the top bar |
+
+- **Collapse:** `[` (or the ‹ button) collapses the desktop sidebar to nothing, with a small "Menu ›" tab at the left edge, exactly like the template. State is a UI preference in the store (`app/ui`, key `sidebarCollapsed`), so it follows to other devices once sync exists.
+- **Top bar (tablet/phone):** ☰, subject short title or page title, search button (chapter pages), theme toggle in the drawer.
+- **Focus:** the review session and a quiz set hide the bottom bar and use the full screen; a single × returns to where you came from.
+
+**Keyboard shortcuts** (ignored while typing in an input):
+
+| Key | Action |
+|---|---|
+| `[` | collapse / expand sidebar (template) |
+| `Ctrl/⌘ F`, `/` | find in page on chapter pages (template; `Ctrl F` again = browser find) |
+| `g h` · `g s` | go Home · go to the current subject overview |
+| `?` | shortcut help sheet |
+| Review: `Space`/`Enter` | reveal |
+| Review: `1 2 3 4` | Again / Hard / Good / Easy |
+| Review: `Z` | undo last grade |
+| Quiz: `A–D` or `1–4`, `Enter` | pick a choice, next question |
+
+### 2.3 Home
+
+Phu's confirmed priority: **every subject at a glance**. Home is a list of subjects, nearest deadline first (subjects without a date go last, then archived ones collapsed). Each subject row shows:
+
+- name, type (course / skill), index tab in the subject's highlighter colour;
+- **countdown** to `examDate` / `targetDate` ("73 days · Tue 3 Mar"); a skill without a date shows its goal instead ("Target 600+");
+- **due cards today** with a "Review" button straight into that subject's review session;
+- **today's plan items** (checkable in place; a slipped item is marked and offers "Move to today");
+- one line of progress (chapters read, cards learned, quiz accuracy).
+
+The page heading summarises the day ("63 cards due across 3 subjects"). Empty states: no subjects (first run → points to "How to add a subject"), nothing due ("All caught up · next due tomorrow, 24 cards").
+
+## 3. Subject system
+
+### 3.1 Folder layout
+
+```
+src/
+  app/                    shell, router, layouts, Home, Settings, 404
+  modules/                one folder per module (summary, quiz, flashcards, roadmap, plan, overview, links)
+    <module>/index.ts     defineModule(...) – routes, menu label, today(), stats()
+  components/             shared library (ported + new, §7.3)
+  lib/                    store/, schedule/, plan/, content/, dates, plot, hooks
+  styles/                 tokens, themes, global, prose, fonts
+  subjects/
+    toeic/
+      subject.config.ts   the only required file
+      chapters/           00-format.mdx, l1-photographs.mdx, …
+      quiz/               part5-tenses-1.json, …
+      decks/              vocab-office.json, …
+      roadmap.json
+      links.json          optional: external resources (YouTube etc.)
+      assets/             images used by chapters / questions (jpg, png, webp, svg)
+      widgets/            optional: index.ts exporting mdxComponents and panelTabs
+      NOTES.md            optional: sources, scope, exam rules for content sessions (the old CLAUDE.md "documents" part)
+  generated/              content-index.json (written by validate, git-ignored)
+scripts/
+  validate.ts             schema + cross-reference checks; writes the content index
+  new-subject.ts          scaffolds a subject folder (optional helper)
+```
+
+### 3.2 Subject config
+
+```ts
+// src/subjects/toeic/subject.config.ts
+import { defineSubject } from '@/lib/content/subject'
+
+export default defineSubject({
+  id: 'toeic',                       // = folder name = URL segment, forever
+  title: 'TOEIC Listening & Reading',
+  shortTitle: 'TOEIC L&R',
+  type: 'skill',                     // 'course' | 'skill'
+  lang: 'th',                        // content language; chapters may override
+  highlight: { band: '#ffe45c', ink: '#7a5c00', inkDark: '#ffe45c' },
+  goal: { label: 'Score 600+', score: 600, scale: { min: 10, max: 990 } },
+  targetDate: undefined,             // skill: optional ISO date · course: examDate (required)
+  study: { minutesPerDay: 60, days: ['mon','tue','wed','thu','fri','sat'] },
+  modules: [                         // menu order = array order; phone bottom bar takes the first 4
+    { module: 'overview' },
+    { module: 'flashcards' },
+    { module: 'quiz' },
+    { module: 'plan' },
+    { module: 'summary', label: 'Guide' },
+    { module: 'roadmap' },
+    { module: 'links', label: 'Listening videos' },
+  ],
+  sources: [
+    { id: 'ets-lr', title: 'TOEIC Listening and Reading Test', publisher: 'ETS', url: '…' },
+  ],
+  style: { prose: 'highlighter' },   // optional content style (§7.2)
+  widgets: () => import('./widgets'),// optional, lazy
+})
+```
+
+`defineSubject` is typed by a zod schema (`SubjectConfigSchema`): `course` requires `examDate` and `examLabel` ("Midterm", "Final"); `skill` requires `goal`. `archived: true` hides a subject from the countdown list (old courses after their exam).
+
+### 3.3 Auto-discovery
+
+```ts
+// src/lib/content/registry.ts
+const configs = import.meta.glob('/src/subjects/*/subject.config.ts', { eager: true, import: 'default' })
+const chapters = import.meta.glob('/src/subjects/*/chapters/*.mdx')        // lazy, one chunk each
+const quizSets  = import.meta.glob('/src/subjects/*/quiz/*.json')          // lazy, through the content plugin
+const decks     = import.meta.glob('/src/subjects/*/decks/*.json')         // lazy
+const roadmaps  = import.meta.glob('/src/subjects/*/roadmap.json')         // lazy
+```
+
+Adding a folder with a valid `subject.config.ts` makes the subject appear in the sidebar, Home and routes. Nothing else is registered by hand.
+
+### 3.4 Subject widgets and floating-panel tabs
+
+```ts
+// src/subjects/network/widgets/index.ts   (when Network migrates)
+export const mdxComponents = { SubnetCalc, DijkstraSim, CrcCalc }      // usable in this subject's MDX only
+export const panelTabs = NET_TABS                                         // floating panel tabs
+export const panel = { title: 'Reference', buttonLabel: 'Subnet / ICMP' }
+```
+
+The chapter page merges shared `mdxComponents` with the subject's when that subject's widgets chunk loads; other subjects never download them. Same for the floating panel (`FloatingPanel` reads `panelTabs`; no panel when absent). A widget used in MDX but not exported fails `validate` (it scans MDX for capitalised JSX tags).
+
+### 3.5 Module contract
+
+```ts
+defineModule({
+  id: 'flashcards',
+  label: 'Flashcards',
+  routes: (subject) => RouteObject[],            // lazy route modules
+  today?: (ctx) => TodayItem[],                  // used by Home and Overview (due count, plan items)
+  stats?: (ctx) => ModuleStats,                  // used by Overview, Roadmap completion, later Dashboard
+  namespace: 'flashcards',                       // store namespace suffix (§6)
+})
+```
+
+`ctx` = `{ subject, index (content index slice), store, today }`. Modules never import another module's internals; they talk through `stats()` (e.g. Roadmap asks Quiz for a set's best score).
+
+## 4. Content schemas
+
+All content is checked by zod schemas in `src/lib/content/schemas.ts`. JSON files are **one object per file, 2-space indent, stable key order, one question/card per block**, so a git diff shows exactly which item changed. Prose fields are **Markdown strings** (GFM + `$math$`), never raw HTML.
+
+### 4.1 Chapter frontmatter (MDX)
+
+```yaml
+---
+id: l2-question-response      # forever; also the URL segment
+no: 2                         # badge: number for lessons, letter for extras ('C')
+group: lesson                 # lesson | extra
+title: "Part 2: Question–Response"
+subtitle: Part 2              # short menu name
+blurb: Wh-questions, yes/no, statements, and the distractor patterns
+lang: th                      # optional override
+accent: "#2e9e4f"             # optional per-chapter accent
+sources: [{ ref: ets-lr, at: "Part 2 description" }]   # refs into subject sources
+minutes: 25                   # estimated reading time (plan generator)
+status: ready                 # draft | ready (draft shows as "coming soon")
+---
+```
+
+### 4.2 Quiz set (`quiz/<set-id>.json`)
+
+Extends the template's `questions.json` (one set per file instead of one big array):
+
+```json
+{
+  "id": "part5-tenses-1",
+  "title": "Part 5 · Verb tenses 1",
+  "topic": "grammar/tenses",
+  "toeicPart": 5,
+  "sources": [{ "ref": "ets-lr" }],
+  "passages": [],
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "The quarterly report ___ to all managers by Friday.",
+      "choices": ["will send", "will be sent", "sending", "has sent"],
+      "answer": [1],
+      "explanation": "Passive future: the report *is sent* (by someone). **will be sent** … why each other choice is wrong …",
+      "tags": ["passive", "future"],
+      "difficulty": 2
+    }
+  ]
+}
+```
+
+| Field | Rule |
+|---|---|
+| `id` (set, question) | forever; question key = `<set id>/<question id>` |
+| `prompt`, `choices[]`, `explanation` | Markdown; `explanation` **required** |
+| `answer` | indexes, ≥ 1; several = several accepted (template) |
+| `passage` | optional id into `passages[]` (Part 6/7 texts shared by several questions) |
+| `images` | optional `[{ src, alt, after: 'prompt' }]`, files in `assets/` (replaces the template's `parts[]`/`img[]` split) |
+| `tags`, `topic` | topic stats and "retry wrong" filters |
+| `difficulty` | 1–3 |
+| `toeicPart` | 1–7, set or question level (skill subjects may use any `section` string instead) |
+| `media` | reserved: `{ audio?: string, youtube?: string, start?: number }` – the schema accepts it now so Listening audio can come later without a migration |
+
+### 4.3 Flashcard deck (`decks/<deck-id>.json`)
+
+```json
+{
+  "id": "vocab-office",
+  "title": "Office & meetings",
+  "lang": "en",
+  "newPerDay": 15,
+  "tags": ["vocab", "business"],
+  "cards": [
+    {
+      "id": "agenda",
+      "front": "agenda",
+      "back": "a list of items to be discussed at a meeting",
+      "meaningTh": "วาระการประชุม",
+      "pos": "noun",
+      "ipa": "/əˈdʒen.də/",
+      "example": "The first item on the **agenda** is the budget.",
+      "exampleTh": "วาระแรกคือเรื่องงบประมาณ",
+      "tags": ["meetings"]
+    }
+  ]
+}
+```
+
+Card key = `<deck id>/<card id>`. `front` and `back` are required; `meaningTh`, `pos` (`noun | verb | adjective | adverb | preposition | conjunction | phrase | phrasal-verb | collocation`), `ipa`, `example`, `exampleTh`, `notes`, `tags`, `source` optional. Validation rejects duplicate card ids in a deck and duplicate `front` text within a subject (warns).
+
+### 4.4 Roadmap (`roadmap.json`)
+
+```json
+{
+  "stages": [
+    {
+      "id": "s2-grammar-core",
+      "title": "Grammar core for Part 5",
+      "goal": "≥ 80 % on Part 5 sets 1–3",
+      "topics": [
+        {
+          "id": "tenses",
+          "title": "Verb tenses and voice",
+          "hours": 3,
+          "links": [
+            { "chapter": "g1-tenses" },
+            { "quiz": "part5-tenses-1", "minScore": 0.8 },
+            { "deck": "grammar-patterns", "learned": 0.9 },
+            { "link": "yt-part5-tenses" }
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+Every reference must exist (`validate` checks chapter / quiz / deck / link ids). `hours` per topic drives the plan.
+
+### 4.5 Links (`links.json`, optional)
+
+```json
+{ "links": [ { "id": "yt-part2-1", "title": "…", "url": "https://www.youtube.com/watch?v=…", "kind": "youtube",
+  "section": "Part 2", "minutes": 14, "checkedAt": "2026-12-21", "channel": "…" } ] }
+```
+
+`checkedAt` is required: the content rule says every external link is opened and checked before it is added.
+
+### 4.6 `npm run validate`
+
+`scripts/validate.ts` (run with `tsx`):
+
+1. Parse every `subject.config.ts`, chapter frontmatter, quiz set, deck, roadmap and links file with its zod schema.
+2. Cross-checks: ids unique and kebab-case; roadmap refs exist; chapter `sources[].ref` exist in the subject's sources; images exist in `assets/`; MDX JSX tags are registered (shared or subject widgets); `answer` indexes are inside `choices`; skill subjects have at least one source.
+3. **ID stability check:** compares ids against the last commit (`git show HEAD:…`) and fails when an id disappeared or was renamed, unless it is listed in the subject's `retired.json`. This protects progress keys.
+4. Writes `src/generated/content-index.json`: per subject the chapter list (id, title, minutes, status), set ids with question counts and tags, deck ids with card ids, roadmap topics with hours. Home, Overview, Roadmap and Plan read this, not the full content.
+
+Errors print as `toeic/quiz/part5-tenses-1.json › questions[3].answer: index 4 is outside choices (4)`. Exit code 1 fails `npm run build` and the Vercel deploy.
+
+## 5. Feature modules
+
+### 5.1 Summary (ported)
+
+- **Reads:** chapter MDX (lazy), frontmatter, subject sources, subject widgets / panel tabs.
+- **Saves** (`<subject>/summary`): `pos:<chapter>` (block index + offset, template algorithm), `read:<chapter>` (`{ at, how: 'scrolled' | 'marked' }`), `last` (last chapter).
+- **Screens:** chapter list (lessons + extras, "coming soon" for `draft`), chapter page = template layout: big-number header + source line + callout legend, numbered `##` sections, TOC with scroll spy, reading progress bar, reading-position toast, find in page, `Callout`/`Solution`/`Compare`/`Figure`/widgets, floating panel, chapter question set at the end, "Mark as read" + next chapter at the bottom.
+- **Read rule:** a chapter counts as read when the last section scrolled into view for 3 s, or Phu presses "Mark as read" (undoable).
+- **Edge cases:** chapter removed → saved position ignored; position past the end → scroll to top with no toast; narrow phone → tables and display math scroll horizontally (Dis-Sys fix); find-in-page keeps the term across chapters (template).
+
+### 5.2 Quiz (ported + new)
+
+- **Reads:** set JSON (lazy), content index for counts/tags.
+- **Saves** (`<subject>/quiz`): `a:<set>/<q>` = `{ attempts: [{ pick: number[], correct: boolean, at }] }` (template kept only the last pick), UI filter state is not saved.
+- **Screens:** overview (total score, per-set bars, **per-topic accuracy table** sorted weakest first, filters all / unanswered / wrong, "Retry wrong answers"), set page (template cards: instant feedback, explanation box, reveal set, retry question, image zoom), retry session (one question at a time, only last-attempt-wrong questions, optional topic filter; correct answers leave the pool).
+- **Topic stats:** accuracy = correct last attempts / answered, per `topic` and per tag; also first-try accuracy (more honest).
+- **Edge cases:** question edited after being answered (answer index changed) → attempts carry a content hash; a mismatch marks the old attempt "outdated" and the question as unanswered; multiple accepted answers (template); set with a passage → passage pinned beside the questions on desktop, collapsible above them on phone.
+
+### 5.3 Flashcards (new)
+
+**Algorithm: FSRS (via `ts-fsrs`), default parameters, desired retention 0.90.**
+
+| | FSRS (chosen) | SM-2 | Leitner |
+|---|---|---|---|
+| Quality | best retention per review; modern Anki default | decent; "ease hell" when cards are failed often | coarse boxes, many wasted reviews |
+| Our code | a maintained TS library, ~100 lines of glue | ~40 lines to write and own | ~20 lines |
+| UI | Again / Hard / Good / Easy with next-interval preview | same 4 buttons (or 0–5) | right / wrong |
+| Later value | the review log can tune parameters to Phu once there are ~1000 reviews | none | none |
+
+FSRS is the simplest choice that is not a compromise: we don't implement the maths, the four buttons are the same as SM-2, and it schedules fewer reviews for the same memory, which matters for a 900-card TOEIC vocabulary.
+
+- **Reads:** deck JSON (lazy), content index (card ids for "new" counts).
+- **Saves** (`<subject>/flashcards`): `log` = append-only review log `{ card, rating, at, elapsedMs }` (**source of truth**); `c:<deck>/<card>` = FSRS card state (a cache rebuilt from the log when needed); `day:<YYYY-MM-DD>` = `{ newSeen, reviewed }` counters; `flags` = cards Phu reported as wrong (exported for a content session).
+- **Daily limits:** new cards per day: deck `newPerDay` else subject default 20, also capped by a subject total; reviews per day: 200 (setting). The **day starts at 04:00 Asia/Bangkok**, so a 1 a.m. session still counts for the previous day.
+- **Queue order:** learning/relearning cards whose step is due → due reviews (most overdue first, then random) → new cards interleaved 1 per 4 reviews. Sibling cards from the same note are not shown the same day (reserved: v1 has one card per item).
+- **Review session flow:** header (deck or "All decks", remaining: new / learning / review counts, ×) → front (word, part of speech) → reveal (tap, Space) → back (meaning, Thai meaning, IPA, example + Thai) → grade buttons each showing its next interval ("<10m", "2d", "5d", "12d") → next card. Undo (Z / ↶) restores the previous card and state. End screen: cards done, again-rate, time spent, next due ("Tomorrow: 24"), buttons back to subject / Home. "Study more" offers extra new cards beyond the limit (explicit).
+- **Phone gestures:** tap card = reveal; after reveal, swipe right = Good, swipe left = Again; Hard and Easy stay as buttons (swipes for only the two most common grades avoids accidental Easy). Buttons are in the bottom thumb zone, ≥ 48 px tall.
+- **Deck list:** per deck new / learning / due today / learned (stability ≥ 21 days) and "Review all"; deck browser lists cards with state and next due date, searchable.
+- **Edge cases:** card removed from content → its state is ignored (log kept); card text edited → state kept (stable id); clock change / travel → day key always computed in Asia/Bangkok; nothing due → empty state with next due time; >200 due after a break → "Catch up" banner suggesting a split over several days.
+
+### 5.4 Roadmap (new)
+
+- **Reads:** `roadmap.json`, content index, other modules' `stats()`.
+- **Saves** (`<subject>/roadmap`): `manual:<topic>` = manual done / not-done override.
+- **Completion** of a topic = every link's criterion met, unless overridden: chapter → read; quiz → best score ≥ `minScore` (default 0.8); deck → share of cards with stability ≥ 21 days ≥ `learned` (default 0.9); link → opened (click recorded). Stage progress = done topic hours / total hours. The **current stage** is the first not-done stage.
+- **Screens:** the stages drawn as one continuous path from "now" to the target (shape follows the chosen direction, §7), stage cards with topics, each topic's links with a tick per criterion, estimated hours left, and the target/exam at the end with its countdown.
+- **Edge cases:** roadmap edited (topic added/removed) → completion recomputed, manual overrides for removed topics ignored; a subject without `roadmap.json` hides the module and the plan falls back to chapters + decks in file order.
+
+### 5.5 Study plan (new)
+
+- **Reads:** roadmap (topics with hours, links), content index, subject `study` settings, deadline (`examDate` / `targetDate`, optional), flashcard due forecast.
+- **Saves** (`<subject>/plan`): `plan` = `{ generatedAt, settings: { minutesPerDay, days }, days: { 'YYYY-MM-DD': Task[] } }`, `t:<taskId>` = `{ done, doneAt }`. Tasks: `{ id, kind: 'chapter'|'quiz'|'deck-new'|'link'|'review'|'custom', ref?, title, minutes }`.
+- **Generator** (pure function, unit tested):
+  1. Remaining work = not-done roadmap topics in order, each split into tasks from its links (read chapter = chapter minutes; quiz set = 1 min/question; new cards = 1.2 min/card in chunks of the deck's `newPerDay`; link = its `minutes`).
+  2. Study days = the subject's weekdays from tomorrow (or today if nothing done yet) to the deadline minus a **buffer** (last 10 % of days kept for review/mocks).
+  3. Each day's capacity = `minutesPerDay` − forecast review minutes (due cards × 8 s).
+  4. Fill days in order without splitting a task unless it is longer than a whole day.
+  5. If the work doesn't fit, show it plainly: "Needs ~74 min/day to finish by 14 Mar (you set 60)" with options: raise minutes, add a day, or accept that the last stages won't fit. **No date set:** the plan runs at the set pace and shows the projected finish date instead.
+- **Screens:** Today (checklist with links that open the task; tasks linked to a quiz or a deck tick themselves when completed), the next 14 days as a day list, week strip, settings (minutes/day, weekdays), "Rebuild plan".
+- **Missed days:** unfinished tasks from past days are **not silently moved**: they are listed as "Slipped (3)" at the top of Today with "Move all to today", "Spread over next days" (reruns the generator from today) or "Skip". The revision-red marker stays until handled.
+- **Editing:** drag (desktop) or "Move to…" menu (phone) to another day, change minutes, delete, add a custom task. Edits are kept; "Rebuild plan" asks whether to keep edited days.
+- **Edge cases:** deadline passed → plan shows "Exam day passed" and archive suggestion; roadmap changes → banner "Roadmap changed · rebuild plan?"; zero study days left → only the buffer/review message.
+
+### 5.6 Overview and Links
+
+- **Overview:** goal/target or exam, countdown, the test format block for skills (TOEIC parts table with sources), progress line per module (`stats()`), today's items, "Continue" button.
+- **Links:** grouped external resources (`links.json`), opened in a new tab; "opened" recorded for roadmap completion.
+
+### 5.7 Extension points (later)
+
+- **Mock exam:** module id `mock`, routes reserved (§2.1). Quiz schema already has `toeicPart`/`section`, `passage`, `media`, `difficulty`; a mock is `mock/<exam-id>.json` = ordered sections `{ title, minutes, sets: [setId] | questions: [ref] }`. Results in `<subject>/mock` (`attempt:<id>` with answers and timings). No score conversion unless a sourced table is added to content.
+- **Dashboard:** `/dashboard` built only from modules' `stats()` and the review/answer logs (both already timestamped), so no module changes are needed.
+- **Notes/highlights:** namespace `<subject>/notes`, keyed by chapter id + block index (same anchor as reading position).
+- **Sync:** §6.3.
+
+## 6. Storage layer (sync-ready)
+
+### 6.1 Interface
+
+```ts
+type Namespace = `${string}/${string}`            // 'toeic/flashcards', 'app/ui', 'app/settings'
+
+interface ProgressStore {
+  get<T>(ns: Namespace, key: string): T | undefined
+  set<T>(ns: Namespace, key: string, value: T): void
+  delete(ns: Namespace, key: string): void
+  list<T>(ns: Namespace, prefix?: string): Array<[key: string, value: T]>
+  append<T>(ns: Namespace, log: string, entry: T): void      // append-only logs (reviews, answers)
+  subscribe(ns: Namespace, listener: () => void): () => void
+  batch(fn: () => void): void                                 // one notify + one write
+  export(): ProgressFile
+  import(file: ProgressFile, mode: 'replace' | 'merge'): ImportReport
+}
+
+// React side
+useProgress<T>(ns, key): [T | undefined, (v: T) => void]   // useSyncExternalStore under the hood
+useProgressList<T>(ns, prefix)
+```
+
+Feature code imports only `ProgressStore` / the hooks. An ESLint rule (`no-restricted-globals: localStorage`) outside `src/lib/store/adapters/` enforces it.
+
+Every record is stored as `{ v: value, u: updatedAt (ISO ms), d?: deleted }`, so a backend can do per-record last-write-wins later without changing callers.
+
+### 6.2 localStorage adapter and versions
+
+- One localStorage key per namespace: `studyhub:v1:<ns>` holding `{ schema: n, records: { [key]: { v, u, d? } } }`, plus `studyhub:v1:<ns>:log:<name>` for logs. Writes are debounced (100 ms) and batched.
+- **Migrations:** each module declares `schema` and `migrations: { [from: number]: (records) => records }`; the store runs them on first read of a namespace and keeps a backup copy (`…:backup:<n>`) of the previous version for one release.
+- **Size:** the review log is the only thing that grows (~40 bytes/review; a year of daily reviews ≈ 1 MB). Settings shows storage used; above 3 MB it offers "compact log" (keeps the last 18 months). An IndexedDB adapter is the fallback if this is ever hit; same interface.
+- Device id (`app/device`) is generated once and stamped on log entries.
+
+### 6.3 Future Supabase adapter (designed, not built)
+
+Tables (RLS: `user_id = auth.uid()`):
+
+```sql
+create table progress_records (
+  user_id uuid references auth.users not null,
+  ns text not null, key text not null,
+  value jsonb, deleted boolean default false,
+  updated_at timestamptz not null, device_id text not null,
+  primary key (user_id, ns, key)
+);
+create table progress_logs (
+  user_id uuid references auth.users not null,
+  id uuid primary key,              -- generated on the device
+  ns text not null, log text not null,
+  entry jsonb not null, at timestamptz not null, device_id text not null
+);
+```
+
+- **Offline-first:** the local store stays the source the UI reads; a sync engine keeps an outbox of changed records and new log entries, pushes when online, pulls changes since its cursor (`updated_at > last_pulled`).
+- **Conflicts:** records use **last-write-wins per record by `updated_at`** (upsert through an RPC that only overwrites when the incoming `updated_at` is newer). Logs never conflict: they are merged by id. **Flashcard states are rebuilt from the merged review log**, so reviewing on the phone and the laptop offline never loses a review.
+- **Login:** Supabase magic-link email for one user; until logged in, the app works exactly as v1 (local only). First login offers "upload this device's progress" and merges.
+- **Env vars reserved** (Vercel, all optional in v1): `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_SYNC_ENABLED` (feature flag, default off), `VITE_APP_ENV` (`production` / `preview` / `development`; preview deploys use their own storage prefix `studyhub-preview:` so they never touch real progress).
+
+### 6.4 Export / import
+
+- Settings → **Export progress** downloads `study-hub-progress-YYYY-MM-DD.json` = `{ app: 'study-hub', format: 1, exportedAt, deviceId, namespaces: { [ns]: { schema, records, logs } } }`.
+- **Import** validates the file, shows what it contains (subjects, counts, date), then **Merge** (per-record LWW + log union, the same rule as sync) or **Replace**. A backup export of the current state is downloaded automatically before Replace.
+- Reminder: a small "Last backup: 12 days ago" line in Settings (no nagging popups).
+
+## 7. Visual design
+
+### 7.1 Direction
+
+**Highlighted Sheet** (Phu's pick on the impeccable decision page, 2026-12-20, over "Drafting Sheet", "Line Map" and the template look), with Phu's steer: *less highlighter, each subject its own card*.
+
+- The hub is a clean printed sheet: off-white desk (`#f6f6f3`), white **sheet-cards** with a soft shadow, black type, black pill buttons.
+- **Each subject = its own sheet-card** with a small **index tab** in the subject's highlighter colour on its top edge (Home cards, the review card, the sidebar marks).
+- **Highlighter ink is spent only where it marks something:** a thin band under the subject name, bold terms in chapter prose (the Dis-Sys habit), and nothing else. Numbers stay black; no tinted tiles, rings or stat walls.
+- Each subject has a **highlighter pair**: a light band colour (TOEIC yellow `#ffe45c`, Network blue `#8fd3ff`, Dis-Sys pink `#ff8fc8`) and a text-safe ink of the same hue for chapter numbers, the reading bar and active markers.
+- Dark mode: black ground, `#101010` sheets, bands at ~40 % strength, inks lightened.
+- Big countdown numerals (Google Sans 700, tabular) are the one loud element on Home.
+- The direction contract is in `.impeccable/surfaces/docs-mockup-index-html.md`; the decision sketches are in `.impeccable/mocks/decision/`.
+
+Fixed (brief + PRODUCT.md):
+- **Google Sans** for all UI and body text (Thai, Latin, Greek), self-hosted. Phu's confirmed font; no second display face in the hub (a subject's content style may add one for its chapters).
+- Theme presets kept: accent presets, `warm | cool | neutral` base, `auto | light | dark` mode. **Light (white) is the default**; dark mode uses a **black** background.
+- **Each subject has its own highlighter pair** (`highlight` in `subject.config.ts`), chapters can override it (`applyChapterAccent`, incl. the Dis-Sys `<Def>` follows accent fix).
+- No icon next to the name "Study Hub"; the favicon carries the icon.
+- No gamification: no streaks, badges, points or confetti.
+
+### 7.2 Design tokens
+
+Colours stay CSS custom properties in hex (canvas widgets mix them with `withAlpha`), generated by the template's `themes.ts`, extended:
+
+| Token | Use |
+|---|---|
+| `--desk --sheet --sheet-2 --text --muted --line` | base (from `warm/cool/neutral`, light/dark): desk = page ground, sheet = cards |
+| `--shadow` | the one sheet shadow |
+| `--accent --accent-soft` | app accent (focus ring, selection) – near-black in this direction |
+| `--hl --ink` | current subject's highlighter band colour and its text-safe ink (≥ 4.5:1 on `--sheet`); set from `subject.config.ts`, overridable per chapter |
+| `--def --ex --warn --tip` (+ `-soft`) | callout boxes (template) |
+| `--ok --bad --slip` | correct / wrong answer, slipped plan item (one reserved red) |
+| `--font-sans`, `--font-mono` | Google Sans for everything (Phu's font) · code |
+| `--step--1 … --step-4` | type scale (12 / 14 / 16 / 20 / 26 / 34 px), labels use only three sizes |
+| `--space-1 … --space-8` | 4 px base: 4 8 12 16 24 32 48 64 |
+| `--radius-s --radius-m` | 6 px / 10 px |
+| `--sidebar-w --content-w --toc-w` | 264 / 760 / 220 px |
+| `--tap` | 48 px minimum touch target |
+
+Per-subject **content style** (`style` in the config) can choose: `prose: 'plain' | 'highlighter'` (Dis-Sys band), `display: <font id>` (e.g. Instrument Serif for a migrated Network), and theme `overrides` – all through tokens, never forked components.
+
+### 7.3 Component list
+
+**Ported** (from the template, adapted per TEMPLATE-NOTES): `Callout` (`Def`, `Example`, `Warn`, `Tip`) + `CalloutLegend`, `Solution`, `Compare`/`CompareItem`, `Figure`, `Widget` (`Controls`, `ButtonRow`, `Readout`, `PlotCanvas`), `Slider`, `FloatingPanel` + `PanelParts`, `QuizOverview`, `QuizSet`, `QuestionCard`, `ChapterHeader`, `TableOfContents`, `ReadingProgress`, `ReadingPosition`, `PageSearch`, `ComingSoon`.
+
+**New:**
+
+| Component | What it is |
+|---|---|
+| `AppShell` | sidebar / drawer / top bar / bottom bar per breakpoint (§2.2) |
+| `SubjectSidebar` | Home + subjects ranked by deadline, current subject expanded with its sections |
+| `SubjectMenu` | the section list (sidebar), section tabs (tablet), `BottomTabs` (phone) |
+| `SubjectCard` | Home's per-subject sheet-card with index tab: countdown, due + Review, today's items, one progress line |
+| `IndexTab`, `Mark` | the subject tab on a card's top edge · the highlighter band (used sparingly) |
+| `Countdown` | days left + date, or the goal when no date |
+| `StatTile` | one labelled number (used sparingly; never a wall of tiles) |
+| `ProgressMeter` | a labelled bar/segment for stage or deck progress (no rings) |
+| `Flashcard` | front/back card with reveal, gestures |
+| `GradeBar` | Again / Hard / Good / Easy with interval previews |
+| `ReviewHeader`, `SessionSummary` | review session chrome and end screen |
+| `DeckList`, `DeckRow` | decks with new/learning/due/learned |
+| `TopicStats` | quiz accuracy per topic, weakest first |
+| `RoadmapPath`, `RoadmapStage`, `TopicRow` | the roadmap drawing and its stage/topic lists |
+| `PlanDayList`, `PlanDay`, `TaskItem`, `SlippedBanner` | plan |
+| `EmptyState` | one sentence + one action, for every empty list |
+| `ThemeToggle`, `ShortcutSheet`, `Toast`, `Menu`, `Sheet` | utilities |
+
+## 8. Repo and Vercel
+
+- Repo: **`meephuu/study-hub`** (exists, empty; local remote `origin` set). Default branch `main`.
+- `.gitattributes`: `* text=auto eol=lf` (the first commit warned about CRLF).
+- `vercel.json`:
+
+```json
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "framework": "vite",
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }],
+  "headers": [
+    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
+  ]
+}
+```
+
+Vercel serves real files (`/assets/*`, favicon) before rewrites, so only app routes fall through to `index.html`.
+- **Deploys:** push to `main` → production; any other branch → **preview deploy** with its own URL (and `VITE_APP_ENV=preview`, separate storage prefix). Node 22 (`engines` in `package.json`).
+- Env vars: none required in v1; reserved names in §6.3.
+- Optional GitHub Action later: `npm ci && npm run validate && npm run typecheck && npm test` on PRs.
+
+## 9. Build plan
+
+Each milestone fits one session and ends with a local commit, `HANDOFF.md` update, and a check at 1280 px and 390 px.
+
+| # | Milestone | Done when |
+|---|---|---|
+| **M0** | Scaffold: Vite + React 19 + TS + router, `.gitattributes`, lint rule for `localStorage`, fonts, theme tokens from `themes.ts`, `vercel.json`, scripts (`dev`, `build`, `typecheck`, `validate`, `test`, `preview`) | `npm run build` passes on an empty app; `CLAUDE.md` Commands filled |
+| **M1** | App shell + ported components: `AppShell`, `SubjectSidebar` (static data), responsive behaviour, `[` collapse, theme toggle (light default, black dark), ported content components on a kitchen-sink page | sidebar/drawer/bottom bar correct at 1280 / 900 / 390; no horizontal scroll; dark mode black; root `DESIGN.md` written from the built shell |
+| **M2** | Store + subject system: `ProgressStore` + localStorage adapter + migrations + export/import, `defineSubject`, auto-discovery, content schemas, `validate` + content index, TOEIC skeleton (config, one draft chapter, one tiny set, one tiny deck, roadmap stub) | adding a dummy subject folder makes it appear; a broken JSON fails `npm run build` with a readable message; store unit tests pass |
+| **M3** | Summary module: chapter list, chapter page (header, TOC, search, reading position, progress bar, callouts, widgets, floating panel), read tracking | a sample chapter reads like the template on desktop and phone; reading position survives reload |
+| **M4** | Quiz module: set page, overview, topic stats, retry wrong, attempts history | answering, revealing, retry and stats work; content-hash "outdated" case tested |
+| **M5** | Flashcards: FSRS glue, queue, limits, review session with keys + swipe, deck list/browser, flags | scheduler unit tests pass; a review session works one-handed at 390 px; day boundary 04:00 tested |
+| **M6** | Roadmap + Plan: completion from stats, path view, plan generator (unit tested), today checklist, slipped handling, edit, rebuild; Home and Overview wired to `today()` / `stats()` | Home shows real countdowns, due counts and plan items from the TOEIC skeleton |
+| **M7** | Deploy: Vercel project linked to `meephuu/study-hub`, preview + production, SPA deep links checked on the phone | `https://…vercel.app/toeic/flashcards` opens directly on the phone; preview deploy uses separate storage |
+| **M8+** | TOEIC content sessions (format chapter, parts, decks, sets, links, roadmap) | per content rules; `validate` green |
+
+## 10. How to add a subject (checklist for content sessions)
+
+1. Pick a forever id (kebab-case, not reserved) → create `src/subjects/<id>/`.
+2. Write `subject.config.ts`: title, short title, type, lang, highlight band + ink (ink ≥ 4.5:1 on white, ink-dark on black), exam date (course) or goal (+ optional target date) (skill), study minutes/days, modules in menu order, sources.
+3. Write `NOTES.md`: source documents (course: file list with what each covers; skill: references), exam scope/rules, what past exams stress.
+4. Content: `chapters/*.mdx` (frontmatter §4.1, writing style in `CLAUDE.md`), `quiz/*.json`, `decks/*.json`, `roadmap.json`, `links.json` (each link opened and checked), images in `assets/`.
+5. Custom widgets only if needed: `widgets/index.ts` exporting `mdxComponents` / `panelTabs`.
+6. `npm run validate` → fix every error; `npm run dev` → check pages at 1280 and 390.
+7. Update `HANDOFF.md` subject table; commit locally.
+
+### How TOEIC fits (structure only, no content yet)
+
+The TOEIC Listening & Reading test (format to be re-verified against ETS in the first content session and cited in the Overview):
+
+| Section | Part | Name | Questions |
+|---|---|---|---|
+| Listening (~45 min, 5–495) | 1 | Photographs | 6 |
+| | 2 | Question–Response | 25 |
+| | 3 | Conversations | 39 |
+| | 4 | Talks | 30 |
+| Reading (75 min, 5–495) | 5 | Incomplete Sentences | 30 |
+| | 6 | Text Completion | 16 |
+| | 7 | Reading Comprehension (single + multiple passages) | 54 |
+| **Total** | | | **200 questions, ~2 h, score 10–990** |
+
+Mapping:
+
+- **Overview**: target 600+, optional target date, the table above with ETS source, study settings.
+- **Guide** (Summary module): `00-format`, one chapter per part (`l1-photographs` … `r7-reading-comprehension`) with strategies and distractor patterns, grammar chapters for Part 5/6 (`g1-tenses`, `g2-word-forms`, `g3-prepositions`, …), a cheat sheet (`C`).
+- **Flashcards**: business-vocabulary decks by theme (`vocab-office`, `vocab-finance`, `vocab-travel`, `vocab-hr`, `vocab-marketing`, `vocab-manufacturing`, …), `grammar-patterns`, `collocations`; `meaningTh` and examples on every card.
+- **Quiz**: original sets tagged by `toeicPart` 5, 6, 7 (Reading); Listening parts get **no quiz in v1** (no audio), the `media` field is reserved.
+- **Listening videos** (`links.json`): checked YouTube practice per Part 1–4.
+- **Roadmap** (example shape): format & baseline → Part 5 grammar core → vocabulary foundation → Part 2/3 listening patterns → Part 6/7 reading strategies → timed practice. Each topic links chapters, decks, sets and videos with hours.
+- **Plan**: generated from that roadmap and the TOEIC study settings.
+
+---
+
+## Decisions I wasn't sure about
+
+| Decision | Chosen | Alternatives |
+|---|---|---|
+| Framework | Vite SPA + React Router | Next.js (App Router) if SSR/server features are ever wanted |
+| One sidebar with the subject expanded inside it | yes (saves width) | two rails side by side (subjects rail + section rail), or subjects in a top switcher |
+| Phone navigation | bottom tab bar per subject (first 4 sections + More) | drawer only (fewer pixels used, more taps) |
+| SRS algorithm | FSRS via `ts-fsrs` | SM-2 (own ~40 lines, more transparent), Leitner (simplest) |
+| Day boundary | 04:00 Bangkok | midnight |
+| Swipe grades | right = Good, left = Again, others buttons | 4-direction swipes, or buttons only |
+| Markdown in JSON | compiled at build by a Vite plugin | raw HTML like the template; runtime markdown |
+| Plan ownership | generated by the app, editable, slips shown not auto-moved | auto-reschedule every day; or Claude writes the plan as content |
+| Plan buffer | last 10 % of days kept free | none; or fixed 7 days |
+| Storage shape | one localStorage key per namespace + append-only logs | one key per record; IndexedDB from day one |
+| Card state on sync | rebuilt from merged review log | plain LWW per card (simpler, can lose reviews) |
+| ID stability check against `HEAD` in validate | yes, with `retired.json` | no check (rely on discipline) |
+| "Read" rule for chapters | end reached for 3 s or manual | manual only |
+| Topic accuracy shown | last attempt + first-try | last attempt only |

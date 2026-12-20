@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study Hub · design mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" onload="this.rel='stylesheet'">
+<style>
+/* ───────── tokens ───────── */
+:root{
+  --font-sans:'Google Sans','Google Sans Text',system-ui,-apple-system,'Segoe UI','Leelawadee UI',sans-serif;
+  --desk:#f6f6f3; --sheet:#ffffff; --sheet-2:#f1f1ec; --text:#1a1a1a; --muted:#66665f; --line:#e2e2dc; --line-strong:#1a1a1a;
+  --shadow:0 1px 2px rgba(26,26,20,.06),0 6px 18px -6px rgba(26,26,20,.14);
+  --btn:#1a1a1a; --btn-text:#fbfbf9;
+  --ok:#1f7a45; --ok-soft:#e7f4ec; --bad:#b4261f; --bad-soft:#fbeae8; --slip:#a8390a; --slip-soft:#fdf0e7;
+  --def:#3451c7; --def-soft:#eef1fb; --ex:#1b7040; --ex-soft:#eaf6ee; --warn:#a4460b; --warn-soft:#fdf0e6; --tip:#1a5fb8; --tip-soft:#eaf2fc;
+  /* subject highlighter pairs: band (light) + ink (text-safe) */
+  --hl-toeic:#ffe45c; --ink-toeic:#7a5c00;
+  --hl-net:#8fd3ff;   --ink-net:#0b5c8a;
+  --hl-ds:#ff8fc8;    --ink-ds:#a3246b;
+  --band-alpha:1;
+  --r-s:6px; --r-m:10px; --tap:48px;
+  --step-1:12px; --step0:14px; --step1:16px; --step2:20px; --step3:26px; --step4:34px;
+}
+[data-theme=dark]{
+  --desk:#000000; --sheet:#101010; --sheet-2:#181818; --text:#ececea; --muted:#a3a39c; --line:#262624; --line-strong:#ececea;
+  --shadow:0 1px 2px rgba(0,0,0,.6),0 8px 24px -8px rgba(0,0,0,.8);
+  --btn:#ececea; --btn-text:#000;
+  --ok:#6fd394; --ok-soft:#0f2318; --bad:#ff8a80; --bad-soft:#2a1210; --slip:#ff9d5c; --slip-soft:#2a1709;
+  --def:#8ea2ff; --def-soft:#12162a; --ex:#6fd394; --ex-soft:#10201a; --warn:#ff9d5c; --warn-soft:#26180f; --tip:#7cb6ff; --tip-soft:#0c1726;
+  --ink-toeic:#ffe45c; --ink-net:#8fd3ff; --ink-ds:#ff9fd0;
+  --band-alpha:.42;
+}
+.s-toeic{--hl:var(--hl-toeic);--ink:var(--ink-toeic)}
+.s-net{--hl:var(--hl-net);--ink:var(--ink-net)}
+.s-ds{--hl:var(--hl-ds);--ink:var(--ink-ds)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--font-sans);color:var(--text);background:var(--desk);font-size:var(--step1);line-height:1.55}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+::selection{background:color-mix(in srgb,var(--hl-toeic) 70%,transparent);color:var(--text)}
+:focus-visible{outline:2px solid var(--text);outline-offset:2px;border-radius:4px}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.small{font-size:var(--step0)}
+.tiny{font-size:var(--step-1);letter-spacing:.02em}
+.sample{font-size:var(--step-1);color:var(--muted)}
+svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* highlighter: a thin band behind the lower part of the letters, used sparingly */
+.mark{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--hl) calc(var(--band-alpha)*100%),transparent) 62%,color-mix(in srgb,var(--hl) calc(var(--band-alpha)*100%),transparent) 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* ───────── viewer (outside the frames) ───────── */
+html.is-frame .viewer{display:none}
+html:not(.is-frame) .app{display:none}
+.viewer{min-height:100vh;display:flex;flex-direction:column;background:#e9e9e4}
+[data-theme=dark] .viewer{background:#0b0b0b}
+.vbar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:12px 20px;background:var(--sheet);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.vbar h1{font-size:var(--step1);font-weight:700;margin-right:8px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;background:var(--sheet)}
+.seg button{padding:6px 12px;border-radius:999px;font-size:var(--step0);color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--btn);color:var(--btn-text)}
+.vnote{margin-left:auto;font-size:var(--step-1);color:var(--muted)}
+.stage{flex:1;display:flex;gap:28px;justify-content:center;align-items:flex-start;padding:24px;overflow:auto}
+.dev{display:flex;flex-direction:column;gap:8px;align-items:center}
+.dev span{font-size:var(--step-1);color:var(--muted)}
+.dev .clip{overflow:hidden;border-radius:12px;box-shadow:0 10px 40px -12px rgba(0,0,0,.35);background:var(--desk)}
+.dev.phone .clip{border-radius:28px;border:8px solid #1a1a1a}
+.dev iframe{border:0;display:block;transform-origin:0 0}
+
+/* ───────── app shell ───────── */
+.app{min-height:100vh;display:grid;grid-template-columns:264px minmax(0,1fr);background:linear-gradient(90deg,var(--sheet) 263px,var(--line) 263px,var(--line) 264px,transparent 264px)}
+.screen{display:none}
+.screen.on{display:block}
+.side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--sheet);border-right:1px solid var(--line);padding:24px 14px 18px;display:flex;flex-direction:column;gap:20px}
+.brand{font-size:var(--step2);font-weight:700;letter-spacing:-.01em;padding:0 10px}
+.navlabel{font-size:var(--step-1);color:var(--muted);font-weight:500;padding:0 10px 6px;letter-spacing:.02em}
+.nav{display:flex;flex-direction:column;gap:2px;list-style:none}
+.nav a,.nav button{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:var(--r-s);text-decoration:none;font-size:15px;text-align:left}
+.nav a:hover,.nav button:hover{background:var(--sheet-2)}
+.nav .on{background:var(--sheet-2);font-weight:500}
+.tabmark{width:10px;height:14px;border-radius:2px;background:var(--hl);flex:none}
+.nav .d{margin-left:auto;font-size:var(--step-1);color:var(--muted)}
+.sub{list-style:none;margin:2px 0 6px 20px;padding-left:10px;border-left:1px solid var(--line)}
+.sub a{font-size:var(--step0);padding:6px 10px;color:var(--muted)}
+.sub a.on{color:var(--text);background:none;font-weight:500;box-shadow:inset 2px 0 0 var(--ink)}
+.side .foot{margin-top:auto;display:flex;flex-direction:column;gap:2px}
+.collapse{display:flex;justify-content:space-between;align-items:center;padding:0 4px 0 10px}
+.kbd{font-size:11px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;color:var(--muted);font-family:var(--font-sans)}
+main.main{min-width:0;padding:36px 48px 80px}
+.topbar,.bottomtabs{display:none}
+
+/* ───────── home ───────── */
+.pagehead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:28px}
+.pagehead h2{font-size:var(--step4);font-weight:500;letter-spacing:-.015em;line-height:1.15}
+.pagehead p{color:var(--muted);margin-top:4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:28px 22px;align-items:start}
+.sheetcard{position:relative;background:var(--sheet);border-radius:var(--r-m);box-shadow:var(--shadow);padding:22px 22px 18px;margin-top:12px;display:flex;flex-direction:column;gap:16px}
+.idx{position:absolute;top:-12px;left:22px;height:14px;width:64px;border-radius:5px 5px 0 0;background:var(--hl)}
+[data-theme=dark] .idx{opacity:.85}
+.sc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.sc-kind{font-size:var(--step-1);color:var(--muted);letter-spacing:.02em}
+.sc-name{font-size:var(--step2);font-weight:500;line-height:1.25;margin-top:2px}
+.cd{text-align:right;flex:none}
+.cd b{display:block;font-size:52px;line-height:.9;font-weight:700;letter-spacing:-.03em}
+.cd span{font-size:var(--step-1);color:var(--muted)}
+.due{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.due b{font-size:var(--step2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 18px;border-radius:999px;background:var(--btn);color:var(--btn-text);font-size:var(--step0);font-weight:500;text-decoration:none;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn.sm{min-height:34px;padding:0 14px}
+.todo{list-style:none;display:flex;flex-direction:column;gap:8px}
+.todo li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.ck{width:18px;height:18px;border:1.5px solid var(--muted);border-radius:5px;flex:none;margin-top:2px;display:grid;place-items:center}
+.ck.x{background:var(--text);border-color:var(--text)}
+.ck.x::after{content:'';width:8px;height:4px;border:2px solid var(--sheet);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.todo .t{margin-left:auto;color:var(--muted);font-size:var(--step0);white-space:nowrap;padding-left:8px}
+.todo li.done span:not(.t){color:var(--muted);text-decoration:line-through}
+.todo li.slip .ck{border-color:var(--slip)}
+.slipnote{color:var(--slip);font-size:var(--step-1);display:block}
+.meter{display:flex;align-items:center;gap:10px;font-size:var(--step0);color:var(--muted)}
+.bar{flex:1;height:4px;border-radius:2px;background:var(--sheet-2);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--text)}
+.quiet{color:var(--muted);font-size:15px}
+
+/* ───────── subject header + overview ───────── */
+.subhead{display:flex;gap:20px;align-items:flex-end;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap}
+.subhead h2{font-size:var(--step4);font-weight:500;letter-spacing:-.015em;line-height:1.15}
+.subhead .sc-kind{margin-bottom:6px}
+.ov{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:start}
+.panel{background:var(--sheet);border-radius:var(--r-m);box-shadow:var(--shadow);padding:22px}
+.panel h3{font-size:var(--step1);font-weight:500;margin-bottom:12px}
+.panel+.panel{margin-top:22px}
+.plan>.panel{margin-top:0}
+table.t{width:100%;border-collapse:collapse;font-size:var(--step0)}
+.t th{text-align:left;font-weight:500;color:var(--muted);font-size:var(--step-1);padding:0 8px 8px 0;border-bottom:1px solid var(--line)}
+.t td{padding:8px 8px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.t tr:last-child td{border-bottom:0}
+.t .r{text-align:right}
+.t tfoot td{font-weight:500;border-bottom:0;box-shadow:inset 0 1.5px 0 var(--line-strong)}
+.prog{display:grid;grid-template-columns:auto 1fr auto;gap:10px 14px;align-items:center;font-size:var(--step0)}
+.prog a{text-decoration:none}
+.stages{list-style:none;display:flex;flex-direction:column}
+.stages li{display:grid;grid-template-columns:20px 1fr auto;gap:10px;align-items:center;padding:7px 0;font-size:var(--step0)}
+.dot{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--muted);justify-self:center}
+.stages .done .dot{background:var(--text);border-color:var(--text)}
+.stages .now .dot{border-color:var(--text);box-shadow:0 0 0 3px var(--sheet),0 0 0 5px var(--hl)}
+.stages .now{font-weight:500}
+.stages .later{color:var(--muted)}
+
+/* ───────── chapter ───────── */
+.progress{position:fixed;top:0;left:0;height:3px;background:var(--ink);width:38%;z-index:10}
+.chap{display:grid;grid-template-columns:minmax(0,760px) 200px;gap:48px;justify-content:start}
+.chhead{position:relative;padding:8px 0 22px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.chrow{display:flex;gap:22px;align-items:flex-end}
+.chno{font-size:96px;font-weight:400;line-height:.8;letter-spacing:-.04em;color:var(--ink)}
+.chk{font-size:var(--step0);color:var(--muted)}
+.chhead h1{font-size:var(--step4);font-weight:500;line-height:1.15;letter-spacing:-.015em}
+.lead{margin-top:14px;color:var(--muted);font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:var(--step-1)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:9px;height:9px;border-radius:2px;background:var(--c)}
+.prose{max-width:70ch;font-size:17px;line-height:1.75}
+.prose h2{font-size:var(--step3);font-weight:500;margin:44px 0 12px;line-height:1.3;counter-increment:sec}
+.prose h2::before{content:counter(sec) '  ';color:var(--ink);font-weight:400}
+.prose{counter-reset:sec}
+.prose h3{font-size:var(--step2);font-weight:500;margin:28px 0 8px}
+.prose p{margin:12px 0}
+.prose strong{font-weight:700;background:linear-gradient(transparent 64%,color-mix(in srgb,var(--hl) calc(var(--band-alpha)*80%),transparent) 64%,color-mix(in srgb,var(--hl) calc(var(--band-alpha)*80%),transparent) 90%,transparent 90%)}
+.prose code{font-size:.92em;background:var(--sheet-2);padding:1px 5px;border-radius:4px}
+.call{border-radius:var(--r-m);background:var(--soft);padding:14px 18px;margin:18px 0;border:1px solid color-mix(in srgb,var(--c) 22%,transparent)}
+.call .ct{font-size:var(--step0);font-weight:700;color:var(--c);margin-bottom:2px}
+.call p{margin:6px 0}
+.c-def{--c:var(--def);--soft:var(--def-soft)} .c-ex{--c:var(--ex);--soft:var(--ex-soft)} .c-warn{--c:var(--warn);--soft:var(--warn-soft)} .c-tip{--c:var(--tip);--soft:var(--tip-soft)}
+details.sol{margin-top:8px;border-top:1px dashed color-mix(in srgb,var(--c) 35%,transparent);padding-top:8px}
+details.sol summary{cursor:pointer;font-size:var(--step0);font-weight:500;color:var(--c)}
+.choices{list-style:none;margin:8px 0}
+.choices li{padding:2px 0}
+.toc{position:sticky;top:36px;font-size:var(--step0)}
+.toc .navlabel{padding:0 0 8px}
+.toc ol{list-style:none;display:flex;flex-direction:column;gap:2px;border-left:1px solid var(--line)}
+.toc a{display:block;padding:5px 12px;text-decoration:none;color:var(--muted)}
+.toc a.on{color:var(--text);box-shadow:inset 2px 0 0 var(--ink)}
+.searchbtn{position:fixed;top:16px;right:20px;display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:var(--sheet);box-shadow:var(--shadow);font-size:var(--step0);color:var(--muted);z-index:6}
+.chnext{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+
+/* ───────── review (focus mode) ───────── */
+.focus{min-height:100vh;display:flex;flex-direction:column;background:var(--desk)}
+.rhead{display:flex;align-items:center;gap:16px;padding:16px 28px;border-bottom:1px solid var(--line);background:var(--sheet)}
+.rhead .x{width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
+.rhead .x:hover{background:var(--sheet-2)}
+.rcount{margin-left:auto;display:flex;gap:16px;font-size:var(--step0)}
+.rcount b{font-weight:700}
+.c-new{color:var(--tip)} .c-learn{color:var(--slip)} .c-rev{color:var(--ok)}
+.rprog{height:3px;background:var(--sheet-2)} .rprog i{display:block;height:100%;width:42%;background:var(--ink)}
+.rbody{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 20px}
+.fcard{position:relative;width:min(620px,100%);background:var(--sheet);border-radius:14px;box-shadow:var(--shadow);padding:36px 40px 30px;text-align:center}
+.fcard .idx{left:50%;transform:translateX(-50%)}
+.fdeck{font-size:var(--step-1);color:var(--muted)}
+.fword{font-size:44px;font-weight:500;letter-spacing:-.02em;margin:10px 0 2px}
+.fpos{color:var(--muted);font-size:15px}
+.fback{margin-top:24px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.fmean{font-size:var(--step2)}
+.fth{font-size:var(--step2);font-weight:500}
+.fex{font-size:16px;color:var(--text);text-align:left;background:var(--sheet-2);border-radius:var(--r-s);padding:12px 14px}
+.fex .muted{display:block;font-size:15px;margin-top:2px}
+.flag{position:absolute;top:14px;right:14px;color:var(--muted);width:36px;height:36px;border-radius:50%;display:grid;place-items:center}
+.grades{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:min(620px,100%);margin-top:22px}
+.grade{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:62px;justify-content:center;border-radius:var(--r-m);background:var(--sheet);box-shadow:var(--shadow);font-weight:500}
+.grade small{font-size:var(--step-1);color:var(--muted);font-weight:400}
+.grade.again{color:var(--bad)} .grade.good{background:var(--btn);color:var(--btn-text)} .grade.good small{color:color-mix(in srgb,var(--btn-text) 70%,transparent)}
+.rhint{margin-top:16px;font-size:var(--step-1);color:var(--muted);display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.swipehint{display:none}
+
+/* ───────── plan ───────── */
+.planhead{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font-size:var(--step0);color:var(--muted);margin:-14px 0 24px}
+.fit{display:flex;gap:12px;align-items:center;background:var(--sheet);border-radius:var(--r-m);box-shadow:var(--shadow);padding:14px 18px;margin-bottom:22px;font-size:15px}
+.slipbox{background:var(--slip-soft);border-radius:var(--r-m);padding:14px 18px;margin-bottom:22px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.slipbox b{color:var(--slip)}
+.slipbox .acts{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.plan{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;align-items:start}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:16px}
+.wd{border-radius:var(--r-s);padding:8px 4px;text-align:center;font-size:var(--step-1);color:var(--muted);background:var(--sheet-2)}
+.wd b{display:block;font-size:var(--step1);color:var(--text)}
+.wd.today{background:var(--btn);color:var(--btn-text)} .wd.today b{color:var(--btn-text)}
+.wd.off{background:transparent;border:1px dashed var(--line)}
+.days{list-style:none;display:flex;flex-direction:column}
+.days>li{padding:14px 0;border-bottom:1px solid var(--line)}
+.days>li:last-child{border-bottom:0}
+.dayh{display:flex;justify-content:space-between;font-size:var(--step0);margin-bottom:6px}
+.dayh b{font-weight:500}
+.days ul{list-style:none;display:flex;flex-direction:column;gap:4px;font-size:var(--step0)}
+.days ul li{display:flex;gap:8px}
+.days ul .t{margin-left:auto;color:var(--muted)}
+.kind{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 5px;line-height:18px;flex:none}
+.taskmeta{display:block;font-size:var(--step-1);color:var(--muted)}
+.more{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--muted);margin-left:4px;flex:none}
+
+/* ───────── tablet + phone ───────── */
+@media (max-width:1279px){ .chap{grid-template-columns:minmax(0,760px)} .toc{display:none} }
+@media (max-width:1099px){
+  .app{grid-template-columns:1fr;background:none}
+  .side{display:none}
+  .topbar{display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:8;background:var(--sheet);border-bottom:1px solid var(--line);padding:8px 10px;min-height:56px}
+  .topbar .ib{width:var(--tap);height:var(--tap);display:grid;place-items:center;border-radius:50%}
+  .topbar .tt{font-weight:500;font-size:var(--step1);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .topbar .tt .tabmark{display:inline-block;vertical-align:-1px;margin-right:8px}
+  main.main{padding:24px 24px 100px}
+  .searchbtn{display:none}
+  .progress{top:56px}
+}
+@media (max-width:767px){
+  main.main{padding:20px 16px 104px}
+  .pagehead{margin-bottom:18px;flex-direction:column;align-items:flex-start;gap:6px}
+  .subhead{gap:6px}
+  .subhead .cd{text-align:left;display:flex;align-items:baseline;gap:10px}
+  .subhead .cd b{font-size:40px}
+  .pagehead h2,.subhead h2{font-size:var(--step3)}
+  .cards{grid-template-columns:1fr;gap:26px}
+  .cd b{font-size:44px}
+  .ov,.plan{grid-template-columns:1fr}
+  .bottomtabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--sheet);border-top:1px solid var(--line);padding:4px 4px calc(6px + env(safe-area-inset-bottom))}
+  .bottomtabs a{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:var(--tap);justify-content:center;font-size:11px;color:var(--muted);text-decoration:none;border-radius:var(--r-s)}
+  .bottomtabs a.on{color:var(--text);font-weight:500}
+  .bottomtabs a.on svg{stroke:var(--text)}
+  .screen[data-screen=home] .bottomtabs{display:none}
+  .chno{font-size:64px}
+  .chhead h1{font-size:var(--step3)}
+  .prose{font-size:16px}
+  .rhead{padding:10px 12px;gap:8px}
+  .rcount{gap:10px;font-size:13px}
+  .rhead .deckname{display:none}
+  .rbody{justify-content:flex-start;padding:20px 14px 16px}
+  .fcard{padding:28px 20px 22px}
+  .fword{font-size:36px}
+  .grades{position:sticky;bottom:0;gap:8px;margin-top:auto;padding-top:16px;background:linear-gradient(transparent,var(--desk) 24%)}
+  .grade{min-height:64px}
+  .rhint{display:none}
+  .swipehint{display:block;font-size:var(--step-1);color:var(--muted);margin-top:12px;text-align:center}
+  .slipbox .acts{margin-left:0;width:100%}
+  .slipbox .acts .btn{flex:1}
+  .week{gap:4px}
+}
+</style>
+</head>
+<body>
+
+<!-- ═════════ VIEWER ═════════ -->
+<div class="viewer">
+  <div class="vbar">
+    <h1>Study Hub · design mockup</h1>
+    <div class="seg" role="group" aria-label="Screen" id="vScreens">
+      <button data-s="home" aria-pressed="true">Home</button>
+      <button data-s="overview" aria-pressed="false">TOEIC overview</button>
+      <button data-s="chapter" aria-pressed="false">Chapter</button>
+      <button data-s="review" aria-pressed="false">Flashcard review</button>
+      <button data-s="plan" aria-pressed="false">Study plan</button>
+    </div>
+    <div class="seg" role="group" aria-label="Width" id="vWidth">
+      <button data-w="both" aria-pressed="true">Both</button>
+      <button data-w="desktop" aria-pressed="false">Desktop</button>
+      <button data-w="phone" aria-pressed="false">Phone</button>
+    </div>
+    <div class="seg" role="group" aria-label="Theme" id="vTheme">
+      <button data-t="light" aria-pressed="true">Light</button>
+      <button data-t="dark" aria-pressed="false">Dark</button>
+    </div>
+    <span class="vnote">Sample data · Highlighted Sheet direction</span>
+  </div>
+  <div class="stage" id="stage"></div>
+</div>
+
+<!-- ═════════ APP ═════════ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-over" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-cards" viewBox="0 0 24 24"><rect x="3" y="7" width="14" height="12" rx="2"/><path d="M7 4h12a2 2 0 0 1 2 2v10"/></symbol>
+  <symbol id="i-quiz" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.5M12 16.8v.2"/></symbol>
+  <symbol id="i-plan" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M8 14l2 2 4-4"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 7 4 12l5 5M4 12h11a5 5 0 0 1 0 10h-2"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></symbol>
+</svg>
+
+<div class="app">
+  <aside class="side" aria-label="Study Hub navigation">
+    <div class="collapse"><span class="brand" style="padding:0">Study Hub</span><button title="Collapse sidebar ( [ )" aria-label="Collapse sidebar"><span class="kbd">[</span></button></div>
+    <ul class="nav"><li><a href="#" data-go="home" data-nav="home"><svg class="i"><use href="#i-home"/></svg>Home</a></li></ul>
+    <div>
+      <div class="navlabel">Subjects · nearest deadline first</div>
+      <ul class="nav">
+        <li class="s-net"><a href="#" data-go="home"><span class="tabmark"></span>Computer Networks<span class="d num">73d</span></a></li>
+        <li class="s-toeic"><a href="#" data-go="overview" data-nav="toeic"><span class="tabmark"></span>TOEIC L&amp;R<span class="d num">84d</span></a>
+          <ul class="sub nav" data-subnav>
+            <li><a href="#" data-go="overview" data-nav="overview">Overview</a></li>
+            <li><a href="#" data-go="review" data-nav="review">Flashcards</a></li>
+            <li><a href="#" data-go="overview">Quiz</a></li>
+            <li><a href="#" data-go="plan" data-nav="plan">Study plan</a></li>
+            <li><a href="#" data-go="chapter" data-nav="chapter">Guide</a></li>
+            <li><a href="#" data-go="overview">Roadmap</a></li>
+            <li><a href="#" data-go="overview">Listening videos</a></li>
+          </ul>
+        </li>
+        <li class="s-ds"><a href="#" data-go="home"><span class="tabmark"></span>Distributed Systems<span class="d num">143d</span></a></li>
+      </ul>
+    </div>
+    <ul class="nav foot">
+      <li><a href="#"><svg class="i"><use href="#i-sun"/></svg>Light / dark</a></li>
+      <li><a href="#"><svg class="i"><use href="#i-gear"/></svg>Settings &amp; backup</a></li>
+    </ul>
+  </aside>
+
+  <div class="content">
+
+  <!-- ═════════ HOME ═════════ -->
+  <section class="screen" data-screen="home">
+    <div class="topbar"><button class="ib" aria-label="Open menu"><svg class="i"><use href="#i-menu"/></svg></button><span class="tt">Study Hub</span></div>
+    <main class="main">
+      <div class="pagehead">
+        <div><h2>Sunday, 20 December</h2><p>63 cards due and 5 plan items across 3 subjects</p></div>
+        <span class="sample">Sample data</span>
+      </div>
+      <div class="cards">
+        <article class="sheetcard s-net">
+          <span class="idx" aria-hidden="true"></span>
+          <div class="sc-top">
+            <div><div class="sc-kind">Course · Midterm</div><div class="sc-name"><span class="mark">Computer Networks</span></div></div>
+            <div class="cd"><b class="num">73</b><span>days · Tue 3 Mar</span></div>
+          </div>
+          <div class="due"><span><b class="num">18</b> cards due</span><a class="btn sm" href="#">Review</a></div>
+          <ul class="todo">
+            <li class="slip"><span class="ck"></span><span>Read 4.3 IP addressing<span class="slipnote">Slipped from Friday</span></span><span class="t">35 min</span></li>
+            <li><span class="ck"></span><span>Quiz · Chapter 4 set</span><span class="t">15 min</span></li>
+          </ul>
+          <div class="meter"><span>3 of 6 chapters</span><span class="bar"><i style="width:50%"></i></span><span>Quiz 71%</span></div>
+        </article>
+
+        <article class="sheetcard s-toeic">
+          <span class="idx" aria-hidden="true"></span>
+          <div class="sc-top">
+            <div><div class="sc-kind">Skill · Target 600+</div><div class="sc-name"><a href="#" data-go="overview" style="text-decoration:none"><span class="mark">TOEIC Listening &amp; Reading</span></a></div></div>
+            <div class="cd"><b class="num">84</b><span>days · Sun 14 Mar</span></div>
+          </div>
+          <div class="due"><span><b class="num">45</b> cards due</span><a class="btn sm" href="#" data-go="review">Review</a></div>
+          <ul class="todo">
+            <li class="done"><span class="ck x"></span><span>Part 5 · Verb tenses set 2</span><span class="t">done</span></li>
+            <li><span class="ck"></span><span>New cards · Office &amp; meetings</span><span class="t">20 min</span></li>
+            <li><span class="ck"></span><span>Listening Part 2 video</span><span class="t">14 min</span></li>
+          </ul>
+          <div class="meter"><span>Stage 2 of 6</span><span class="bar"><i style="width:21%"></i></span><span>186 / 900 cards</span></div>
+        </article>
+
+        <article class="sheetcard s-ds">
+          <span class="idx" aria-hidden="true"></span>
+          <div class="sc-top">
+            <div><div class="sc-kind">Course · Final</div><div class="sc-name"><span class="mark">Distributed Systems</span></div></div>
+            <div class="cd"><b class="num">143</b><span>days · Wed 12 May</span></div>
+          </div>
+          <div class="due"><span class="quiet">No cards due</span><a class="btn sm ghost" href="#">Open</a></div>
+          <p class="quiet">Nothing planned today. Next: Lecture 8 on Tuesday.</p>
+          <div class="meter"><span>0 of 7 chapters</span><span class="bar"><i style="width:0"></i></span><span>Not started</span></div>
+        </article>
+      </div>
+    </main>
+  </section>
+
+  <!-- ═════════ TOEIC OVERVIEW ═════════ -->
+  <section class="screen s-toeic" data-screen="overview">
+    <div class="topbar"><button class="ib" aria-label="Open menu"><svg class="i"><use href="#i-menu"/></svg></button><span class="tt"><span class="tabmark"></span>TOEIC L&amp;R</span></div>
+    <main class="main">
+      <div class="subhead">
+        <div><div class="sc-kind">Skill · Target 600+ · content in Thai</div><h2><span class="mark">TOEIC Listening &amp; Reading</span></h2></div>
+        <div class="cd"><b class="num">84</b><span>days to target · Sun 14 Mar</span></div>
+      </div>
+      <div class="ov">
+        <div>
+          <div class="panel">
+            <h3>Today</h3>
+            <div class="due" style="border-top:0;padding-top:0"><span><b class="num">45</b> cards due <span class="muted small">· 12 new, 33 reviews</span></span><a class="btn sm" href="#" data-go="review">Review</a></div>
+            <ul class="todo" style="margin-top:14px">
+              <li class="done"><span class="ck x"></span><span>Part 5 · Verb tenses set 2, 20 questions</span><span class="t">done</span></li>
+              <li><span class="ck"></span><span>New cards · Office &amp; meetings, 15 cards</span><span class="t">20 min</span></li>
+              <li><span class="ck"></span><span>Listening Part 2 video · question–response</span><span class="t">14 min</span></li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>The test</h3>
+            <table class="t">
+              <thead><tr><th>Section</th><th>Part</th><th class="r">Questions</th></tr></thead>
+              <tbody>
+                <tr><td rowspan="4">Listening<br><span class="muted tiny">about 45 min · 5–495</span></td><td>1 Photographs</td><td class="r num">6</td></tr>
+                <tr><td>2 Question–Response</td><td class="r num">25</td></tr>
+                <tr><td>3 Conversations</td><td class="r num">39</td></tr>
+                <tr><td>4 Talks</td><td class="r num">30</td></tr>
+                <tr><td rowspan="3">Reading<br><span class="muted tiny">75 min · 5–495</span></td><td>5 Incomplete Sentences</td><td class="r num">30</td></tr>
+                <tr><td>6 Text Completion</td><td class="r num">16</td></tr>
+                <tr><td>7 Reading Comprehension</td><td class="r num">54</td></tr>
+              </tbody>
+              <tfoot><tr><td colspan="2">Total · score 10–990</td><td class="r num">200</td></tr></tfoot>
+            </table>
+            <p class="tiny muted" style="margin-top:10px">Source: ETS, TOEIC Listening and Reading Test (to be verified and linked in the first content session)</p>
+          </div>
+        </div>
+        <div>
+          <div class="panel">
+            <h3>Continue</h3>
+            <p class="small muted">Guide · Part 2: Question–Response · 38% read</p>
+            <a class="btn sm" href="#" data-go="chapter" style="margin-top:12px">Continue reading</a>
+          </div>
+          <div class="panel">
+            <h3>Progress</h3>
+            <div class="prog">
+              <a href="#" data-go="chapter">Guide</a><span class="bar"><i style="width:25%"></i></span><span class="num muted">3 / 12</span>
+              <a href="#" data-go="review">Cards learned</a><span class="bar"><i style="width:21%"></i></span><span class="num muted">186 / 900</span>
+              <a href="#">Part 5 accuracy</a><span class="bar"><i style="width:64%"></i></span><span class="num muted">64%</span>
+              <a href="#" data-go="plan">Plan this week</a><span class="bar"><i style="width:40%"></i></span><span class="num muted">2 / 5 days</span>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Roadmap</h3>
+            <ol class="stages">
+              <li class="done"><span class="dot"></span><span>Format and baseline</span><span class="muted tiny">done</span></li>
+              <li class="now"><span class="dot"></span><span>Part 5 grammar core</span><span class="muted tiny num">6 h left</span></li>
+              <li class="later"><span class="dot"></span><span>Vocabulary foundation</span><span class="tiny num">12 h</span></li>
+              <li class="later"><span class="dot"></span><span>Part 2 and 3 listening patterns</span><span class="tiny num">8 h</span></li>
+              <li class="later"><span class="dot"></span><span>Part 6 and 7 reading strategies</span><span class="tiny num">10 h</span></li>
+              <li class="later"><span class="dot"></span><span>Timed practice</span><span class="tiny num">6 h</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </main>
+    <nav class="bottomtabs" aria-label="TOEIC sections">
+      <a href="#" class="on" data-go="overview"><svg class="i"><use href="#i-over"/></svg>Overview</a>
+      <a href="#" data-go="review"><svg class="i"><use href="#i-cards"/></svg>Cards</a>
+      <a href="#"><svg class="i"><use href="#i-quiz"/></svg>Quiz</a>
+      <a href="#" data-go="plan"><svg class="i"><use href="#i-plan"/></svg>Plan</a>
+      <a href="#" data-go="chapter"><svg class="i"><use href="#i-more"/></svg>More</a>
+    </nav>
+  </section>
+
+  <!-- ═════════ CHAPTER ═════════ -->
+  <section class="screen s-toeic" data-screen="chapter">
+    <div class="progress" aria-hidden="true"></div>
+    <div class="topbar"><button class="ib" aria-label="Open menu"><svg class="i"><use href="#i-menu"/></svg></button><span class="tt">Part 2 · Question–Response</span><button class="ib" aria-label="Find in page"><svg class="i"><use href="#i-search"/></svg></button></div>
+    <button class="searchbtn" aria-label="Find in page"><svg class="i" style="width:16px;height:16px"><use href="#i-search"/></svg>Find <span class="kbd">/</span></button>
+    <main class="main">
+      <div class="chap">
+        <article>
+          <header class="chhead">
+            <div class="chrow"><div class="chno" aria-hidden="true">2</div><div><div class="chk">TOEIC Guide · Listening</div><h1>Part 2: Question–Response</h1></div></div>
+            <p class="lead">Based on ETS test description · คำถามแบบต่างๆ, คำตอบที่ถูก และกับดักที่เจอบ่อย · <span class="sample">Sample content</span></p>
+            <div class="legend"><span class="c-def"><i></i>Definition</span><span class="c-ex"><i></i>Example</span><span class="c-warn"><i></i>Watch out</span><span class="c-tip"><i></i>Exam tip</span></div>
+          </header>
+          <div class="prose" lang="th">
+            <h2 id="how">Part 2 ทำงานยังไง</h2>
+            <p>ใน Part 2 เราจะได้ยิน<strong>คำถามหรือประโยคหนึ่งประโยค</strong> ตามด้วยคำตอบ 3 ตัวเลือก (A) (B) (C) และไม่มีอะไรพิมพ์อยู่ในข้อสอบเลย ต้องฟังอย่างเดียว ส่วนนี้มีทั้งหมด 25 ข้อ</p>
+            <div class="call c-def"><div class="ct">Definition</div><p>Question–Response (คำถาม–คำตอบ) คือการเลือกคำตอบที่<strong>ตอบสนองต่อประโยคแรกได้สมเหตุสมผลที่สุด</strong> คำตอบที่ถูกไม่จำเป็นต้องตอบตรงๆ แค่ต้องเข้ากับสถานการณ์</p></div>
+            <h3>ฟังคำแรกให้ทัน</h3>
+            <p>คำแรกของคำถาม (Where, When, Who, Why, How หรือ Do/Is/Can) บอกเกือบทั้งหมดว่าคำตอบที่ถูกควรเป็นแบบไหน เช่น ถาม Where คำตอบควรเป็นสถานที่</p>
+            <div class="call c-ex"><div class="ct">Example</div>
+              <p><em lang="en">Where is the quarterly meeting being held?</em></p>
+              <ul class="choices" lang="en"><li>(A) It was held last quarter.</li><li>(B) In conference room B.</li><li>(C) Yes, I'll be there.</li></ul>
+              <details class="sol"><summary>Show solution</summary><p>ตอบ <strong>(B)</strong> เพราะถาม Where จึงต้องตอบเป็นสถานที่ · (A) ใช้คำซ้ำ <em lang="en">held / quarter</em> หลอกหู · (C) ตอบ Yes ให้คำถาม Wh- ไม่ได้</p></details>
+            </div>
+            <h2 id="types">ประเภทคำถาม</h2>
+            <table class="t" style="font-size:15px">
+              <thead><tr><th>คำถาม</th><th>คำตอบที่ถูกมักเป็น</th></tr></thead>
+              <tbody>
+                <tr><td lang="en">Where / When / Who</td><td>สถานที่ / เวลา / คนหรือตำแหน่ง</td></tr>
+                <tr><td lang="en">Why</td><td>เหตุผล (มีหรือไม่มี <span lang="en">Because</span> ก็ได้)</td></tr>
+                <tr><td lang="en">Yes/No question</td><td>Yes / No หรือคำตอบอ้อมๆ</td></tr>
+                <tr><td>ประโยคบอกเล่า</td><td>ปฏิกิริยาที่เข้ากับเรื่องที่พูด</td></tr>
+              </tbody>
+            </table>
+            <div class="call c-warn"><div class="ct">Watch out</div><p>ตัวเลือกที่มี<strong>คำที่ออกเสียงคล้าย</strong>หรือคำเดียวกับในคำถาม มักเป็นตัวหลอก เช่น ถามเรื่อง <em lang="en">copy</em> แล้วตัวเลือกพูดถึง <em lang="en">coffee</em></p></div>
+            <div class="call c-tip"><div class="ct">Exam tip</div><p>คำตอบอ้อมๆ อย่าง <em lang="en">"Let me check the schedule."</em> มักถูก เพราะเข้ากับคำถามได้หลายแบบ</p></div>
+          </div>
+          <div class="chnext"><span class="small muted">38% read · position saved</span><a class="btn sm ghost" href="#">Next: Part 3 Conversations</a></div>
+        </article>
+        <nav class="toc" aria-label="On this page">
+          <div class="navlabel">On this page</div>
+          <ol><li><a class="on" href="#how">1 Part 2 ทำงานยังไง</a></li><li><a href="#types">2 ประเภทคำถาม</a></li><li><a href="#">3 กับดักที่เจอบ่อย</a></li><li><a href="#">4 สรุป + โจทย์ท้ายบท</a></li></ol>
+        </nav>
+      </div>
+    </main>
+    <nav class="bottomtabs" aria-label="TOEIC sections">
+      <a href="#" data-go="overview"><svg class="i"><use href="#i-over"/></svg>Overview</a>
+      <a href="#" data-go="review"><svg class="i"><use href="#i-cards"/></svg>Cards</a>
+      <a href="#"><svg class="i"><use href="#i-quiz"/></svg>Quiz</a>
+      <a href="#" data-go="plan"><svg class="i"><use href="#i-plan"/></svg>Plan</a>
+      <a href="#" class="on"><svg class="i"><use href="#i-more"/></svg>Guide</a>
+    </nav>
+  </section>
+
+  <!-- ═════════ REVIEW (focus mode, no sidebar) ═════════ -->
+  <section class="screen s-toeic" data-screen="review" data-focus>
+    <div class="focus">
+      <div class="rhead">
+        <a class="x" href="#" data-go="overview" aria-label="End session"><svg class="i"><use href="#i-x"/></svg></a>
+        <div><div style="font-weight:500">TOEIC · Review</div><div class="deckname tiny muted">All decks</div></div>
+        <div class="rcount num" aria-label="Remaining"><span class="c-new"><b>8</b> new</span><span class="c-learn"><b>3</b> learning</span><span class="c-rev"><b>21</b> review</span></div>
+      </div>
+      <div class="rprog" aria-hidden="true"><i></i></div>
+      <div class="rbody">
+        <div class="fcard">
+          <span class="idx" aria-hidden="true"></span>
+          <button class="flag" aria-label="Report a problem with this card" title="Report a problem"><svg class="i" style="width:18px;height:18px"><use href="#i-flag"/></svg></button>
+          <div class="fdeck">Office &amp; meetings</div>
+          <div class="fword" lang="en">agenda</div>
+          <div class="fpos">noun · /əˈdʒen.də/</div>
+          <div class="fback">
+            <div class="fmean" lang="en">a list of items to be discussed at a meeting</div>
+            <div class="fth" lang="th">วาระการประชุม</div>
+            <div class="fex"><span lang="en">The first item on the agenda is next year's budget.</span><span class="muted" lang="th">วาระแรกคือเรื่องงบประมาณของปีหน้า</span></div>
+          </div>
+        </div>
+        <div class="grades" role="group" aria-label="How well did you remember?">
+          <button class="grade again">Again<small>&lt;10 min</small></button>
+          <button class="grade">Hard<small>2 days</small></button>
+          <button class="grade good">Good<small>5 days</small></button>
+          <button class="grade">Easy<small>12 days</small></button>
+        </div>
+        <div class="rhint"><span><span class="kbd">1</span>–<span class="kbd">4</span> grade</span><span><span class="kbd">Space</span> reveal</span><span><span class="kbd">Z</span> undo</span><span>Card 14 of 46 · Sample data</span></div>
+        <div class="swipehint">Swipe right for Good, left for Again · Card 14 of 46</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ PLAN ═════════ -->
+  <section class="screen s-toeic" data-screen="plan">
+    <div class="topbar"><button class="ib" aria-label="Open menu"><svg class="i"><use href="#i-menu"/></svg></button><span class="tt"><span class="tabmark"></span>TOEIC · Study plan</span></div>
+    <main class="main">
+      <div class="subhead" style="margin-bottom:22px"><div><div class="sc-kind">TOEIC L&amp;R</div><h2>Study plan</h2></div><a class="btn sm ghost" href="#">Edit settings</a></div>
+      <div class="planhead"><span>60 min a day · Sun–Fri</span><span>Target Sun 14 Mar (84 days)</span><span>Built from the roadmap · rebuilt 15 Dec</span></div>
+      <div class="fit"><span>On track. Planned work fits with about <b class="num">52 of 60 min</b> used per study day; the last 8 days are kept for review.</span></div>
+      <div class="slipbox"><span><b>1 slipped task</b> · New cards: Travel (from Friday, 15 min)</span><div class="acts"><a class="btn sm" href="#">Move to today</a><a class="btn sm ghost" href="#">Spread over next days</a><a class="btn sm ghost" href="#">Skip</a></div></div>
+      <div class="plan">
+        <div class="panel">
+          <h3>Today · Sunday 20 December <span class="muted small num">· 49 of 60 min</span></h3>
+          <ul class="todo">
+            <li><span class="ck"></span><span>Review due cards<span class="taskmeta">45 cards, estimated from the queue</span></span><span class="t">6 min</span><button class="more" aria-label="Task options"><svg class="i" style="width:18px;height:18px"><use href="#i-more"/></svg></button></li>
+            <li class="done"><span class="ck x"></span><span>Quiz · Part 5 Verb tenses set 2<span class="taskmeta">20 questions · ticked automatically · 16/20</span></span><span class="t">done</span><button class="more" aria-label="Task options"><svg class="i" style="width:18px;height:18px"><use href="#i-more"/></svg></button></li>
+            <li><span class="ck"></span><span>New cards · Office &amp; meetings<span class="taskmeta">15 new cards</span></span><span class="t">20 min</span><button class="more" aria-label="Task options"><svg class="i" style="width:18px;height:18px"><use href="#i-more"/></svg></button></li>
+            <li><span class="ck"></span><span>Listening Part 2 video<span class="taskmeta">YouTube · question–response practice</span></span><span class="t">14 min</span><button class="more" aria-label="Task options"><svg class="i" style="width:18px;height:18px"><use href="#i-more"/></svg></button></li>
+            <li><span class="ck"></span><span>Read Guide · Part 2, sections 3–4</span><span class="t">9 min</span><button class="more" aria-label="Task options"><svg class="i" style="width:18px;height:18px"><use href="#i-more"/></svg></button></li>
+          </ul>
+          <div style="margin-top:16px"><a class="btn sm ghost" href="#">Add a task</a></div>
+        </div>
+        <div class="panel">
+          <h3>Coming up</h3>
+          <div class="week num" aria-label="This week">
+            <div class="wd today">Sun<b>20</b></div><div class="wd">Mon<b>21</b></div><div class="wd">Tue<b>22</b></div><div class="wd">Wed<b>23</b></div><div class="wd">Thu<b>24</b></div><div class="wd">Fri<b>25</b></div><div class="wd off">Sat<b>26</b></div>
+          </div>
+          <ol class="days">
+            <li><div class="dayh"><b>Mon 21</b><span class="muted num">58 min</span></div>
+              <ul><li><span class="kind">Quiz</span>Part 5 · Verb tenses set 3<span class="t num">20</span></li><li><span class="kind">Cards</span>New · Office &amp; meetings<span class="t num">20</span></li><li><span class="kind">Guide</span>Grammar · Word forms<span class="t num">18</span></li></ul></li>
+            <li><div class="dayh"><b>Tue 22</b><span class="muted num">55 min</span></div>
+              <ul><li><span class="kind">Cards</span>New · Finance<span class="t num">20</span></li><li><span class="kind">Video</span>Listening Part 2 · set 2<span class="t num">15</span></li><li><span class="kind">Quiz</span>Part 5 · Word forms set 1<span class="t num">20</span></li></ul></li>
+            <li><div class="dayh"><b>Wed 23</b><span class="muted num">52 min</span></div>
+              <ul><li><span class="kind">Guide</span>Grammar · Prepositions<span class="t num">22</span></li><li><span class="kind">Cards</span>New · Finance<span class="t num">20</span></li><li><span class="kind">Cards</span>Reviews (forecast)<span class="t num">10</span></li></ul></li>
+          </ol>
+        </div>
+      </div>
+    </main>
+    <nav class="bottomtabs" aria-label="TOEIC sections">
+      <a href="#" data-go="overview"><svg class="i"><use href="#i-over"/></svg>Overview</a>
+      <a href="#" data-go="review"><svg class="i"><use href="#i-cards"/></svg>Cards</a>
+      <a href="#"><svg class="i"><use href="#i-quiz"/></svg>Quiz</a>
+      <a href="#" class="on" data-go="plan"><svg class="i"><use href="#i-plan"/></svg>Plan</a>
+      <a href="#" data-go="chapter"><svg class="i"><use href="#i-more"/></svg>More</a>
+    </nav>
+  </section>
+
+  </div>
+</div>
+
+<script>
+(() => {
+  const p = new URLSearchParams(location.search)
+  const root = document.documentElement
+  const theme = p.get('theme') || 'light'
+  root.dataset.theme = theme
+
+  if (p.has('frame')) {
+    root.classList.add('is-frame')
+    const show = (s) => {
+      document.querySelectorAll('.screen').forEach((el) => el.classList.toggle('on', el.dataset.screen === s))
+      const focus = document.querySelector(`.screen[data-screen="${s}"]`)?.hasAttribute('data-focus')
+      document.querySelector('.side').style.display = focus ? 'none' : ''
+      document.querySelector('.app').style.gridTemplateColumns = focus ? '1fr' : ''
+      document.querySelectorAll('[data-nav]').forEach((a) => a.classList.toggle('on', a.dataset.nav === s))
+      document.querySelector('[data-nav="toeic"]').classList.toggle('on', s !== 'home')
+      document.querySelector('[data-subnav]').style.display = s === 'home' ? 'none' : ''
+      window.scrollTo(0, 0)
+    }
+    show(p.get('screen') || 'home')
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a,button')
+      if (!a) return
+      if (a.tagName === 'A') e.preventDefault()
+      const go = a.dataset.go
+      if (go) { show(go); parent.postMessage({ studyHubScreen: go }, '*') }
+    })
+    window.addEventListener('message', (e) => { if (e.data && e.data.studyHubScreen) show(e.data.studyHubScreen) })
+    return
+  }
+
+  // ── viewer ──
+  let state = { s: p.get('screen') || 'home', w: p.get('w') || 'both', t: theme }
+  const stage = document.getElementById('stage')
+  const frames = []
+  const src = (s, t) => `${location.pathname}?frame=1&screen=${s}&theme=${t}`
+  function render() {
+    root.dataset.theme = state.t
+    stage.innerHTML = ''
+    frames.length = 0
+    const devs = state.w === 'both' ? ['desktop', 'phone'] : [state.w]
+    for (const d of devs) {
+      const W = d === 'desktop' ? 1280 : 390, H = d === 'desktop' ? 820 : 844
+      const box = document.createElement('div'); box.className = 'dev ' + d
+      const label = document.createElement('span'); label.textContent = d === 'desktop' ? 'Desktop · 1280 px' : 'Phone · 390 px'
+      const clip = document.createElement('div'); clip.className = 'clip'
+      const f = document.createElement('iframe'); f.src = src(state.s, state.t); f.width = W; f.height = H; f.title = label.textContent
+      f.dataset.w = W; f.dataset.h = H
+      clip.appendChild(f); box.append(label, clip); stage.appendChild(box); frames.push(f)
+    }
+    fit()
+    for (const g of ['vScreens', 'vWidth', 'vTheme'])
+      document.querySelectorAll(`#${g} button`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.s === state.s || b.dataset.w === state.w || b.dataset.t === state.t)))
+  }
+  function fit() {
+    const avail = stage.clientWidth - 48 - (frames.length > 1 ? 28 + 390 + 16 : 0)
+    for (const f of frames) {
+      const W = +f.dataset.w, H = +f.dataset.h
+      const sc = W > 400 ? Math.min(1, avail / W) : 1
+      f.style.transform = `scale(${sc})`
+      f.parentElement.style.width = W * sc + (W > 400 ? 0 : 16) + 'px'
+      f.parentElement.style.height = H * sc + (W > 400 ? 0 : 16) + 'px'
+    }
+  }
+  window.addEventListener('resize', fit)
+  window.addEventListener('message', (e) => {
+    if (!e.data || !e.data.studyHubScreen) return
+    state.s = e.data.studyHubScreen
+    frames.forEach((f) => f.contentWindow !== e.source && f.contentWindow.postMessage(e.data, '*'))
+    document.querySelectorAll('#vScreens button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.s === state.s)))
+  })
+  document.getElementById('vScreens').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { state.s = b.dataset.s; render() } })
+  document.getElementById('vWidth').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { state.w = b.dataset.w; render() } })
+  document.getElementById('vTheme').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { state.t = b.dataset.t; render() } })
+  render()
+})()
+</script>
+</body>
+</html>

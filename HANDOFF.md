@@ -7,7 +7,7 @@ Read this before working in a new session (for Claude and for Phu) · update it 
 | Phase | What | Status |
 |---|---|---|
 | Understand | read the template + Network + Dis-Sys, write `CLAUDE.md`, `docs/VISION.md`, `docs/TEMPLATE-NOTES.md`, this file | ✅ |
-| Design | stack, routing, folder layout, subject config, module API, content schemas, storage layer, SRS algorithm, build order | ⬜ |
+| Design | `docs/DESIGN.md` + `docs/mockup/index.html` written; look chosen (Highlighted Sheet) | 🟨 waiting for Phu's approval |
 | Build | app shell + modules + TOEIC content, deploy on Vercel | ⬜ |
 
 Legend: ⬜ not started · 🟨 in progress · ✅ done
@@ -22,17 +22,9 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done
 
 ## Next step
 
-**Design session**: write `docs/DESIGN.md` covering
-- stack: Vite SPA vs Next.js (both allowed), routing on Vercel, MDX + KaTeX pipeline
-- folder layout (`subjects/<id>/…`), subject config type (type, language, target/exam date, study time, modules, style)
-- module contract: how a module gets its data and its storage namespace
-- content schemas (chapters, question sets, decks, roadmap, plan, external links) and the validate step
-- storage interface + localStorage adapter + export/import file
-- SRS algorithm for Flashcards
-- theme: light default + black dark mode + per-subject style
-- build order for v1
-
-Then fill in the **Commands** section of `CLAUDE.md`, and update the status table above.
+**Phu reviews the design**: `docs/DESIGN.md` (ends with a table of decisions I wasn't sure about) and `docs/mockup/index.html` (open in a browser; screen / width / theme switches at the top; best served from a local server, e.g. `python -m http.server` in `docs/mockup`).
+- If approved: start **M0** (scaffold) from the build plan in `docs/DESIGN.md` §9; mark Design ✅.
+- If changes: edit the doc/mockup first, nothing is built until approval.
 
 ## Decisions from Phu (2026-12-20, answers to the Understand questions)
 
@@ -47,9 +39,12 @@ Then fill in the **Commands** section of `CLAUDE.md`, and update the status tabl
 | Cross-device | export / import progress file is enough until cloud sync |
 | Repo / deploy | https://github.com/meephuu/study-hub (remote `origin`) · Phu has Vercel |
 | Theme | light (white) default, dark (black) available; each subject may have its own content style |
-| Stack | Next.js allowed |
+| Stack | Next.js allowed (design chose Vite SPA, pending approval) |
+| Look | Highlighted Sheet, less highlighter, each subject its own card; Google Sans is Phu's font |
+| Talk | in English |
 
 ## Session log
 
 - 2026-12-20 · Understand: cloned the three repos (read only) into a scratch folder outside the project, read docs, config, all shared components and both subject sites' changes. Wrote the four project files. No app code yet. `git init` done. Phu answered the questions (table above); answers written into `CLAUDE.md`, `docs/VISION.md`, `docs/TEMPLATE-NOTES.md`; remote added; first local commit.
   Note: Phu wrote the folder as `D:\Work-Uni\study-hub\web`; the session's folder is `D:\Work-Uni\hobby\study-hub`, so the project was created at `D:\Work-Uni\hobby\study-hub\web`.
+- 2026-12-20 · Design: wrote `docs/DESIGN.md` (10 sections: Vite SPA + React Router, route map, 2-level nav, subject folder + config + glob discovery, zod schemas + `validate`, module specs incl. FSRS, storage interface + localStorage + Supabase plan + export/import, visual tokens + components, Vercel, milestones M0–M8, add-a-subject + TOEIC structure). Ran impeccable: `PRODUCT.md`, four style sketches on a decision page; Phu picked **Highlighted Sheet** with "less highlight, each subject a different card". Built `docs/mockup/index.html` (Home, TOEIC overview, chapter, flashcard review, study plan; 1280 + 390; light + dark), checked in a browser, detector clean apart from one false positive. Root `DESIGN.md` (impeccable's visual record) is deferred to M1, written from the built shell.
