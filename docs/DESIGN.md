@@ -151,7 +151,7 @@ export default defineSubject({
   shortTitle: 'TOEIC L&R',
   type: 'skill',                     // 'course' | 'skill'
   lang: 'th',                        // content language; chapters may override
-  highlight: { band: '#ffe45c', ink: '#7a5c00', inkDark: '#ffe45c' },
+  colors: { band: '#ffe45c', name: '#a67c00', ink: '#7a5c00', inkDark: '#ffe45c' },
   goal: { label: 'Score 600+', score: 600, scale: { min: 10, max: 990 } },
   targetDate: undefined,             // skill: optional ISO date · course: examDate (required)
   study: { minutesPerDay: 60, days: ['mon','tue','wed','thu','fri','sat'] },
@@ -498,8 +498,9 @@ create table progress_logs (
 
 - The hub is a clean printed sheet: off-white desk (`#f6f6f3`), white **sheet-cards** with a soft shadow, black type, black pill buttons.
 - **Each subject = its own sheet-card** with a small **index tab** in the subject's highlighter colour on its top edge (Home cards, the review card, the sidebar marks).
-- **Highlighter ink is spent only where it marks something:** a thin band under the subject name, bold terms in chapter prose (the Dis-Sys habit), and nothing else. The band sits through the lower half of the letters (about 50–80 % of the line box, raised at Phu's request), not under the baseline. Numbers stay black; no tinted tiles, rings or stat walls.
-- Each subject has a **highlighter pair**: a light band colour (TOEIC yellow `#ffe45c`, Network blue `#8fd3ff`, Dis-Sys pink `#ff8fc8`) and a text-safe ink of the same hue for chapter numbers, the reading bar and active markers.
+- **Subject names are set in the subject's colour** (bold, no highlight) on Home cards and the subject overview heading.
+- **Highlighter ink is spent only where it marks something:** bold terms in chapter prose (the Dis-Sys habit), and nothing else. The band sits through the lower half of the letters (about 50–80 % of the line box, raised at Phu's request), not under the baseline. Numbers stay black; no tinted tiles, rings or stat walls.
+- Each subject has a **colour set**: a light band colour for tabs and highlights (TOEIC yellow `#ffe45c`, Network blue `#8fd3ff`, Dis-Sys pink `#ff8fc8`), a **name colour** of the same hue dark enough for bold large text on white (≥ 3:1: TOEIC `#a67c00`, Network `#1a86c9`, Dis-Sys `#d03587`; in dark mode the band colour itself), and a text-safe ink (≥ 4.5:1) for chapter numbers, the reading bar and active markers.
 - Dark mode: black ground, `#101010` sheets, bands at ~40 % strength, inks lightened.
 - Big countdown numerals (Google Sans 700, tabular) are the one loud element on Home.
 - The direction contract is in `.impeccable/surfaces/docs-mockup-index-html.md`; the decision sketches are in `.impeccable/mocks/decision/`.
@@ -507,7 +508,7 @@ create table progress_logs (
 Fixed (brief + PRODUCT.md):
 - **Google Sans** for all UI and body text (Thai, Latin, Greek), self-hosted. Phu's confirmed font; no second display face in the hub (a subject's content style may add one for its chapters).
 - Theme presets kept: accent presets, `warm | cool | neutral` base, `auto | light | dark` mode. **Light (white) is the default**; dark mode uses a **black** background.
-- **Each subject has its own highlighter pair** (`highlight` in `subject.config.ts`), chapters can override it (`applyChapterAccent`, incl. the Dis-Sys `<Def>` follows accent fix).
+- **Each subject has its own highlighter pair** (`colors` in `subject.config.ts`), chapters can override it (`applyChapterAccent`, incl. the Dis-Sys `<Def>` follows accent fix).
 - No icon next to the name "Study Hub"; the favicon carries the icon.
 - No gamification: no streaks, badges, points or confetti.
 
@@ -520,7 +521,7 @@ Colours stay CSS custom properties in hex (canvas widgets mix them with `withAlp
 | `--desk --sheet --sheet-2 --text --muted --line` | base (from `warm/cool/neutral`, light/dark): desk = page ground, sheet = cards |
 | `--shadow` | the one sheet shadow |
 | `--accent --accent-soft` | app accent (focus ring, selection) – near-black in this direction |
-| `--hl --ink` | current subject's highlighter band colour and its text-safe ink (≥ 4.5:1 on `--sheet`); set from `subject.config.ts`, overridable per chapter |
+| `--hl --name --ink` | current subject's band colour, its name colour (bold large text, ≥ 3:1) and its text-safe ink (≥ 4.5:1 on `--sheet`); set from `subject.config.ts`, overridable per chapter |
 | `--def --ex --warn --tip` (+ `-soft`) | callout boxes (template) |
 | `--ok --bad --slip` | correct / wrong answer, slipped plan item (one reserved red) |
 | `--font-sans`, `--font-mono` | Google Sans for everything (Phu's font) · code |
@@ -544,7 +545,7 @@ Per-subject **content style** (`style` in the config) can choose: `prose: 'plain
 | `SubjectSidebar` | Home + subjects ranked by deadline, current subject expanded with its sections |
 | `SubjectMenu` | the section list (sidebar), section tabs (tablet), `BottomTabs` (phone) |
 | `SubjectCard` | Home's per-subject sheet-card with index tab: countdown, due + Review, today's items, one progress line |
-| `IndexTab`, `Mark` | the subject tab on a card's top edge · the highlighter band (used sparingly) |
+| `IndexTab`, `SubjectName`, `Mark` | the subject tab on a card's top edge · the subject name in its colour · the highlighter band (prose only) |
 | `Countdown` | days left + date, or the goal when no date |
 | `StatTile` | one labelled number (used sparingly; never a wall of tiles) |
 | `ProgressMeter` | a labelled bar/segment for stage or deck progress (no rings) |
@@ -600,7 +601,7 @@ Each milestone fits one session and ends with a local commit, `HANDOFF.md` updat
 ## 10. How to add a subject (checklist for content sessions)
 
 1. Pick a forever id (kebab-case, not reserved) → create `src/subjects/<id>/`.
-2. Write `subject.config.ts`: title, short title, type, lang, highlight band + ink (ink ≥ 4.5:1 on white, ink-dark on black), exam date (course) or goal (+ optional target date) (skill), study minutes/days, modules in menu order, sources.
+2. Write `subject.config.ts`: title, short title, type, lang, colours: band, name (≥ 3:1 bold on white), ink (≥ 4.5:1 on white), ink-dark (on black), exam date (course) or goal (+ optional target date) (skill), study minutes/days, modules in menu order, sources.
 3. Write `NOTES.md`: source documents (course: file list with what each covers; skill: references), exam scope/rules, what past exams stress.
 4. Content: `chapters/*.mdx` (frontmatter §4.1, writing style in `CLAUDE.md`), `quiz/*.json`, `decks/*.json`, `roadmap.json`, `links.json` (each link opened and checked), images in `assets/`.
 5. Custom widgets only if needed: `widgets/index.ts` exporting `mdxComponents` / `panelTabs`.

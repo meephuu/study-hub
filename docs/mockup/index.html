@@ -16,9 +16,9 @@
   --ok:#1f7a45; --ok-soft:#e7f4ec; --bad:#b4261f; --bad-soft:#fbeae8; --slip:#a8390a; --slip-soft:#fdf0e7;
   --def:#3451c7; --def-soft:#eef1fb; --ex:#1b7040; --ex-soft:#eaf6ee; --warn:#a4460b; --warn-soft:#fdf0e6; --tip:#1a5fb8; --tip-soft:#eaf2fc;
   /* subject highlighter pairs: band (light) + ink (text-safe) */
-  --hl-toeic:#ffe45c; --ink-toeic:#7a5c00;
-  --hl-net:#8fd3ff;   --ink-net:#0b5c8a;
-  --hl-ds:#ff8fc8;    --ink-ds:#a3246b;
+  --hl-toeic:#ffe45c; --ink-toeic:#7a5c00; --name-toeic:#a67c00;
+  --hl-net:#8fd3ff;   --ink-net:#0b5c8a;   --name-net:#1a86c9;
+  --hl-ds:#ff8fc8;    --ink-ds:#a3246b;    --name-ds:#d03587;
   --band-alpha:1;
   --r-s:6px; --r-m:10px; --tap:48px;
   --step-1:12px; --step0:14px; --step1:16px; --step2:20px; --step3:26px; --step4:34px;
@@ -30,11 +30,14 @@
   --ok:#6fd394; --ok-soft:#0f2318; --bad:#ff8a80; --bad-soft:#2a1210; --slip:#ff9d5c; --slip-soft:#2a1709;
   --def:#8ea2ff; --def-soft:#12162a; --ex:#6fd394; --ex-soft:#10201a; --warn:#ff9d5c; --warn-soft:#26180f; --tip:#7cb6ff; --tip-soft:#0c1726;
   --ink-toeic:#ffe45c; --ink-net:#8fd3ff; --ink-ds:#ff9fd0;
+  --name-toeic:#ffe45c; --name-net:#8fd3ff; --name-ds:#ff8fc8;
   --band-alpha:.42;
 }
-.s-toeic{--hl:var(--hl-toeic);--ink:var(--ink-toeic)}
-.s-net{--hl:var(--hl-net);--ink:var(--ink-net)}
-.s-ds{--hl:var(--hl-ds);--ink:var(--ink-ds)}
+.s-toeic{--hl:var(--hl-toeic);--ink:var(--ink-toeic);--name:var(--name-toeic)}
+.s-net{--hl:var(--hl-net);--ink:var(--ink-net);--name:var(--name-net)}
+.s-ds{--hl:var(--hl-ds);--ink:var(--ink-ds);--name:var(--name-ds)}
+/* subject name: set in the subject's colour, bold so it counts as large text (3:1) */
+.subj{color:var(--name);font-weight:700}
 
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
@@ -373,7 +376,7 @@ details.sol summary{cursor:pointer;font-size:var(--step0);font-weight:500;color:
         <article class="sheetcard s-net">
           <span class="idx" aria-hidden="true"></span>
           <div class="sc-top">
-            <div><div class="sc-kind">Course · Midterm</div><div class="sc-name"><span class="mark">Computer Networks</span></div></div>
+            <div><div class="sc-kind">Course · Midterm</div><div class="sc-name subj">Computer Networks</div></div>
             <div class="cd"><b class="num">73</b><span>days · Tue 3 Mar</span></div>
           </div>
           <div class="due"><span><b class="num">18</b> cards due</span><a class="btn sm" href="#">Review</a></div>
@@ -387,7 +390,7 @@ details.sol summary{cursor:pointer;font-size:var(--step0);font-weight:500;color:
         <article class="sheetcard s-toeic">
           <span class="idx" aria-hidden="true"></span>
           <div class="sc-top">
-            <div><div class="sc-kind">Skill · Target 600+</div><div class="sc-name"><a href="#" data-go="overview" style="text-decoration:none"><span class="mark">TOEIC Listening &amp; Reading</span></a></div></div>
+            <div><div class="sc-kind">Skill · Target 600+</div><div class="sc-name subj"><a href="#" data-go="overview" style="text-decoration:none">TOEIC Listening &amp; Reading</a></div></div>
             <div class="cd"><b class="num">84</b><span>days · Sun 14 Mar</span></div>
           </div>
           <div class="due"><span><b class="num">45</b> cards due</span><a class="btn sm" href="#" data-go="review">Review</a></div>
@@ -402,7 +405,7 @@ details.sol summary{cursor:pointer;font-size:var(--step0);font-weight:500;color:
         <article class="sheetcard s-ds">
           <span class="idx" aria-hidden="true"></span>
           <div class="sc-top">
-            <div><div class="sc-kind">Course · Final</div><div class="sc-name"><span class="mark">Distributed Systems</span></div></div>
+            <div><div class="sc-kind">Course · Final</div><div class="sc-name subj">Distributed Systems</div></div>
             <div class="cd"><b class="num">143</b><span>days · Wed 12 May</span></div>
           </div>
           <div class="due"><span class="quiet">No cards due</span><a class="btn sm ghost" href="#">Open</a></div>
@@ -418,7 +421,7 @@ details.sol summary{cursor:pointer;font-size:var(--step0);font-weight:500;color:
     <div class="topbar"><button class="ib" aria-label="Open menu"><svg class="i"><use href="#i-menu"/></svg></button><span class="tt"><span class="tabmark"></span>TOEIC L&amp;R</span></div>
     <main class="main">
       <div class="subhead">
-        <div><div class="sc-kind">Skill · Target 600+ · content in Thai</div><h2><span class="mark">TOEIC Listening &amp; Reading</span></h2></div>
+        <div><div class="sc-kind">Skill · Target 600+ · content in Thai</div><h2 class="subj">TOEIC Listening &amp; Reading</h2></div>
         <div class="cd"><b class="num">84</b><span>days to target · Sun 14 Mar</span></div>
       </div>
       <div class="ov">
