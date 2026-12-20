@@ -4,7 +4,6 @@ import { usePageTitle } from '@/app/title'
 import { CalloutLegend } from '@/components/content/Callout'
 import { mdxComponents } from '@/components/content/mdxComponents'
 import { ComingSoon } from '@/components/layout/ComingSoon'
-import { setOutline } from '@/components/layout/outline'
 import { PageSearch } from '@/components/layout/PageSearch'
 import { TableOfContents } from '@/components/layout/TableOfContents'
 import { FloatingPanel } from '@/components/panel/FloatingPanel'
@@ -18,6 +17,7 @@ import { store, useProgress } from '@/lib/store'
 import { type Section } from '@/modules/registry'
 import { applyChapterAccent } from '@/styles/themes'
 import { chapterContent, chapterLabel, findChapter, isOpenable, KEYS, neighbours, sourceLine, summaryNs, type Chapter, type ReadMark } from './chapters'
+import { setOutline } from './outline'
 import { ReadingPosition } from './ReadingPosition'
 import { ReadingProgress } from './ReadingProgress'
 import styles from './ChapterPage.module.css'
@@ -73,9 +73,9 @@ function ChapterView({ subject, section, chapter }: { subject: SubjectConfig; se
   }, [chapter.accent])
 
   useEffect(() => {
-    setOutline({ section: section.to, headings, numbered })
+    setOutline({ chapterId: chapter.id, headings, numbered })
     return () => setOutline(null)
-  }, [section.to, headings, numbered])
+  }, [chapter.id, headings, numbered])
 
   return (
     <>
@@ -182,13 +182,6 @@ function ChapterView({ subject, section, chapter }: { subject: SubjectConfig; se
             </nav>
           </footer>
         </article>
-
-        {headings.length > 0 && (
-          <nav className={styles.toc} aria-label="On this page">
-            <div className={styles.tocLabel}>On this page</div>
-            <TableOfContents headings={headings} numbered={numbered} />
-          </nav>
-        )}
       </div>
     </>
   )

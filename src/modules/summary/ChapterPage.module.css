@@ -1,9 +1,6 @@
 /* Chapter page: the template layout in the Highlighted Sheet look (docs/mockup chapter screen). */
 .chap {
-  display: grid;
-  grid-template-columns: minmax(0, var(--content-w)) var(--toc-w);
-  gap: 48px;
-  justify-content: start;
+  max-width: var(--content-w);
 }
 .article {
   min-width: 0;
@@ -59,21 +56,7 @@
   vertical-align: 1px;
 }
 
-/* ---- "On this page": right column (≥ 1280, or 1100–1279 with the sidebar collapsed) ---- */
-.toc {
-  position: sticky;
-  top: 72px;
-  align-self: start;
-  max-height: calc(100vh - 96px);
-  overflow: auto;
-}
-.tocLabel {
-  font-size: var(--step--1);
-  color: var(--muted);
-  padding: 0 0 8px;
-}
-
-/* ---- tablet / phone: collapsible box at the top of the chapter ---- */
+/* ---- tablet / phone: collapsible "On this page" box at the top (desktop: inside the chapter menu) ---- */
 .tocBox {
   display: none;
   margin: 16px 0 4px;
@@ -175,22 +158,6 @@
   font-weight: 500;
 }
 
-@media (max-width: 1279px) {
-  .chap {
-    grid-template-columns: minmax(0, var(--content-w));
-  }
-  .toc {
-    display: none;
-  }
-}
-@media (min-width: 1100px) and (max-width: 1279px) {
-  :global([data-sidebar='collapsed']) .chap {
-    grid-template-columns: minmax(0, var(--content-w)) var(--toc-w);
-  }
-  :global([data-sidebar='collapsed']) .toc {
-    display: block;
-  }
-}
 @media (max-width: 1099px) {
   .tocBox {
     display: block;

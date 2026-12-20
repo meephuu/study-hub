@@ -7,6 +7,7 @@ import { sectionFromPath } from '@/modules/registry'
 import { Icon } from '../ui/Icon'
 import { TabMark } from '../ui/SubjectBits'
 import { ShortcutSheet } from './ShortcutSheet'
+import { SubNavContext } from './SubNav'
 import { BottomTabs, SectionTabs } from './SubjectMenu'
 import { SubjectSidebar } from './SubjectSidebar'
 import styles from './AppShell.module.css'
@@ -41,7 +42,11 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [collapsed, setCollapsed] = useSidebarCollapsed()
   const [shortcuts, setShortcuts] = useState(false)
   const sidebarRef = useRef<HTMLElement>(null)
+  const subnavRef = useRef<HTMLDivElement>(null)
+  const [subnavEl, setSubnavEl] = useState<HTMLDivElement | null>(null)
+  const [drawerSlot, setDrawerSlot] = useState<HTMLDivElement | null>(null)
   useAutoHideScrollbar(sidebarRef)
+  useAutoHideScrollbar(subnavRef)
   useAutoHideScrollbar('document')
 
   // close the drawer on navigation
@@ -81,10 +86,13 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   if (focus) return <div className={styles.focus}>{children}</div>
 
+  const slots = { column: subnavEl, drawer: drawerSlot, closeDrawer: () => setDrawer(false) }
+
   const title = subject ? (section && section.path ? section.title : subject.shortTitle) : (PAGE_TITLES[pathname] ?? 'Study Hub')
   const hasBottom = Boolean(subject)
 
   return (
+    <SubNavContext.Provider value={slots}>
     <div
       className={`${styles.shell} ${collapsed ? styles.collapsed : ''} ${hasBottom ? styles.hasBottom : ''}`}
       data-sidebar={collapsed ? 'collapsed' : 'open'}
@@ -96,13 +104,22 @@ export function AppShell({ children }: { children: ReactNode }) {
           onNavigate={() => setDrawer(false)}
           onCollapse={() => setCollapsed(true)}
           onShortcuts={() => setShortcuts(true)}
+          drawerSlot={setDrawerSlot}
         />
       </aside>
+      {/* a module's own menu (Summary: chapters), filled through <SubNav>; hidden while empty */}
+      <div
+        ref={(el) => {
+          subnavRef.current = el
+          setSubnavEl(el)
+        }}
+        className={styles.subnav}
+      />
       {drawer && <div className={styles.scrim} onClick={() => setDrawer(false)} aria-hidden />}
 
       {collapsed && (
         <button className={styles.expand} onClick={() => setCollapsed(false)} aria-label="Expand sidebar" title="Expand sidebar ( [ )">
-          Menu <Icon name="right" size={16} />
+          <Icon name="right" size={18} />
         </button>
       )}
 
@@ -139,5 +156,6 @@ export function AppShell({ children }: { children: ReactNode }) {
       )}
       <ShortcutSheet open={shortcuts} onClose={() => setShortcuts(false)} />
     </div>
+    </SubNavContext.Provider>
   )
 }

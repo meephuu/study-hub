@@ -32,6 +32,8 @@
   --sidebar-w: 264px;
   --content-w: 760px;
   --toc-w: 220px;
+  /* a module's own menu next to the sidebar (Summary: chapters) */
+  --subnav-w: 248px;
   --topbar-h: 56px;
   --bottombar-h: 60px;
   --tap: 48px;

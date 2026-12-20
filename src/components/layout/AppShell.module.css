@@ -2,9 +2,12 @@
 .shell {
   min-height: 100vh;
   display: grid;
-  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  /* main sidebar · module menu (Summary chapters; 0 wide while empty) · content */
+  grid-template-columns: auto auto minmax(0, 1fr);
 }
 .sidebar {
+  grid-column: 1;
+  width: var(--sidebar-w);
   position: sticky;
   top: 0;
   align-self: start;
@@ -13,7 +16,22 @@
   background: var(--sheet);
   border-right: 1px solid var(--line);
 }
+.subnav {
+  grid-column: 2;
+  position: sticky;
+  top: 0;
+  align-self: start;
+  width: var(--subnav-w);
+  height: 100vh;
+  overflow: auto;
+  background: var(--sheet);
+  border-right: 1px solid var(--line);
+}
+.subnav:empty {
+  display: none;
+}
 .column {
+  grid-column: 3;
   min-width: 0;
 }
 .main {
@@ -27,24 +45,25 @@
   display: none;
 }
 
-.collapsed {
-  grid-template-columns: minmax(0, 1fr);
-}
 .collapsed .sidebar {
   display: none;
+}
+/* room for the round › button that brings the sidebar back */
+.collapsed .subnav {
+  padding-top: 52px;
 }
 .expand {
   position: fixed;
   top: 16px;
   left: 16px;
   z-index: 25;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  height: 34px;
-  padding: 0 10px 0 14px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
   border: 0;
-  border-radius: 999px;
+  border-radius: 50%;
   background: var(--sheet);
   box-shadow: var(--shadow);
   font-size: var(--step-0);
@@ -66,6 +85,13 @@
   .shell,
   .collapsed {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .column {
+    grid-column: 1;
+  }
+  .subnav,
+  .collapsed .subnav {
+    display: none;
   }
   .expand {
     display: none;

@@ -3,11 +3,9 @@ import { app } from '@/app/app.config'
 import { useThemeMode } from '@/app/ui'
 import { daysLeft, rankedSubjects } from '@/lib/content/registry'
 import type { SubjectConfig } from '@/lib/content/subject'
-import { sectionsOf } from '@/modules/registry'
+import { sectionFromPath, sectionsOf } from '@/modules/registry'
 import { Icon } from '../ui/Icon'
 import { TabMark } from '../ui/SubjectBits'
-import { useOutline } from './outline'
-import { TableOfContents } from './TableOfContents'
 import styles from './SubjectSidebar.module.css'
 
 interface Props {
@@ -15,15 +13,17 @@ interface Props {
   onNavigate?: () => void
   onCollapse?: () => void
   onShortcuts?: () => void
+  /** where a module's own menu goes in the drawer (under the current section, below 1100 px) */
+  drawerSlot?: (el: HTMLDivElement | null) => void
 }
 
 /** Home + subjects ranked by deadline; the current subject expands in place with its sections (DESIGN §2.2). */
-export function SubjectSidebar({ current, onNavigate, onCollapse, onShortcuts }: Props) {
+export function SubjectSidebar({ current, onNavigate, onCollapse, onShortcuts, drawerSlot }: Props) {
   const { pathname } = useLocation()
   const [mode, setMode] = useThemeMode()
   const dark = mode === 'dark' || (mode === 'auto' && document.documentElement.dataset.theme === 'dark')
   const subjects = rankedSubjects()
-  const outline = useOutline()
+  const currentSection = current ? sectionFromPath(current, pathname) : undefined
 
   return (
     <nav className={styles.side} aria-label={`${app.name} navigation`}>
@@ -33,7 +33,7 @@ export function SubjectSidebar({ current, onNavigate, onCollapse, onShortcuts }:
         </Link>
         {onCollapse && (
           <button className={styles.collapse} onClick={onCollapse} aria-label="Collapse sidebar" title="Collapse sidebar ( [ )">
-            <kbd className={styles.kbd}>[</kbd>
+            <Icon name="left" size={18} />
           </button>
         )}
       </div>
@@ -72,11 +72,7 @@ export function SubjectSidebar({ current, onNavigate, onCollapse, onShortcuts }:
                         >
                           {sec.title}
                         </NavLink>
-                        {outline && outline.section === sec.to && outline.headings.length > 0 && (
-                          <div className={styles.outline}>
-                            <TableOfContents headings={outline.headings} numbered={outline.numbered} onPick={onNavigate} />
-                          </div>
-                        )}
+                        {drawerSlot && currentSection?.id === sec.id && <div ref={drawerSlot} className={styles.drawerSlot} />}
                       </li>
                     ))}
                   </ul>
