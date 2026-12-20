@@ -1,0 +1,122 @@
+/* Ported from exam-summary-template PageSearch.module.css, restyled as the mockup's "Find /" pill. */
+.fab,
+.box {
+  position: fixed;
+  top: 16px;
+  right: 20px;
+  z-index: 30;
+  background: var(--sheet);
+  box-shadow: var(--shadow);
+}
+.fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 8px 0 12px;
+  border: 0;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: var(--step-0);
+}
+.fab:hover {
+  color: var(--text);
+}
+.kbd {
+  font: inherit;
+  font-size: var(--step--1);
+  min-width: 20px;
+  padding: 0 5px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  line-height: 18px;
+  text-align: center;
+}
+.box {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  width: min(380px, calc(100vw - 32px));
+  height: 42px;
+  padding: 0 5px 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+}
+.icon {
+  display: inline-flex;
+  color: var(--ink);
+  margin-right: 6px;
+}
+.input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+}
+.input::placeholder {
+  color: var(--muted);
+}
+.count {
+  font-size: var(--step--1);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  padding: 0 6px;
+}
+.count.none {
+  color: var(--bad);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+}
+.btn:hover:not(:disabled) {
+  color: var(--text);
+  background: var(--sheet-2);
+}
+.btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.up {
+  transform: rotate(90deg);
+}
+.down {
+  transform: rotate(90deg);
+}
+
+/* tablet / phone: inside the sticky top bar (56 px) */
+@media (max-width: 1099px) {
+  .fab,
+  .box {
+    top: calc((var(--topbar-h) - 40px) / 2);
+    right: 8px;
+    box-shadow: none;
+  }
+  .fab {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    justify-content: center;
+    background: transparent;
+  }
+  .fabText,
+  .kbd {
+    display: none;
+  }
+  .box {
+    width: calc(100vw - 16px);
+    height: 40px;
+  }
+}

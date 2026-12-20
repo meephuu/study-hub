@@ -679,3 +679,9 @@ Things that turned out differently in practice. Each was reported to Phu in the 
 | M2 | Settings also has **Reset progress** (per subject or everything, with a confirm) | the store already had `reset(prefix)`; a clean slate per subject is needed when testing sample content and after re-taking a course |
 | M2 | Export writes `lastBackupAt` to `app/settings`; an import keeps this browser's own date | "Last backup" should describe this browser's downloads, not the imported file |
 | M2 | ETS's overview page (the TOEIC source) gives sections, times, question totals and part names, but **not** per-part counts or score ranges | the §10 table's per-part numbers and the 10–990 scale stay out of content until an ETS source for them is found (noted in `toeic/NOTES.md`) |
+| M3 | A subject without `overview` in its `modules` opens its **first section** at `/:subject` | Phu (2026-12-21): each subject has its own set of pages, chosen when the subject is set up; Summary is the main part for most |
+| M3 | Draft chapters open in `npm run dev` (marked "Draft"); in a build they stay "Coming soon" | content can be checked in the real reader while it is written, without showing unfinished pages on the live site |
+| M3 | The content index carries each chapter's `accent`, `lang` and `sources` | the list badge and the chapter header need them before the chapter's MDX chunk loads |
+| M3 | Tablet **and** phone show "On this page" as a collapsible box at the top of the chapter (no top-bar sheet on phones) | one pattern for both widths; the top bar's right side is taken by the Find button |
+| M3 | At 1100–1279 px with the sidebar collapsed, the TOC moves back to the right column | otherwise it would disappear with the sidebar |
+| M3 | Reading position is saved at most every 400 ms while scrolling; the top inset counts the tablet section tabs too | fewer store writes; positions on tablets landed under the sticky tabs |

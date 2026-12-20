@@ -1,0 +1,42 @@
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(24px + var(--bottom-offset, 0px));
+  transform: translateX(-50%);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - 24px);
+  padding: 6px 6px 6px 16px;
+  border-radius: 999px;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  font-size: var(--step-0);
+  white-space: nowrap;
+}
+.btn,
+.close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--sheet);
+  color: var(--text);
+  font-size: var(--step--1);
+}
+.btn {
+  padding: 0 12px;
+}
+.close {
+  width: 32px;
+  border-color: transparent;
+  color: var(--muted);
+}
+.btn:hover,
+.close:hover {
+  background: var(--sheet-2);
+}

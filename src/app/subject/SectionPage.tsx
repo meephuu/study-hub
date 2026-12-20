@@ -1,5 +1,5 @@
 import { Suspense } from 'react'
-import { useParams } from 'react-router'
+import { Navigate, useParams } from 'react-router'
 import { ComingSoon } from '@/components/layout/ComingSoon'
 import { useRequiredSubject } from '@/lib/content/SubjectContext'
 import { MODULES, sectionsOf } from '@/modules/registry'
@@ -12,6 +12,9 @@ export function SectionPage({ index = false }: { index?: boolean }) {
   const { section: seg } = useParams()
   const sections = sectionsOf(subject)
   const section = index ? sections.find((s) => s.path === '') : sections.find((s) => s.path === seg)
+
+  // each subject picks its own sections; without an Overview, the subject's page is its first section
+  if (index && !section && sections[0]) return <Navigate to={sections[0].to} replace />
 
   if (!section) {
     const known = Object.values(MODULES).find((m) => m.path === seg && m.path !== '')

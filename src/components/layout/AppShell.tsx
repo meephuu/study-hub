@@ -87,6 +87,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div
       className={`${styles.shell} ${collapsed ? styles.collapsed : ''} ${hasBottom ? styles.hasBottom : ''}`}
+      data-sidebar={collapsed ? 'collapsed' : 'open'}
       style={{ '--bottom-offset': hasBottom ? 'var(--bottombar-h)' : '0px' } as CSSProperties}
     >
       <aside ref={sidebarRef} className={`${styles.sidebar} ${drawer ? styles.open : ''}`} aria-hidden={undefined}>
@@ -122,7 +123,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </span>
         </header>
         {subject && (
-          <div className={styles.sectionTabs}>
+          <div className={styles.sectionTabs} data-topbar>
             <SectionTabs subject={subject} />
           </div>
         )}

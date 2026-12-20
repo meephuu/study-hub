@@ -19,6 +19,19 @@
   margin: 44px 0 12px;
   scroll-margin-top: 16px;
 }
+/* below 1100 px the sticky top bar (and on tablets the section tabs) would cover a heading jumped to */
+@media (max-width: 1099px) {
+  .prose h2,
+  .prose h3 {
+    scroll-margin-top: calc(var(--topbar-h) + 60px);
+  }
+}
+@media (max-width: 767px) {
+  .prose h2,
+  .prose h3 {
+    scroll-margin-top: calc(var(--topbar-h) + 16px);
+  }
+}
 .prose h2::before {
   content: counter(section) '\00a0\00a0';
   color: var(--ink);

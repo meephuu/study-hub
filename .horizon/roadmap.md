@@ -38,13 +38,13 @@ New milestones and tasks can leave out the {#id}; Horizon adds one.
 - [x] npm run validate + content index
 - [x] TOEIC skeleton
 
-## M3 · Summary module {status:active}
+## M3 · Summary module {status:done}
 
-- [ ] Chapter list
-- [ ] Chapter page: header, TOC, search, progress bar
-- [ ] Reading position + read tracking
+- [x] Chapter list
+- [x] Chapter page: header, TOC, search, progress bar
+- [x] Reading position + read tracking
 
-## M4 · Quiz module {status:planned}
+## M4 · Quiz module {status:active}
 
 - [ ] Set page + overview
 - [ ] Topic stats + retry wrong

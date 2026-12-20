@@ -6,6 +6,8 @@ import type { SubjectConfig } from '@/lib/content/subject'
 import { sectionsOf } from '@/modules/registry'
 import { Icon } from '../ui/Icon'
 import { TabMark } from '../ui/SubjectBits'
+import { useOutline } from './outline'
+import { TableOfContents } from './TableOfContents'
 import styles from './SubjectSidebar.module.css'
 
 interface Props {
@@ -21,6 +23,7 @@ export function SubjectSidebar({ current, onNavigate, onCollapse, onShortcuts }:
   const [mode, setMode] = useThemeMode()
   const dark = mode === 'dark' || (mode === 'auto' && document.documentElement.dataset.theme === 'dark')
   const subjects = rankedSubjects()
+  const outline = useOutline()
 
   return (
     <nav className={styles.side} aria-label={`${app.name} navigation`}>
@@ -69,6 +72,11 @@ export function SubjectSidebar({ current, onNavigate, onCollapse, onShortcuts }:
                         >
                           {sec.title}
                         </NavLink>
+                        {outline && outline.section === sec.to && outline.headings.length > 0 && (
+                          <div className={styles.outline}>
+                            <TableOfContents headings={outline.headings} numbered={outline.numbered} onPick={onNavigate} />
+                          </div>
+                        )}
                       </li>
                     ))}
                   </ul>

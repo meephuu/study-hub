@@ -57,6 +57,9 @@ export interface ChapterIndex {
   title: string
   subtitle: string
   blurb?: string
+  lang?: 'th' | 'en'
+  accent?: string
+  sources?: { ref: string; at?: string }[]
   minutes: number
   status: 'draft' | 'ready'
 }
@@ -355,7 +358,7 @@ export function checkSubject(s: SubjectFiles, sharedMdxNames: readonly string[])
   const status = (x?: 'draft' | 'ready') => x ?? 'ready'
   const index: SubjectIndex = {
     chapters: chapters
-      .map(({ id, no, group, title, subtitle, blurb, minutes, status }) => ({ id, no, group, title, subtitle, blurb, minutes, status }))
+      .map(({ id, no, group, title, subtitle, blurb, lang, accent, sources, minutes, status }) => ({ id, no, group, title, subtitle, blurb, lang, accent, sources, minutes, status }))
       .sort(chapterOrder),
     quiz: sets.map((x) => ({
       id: x.id,

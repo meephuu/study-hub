@@ -1,0 +1,122 @@
+.page {
+  max-width: var(--content-w);
+}
+.kind {
+  font-size: var(--step--1);
+  color: var(--muted);
+  letter-spacing: 0.02em;
+  margin-bottom: 6px;
+}
+.h1 {
+  margin: 0;
+  font-size: var(--step-4);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin: 20px 0 8px;
+}
+.meter {
+  flex: 1 1 240px;
+  max-width: 360px;
+}
+.group {
+  margin-top: 28px;
+}
+.groupHead {
+  margin: 0 0 8px;
+  font-size: var(--step--1);
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--sheet);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow);
+}
+.list li + li {
+  border-top: 1px solid var(--line);
+}
+.item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  padding: 12px 18px;
+  color: var(--text);
+  text-decoration: none;
+}
+a.item:hover .title {
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+}
+.soon {
+  color: var(--muted);
+}
+.no {
+  flex: none;
+  width: 36px;
+  font-size: var(--step-3);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--c, var(--ink));
+  font-variant-numeric: tabular-nums;
+}
+.soon .no {
+  color: var(--muted);
+}
+.text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.title {
+  font-size: var(--step-1);
+  font-weight: 500;
+}
+.blurb {
+  font-size: var(--step-0);
+  color: var(--muted);
+}
+.meta {
+  flex: none;
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+.read {
+  color: var(--ok);
+  font-weight: 500;
+}
+.draft {
+  padding: 0 7px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .h1 {
+    font-size: var(--step-3);
+  }
+  .item {
+    padding: 12px 14px;
+    gap: 12px;
+  }
+  .no {
+    width: 28px;
+    font-size: var(--step-2);
+  }
+}
