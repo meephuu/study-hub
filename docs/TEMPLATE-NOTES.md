@@ -153,3 +153,17 @@ Read from: [`meephuu/exam-summary-template`](https://github.com/meephuu/exam-sum
 - Each chapter ends with a summary table, a "next chapter" `<Tip>`, and ≤10 exam-style MCQs with detailed explanations.
 - Shorter text, more pictures and widgets (Network feedback).
 - Parked: right-click highlights (needs a backend) → Later: highlights/notes.
+
+## 13. Port log
+
+Every template file brought into Study Hub, where it went and what changed. Source = `exam-summary-template` at `e644f7d` unless a row says Dis-Sys (`dis-sys-summary` at `06764b5`). Goal: keep component APIs so old course MDX migrates with few edits.
+
+| Milestone | Template file | Study Hub file | Changes |
+|---|---|---|---|
+| M0 | `vite.config.ts` (`katexWoff2Only`, MDX + remark/rehype plugins) | `vite.config.ts` | same plugin and MDX pipeline; added `remark-frontmatter` + `remark-mdx-frontmatter` (chapter frontmatter export `frontmatter`), `@` alias; dropped `vite-plugin-singlefile`, `base: './'`, `assetsInlineLimit` |
+| M0 | `src/styles/themes.ts` | `src/styles/themes.ts` | kept `ACCENTS`, `BASES`, `overrides`, `mixHex`, `themeCss`, `applyTheme` (favicon), `applyChapterAccent`. Added: `sheet` base (Highlighted Sheet) as default, `ink` accent as default, hub tokens (`--desk --sheet --sheet-2 --line --line-strong --btn --ok --bad --slip`, `--shadow`, `--band-alpha`), both schemes emitted and picked by `<html data-theme>` (`applyThemeMode`: light default / dark / auto), `subjectCss` for per-subject `--hl --name --ink`. Template names `--bg --surface --surface-2 --border` still emitted with the same values. Callout colours from the approved mockup (Tip blue, the Dis-Sys habit). `applyChapterAccent` includes the Dis-Sys fix (`<Def>` follows the chapter accent) and also sets `--ink`. Dark bases use a black desk. Favicon redrawn as the hub's (sheet + highlighter tab) |
+| M0 | `src/styles/fonts.css` | `src/styles/fonts.css` | unchanged (Google Sans Latin/Greek/Thai 400–700) |
+| M0 | `src/styles/theme.css` | `src/styles/theme.css` | kept `--font-sans`, `--font-mono`, `--radius`, `--radius-lg`, `--sidebar-w`, `--content-w` (now 264 / 760 per DESIGN §7.2); added type scale, spacing, `--radius-s/-m`, `--toc-w`, `--topbar-h`, `--tap`, default `--hl --name --ink` |
+| M0 | `src/styles/global.css` | `src/styles/global.css` | kept box-sizing, `code`, KaTeX overflow rules, `.small`, auto-hide scrollbars, `::highlight(page-search…)`; body now on `--desk` at 16 px / 1.55 (prose keeps 17 px in `prose.css`), focus ring, selection in the highlighter colour, `.muted`, `.num`, `.visually-hidden` |
+| M0 | `src/vite-env.d.ts` | `src/vite-env.d.ts` | `*.mdx` module also exports `frontmatter`; `VITE_APP_ENV` typed |
+

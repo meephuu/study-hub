@@ -1,0 +1,39 @@
+.page {
+  min-height: 100vh;
+  padding: var(--space-7) var(--space-4);
+  display: grid;
+  place-items: start center;
+}
+.sheet {
+  position: relative;
+  width: min(560px, 100%);
+  margin-top: var(--space-3);
+  padding: var(--space-5);
+  background: var(--sheet);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow);
+}
+.tab {
+  position: absolute;
+  top: -12px;
+  left: 22px;
+  width: 64px;
+  height: 14px;
+  border-radius: 5px 5px 0 0;
+  background: var(--hl);
+}
+.title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--step-4);
+  letter-spacing: -0.015em;
+}
+.btn {
+  min-height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--btn);
+  color: var(--btn-text);
+  font-size: var(--step-0);
+  font-weight: 500;
+}

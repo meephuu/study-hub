@@ -1,0 +1,83 @@
+# Roadmap
+
+<!--
+Managed by Horizon. Format:
+  ## Milestone {#m1 status:active|planned|done start:YYYY-MM-DD due:YYYY-MM-DD}
+  - [ ] Task {#t1 priority:high|medium|low due:YYYY-MM-DD tags:a,b}
+    Indented plain lines under a task are its description.
+    - [ ] Indented checkboxes are subtasks.
+Task states: [ ] todo, [/] in progress, [x] done, [-] cancelled.
+New milestones and tasks can leave out the {#id}; Horizon adds one.
+-->
+
+## M0 · Scaffold {#m1 status:done start:2026-12-20}
+
+- [x] Vite + React 19 + TS + router scaffold {tags:setup}
+- [x] Fonts, theme tokens from themes.ts {tags:setup}
+- [x] Lint rule against localStorage outside the store {tags:setup}
+- [x] Scripts: dev, build, typecheck, validate, test, preview {tags:setup}
+- [x] vercel.json + .gitattributes {tags:setup}
+
+## M1 · App shell + ported components {status:active}
+
+- [ ] ProgressStore core + localStorage adapter
+- [ ] AppShell: sidebar, drawer, bottom tabs
+- [ ] SubjectSidebar with collapse ([ key)
+- [ ] Theme toggle (light default, black dark)
+- [ ] Port content components (Callout, Solution, Compare, Figure, Widget)
+- [ ] Kitchen-sink page
+- [ ] Root DESIGN.md from the built shell
+
+## M2 · Store + subject system {status:planned}
+
+- [ ] ProgressStore + localStorage adapter + migrations
+- [ ] Export / import progress
+- [ ] defineSubject + auto-discovery
+- [ ] zod content schemas
+- [ ] npm run validate + content index
+- [ ] TOEIC skeleton
+
+## M3 · Summary module {status:planned}
+
+- [ ] Chapter list
+- [ ] Chapter page: header, TOC, search, progress bar
+- [ ] Reading position + read tracking
+
+## M4 · Quiz module {status:planned}
+
+- [ ] Set page + overview
+- [ ] Topic stats + retry wrong
+- [ ] Attempts history + outdated hash
+
+## M5 · Flashcards {status:planned}
+
+- [ ] FSRS glue, queue, limits
+- [ ] Review session: keys + swipe
+- [ ] Deck list + browser + flags
+
+## M6 · Roadmap + Plan {status:planned}
+
+- [ ] Roadmap completion + path view
+- [ ] Plan generator (unit tested)
+- [ ] Today checklist, slipped, edit, rebuild
+- [ ] Home + Overview wired to today()/stats()
+
+## M7 · Deploy {status:planned}
+
+- [ ] GitHub repo + push
+- [ ] Vercel project linked
+- [ ] Deep links checked on the live URL
+
+## TOEIC sample content {status:planned}
+
+- [ ] Format chapter with ETS citations
+- [ ] Deck of ~30 words
+- [ ] Quiz set of 10 original questions
+- [ ] Roadmap + study plan
+
+## Docs {status:planned}
+
+- [ ] docs/ADD-SUBJECT.md
+- [ ] docs/components.md
+- [ ] FEATURES.md
+- [ ] Next-session prompt in HANDOFF.md

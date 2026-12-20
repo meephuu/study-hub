@@ -1,6 +1,7 @@
 # Study Hub – Design
 
-Status: **draft, waiting for Phu's approval**. Nothing here is built yet. Look: **Highlighted Sheet** (§7.1).
+Status: **approved by Phu (2026-12-20)**; being built milestone by milestone (§9, progress in `HANDOFF.md`). Look: **Highlighted Sheet** (§7.1).
+Changes made while building are listed in §11 ("Changes during the build").
 Read with `CLAUDE.md` (rules), `docs/VISION.md` (why and user stories), `docs/TEMPLATE-NOTES.md` (what we port). The look is chosen in §7; the clickable mockup is `docs/mockup/index.html`.
 
 > Two "design" files: this one (`docs/DESIGN.md`) is the **architecture and product design**. A root `DESIGN.md` may appear later: that is impeccable's **visual-system record** (tokens, components), written from the built app at the end of milestone M1. `PRODUCT.md` (root) is impeccable's product brief.
@@ -26,7 +27,7 @@ Next.js would only pay off with server rendering or server-side data, and v1 has
 
 | Need | Choice | Why |
 |---|---|---|
-| Router | `react-router` v7 (library mode, `createBrowserRouter`, `lazy` routes) | real URLs, nested layouts, route-level code splitting |
+| Router | `react-router` v7 (library mode, `createBrowserRouter`, `lazy` routes), pinned `^7` (v8 exists; not adopted) | real URLs, nested layouts, route-level code splitting |
 | Content schemas | `zod` | one schema for TS types, runtime checks and `npm run validate` |
 | Frontmatter | `remark-frontmatter` + `remark-mdx-frontmatter` | chapter metadata exported from the MDX module |
 | Markdown inside JSON (quiz, cards) | compiled at **build time** by a small Vite plugin using the same unified pipeline (remark-gfm, remark-math, rehype-katex) | same rendering as chapters, zero runtime markdown/KaTeX JS |
@@ -589,8 +590,8 @@ Each milestone fits one session and ends with a local commit, `HANDOFF.md` updat
 | # | Milestone | Done when |
 |---|---|---|
 | **M0** | Scaffold: Vite + React 19 + TS + router, `.gitattributes`, lint rule for `localStorage`, fonts, theme tokens from `themes.ts`, `vercel.json`, scripts (`dev`, `build`, `typecheck`, `validate`, `test`, `preview`) | `npm run build` passes on an empty app; `CLAUDE.md` Commands filled |
-| **M1** | App shell + ported components: `AppShell`, `SubjectSidebar` (static data), responsive behaviour, `[` collapse, theme toggle (light default, black dark), ported content components on a kitchen-sink page | sidebar/drawer/bottom bar correct at 1280 / 900 / 390; no horizontal scroll; dark mode black; root `DESIGN.md` written from the built shell |
-| **M2** | Store + subject system: `ProgressStore` + localStorage adapter + migrations + export/import, `defineSubject`, auto-discovery, content schemas, `validate` + content index, TOEIC skeleton (config, one draft chapter, one tiny set, one tiny deck, roadmap stub) | adding a dummy subject folder makes it appear; a broken JSON fails `npm run build` with a readable message; store unit tests pass |
+| **M1** | App shell + ported components: **`ProgressStore` core + localStorage adapter** (moved up from M2, §11), `AppShell`, `SubjectSidebar` (static data), responsive behaviour, `[` collapse, theme toggle (light default, black dark), ported content components on a kitchen-sink page | sidebar/drawer/bottom bar correct at 1280 / 900 / 390; no horizontal scroll; dark mode black; theme + collapse survive a reload; root `DESIGN.md` written from the built shell |
+| **M2** | Subject system + store extras: migrations + export/import, `defineSubject`, auto-discovery, content schemas, `validate` + content index, TOEIC skeleton (config, one draft chapter, one tiny set, one tiny deck, roadmap stub) | adding a dummy subject folder makes it appear; a broken JSON fails `npm run build` with a readable message; store unit tests pass |
 | **M3** | Summary module: chapter list, chapter page (header, TOC, search, reading position, progress bar, callouts, widgets, floating panel), read tracking | a sample chapter reads like the template on desktop and phone; reading position survives reload |
 | **M4** | Quiz module: set page, overview, topic stats, retry wrong, attempts history | answering, revealing, retry and stats work; content-hash "outdated" case tested |
 | **M5** | Flashcards: FSRS glue, queue, limits, review session with keys + swipe, deck list/browser, flags | scheduler unit tests pass; a review session works one-handed at 390 px; day boundary 04:00 tested |
@@ -653,3 +654,15 @@ Mapping:
 | ID stability check against `HEAD` in validate | yes, with `retired.json` | no check (rely on discipline) |
 | "Read" rule for chapters | end reached for 3 s or manual | manual only |
 | Topic accuracy shown | last attempt + first-try | last attempt only |
+
+## 11. Changes during the build
+
+Things that turned out differently in practice. Each was reported to Phu in the milestone summary.
+
+| Milestone | Change | Why |
+|---|---|---|
+| M0 | `react-router` pinned to v7, TypeScript to 5.9, `katex` to 0.16.x | v8 and TS 7 are out, but the design names v7, and `typescript-eslint` only supports TS < 6.1; katex pin is a CLAUDE.md rule |
+| M0 | The **store core moves from M2 to M1** | the shell's theme toggle and sidebar collapse must survive a reload, and feature code may not touch localStorage, so the storage layer has to exist when the shell is built |
+| M0 | `index.html` has a 6-line boot script that reads the theme record from localStorage before the first paint | otherwise dark mode flashes white on load. It is part of the localStorage adapter (same key format) and lives outside `src/`, so the storage guard still holds for all feature code |
+| M0 | The storage guard runs in **`npm run validate`** as well as ESLint | so a direct localStorage call fails `npm run build` (and the Vercel deploy), not only `npm run lint` |
+| M0 | The theme generator emits the template's colour names (`--bg`, `--surface`, `--surface-2`, `--border`) next to the hub names, with the same values | ported components keep their CSS unchanged |

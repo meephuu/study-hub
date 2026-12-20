@@ -1,0 +1,144 @@
+/* Base styles. Ported from exam-summary-template src/styles/global.css (scrollbars, KaTeX, find-in-page
+ * highlight) and adapted to the Highlighted Sheet look (desk ground, Google Sans, focus ring). */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--desk);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--step-1);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 500;
+}
+
+button,
+select,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--hl) 70%, transparent);
+  color: var(--text);
+}
+
+code {
+  font-family: var(--font-mono);
+  background: var(--sheet-2);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+/* KaTeX: keep the hidden MathML from widening the page, let long display math scroll. */
+.katex {
+  position: relative;
+  font-size: 1.08em;
+}
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 0;
+}
+
+.small {
+  font-size: var(--step-0);
+  color: var(--muted);
+}
+.muted {
+  color: var(--muted);
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Scrollbars: thin, theme-coloured, hidden until you scroll ----------
+   Elements with .autohide-scroll keep their scrollbar transparent until the
+   useAutoHideScrollbar hook adds .is-scrolling (while scrolling, or when the
+   pointer is right at the scrollbar edge so it can still be dragged). */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb) transparent;
+}
+.autohide-scroll {
+  scrollbar-color: transparent transparent;
+}
+.autohide-scroll.is-scrolling {
+  scrollbar-color: var(--scroll-thumb) transparent;
+}
+.autohide-scroll.is-scrolling:hover {
+  scrollbar-color: var(--scroll-thumb-hover) transparent;
+}
+
+/* Fallback for browsers without scrollbar-color (older Safari) */
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scroll-thumb);
+    border-radius: 999px;
+  }
+  .autohide-scroll::-webkit-scrollbar-thumb {
+    background: transparent;
+  }
+  .autohide-scroll.is-scrolling::-webkit-scrollbar-thumb {
+    background: var(--scroll-thumb);
+  }
+}
+
+/* find-in-page (PageSearch) */
+::highlight(page-search) {
+  background-color: color-mix(in srgb, var(--hl) 60%, transparent);
+  color: inherit;
+}
+::highlight(page-search-current) {
+  background-color: #ff9f43;
+  color: #111;
+}

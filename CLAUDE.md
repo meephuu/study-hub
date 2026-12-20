@@ -100,8 +100,19 @@ Talk to Phu in **English** · latest status is in `HANDOFF.md` (always read both
 
 ## Commands
 
-Planned (created in milestone M0, see `docs/DESIGN.md` §9): `npm run dev` · `npm run build` (= validate → typecheck → vite build) · `npm run typecheck` · `npm run validate` (content schemas + cross-refs) · `npm test` (vitest) · `npm run preview`.
-Unlike the template, Claude runs directly on Phu's Windows machine, so plain `npm` scripts are fine (no VM `--no-bin-links` workaround).
+Run in `web/` (Node 22+, plain npm on Windows):
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Vite dev server on http://localhost:5173 |
+| `npm run build` | `validate` → `typecheck` → `vite build` into `dist/` (Vercel runs this; any failure stops the deploy) |
+| `npm run typecheck` | `tsc --noEmit` (strict) |
+| `npm run validate` | storage guard (no direct localStorage outside `src/lib/store/adapters/`); from M2 also content schemas, cross-refs, id stability, content index |
+| `npm test` | vitest: pure logic (theme helpers now; store, scheduler, plan generator later) |
+| `npm run lint` | ESLint (typescript-eslint, react-hooks, the localStorage rule) |
+| `npm run preview` | serve `dist/` on http://localhost:4173 (falls back to `index.html` for app routes, like the Vercel rewrite) |
+
+Browser checks from Claude's built-in browser use `.claude/launch.json` in the session folder (`preview` / `dev`).
 
 ## Claude workflow
 
