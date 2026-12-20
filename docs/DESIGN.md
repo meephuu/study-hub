@@ -498,7 +498,7 @@ create table progress_logs (
 
 - The hub is a clean printed sheet: off-white desk (`#f6f6f3`), white **sheet-cards** with a soft shadow, black type, black pill buttons.
 - **Each subject = its own sheet-card** with a small **index tab** in the subject's highlighter colour on its top edge (Home cards, the review card, the sidebar marks).
-- **Highlighter ink is spent only where it marks something:** a thin band under the subject name, bold terms in chapter prose (the Dis-Sys habit), and nothing else. Numbers stay black; no tinted tiles, rings or stat walls.
+- **Highlighter ink is spent only where it marks something:** a thin band under the subject name, bold terms in chapter prose (the Dis-Sys habit), and nothing else. The band sits through the lower half of the letters (about 50–80 % of the line box, raised at Phu's request), not under the baseline. Numbers stay black; no tinted tiles, rings or stat walls.
 - Each subject has a **highlighter pair**: a light band colour (TOEIC yellow `#ffe45c`, Network blue `#8fd3ff`, Dis-Sys pink `#ff8fc8`) and a text-safe ink of the same hue for chapter numbers, the reading bar and active markers.
 - Dark mode: black ground, `#101010` sheets, bands at ~40 % strength, inks lightened.
 - Big countdown numerals (Google Sans 700, tabular) are the one loud element on Home.
