@@ -1,9 +1,10 @@
-import type { MDXComponents } from 'mdx/types'
+import type { ComponentType } from 'react'
 import { ExampleWidget } from '../interactive/ExampleWidget'
 import { Callout, Def, Example, Tip, Warn } from './Callout'
 import { Compare, CompareItem } from './Compare'
 import { Figure } from './Figure'
 import { Solution } from './Solution'
+import type { SharedMdxName } from './mdxNames'
 
 /**
  * Components every chapter's MDX can use without importing them (shared library).
@@ -12,7 +13,8 @@ import { Solution } from './Solution'
  * `widgets/index.ts` and are merged per subject by the Summary module. QuizSet / QuizOverview are added
  * by the Quiz module (M4). `npm run validate` fails on an MDX tag that is registered nowhere.
  */
-export const mdxComponents: MDXComponents = {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- MDX passes arbitrary props
+export const mdxComponents: Record<SharedMdxName, ComponentType<any>> = {
   // content boxes
   Callout,
   Def,
@@ -26,6 +28,3 @@ export const mdxComponents: MDXComponents = {
   // widgets
   ExampleWidget,
 }
-
-/** Names validate accepts in MDX (shared components; modules add theirs). */
-export const SHARED_MDX_NAMES = Object.keys(mdxComponents)

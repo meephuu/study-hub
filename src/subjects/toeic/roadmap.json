@@ -1,0 +1,23 @@
+{
+  "stages": [
+    {
+      "id": "s1-format-baseline",
+      "title": "Test format and first practice",
+      "goal": "Know the seven parts and try a first Part 5 set",
+      "topics": [
+        {
+          "id": "test-format",
+          "title": "How the test works",
+          "hours": 0.5,
+          "links": [{ "chapter": "00-format" }]
+        },
+        {
+          "id": "first-practice",
+          "title": "First Part 5 questions and office words",
+          "hours": 1,
+          "links": [{ "quiz": "part5-sample-1" }, { "deck": "vocab-office" }]
+        }
+      ]
+    }
+  ]
+}

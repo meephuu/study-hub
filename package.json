@@ -7,6 +7,7 @@
     "node": ">=22"
   },
   "scripts": {
+    "predev": "tsx scripts/validate.ts --no-fail",
     "dev": "vite",
     "build": "npm run validate && npm run typecheck && vite build",
     "typecheck": "tsc --noEmit",

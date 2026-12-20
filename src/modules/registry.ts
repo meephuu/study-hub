@@ -17,16 +17,18 @@ export interface ModuleMeta {
   path: string
   /** store namespace suffix: <subject>/<namespace> */
   namespace: string
+  /** version of the records this module saves; bump it with a migration (src/app/storeSchemas.ts) */
+  schema: number
 }
 
 export const MODULES: Record<ModuleIdT, ModuleMeta> = {
-  overview: { id: 'overview', label: 'Overview', short: 'Overview', icon: 'overview', path: '', namespace: 'overview' },
-  summary: { id: 'summary', label: 'Summary', short: 'Summary', icon: 'guide', path: 'summary', namespace: 'summary' },
-  quiz: { id: 'quiz', label: 'Quiz', short: 'Quiz', icon: 'quiz', path: 'quiz', namespace: 'quiz' },
-  flashcards: { id: 'flashcards', label: 'Flashcards', short: 'Cards', icon: 'cards', path: 'flashcards', namespace: 'flashcards' },
-  roadmap: { id: 'roadmap', label: 'Roadmap', short: 'Roadmap', icon: 'roadmap', path: 'roadmap', namespace: 'roadmap' },
-  plan: { id: 'plan', label: 'Study plan', short: 'Plan', icon: 'plan', path: 'plan', namespace: 'plan' },
-  links: { id: 'links', label: 'Resources', short: 'Videos', icon: 'links', path: 'links', namespace: 'links' },
+  overview: { id: 'overview', label: 'Overview', short: 'Overview', icon: 'overview', path: '', namespace: 'overview', schema: 1 },
+  summary: { id: 'summary', label: 'Summary', short: 'Summary', icon: 'guide', path: 'summary', namespace: 'summary', schema: 1 },
+  quiz: { id: 'quiz', label: 'Quiz', short: 'Quiz', icon: 'quiz', path: 'quiz', namespace: 'quiz', schema: 1 },
+  flashcards: { id: 'flashcards', label: 'Flashcards', short: 'Cards', icon: 'cards', path: 'flashcards', namespace: 'flashcards', schema: 1 },
+  roadmap: { id: 'roadmap', label: 'Roadmap', short: 'Roadmap', icon: 'roadmap', path: 'roadmap', namespace: 'roadmap', schema: 1 },
+  plan: { id: 'plan', label: 'Study plan', short: 'Plan', icon: 'plan', path: 'plan', namespace: 'plan', schema: 1 },
+  links: { id: 'links', label: 'Resources', short: 'Videos', icon: 'links', path: 'links', namespace: 'links', schema: 1 },
 }
 
 export interface Section extends ModuleMeta {

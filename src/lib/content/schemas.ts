@@ -113,3 +113,211 @@ export const SubjectConfigSchema = z
 
 export type SubjectConfigData = z.infer<typeof SubjectConfigSchema>
 export type ModuleIdT = z.infer<typeof ModuleId>
+
+/* ---------------- chapter frontmatter (§4.1) ---------------- */
+
+export const ChapterFrontmatterSchema = z
+  .object({
+    id: Id,
+    /** badge: number for lessons, letter for extras ('C'), or a lecture number like 8 */
+    no: z.union([z.number().int().min(0), z.string().min(1).max(3)]),
+    group: z.enum(['lesson', 'extra']),
+    title: z.string().min(1),
+    subtitle: z.string().min(1),
+    blurb: z.string().optional(),
+    lang: Lang.optional(),
+    accent: Hex.optional(),
+    sources: z.array(SourceRef).optional(),
+    /** estimated reading time (plan generator) */
+    minutes: z.number().int().min(1).max(240),
+    /** draft shows as "Coming soon" */
+    status: z.enum(['draft', 'ready']),
+  })
+  .strict()
+export type ChapterFrontmatter = z.infer<typeof ChapterFrontmatterSchema>
+
+/* ---------------- quiz set (§4.2) ---------------- */
+
+const Media = z
+  .object({ audio: z.string().optional(), youtube: z.string().optional(), start: z.number().min(0).optional() })
+  .strict()
+const QuizImage = z.object({ src: z.string().min(1), alt: z.string().min(1), after: z.enum(['prompt', 'choices']).optional() }).strict()
+const Difficulty = z.union([z.literal(1), z.literal(2), z.literal(3)])
+const ToeicPart = z.number().int().min(1).max(7)
+
+export const QuestionSchema = z
+  .object({
+    id: Id,
+    prompt: z.string().min(1),
+    choices: z.array(z.string().min(1)).min(2).max(12),
+    /** indexes into choices; several = several accepted */
+    answer: z.array(z.number().int().min(0)).min(1),
+    explanation: z.string().min(1),
+    passage: Id.optional(),
+    images: z.array(QuizImage).optional(),
+    tags: z.array(z.string().min(1)).optional(),
+    difficulty: Difficulty.optional(),
+    toeicPart: ToeicPart.optional(),
+    section: z.string().optional(),
+    media: Media.optional(),
+  })
+  .strict()
+
+export const PassageSchema = z
+  .object({ id: Id, title: z.string().optional(), text: z.string().min(1), images: z.array(QuizImage).optional() })
+  .strict()
+
+export const QuizSetSchema = z
+  .object({
+    id: Id,
+    title: z.string().min(1),
+    topic: z.string().optional(),
+    toeicPart: ToeicPart.optional(),
+    section: z.string().optional(),
+    /** optional link back to the chapter this set belongs to */
+    chapter: Id.optional(),
+    status: z.enum(['draft', 'ready']).optional(),
+    sources: z.array(SourceRef).optional(),
+    passages: z.array(PassageSchema).optional(),
+    questions: z.array(QuestionSchema).min(1),
+  })
+  .strict()
+export type QuizSet = z.infer<typeof QuizSetSchema>
+export type Question = z.infer<typeof QuestionSchema>
+
+/* ---------------- flashcard deck (§4.3) ---------------- */
+
+export const POS = ['noun', 'verb', 'adjective', 'adverb', 'preposition', 'conjunction', 'phrase', 'phrasal-verb', 'collocation'] as const
+
+export const CardSchema = z
+  .object({
+    id: Id,
+    front: z.string().min(1),
+    back: z.string().min(1),
+    meaningTh: z.string().optional(),
+    pos: z.enum(POS).optional(),
+    ipa: z.string().optional(),
+    example: z.string().optional(),
+    exampleTh: z.string().optional(),
+    notes: z.string().optional(),
+    tags: z.array(z.string().min(1)).optional(),
+    source: SourceRef.optional(),
+  })
+  .strict()
+
+export const DeckSchema = z
+  .object({
+    id: Id,
+    title: z.string().min(1),
+    lang: Lang,
+    newPerDay: z.number().int().min(0).max(200).optional(),
+    tags: z.array(z.string().min(1)).optional(),
+    status: z.enum(['draft', 'ready']).optional(),
+    sources: z.array(SourceRef).optional(),
+    cards: z.array(CardSchema).min(1),
+  })
+  .strict()
+export type Deck = z.infer<typeof DeckSchema>
+export type Card = z.infer<typeof CardSchema>
+
+/* ---------------- roadmap (§4.4) ---------------- */
+
+export const RoadmapLinkSchema = z.union([
+  z.object({ chapter: Id }).strict(),
+  z.object({ quiz: Id, minScore: z.number().min(0).max(1).optional() }).strict(),
+  z.object({ deck: Id, learned: z.number().min(0).max(1).optional() }).strict(),
+  z.object({ link: Id }).strict(),
+])
+
+export const RoadmapSchema = z
+  .object({
+    stages: z
+      .array(
+        z
+          .object({
+            id: Id,
+            title: z.string().min(1),
+            goal: z.string().optional(),
+            topics: z
+              .array(
+                z
+                  .object({
+                    id: Id,
+                    title: z.string().min(1),
+                    hours: z.number().min(0).max(200),
+                    notes: z.string().optional(),
+                    links: z.array(RoadmapLinkSchema),
+                  })
+                  .strict(),
+              )
+              .min(1),
+          })
+          .strict(),
+      )
+      .min(1),
+  })
+  .strict()
+export type Roadmap = z.infer<typeof RoadmapSchema>
+export type RoadmapLink = z.infer<typeof RoadmapLinkSchema>
+
+/* ---------------- links (§4.5) ---------------- */
+
+export const LinksSchema = z
+  .object({
+    links: z.array(
+      z
+        .object({
+          id: Id,
+          title: z.string().min(1),
+          url: z.string().url().startsWith('https://'),
+          kind: z.enum(['youtube', 'article', 'official', 'tool', 'other']),
+          section: z.string().optional(),
+          minutes: z.number().int().min(1).optional(),
+          /** required: every link is opened and checked before it is added */
+          checkedAt: IsoDay,
+          channel: z.string().optional(),
+          note: z.string().optional(),
+        })
+        .strict(),
+    ),
+  })
+  .strict()
+export type Links = z.infer<typeof LinksSchema>
+
+/* ---------------- retired ids (§4.6) ---------------- */
+
+/** `retired.json`: ids that were removed on purpose, so the id-stability check lets them go. Never reuse them. */
+export const RetiredSchema = z
+  .object({
+    retired: z.array(
+      z
+        .object({
+          /** 'chapter:l2-x', 'quiz:part5-1', 'question:part5-1/q03', 'deck:vocab-office', 'card:vocab-office/agenda', 'stage:…', 'topic:…', 'link:…' */
+          id: z.string().regex(/^(chapter|quiz|question|deck|card|stage|topic|link):[a-z0-9/-]+$/),
+          at: IsoDay,
+          why: z.string().min(1),
+        })
+        .strict(),
+    ),
+  })
+  .strict()
+
+/* ---------------- progress file (§6.4) ---------------- */
+
+const StoredRecordSchema = z.object({ v: z.unknown(), u: z.string(), d: z.literal(true).optional() })
+const LogRecordSchema = z.object({ id: z.string(), at: z.string(), device: z.string(), entry: z.unknown() })
+
+export const ProgressFileSchema = z.object({
+  app: z.literal('study-hub'),
+  format: z.literal(1),
+  exportedAt: z.string(),
+  deviceId: z.string(),
+  namespaces: z.record(
+    z.string().regex(/^[^/]+\/[^/]+$/),
+    z.object({
+      schema: z.number().int().min(1),
+      records: z.record(z.string(), StoredRecordSchema),
+      logs: z.record(z.string(), z.array(LogRecordSchema)),
+    }),
+  ),
+})

@@ -28,17 +28,17 @@ New milestones and tasks can leave out the {#id}; Horizon adds one.
 - [x] Kitchen-sink page
 - [x] Root DESIGN.md from the built shell
 
-## M2 · Store + subject system {status:active}
+## M2 · Store + subject system {status:done}
 
-- [ ] ProgressStore + localStorage adapter + migrations
-- [ ] Export / import progress
+- [x] ProgressStore + localStorage adapter + migrations
+- [x] Export / import progress
 - [x] defineSubject + auto-discovery
   Done early in M1: the sidebar needs real subject configs.
-- [ ] zod content schemas
-- [ ] npm run validate + content index
-- [ ] TOEIC skeleton
+- [x] zod content schemas
+- [x] npm run validate + content index
+- [x] TOEIC skeleton
 
-## M3 · Summary module {status:planned}
+## M3 · Summary module {status:active}
 
 - [ ] Chapter list
 - [ ] Chapter page: header, TOC, search, progress bar
@@ -72,6 +72,7 @@ New milestones and tasks can leave out the {#id}; Horizon adds one.
 ## TOEIC sample content {status:planned}
 
 - [ ] Format chapter with ETS citations
+  Per-part question counts and score ranges are not on the ETS overview page: find an ETS source (Examinee Handbook) first.
 - [ ] Deck of ~30 words
 - [ ] Quiz set of 10 original questions
 - [ ] Roadmap + study plan

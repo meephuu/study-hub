@@ -104,10 +104,10 @@ Run in `web/` (Node 22+, plain npm on Windows):
 
 | Command | What it does |
 |---|---|
-| `npm run dev` | Vite dev server on http://localhost:5173 |
+| `npm run dev` | `validate --no-fail` (writes the content index, prints errors without stopping) → Vite dev server on http://localhost:5173 |
 | `npm run build` | `validate` → `typecheck` → `vite build` into `dist/` (Vercel runs this; any failure stops the deploy) |
 | `npm run typecheck` | `tsc --noEmit` (strict) |
-| `npm run validate` | storage guard (no direct localStorage outside `src/lib/store/adapters/`); from M2 also content schemas, cross-refs, id stability, content index |
+| `npm run validate` | storage guard (no direct localStorage outside `src/lib/store/adapters/`), every subject's config + content against the zod schemas, cross-refs, unknown MDX tags, id stability vs the last commit (`retired.json`), writes `src/generated/content-index.json` |
 | `npm test` | vitest: pure logic (theme helpers now; store, scheduler, plan generator later) |
 | `npm run lint` | ESLint (typescript-eslint, react-hooks, the localStorage rule) |
 | `npm run preview` | serve `dist/` on http://localhost:4173 (falls back to `index.html` for app routes, like the Vercel rewrite) |

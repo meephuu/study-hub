@@ -19,7 +19,15 @@ export default defineSubject({
     { module: 'roadmap' },
     { module: 'links', label: 'Listening videos' },
   ],
-  sources: [{ id: 'ets-lr', title: 'TOEIC Listening and Reading Test', publisher: 'ETS' }],
+  sources: [
+    {
+      id: 'ets-lr',
+      title: 'About the TOEIC Listening and Reading Test',
+      publisher: 'ETS',
+      url: 'https://www.ets.org/toeic/about/listening-reading.html',
+      checkedAt: '2026-12-20',
+    },
+  ],
   summary: { lessonsHeading: 'Guide', extrasHeading: 'Review' },
   style: { prose: 'highlighter' },
   sample: true,

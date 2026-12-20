@@ -5,6 +5,7 @@ import { applyThemeMode, type ThemeMode } from '@/styles/themes'
 
 export const UI_NS = 'app/ui' as const
 export const NAV_NS = 'app/nav' as const
+export const SETTINGS_NS = 'app/settings' as const
 
 export const getThemeMode = (): ThemeMode => store.get<ThemeMode>(UI_NS, 'theme') ?? 'light'
 

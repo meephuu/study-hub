@@ -1,0 +1,26 @@
+{
+  "id": "part5-sample-1",
+  "title": "Part 5 · Sample set 1",
+  "topic": "grammar/mixed",
+  "toeicPart": 5,
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "Ms. Tanaka ___ the client proposal before the meeting started.",
+      "choices": ["review", "reviewing", "had reviewed", "has been reviewed"],
+      "answer": [2],
+      "explanation": "การอ่าน proposal เกิด**ก่อน**อีกเหตุการณ์หนึ่งในอดีต (the meeting started) จึงใช้ past perfect: **had reviewed**\n\n- *review* เป็นรูป present ไม่ตรงกับเวลาในอดีต และประธานเอกพจน์ต้องเป็น *reviews*\n- *reviewing* ไม่ใช่กริยาแท้ (finite verb) ใช้เป็นกริยาหลักของประโยคเองไม่ได้\n- *has been reviewed* เป็น passive แต่ Ms. Tanaka เป็นผู้ทำ และ present perfect ไม่เข้ากับเหตุการณ์ที่จบไปแล้วในอดีต",
+      "tags": ["tenses", "past-perfect"],
+      "difficulty": 2
+    },
+    {
+      "id": "q02",
+      "prompt": "The new software makes it much ___ for staff to track their travel expenses.",
+      "choices": ["easy", "easier", "easily", "ease"],
+      "answer": [1],
+      "explanation": "*much* ใช้ขยายคำคุณศัพท์ขั้นกว่า (comparative) และโครงสร้าง *make it + adjective + for … to …* ต้องการคำคุณศัพท์ จึงเป็น **easier**\n\n- *easy* เป็นคุณศัพท์ธรรมดา ใช้กับ *much* ไม่ได้ (ต้องเป็น *very easy*)\n- *easily* เป็นคำกริยาวิเศษณ์ (adverb) ใช้เป็นส่วนเติมเต็มหลัง *make it* ไม่ได้\n- *ease* เป็นคำนามหรือกริยา ไม่ใช่คุณศัพท์",
+      "tags": ["word-forms", "comparatives"],
+      "difficulty": 1
+    }
+  ]
+}

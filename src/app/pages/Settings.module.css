@@ -73,3 +73,24 @@
 .danger {
   color: var(--bad);
 }
+.lead {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 15px;
+}
+.sheetBody {
+  padding: 0 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.sheetBody p {
+  margin: 0;
+}
+.sheetBody .dl {
+  margin: 0;
+}
+.dangerBtn {
+  background: var(--bad);
+  color: #fff;
+}

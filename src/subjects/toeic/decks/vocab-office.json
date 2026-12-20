@@ -1,0 +1,42 @@
+{
+  "id": "vocab-office",
+  "title": "Office & meetings",
+  "lang": "en",
+  "newPerDay": 15,
+  "tags": ["vocab", "business"],
+  "cards": [
+    {
+      "id": "agenda",
+      "front": "agenda",
+      "back": "a list of the things to be discussed at a meeting",
+      "meaningTh": "วาระการประชุม",
+      "pos": "noun",
+      "ipa": "/əˈdʒen.də/",
+      "example": "The first item on the **agenda** is next year's budget.",
+      "exampleTh": "หัวข้อแรกในวาระการประชุมคืองบประมาณของปีหน้า",
+      "tags": ["meetings"]
+    },
+    {
+      "id": "deadline",
+      "front": "deadline",
+      "back": "the time or day by which something must be finished",
+      "meaningTh": "กำหนดส่ง, เส้นตาย",
+      "pos": "noun",
+      "ipa": "/ˈded.laɪn/",
+      "example": "The **deadline** for the sales report is Friday at noon.",
+      "exampleTh": "กำหนดส่งรายงานยอดขายคือวันศุกร์เที่ยงวัน",
+      "tags": ["projects"]
+    },
+    {
+      "id": "colleague",
+      "front": "colleague",
+      "back": "a person you work with",
+      "meaningTh": "เพื่อนร่วมงาน",
+      "pos": "noun",
+      "ipa": "/ˈkɒl.iːɡ/",
+      "example": "I asked a **colleague** to cover my calls while I was away.",
+      "exampleTh": "ฉันขอให้เพื่อนร่วมงานรับสายแทนตอนที่ฉันไม่อยู่",
+      "tags": ["people"]
+    }
+  ]
+}

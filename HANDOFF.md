@@ -14,8 +14,8 @@ Read this before working in a new session (for Claude and for Phu) · update it 
 |---|---|---|
 | M0 | Scaffold: Vite + React 19 + TS + router, fonts, theme tokens, storage guard, scripts, `vercel.json` | ✅ 2026-12-20 |
 | M1 | Store core + app shell + ported content components | ✅ 2026-12-20 |
-| M2 | Subject system, schemas, `validate`, export/import, TOEIC skeleton | ⬜ next (subject discovery already done in M1) |
-| M3 | Summary module | ⬜ |
+| M2 | Subject system, schemas, `validate`, export/import, TOEIC skeleton | ✅ 2026-12-20 |
+| M3 | Summary module | ⬜ next |
 | M4 | Quiz module | ⬜ |
 | M5 | Flashcards (FSRS) | ⬜ |
 | M6 | Roadmap + Plan; Home/Overview wired | ⬜ |
@@ -28,16 +28,17 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done. The same list is in Hor
 
 | id | type | target / exam | modules | status |
 |---|---|---|---|---|
-| `toeic` | skill | TOEIC L&R 600+ (no date for now) | Overview, Summary, Roadmap, Study Plan, Flashcards, Quiz | ⬜ (sample content planned: 1 chapter, ~30-card deck, 10-question set, roadmap, plan; everything else "coming soon") |
+| `toeic` | skill | TOEIC L&R 600+ (no date for now) | Overview, Flashcards, Quiz, Plan, Guide, Roadmap, Listening videos | 🟨 skeleton: draft `00-format` chapter, `part5-sample-1` (2 questions), `vocab-office` (3 cards), roadmap stage 1. Sample target: 1 chapter, ~30 cards, 10 questions, roadmap, plan |
 | `network` | course | (final done) | Summary, Quiz | Later: migrate from `meephuu/network-summary` |
 | `dis-sys` | course | (final done) | Summary, Quiz | Later: migrate from `meephuu/dis-sys-summary` |
 
 ## Next step
 
-**M2**: zod content schemas (chapter frontmatter, quiz set, deck, roadmap, plan, links) next to `SubjectConfigSchema` in `src/lib/content/schemas.ts`; full `npm run validate` (schemas, cross-refs, id stability vs `HEAD` + `retired.json`, unknown MDX tags, content index into `src/generated/`); store migrations wired; Settings → export / import (merge / replace with an automatic backup) / reset; TOEIC skeleton (draft chapter, tiny set, tiny deck, roadmap stub). Test: a dummy subject folder appears; broken JSON fails the build.
+**M3 – Summary module** (after Phu checks M1–M2): chapter list from the content index (lessons + extras, draft = Coming soon), chapter page (lazy MDX, ChapterHeader, TableOfContents, PageSearch, ReadingProgress, ReadingPosition ported), subject widgets merged per subject, read tracking (end reached 3 s or manual) in `<subject>/summary`, per-chapter accent. Port list: TEMPLATE-NOTES §1–§3.
 
 ## What's done
 
+- **M2 (2026-12-20)**: zod schemas for chapter frontmatter, quiz sets, decks, roadmap, links, `retired.json` and the progress file (`src/lib/content/schemas.ts`). `npm run validate` now checks every subject (config, content, sources, roadmap refs, passages, images, answer indexes, unknown MDX tags, file name = id), compares ids with the last commit (lost ids fail unless retired), and writes `src/generated/content-index.json`; checker logic in `scripts/content/check.ts` with 15 tests. Module record schemas registered at startup (`src/app/storeSchemas.ts`). Settings: export (`study-hub-progress-YYYY-MM-DD.json`, "Last backup" line, storage used), import (summary sheet, Merge / Replace with an automatic backup first, clear error for a wrong file), reset per subject or everything. TOEIC skeleton + `NOTES.md` with the ETS source (checked 2026-12-20). Checked: a dummy subject folder appears in sidebar/Home/routes by itself; broken JSON, an unknown MDX tag and a bad answer index each fail `npm run build`; export → reset → import (merge, replace) round trip in the browser; 1280 + 390, light + dark, no console errors.
 - **M1 (2026-12-20)**: storage layer (`src/lib/store`: `ProgressStore` with records `{v,u,d?}`, append-only logs, 100 ms debounced writes, migrations with backup, last-write-wins merge, export/import, reset; localStorage + memory adapters; `useProgress` / `useProgressList` hooks; 10 tests). Bangkok dates (`src/lib/dates.ts`, 6 tests). Subject discovery (`defineSubject`, glob registry checked by `SubjectConfigSchema`) and the TOEIC config (yellow highlighter, target 600+, no date, Mon–Sat 60 min, 7 modules). App shell: desktop sidebar with the current subject expanded and `[` collapse (saved), tablet top bar + section tabs + drawer, phone top bar + drawer + bottom tabs (first 4 + More sheet), shortcuts `[` `g h` `g s` `?`. Theme light / dark / follow system, saved in `app/ui` (sidebar toggle + Settings). Routes: Home (subject sheet-cards with countdown), `/settings`, `/kitchen-sink`, `/:subject` overview header, every section → Coming soon, unknown section and unknown path pages, page titles. Ported: Callout, Solution, Compare, Figure, mdxComponents, Widget kit, Slider, ExampleWidget, FloatingPanel (tab memory via the store), PanelParts, exampleTab, ComingSoon, Dis-Sys prose.css (see TEMPLATE-NOTES §13). Root `DESIGN.md` written from the built shell. Checked: 1280 / 900 / 390 px, light + dark, no horizontal scroll, 0 `.katex-error`, deep links on reload, theme + collapse survive reload, no console errors.
 - **M0 (2026-12-20)**: `package.json` scripts (`dev`, `build` = validate → typecheck → vite build, `typecheck`, `validate`, `test`, `lint`, `preview`), Vite 8 + React 19.3 + React Router 7 + TS 5.9 strict, MDX + KaTeX 0.16 pipeline with frontmatter export, `katexWoff2Only` kept, Google Sans self-hosted, theme generator ported and extended (Highlighted Sheet tokens, light default, black dark, per-subject colours), storage guard in `validate` and ESLint, `vercel.json` SPA rewrite + asset caching, `.gitattributes` (LF), a placeholder page + 404. Theme helpers have 7 unit tests. Checked at 1280 and 390 px, light and dark, deep link `/toeic/flashcards` loads the app's 404 on a direct load, no console errors.
 
@@ -47,6 +48,7 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done. The same list is in Hor
 - 4 low-severity `npm audit` findings in dev dependencies; left alone.
 - `.horizon/project.json` and `.horizon/.gitignore` were made by Horizon and are not committed by Claude; only `.horizon/roadmap.md` is.
 
+- TOEIC facts: the ETS overview page has no per-part question counts or score ranges. Find an ETS source (e.g. the Examinee Handbook) before the Format chapter and the Overview table use them (`src/subjects/toeic/NOTES.md`).
 - The main JS chunk is ~435 kB (136 kB gzip): React, router, zod and the store. Fine for now; split later if Home feels slow on the phone.
 - Headless screenshots: the built-in browser pane is narrow in this window, and the Playwright MCP profile was busy in another session, so M1 screenshots came from headless Chrome driven over CDP (a small script in the session scratchpad, not in the repo).
 
@@ -74,3 +76,4 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done. The same list is in Hor
 - 2026-12-20 · Design: wrote `docs/DESIGN.md` (10 sections: Vite SPA + React Router, route map, 2-level nav, subject folder + config + glob discovery, zod schemas + `validate`, module specs incl. FSRS, storage interface + localStorage + Supabase plan + export/import, visual tokens + components, Vercel, milestones M0–M8, add-a-subject + TOEIC structure). Ran impeccable: `PRODUCT.md`, four style sketches on a decision page; Phu picked **Highlighted Sheet** with "less highlight, each subject a different card". Built `docs/mockup/index.html` (Home, TOEIC overview, chapter, flashcard review, study plan; 1280 + 390; light + dark), checked in a browser, detector clean apart from one false positive. Root `DESIGN.md` (impeccable's visual record) is deferred to M1, written from the built shell.
 - 2026-12-20 · Build M0: Phu approved the design ("build Study Hub following docs/DESIGN.md, one milestone at a time"). Scaffolded the app in `web/` (see What's done). Changes from the design recorded in `docs/DESIGN.md` §11 (store core moves to M1, version pins, the theme boot script, storage guard in validate). Port log started in `docs/TEMPLATE-NOTES.md` §13. Filled Horizon's roadmap with the build milestones so Horizon shows progress.
 - 2026-12-20 · Build M1: store core, subject discovery + TOEIC config, app shell (3 layouts), theme, ported content/widget/panel components, kitchen sink, root `DESIGN.md`. Changes recorded in `docs/DESIGN.md` §11 (store additions, Intl dates, discovery moved to M1, Coming soon pages, kitchen-sink route).
+- 2026-12-20 · Build M2: content schemas, full `validate` with id stability + content index, store schemas registered, Settings backup / import / reset, TOEIC skeleton and notes. ETS source checked (overview page); per-part counts and score ranges still need an ETS source. Changes recorded in `docs/DESIGN.md` §11.
