@@ -75,8 +75,6 @@
     color-mix(in srgb, oklch(from var(--hl) calc(l * 0.97) calc(c * 1.16) calc(h - 2)) var(--mark-alpha), transparent) 0%,
     color-mix(in srgb, oklch(from var(--hl) calc(l * 0.97) calc(c * 1.16) calc(h - 2)) var(--mark-alpha), transparent) 100%
   );
-  /* padding grows the painted box (the text box is shorter than the line); layout does not move */
-  padding-block: 0.12em;
 }
 /* table headers are already bold – no band there; bold inside a mark sits on the mark's band */
 .prose th strong,
