@@ -61,8 +61,18 @@
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
-/* table headers are already bold – no band there */
-.prose th strong {
+/* <mark> = a key sentence: a taller band than bold terms, so it stands out among them */
+.prose mark {
+  background: linear-gradient(
+    transparent 30%,
+    color-mix(in srgb, var(--hl) calc(var(--band-alpha) * 80% + 20%), transparent) 30%,
+    color-mix(in srgb, var(--hl) calc(var(--band-alpha) * 80% + 20%), transparent) 88%,
+    transparent 88%
+  );
+}
+/* table headers are already bold – no band there; bold inside a mark sits on the mark's band */
+.prose th strong,
+.prose mark strong {
   background: none;
 }
 

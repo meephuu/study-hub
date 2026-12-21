@@ -9,6 +9,7 @@ import remarkMath from 'remark-math'
 import rehypeKatex from 'rehype-katex'
 import rehypeSlug from 'rehype-slug'
 import { quizSets } from './scripts/vite/quizSets'
+import { remarkMarkParagraph } from './scripts/vite/remarkMarkParagraph'
 
 /** KaTeX ships woff2 + woff + ttf for every font. Modern browsers only need woff2,
  *  so drop the others to keep the build small. (Ported from exam-summary-template.) */
@@ -47,7 +48,7 @@ export default defineConfig({
     {
       enforce: 'pre',
       ...mdx({
-        remarkPlugins: [remarkFrontmatter, [remarkMdxFrontmatter, { name: 'frontmatter' }], remarkGfm, remarkMath],
+        remarkPlugins: [remarkFrontmatter, [remarkMdxFrontmatter, { name: 'frontmatter' }], remarkGfm, remarkMath, remarkMarkParagraph],
         rehypePlugins: [rehypeSlug, rehypeKatex],
       }),
     },
