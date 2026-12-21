@@ -1,0 +1,253 @@
+.page {
+  max-width: 1040px;
+}
+.h1 {
+  margin: 0;
+  font-size: var(--step-4);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+.lead {
+  margin: 6px 0 0;
+  max-width: 62ch;
+  color: var(--muted);
+}
+.chips {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 10px 0;
+  overflow-x: auto;
+  background: var(--bg);
+  scrollbar-width: none;
+}
+.chips a {
+  flex: none;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--sheet);
+  color: var(--text);
+  font-size: var(--step--1);
+  text-decoration: none;
+}
+.chips a:hover {
+  border-color: var(--line-strong);
+}
+.part {
+  margin-top: 36px;
+  scroll-margin-top: 110px;
+}
+.h2 {
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--step-2);
+  font-weight: 500;
+}
+.note {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: var(--step-0);
+}
+
+/* demos */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr));
+  gap: 18px;
+  align-items: start;
+}
+.demo {
+  min-width: 0;
+  padding: 18px;
+  border-radius: var(--radius-m);
+  background: var(--sheet);
+  box-shadow: var(--shadow);
+}
+.demo + .demo {
+  margin-top: 0;
+}
+.part > .demo {
+  margin-top: 18px;
+}
+.demoHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-bottom: 8px;
+}
+.demoHead h3 {
+  margin: 0;
+  font-size: var(--step-1);
+  font-weight: 500;
+}
+.where {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.live {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px 0;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.sample {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: 10px 6px;
+}
+.icons span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--text);
+}
+.icons small {
+  font-size: 11px;
+  color: var(--muted);
+}
+.subjectCard {
+  position: relative;
+  margin-top: 12px;
+  padding: 20px 18px 16px;
+  border-radius: var(--radius-m);
+  background: var(--sheet);
+  box-shadow: var(--shadow);
+}
+.subjectName {
+  margin: 0;
+  font-size: var(--step-2);
+}
+.cardStage {
+  max-width: 420px;
+}
+
+/* code */
+.codeWrap {
+  position: relative;
+  min-width: 0;
+  margin: 10px 0;
+}
+.codeWrap pre {
+  margin: 0;
+  /* room for the Copy button */
+  padding-right: 72px;
+}
+.code {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--sheet-2);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.code code {
+  padding: 0;
+  background: none;
+}
+.codeLabel {
+  margin-bottom: 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  min-height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--sheet);
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  opacity: 0.85;
+}
+.codeLabel ~ .copy {
+  top: 28px;
+}
+.copy:hover {
+  color: var(--text);
+  opacity: 1;
+}
+
+/* page templates */
+.templates {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.templates li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
+  border-radius: var(--radius-m);
+  background: var(--sheet);
+  box-shadow: var(--shadow);
+}
+.templates p {
+  flex: 1;
+  margin: 0;
+  font-size: var(--step-0);
+}
+.tplHead {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.tplHead b {
+  font-weight: 500;
+}
+.tplFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin-top: 4px;
+}
+.open {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 32px;
+  color: var(--text);
+  font-size: var(--step--1);
+  font-weight: 500;
+}
+
+/* below 1100 px the app's top bar is sticky too: sit under it */
+@media (max-width: 1099px) {
+  .chips {
+    top: var(--topbar-h);
+  }
+}

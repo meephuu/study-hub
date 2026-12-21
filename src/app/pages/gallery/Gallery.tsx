@@ -1,0 +1,316 @@
+import { useState } from 'react'
+import { Link } from 'react-router'
+import { CalloutLegend } from '@/components/content/Callout'
+import { mdxComponents } from '@/components/content/mdxComponents'
+import { FloatingPanel } from '@/components/panel/FloatingPanel'
+import { EXAMPLE_TAB } from '@/components/panel/exampleTab'
+import { Button } from '@/components/ui/Button'
+import { Icon, type IconName } from '@/components/ui/Icon'
+import { Sheet } from '@/components/ui/Sheet'
+import { Countdown, EmptyState, IndexTab, Mark, ProgressMeter, SubjectName } from '@/components/ui/SubjectBits'
+import { indexOf } from '@/lib/content/contentIndex'
+import { SUBJECTS } from '@/lib/content/registry'
+import type { SubjectConfig } from '@/lib/content/subject'
+import { addDays, today } from '@/lib/dates'
+import { CardBack, CardFront } from '@/modules/flashcards/CardFace'
+import fc from '@/modules/flashcards/Flashcards.module.css'
+import { QuestionCard } from '@/modules/quiz/QuestionCard'
+import type { Status } from '@/modules/quiz/data'
+import { sectionsOf } from '@/modules/registry'
+import { usePageTitle } from '../../title'
+import Content from './content.mdx'
+import { CopyPre, Demo, Snippet } from './parts'
+import { FILE_SNIPPETS, FOLDER_TREE, SAMPLE_CARD, SAMPLE_QUESTION } from './samples'
+import s from './Gallery.module.css'
+
+const PARTS = [
+  { id: 'content', title: 'Chapter components' },
+  { id: 'ui', title: 'App UI' },
+  { id: 'tools', title: 'Study tools' },
+  { id: 'pages', title: 'Page templates' },
+  { id: 'files', title: 'Content files' },
+] as const
+
+/** /gallery: every shared component live, the page templates with an example of each, and content-file snippets. */
+export function Gallery() {
+  usePageTitle('Gallery')
+  return (
+    <div className={s.page}>
+      <h1 className={s.h1}>Gallery</h1>
+      <p className={s.lead}>
+        Every shared component and page template in one place, with the code to use it. Check a change here in light and dark, at desktop and phone width.
+      </p>
+      <nav className={s.chips} aria-label="Gallery parts">
+        {PARTS.map((p) => (
+          <a key={p.id} href={`#${p.id}`}>
+            {p.title}
+          </a>
+        ))}
+      </nav>
+
+      <section id="content" className={s.part}>
+        <h2 className={s.h2}>Chapter components</h2>
+        <CalloutLegend />
+        <div className="prose" data-prose="highlighter" style={{ marginTop: 16 }}>
+          <Content components={{ ...mdxComponents, pre: CopyPre }} />
+        </div>
+      </section>
+
+      <section id="ui" className={s.part}>
+        <h2 className={s.h2}>App UI</h2>
+        <UiParts />
+      </section>
+
+      <section id="tools" className={s.part}>
+        <h2 className={s.h2}>Study tools</h2>
+        <StudyTools />
+      </section>
+
+      <section id="pages" className={s.part}>
+        <h2 className={s.h2}>Page templates</h2>
+        <PageTemplates />
+      </section>
+
+      <section id="files" className={s.part}>
+        <h2 className={s.h2}>Content files</h2>
+        <p className={s.note}>
+          A subject is one folder. Copy a file below, change the ids and text, then run <code>npm run validate</code>: it checks every file against its schema and the
+          links between them.
+        </p>
+        <Snippet code={FOLDER_TREE} label="Folder layout" />
+        {FILE_SNIPPETS.map((f) => (
+          <Demo key={f.id} title={f.title} where={f.path} note={f.note}>
+            <Snippet code={f.code} label={f.lang} />
+          </Demo>
+        ))}
+      </section>
+
+      <FloatingPanel title="Reference" buttonLabel="Tables" tabs={[EXAMPLE_TAB, { ...EXAMPLE_TAB, id: 'second', label: 'Second tab' }]} />
+    </div>
+  )
+}
+
+const ICONS: IconName[] = ['home', 'overview', 'cards', 'quiz', 'plan', 'guide', 'roadmap', 'links', 'more', 'menu', 'search', 'x', 'check', 'retry', 'left', 'right', 'flag', 'undo', 'sun', 'moon', 'gear', 'keyboard', 'grid']
+
+function UiParts() {
+  const [sheet, setSheet] = useState(false)
+  const base = SUBJECTS[0]
+  const t = today()
+  const samples: [string, SubjectConfig][] = base
+    ? [
+        ['Exam ahead', { ...base, type: 'course', examDate: addDays(t, 42), examLabel: 'Final', targetDate: undefined }],
+        ['No date', { ...base, type: 'skill', examDate: undefined, targetDate: undefined, goal: { label: 'Target 600+' } }],
+        ['Passed', { ...base, type: 'course', examDate: addDays(t, -3), examLabel: 'Final', targetDate: undefined }],
+      ]
+    : []
+  return (
+    <div className={s.grid}>
+      <Demo
+        title="Buttons"
+        where="components/ui/Button.tsx"
+        code={`<Button>Primary</Button>
+<Button variant="ghost">Ghost</Button>
+<Button variant="quiet">Quiet</Button>
+<Button size="sm">Small</Button>
+<ButtonLink to="/toeic/flashcards/review">Review</ButtonLink>`}
+      >
+        <div className={s.row}>
+          <Button>Primary</Button>
+          <Button variant="ghost">Ghost</Button>
+          <Button variant="quiet">Quiet</Button>
+          <Button size="sm">Small</Button>
+          <Button disabled>Disabled</Button>
+        </div>
+      </Demo>
+
+      <Demo title="Icons" where="components/ui/Icon.tsx" code={`<Icon name="cards" size={20} />`}>
+        <div className={s.icons}>
+          {ICONS.map((n) => (
+            <span key={n} title={n}>
+              <Icon name={n} />
+              <small>{n}</small>
+            </span>
+          ))}
+        </div>
+      </Demo>
+
+      <Demo title="Countdown" where="components/ui/SubjectBits.tsx" note="Days to the exam or target date, the goal when there is no date." code={`<Countdown subject={subject} label="days to go" />`}>
+        <div className={s.row} style={{ justifyContent: 'space-between' }}>
+          {samples.map(([label, subj]) => (
+            <div key={label} className={s.sample}>
+              <small className="muted">{label}</small>
+              <Countdown subject={subj} align="left" />
+            </div>
+          ))}
+        </div>
+      </Demo>
+
+      <Demo
+        title="Subject card parts"
+        where="components/ui/SubjectBits.tsx"
+        note="The index tab and name take the subject's colours from data-subject."
+        code={`<article data-subject={subject.id}>
+  <IndexTab />
+  <SubjectName as="h2">{subject.title}</SubjectName>
+</article>`}
+      >
+        {base && (
+          <div data-subject={base.id} className={s.subjectCard}>
+            <IndexTab />
+            <SubjectName as="h2" className={s.subjectName}>
+              {base.title}
+            </SubjectName>
+          </div>
+        )}
+      </Demo>
+
+      <Demo title="Progress meter" where="components/ui/SubjectBits.tsx" code={`<ProgressMeter label="Stage 1" value={3} max={5} right="3 / 5" />`}>
+        <ProgressMeter label="Stage 1" value={3} max={5} right="3 / 5" />
+        <ProgressMeter label="Office words" value={18} max={30} right="60 %" />
+      </Demo>
+
+      <Demo title="Empty state" where="components/ui/SubjectBits.tsx" note="One sentence and one action, for every empty list." code={`<EmptyState action={<Button>Build plan</Button>}>No plan yet.</EmptyState>`}>
+        <EmptyState action={<Button size="sm">Build plan</Button>}>No plan yet.</EmptyState>
+      </Demo>
+
+      <Demo title="Highlighter mark" where="components/ui/SubjectBits.tsx" code={`<Mark>the key idea</Mark>`}>
+        <p style={{ margin: 0 }}>
+          Remember <Mark>the key idea</Mark> first.
+        </p>
+      </Demo>
+
+      <Demo title="Sheet" where="components/ui/Sheet.tsx" note="Bottom sheet on phones, a dialog on wider screens. Esc or the scrim closes it." code={`<Sheet open={open} onClose={() => setOpen(false)} title="Import progress">…</Sheet>`}>
+        <Button variant="ghost" onClick={() => setSheet(true)}>
+          Open sheet
+        </Button>
+        <Sheet open={sheet} onClose={() => setSheet(false)} title="Example sheet">
+          <p style={{ marginTop: 0 }}>Content of the sheet.</p>
+          <Button onClick={() => setSheet(false)}>Done</Button>
+        </Sheet>
+      </Demo>
+
+      <Demo
+        title="Floating panel"
+        where="components/panel/FloatingPanel.tsx"
+        note='The "Tables" button at the bottom right of this page. A chapter gets one from its subject; the last tab used is remembered.'
+        code={`<FloatingPanel title="Reference" buttonLabel="Tables" tabs={[EXAMPLE_TAB]} />`}
+      >
+        <span className="muted small">See the button at the bottom right.</span>
+      </Demo>
+    </div>
+  )
+}
+
+function StudyTools() {
+  const [status, setStatus] = useState<Status>('new')
+  const [pick, setPick] = useState<number[]>([])
+  const [revealed, setRevealed] = useState(false)
+  const base = SUBJECTS[0]
+  return (
+    <div className={s.grid}>
+      <Demo title="Question card" where="modules/quiz/QuestionCard.tsx" note="Pick an answer: instant feedback and the explanation. Used by quiz sets, retry and chapter embeds.">
+        <QuestionCard
+          subjectId="gallery"
+          q={SAMPLE_QUESTION}
+          label="1"
+          status={status}
+          pick={pick}
+          lang="en"
+          onPick={(i) => {
+            setPick([i])
+            setStatus(SAMPLE_QUESTION.answer.includes(i) ? 'right' : 'wrong')
+          }}
+          onShowAnswer={() => {
+            setPick([])
+            setStatus('revealed')
+          }}
+          onTryAgain={() => {
+            setPick([])
+            setStatus('new')
+          }}
+        />
+      </Demo>
+
+      <Demo title="Flashcard" where="modules/flashcards/CardFace.tsx" note="Tap the card to turn it. In a review the grade buttons sit under it.">
+        <div data-subject={base?.id} className={s.cardStage}>
+          <div className={`${fc.fcard} ${revealed ? fc.revealed : ''}`} role="button" tabIndex={0} onClick={() => setRevealed(!revealed)} onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && setRevealed(!revealed)}>
+            <span className={fc.tab} aria-hidden />
+            <div className={fc.deckLabel}>Finance words</div>
+            <CardFront card={SAMPLE_CARD} lang="en" />
+            {revealed ? <CardBack card={SAMPLE_CARD} lang="en" /> : <div className={fc.reveal}>Tap the card to show the answer</div>}
+          </div>
+        </div>
+      </Demo>
+    </div>
+  )
+}
+
+interface Template {
+  title: string
+  url: string
+  what: string
+  from: string
+  example?: string
+}
+
+function templates(): Template[] {
+  const live = SUBJECTS.filter((x) => !x.archived)
+  const sec = (module: string) => {
+    for (const subj of live) {
+      const found = sectionsOf(subj).find((x) => x.id === module)
+      if (found) return { subj, to: found.to }
+    }
+    return undefined
+  }
+  const summary = sec('summary')
+  const quiz = sec('quiz')
+  const cards = sec('flashcards')
+  const firstChapter = summary && indexOf(summary.subj.id).chapters[0]
+  const firstSet = quiz && indexOf(quiz.subj.id).quiz[0]
+  const firstDeck = cards && indexOf(cards.subj.id).decks[0]
+  const overview = sec('overview')
+  return [
+    { title: 'Home', url: '/', what: 'Due cards and today’s plan for every subject, nearest deadline first.', from: 'every subject config + progress', example: '/' },
+    { title: 'Subject overview', url: '/:subject', what: 'Goal and countdown, today, progress per module, current stage, Continue.', from: 'subject config + progress', example: overview?.to },
+    { title: 'Chapter list', url: '/:subject/summary', what: 'Lessons and extras with read ticks and a Continue button.', from: 'chapters/*.mdx frontmatter', example: summary?.to },
+    { title: 'Chapter', url: '/:subject/summary/:chapter', what: 'Numbered sections, chapter menu, reading progress, find in page, read tick.', from: 'chapters/<id>.mdx', example: summary && firstChapter ? `${summary.to}/${firstChapter.id}` : undefined },
+    { title: 'Quiz overview', url: '/:subject/quiz', what: 'Score per set, accuracy by topic, retry wrong answers.', from: 'quiz/*.json', example: quiz?.to },
+    { title: 'Quiz set', url: '/:subject/quiz/:set', what: 'Focus page: questions with instant feedback, filters, keys A–D.', from: 'quiz/<id>.json', example: quiz && firstSet ? `${quiz.to}/${firstSet.id}` : undefined },
+    { title: 'Flashcards', url: '/:subject/flashcards', what: 'Cards to study today, decks, next 7 days, reported cards.', from: 'decks/*.json', example: cards?.to },
+    { title: 'Review session', url: '/:subject/flashcards/review', what: 'Focus page: card, Again / Hard / Good / Easy, swipe, undo.', from: 'decks + review log', example: cards ? `${cards.to}/review` : undefined },
+    { title: 'Deck browser', url: '/:subject/flashcards/:deck', what: 'Search and filter a deck’s cards, see when each is due.', from: 'decks/<id>.json', example: cards && firstDeck ? `${cards.to}/${firstDeck.id}` : undefined },
+    { title: 'Roadmap', url: '/:subject/roadmap', what: 'Stages and topics as a path, ticks from progress, Mark done.', from: 'roadmap.json', example: sec('roadmap')?.to },
+    { title: 'Study plan', url: '/:subject/plan', what: 'Dated tasks from the roadmap: today, slipped, next 14 days, rebuild.', from: 'roadmap.json + study time in the config', example: sec('plan')?.to },
+    { title: 'Settings', url: '/settings', what: 'Theme, export / import progress, reset.', from: 'app', example: '/settings' },
+    { title: 'Not found', url: 'any unknown path', what: 'Friendly 404 with a way home.', from: 'app', example: '/no-such-page' },
+  ]
+}
+
+function PageTemplates() {
+  return (
+    <>
+      <p className={s.note}>Every page is made from content files and progress; add the file and the page appears. Open an example to see the template with real data.</p>
+      <ul className={s.templates}>
+        {templates().map((tp) => (
+          <li key={tp.title}>
+            <div className={s.tplHead}>
+              <b>{tp.title}</b>
+              <code className={s.where}>{tp.url}</code>
+            </div>
+            <p>{tp.what}</p>
+            <div className={s.tplFoot}>
+              <span className="small muted">From {tp.from}</span>
+              {tp.example ? (
+                <Link to={tp.example} className={s.open}>
+                  Open example <Icon name="right" size={14} />
+                </Link>
+              ) : (
+                <span className="small muted">No example yet</span>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </>
+  )
+}

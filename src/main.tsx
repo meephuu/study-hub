@@ -1,6 +1,6 @@
 import { lazy, StrictMode, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
-import { createBrowserRouter, RouterProvider } from 'react-router'
+import { createBrowserRouter, Navigate, RouterProvider } from 'react-router'
 import 'katex/dist/katex.min.css'
 import './styles/fonts.css'
 import './styles/theme.css'
@@ -18,7 +18,7 @@ import { getThemeMode } from './app/ui'
 import { SUBJECTS } from './lib/content/registry'
 import { applyTheme, applyThemeMode } from './styles/themes'
 
-const KitchenSink = lazy(() => import('./app/pages/KitchenSink').then((m) => ({ default: m.KitchenSink })))
+const Gallery = lazy(() => import('./app/pages/gallery/Gallery').then((m) => ({ default: m.Gallery })))
 
 registerStoreSchemas()
 applyTheme(theme, SUBJECTS.map((s) => ({ id: s.id, colors: s.colors })))
@@ -31,13 +31,15 @@ const router = createBrowserRouter([
       { path: '/', element: <Home /> },
       { path: '/settings', element: <Settings /> },
       {
-        path: '/kitchen-sink',
+        path: '/gallery',
         element: (
           <Suspense fallback={null}>
-            <KitchenSink />
+            <Gallery />
           </Suspense>
         ),
       },
+      // the old name of the gallery
+      { path: '/kitchen-sink', element: <Navigate to="/gallery" replace /> },
       {
         path: '/:subjectId',
         element: <SubjectLayout />,

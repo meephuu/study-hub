@@ -1,0 +1,177 @@
+Every box a chapter can use, shown live, with the MDX to write under it. In a chapter these need no import. Leave a blank line inside each component and never indent with spaces.
+
+### Definition
+
+<Def>
+
+A **definition** box. Inline math works: $e^{i\pi} + 1 = 0$.
+
+</Def>
+
+```mdx
+<Def>
+
+A **definition** box. Inline math works: $e^{i\pi} + 1 = 0$.
+
+</Def>
+```
+
+### Worked example with a hidden solution
+
+<Example title="Worked example">
+
+Solve $x^2 - 5x + 6 = 0$.
+
+<Solution>
+
+$(x-2)(x-3) = 0$, so $x = 2$ or $x = 3$.
+
+</Solution>
+
+</Example>
+
+```mdx
+<Example title="Worked example">
+
+Solve $x^2 - 5x + 6 = 0$.
+
+<Solution>
+
+$(x-2)(x-3) = 0$, so $x = 2$ or $x = 3$.
+
+</Solution>
+
+</Example>
+```
+
+### Watch out and Tip
+
+<Warn>
+
+A **common mistake** box.
+
+</Warn>
+
+<Tip>
+
+An exam tip box. End a chapter with one that points to the next chapter.
+
+</Tip>
+
+```mdx
+<Warn>
+
+A **common mistake** box.
+
+</Warn>
+
+<Tip>
+
+An exam tip box.
+
+</Tip>
+```
+
+### Compare
+
+<Compare>
+<CompareItem title="Left">
+
+Side-by-side cards stack on phones.
+
+</CompareItem>
+<CompareItem title="Right">
+
+Each one is a small sheet.
+
+</CompareItem>
+</Compare>
+
+```mdx
+<Compare>
+<CompareItem title="Left">
+
+Side-by-side cards stack on phones.
+
+</CompareItem>
+<CompareItem title="Right">
+
+Each one is a small sheet.
+
+</CompareItem>
+</Compare>
+```
+
+### Highlighter
+
+**Bold text** gets the highlighter band when the subject's config has `style: { prose: 'highlighter' }`; <mark>mark</mark> always does.
+
+```mdx
+**Bold text** gets the band in highlighter subjects; <mark>mark</mark> always does.
+```
+
+### Math
+
+Display math scrolls sideways on a phone instead of widening the page:
+
+$$
+\hat{\beta} = (X^\top X)^{-1} X^\top y, \qquad \Pr(A \mid B) = \frac{\Pr(B \mid A)\,\Pr(A)}{\Pr(B)} = \frac{0.9 \times 0.01}{0.9 \times 0.01 + 0.05 \times 0.99} \approx 0.154
+$$
+
+```mdx
+$$
+\Pr(A \mid B) = \frac{\Pr(B \mid A)\,\Pr(A)}{\Pr(B)}
+$$
+```
+
+### Table
+
+| Part | What you do | Questions |
+|---|---|---|
+| **Part 1** | Photographs | 6 |
+| Part 5 | Incomplete sentences, a long cell that wraps on a phone without pushing the page sideways | 30 |
+| Math cell | $\sqrt{a^2 + b^2}$ | – |
+
+```mdx
+| Part | What you do | Questions |
+|---|---|---|
+| **Part 1** | Photographs | 6 |
+| Math cell | $\sqrt{a^2 + b^2}$ | – |
+```
+
+### Lists and code
+
+- One
+- Two, with `inline code`
+
+```ts
+const longLine = 'a code block that is longer than a phone screen scrolls inside its own box, not the page'
+```
+
+### Figure
+
+<Figure src="does-not-exist" caption="A missing picture shows a note instead of breaking the page" />
+
+```mdx
+<Figure src="network-layers.png" caption="What the picture shows" />
+```
+
+The file goes in the subject's `assets/` folder.
+
+### Widget
+
+<ExampleWidget />
+
+```mdx
+<ExampleWidget />
+```
+
+Shared widgets are built from the Widget kit (`Widget`, `Controls`, `Slider`, `Readout`, `PlotCanvas`). A widget only one subject uses goes in that subject's `widgets/` folder and is exported from its `widgets/index.ts`.
+
+### Quiz set in a chapter
+
+```mdx
+<QuizSet id="part5-sample-1" />
+```
+
+Shows a quiz set of the same subject inside the chapter; answers are shared with the Quiz section. `validate` checks the id.

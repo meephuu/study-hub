@@ -7,7 +7,7 @@ import type { Hex as HexT } from '@/styles/themes'
 
 /* ---------------- shared ---------------- */
 
-export const RESERVED_IDS = ['settings', 'dashboard', 'about', 'api', 'assets', 'login', 'kitchen-sink'] as const
+export const RESERVED_IDS = ['settings', 'dashboard', 'about', 'api', 'assets', 'login', 'kitchen-sink', 'gallery'] as const
 
 export const Id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'must be kebab-case (a-z, 0-9, single dashes)')
 const Hex = z
