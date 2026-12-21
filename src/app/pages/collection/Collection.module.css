@@ -56,11 +56,14 @@
 }
 
 /* demos */
+/* masonry (Pinterest-like): CSS columns, each card keeps its own height and fills the next gap down a column */
 .grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
-  gap: 18px;
-  align-items: start;
+  column-width: 400px;
+  column-gap: 18px;
+}
+.grid > * {
+  break-inside: avoid;
+  margin-bottom: 18px;
 }
 .demo {
   min-width: 0;
@@ -208,14 +211,15 @@
 
 /* page templates */
 .templates {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
-  gap: 14px;
+  column-width: 260px;
+  column-gap: 14px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .templates li {
+  break-inside: avoid;
+  margin-bottom: 14px;
   display: flex;
   flex-direction: column;
   gap: 6px;
