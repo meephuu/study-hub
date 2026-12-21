@@ -562,7 +562,7 @@ Per-subject **content style** (`style` in the config) can choose: `prose: 'plain
 
 ## 8. Repo and Vercel
 
-- Repo: **`meephuu/study-hub`** (exists, empty; local remote `origin` set). Default branch `main`.
+- Repo: **`meephuu/study-hub`** (public). Default branch `main`. Live: https://meephu-study-hub.vercel.app/ (Vercel project linked 2026-12-21).
 - `.gitattributes`: `* text=auto eol=lf` (the first commit warned about CRLF).
 - `vercel.json`:
 

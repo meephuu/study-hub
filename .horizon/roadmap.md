@@ -63,11 +63,13 @@ New milestones and tasks can leave out the {#id}; Horizon adds one.
 - [x] Today checklist, slipped, edit, rebuild
 - [x] Home + Overview wired to today()/stats()
 
-## M7 · Deploy {status:active}
+## M7 · Deploy {status:done}
 
-- [ ] GitHub repo + push
-- [ ] Vercel project linked
-- [ ] Deep links checked on the live URL
+- [x] GitHub repo + push
+- [x] Vercel project linked
+- [x] Deep links checked on the live URL
+- [ ] Preview deploy keeps its own storage
+  Not tried yet: needs a branch push, and pushes wait for Phu's OK.
 
 ## TOEIC sample content {status:planned}
 

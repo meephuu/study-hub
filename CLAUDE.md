@@ -6,7 +6,7 @@ It replaces the one-site-per-course sites built from `exam-summary-template` wit
 Talk to Phu in **English** · latest status is in `HANDOFF.md` (always read both) · longer background in `docs/`
 
 - Local folder: `D:\Work-Uni\hobby\study-hub\web`
-- GitHub: https://github.com/meephuu/study-hub · Deploy: **Vercel** (Phu has an account; project not linked yet)
+- GitHub: https://github.com/meephuu/study-hub · Deploy: **Vercel**, live at https://meephu-study-hub.vercel.app/ (push to `main` = production deploy)
 - One user (Phu) on laptop **and** phone · progress lives in the browser for now (see Storage) · online only (no offline/PWA)
 
 | Doc | What's in it |
@@ -120,7 +120,7 @@ Browser checks from Claude's built-in browser use `.claude/launch.json` in the s
 1. Read `HANDOFF.md` first. Talk to Phu in English; keep summaries short.
 2. Don't guess on anything that changes the design: ask, and write the answer into the right doc.
 3. Content work: read sources (course) or research with citations (skill) → write → run validation/build → check pages at desktop 1280 px and phone 390 px (no `.katex-error`, no horizontal scroll, widgets look right, numbers match the source).
-4. **Git: commit locally first, then push** (Phu doesn't want to pull). Commit only files you changed; leave files Phu is editing alone. End messages with the `Co-Authored-By` line. Push only once a remote exists and the work is verified.
+4. **Git: commit locally; push only when Phu says OK** (a push to `main` deploys to production; Phu doesn't want to pull). Commit only files you changed; leave files Phu is editing alone. End messages with the `Co-Authored-By` line. An OK covers that one push, not later ones.
 5. **Update `HANDOFF.md`** at the end of every work chunk: status table, what changed, what's next, ideas parked.
 
 ## Decisions Phu already made (from the earlier sites)
