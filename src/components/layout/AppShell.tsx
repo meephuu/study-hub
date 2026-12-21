@@ -3,12 +3,13 @@ import { useLocation, useMatches, useNavigate } from 'react-router'
 import { useSidebarCollapsed } from '@/app/ui'
 import { findSubject } from '@/lib/content/registry'
 import { useAutoHideScrollbar } from '@/lib/hooks'
-import { sectionFromPath } from '@/modules/registry'
+import { sectionFromPath, sectionsOf } from '@/modules/registry'
 import { Icon } from '../ui/Icon'
 import { TabMark } from '../ui/SubjectBits'
 import { ShortcutSheet } from './ShortcutSheet'
 import { SubNavContext } from './SubNav'
 import { useFocusRequested } from './focus'
+import { enterPage } from './motion'
 import { BottomTabs, SectionTabs } from './SubjectMenu'
 import { SubjectSidebar } from './SubjectSidebar'
 import styles from './AppShell.module.css'
@@ -50,6 +51,20 @@ export function AppShell({ children }: { children: ReactNode }) {
   useAutoHideScrollbar(sidebarRef)
   useAutoHideScrollbar(subnavRef)
   useAutoHideScrollbar('document')
+
+  // page switch animation: next / previous section slides in from that side, another subject rises in.
+  // Keyed by subject + section, so moving between chapters of one section doesn't animate the whole page.
+  const mainRef = useRef<HTMLElement>(null)
+  const sectionIndex = subject && section ? sectionsOf(subject).findIndex((s) => s.id === section.id) : -1
+  const pageKey = subject ? `${subject.id}/${section?.id ?? ''}` : pathname
+  const prevPage = useRef({ key: pageKey, subject: subject?.id, index: sectionIndex })
+  useEffect(() => {
+    const p = prevPage.current
+    prevPage.current = { key: pageKey, subject: subject?.id, index: sectionIndex }
+    if (p.key === pageKey || focus) return
+    const sameSubject = subject && p.subject === subject.id && p.index >= 0 && sectionIndex >= 0
+    enterPage(mainRef.current, sameSubject ? (sectionIndex > p.index ? 1 : -1) : 0)
+  }, [pageKey, subject, sectionIndex, focus])
 
   // close the drawer on navigation
   useEffect(() => setDrawer(false), [pathname])
@@ -140,7 +155,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <SectionTabs subject={subject} />
           </div>
         )}
-        <main className={styles.main} id="main">
+        <main ref={mainRef} className={styles.main} id="main">
           {children}
         </main>
       </div>

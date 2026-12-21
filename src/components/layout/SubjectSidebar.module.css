@@ -93,10 +93,60 @@
   font-weight: 400;
 }
 .sub {
+  position: relative;
   list-style: none;
   margin: 2px 0 6px 20px;
   padding: 0 0 0 10px;
   border-left: 1px solid var(--line);
+}
+.sub > li {
+  position: relative;
+}
+/* the open subject's sections drop in one after another */
+@media (prefers-reduced-motion: no-preference) {
+  .sub > li:not(.glide) {
+    animation: secIn 0.26s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+  .sub > li:nth-child(3) { animation-delay: 25ms; }
+  .sub > li:nth-child(4) { animation-delay: 50ms; }
+  .sub > li:nth-child(5) { animation-delay: 75ms; }
+  .sub > li:nth-child(6) { animation-delay: 100ms; }
+  .sub > li:nth-child(7) { animation-delay: 125ms; }
+  .sub > li:nth-child(n + 8) { animation-delay: 150ms; }
+}
+@keyframes secIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+/* the gliding "you are here" mark (useGlide): a 2px bar on the list's left line */
+.glide {
+  position: absolute !important;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+.glide::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: -11px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--ink);
+}
+.glide[data-ready] {
+  transition:
+    top 0.26s cubic-bezier(0.2, 0.8, 0.2, 1),
+    height 0.26s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.15s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .glide[data-ready] {
+    transition: none;
+  }
 }
 .sub a {
   border-radius: 0 var(--radius-s) var(--radius-s) 0;
@@ -105,11 +155,15 @@
   padding: 6px 10px;
   color: var(--muted);
 }
+.sub a {
+  position: relative;
+  z-index: 1;
+  transition: color 0.2s;
+}
 .sub a.subOn {
   color: var(--text);
   background: none;
   font-weight: 500;
-  box-shadow: inset 2px 0 0 var(--ink);
 }
 .drawerSlot {
   display: none;
@@ -231,8 +285,27 @@
     border-radius: 10px;
   }
   .rail .sub a.subOn {
+    color: var(--ink);
+  }
+  /* in the rail the mark is a pill behind the icon */
+  .rail .glide {
+    border-radius: 10px;
     background: var(--sheet);
     box-shadow: inset 0 0 0 1px var(--line);
-    color: var(--ink);
+  }
+  .rail .glide::before {
+    display: none;
+  }
+}
+
+/* collapse / expand: the width change is animated on the shell's <aside>; labels never wrap mid-way */
+@media (min-width: 1100px) {
+  .side {
+    min-width: 0;
+  }
+  .nav a,
+  .nav button,
+  .brand {
+    white-space: nowrap;
   }
 }
