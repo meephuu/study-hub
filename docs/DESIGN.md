@@ -579,7 +579,7 @@ Per-subject **content style** (`style` in the config) can choose: `prose: 'plain
 ```
 
 Vercel serves real files (`/assets/*`, favicon) before rewrites, so only app routes fall through to `index.html`.
-- **Deploys:** push to `main` → production; any other branch → **preview deploy** with its own URL (and `VITE_APP_ENV=preview`, separate storage prefix). Node 22 (`engines` in `package.json`).
+- **Deploys:** push to `main` → production; any other branch → **preview deploy** with its own URL and its own storage prefix (`studyhub-preview:v1:`). `vite.config.ts` sets `VITE_APP_ENV` from Vercel's `VERCEL_ENV`, so nothing is set in the dashboard; `index.html`'s theme boot script uses the same rule. Node 22 (`engines` in `package.json`).
 - Env vars: none required in v1; reserved names in §6.3.
 - Optional GitHub Action later: `npm ci && npm run validate && npm run typecheck && npm test` on PRs.
 

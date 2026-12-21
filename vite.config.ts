@@ -23,6 +23,11 @@ function katexWoff2Only(): Plugin {
   }
 }
 
+// VITE_APP_ENV: 'preview' on Vercel preview deploys (separate storage prefix, DESIGN §8). Taken from Vercel's own
+// VERCEL_ENV so no setting is needed in the dashboard; an explicit VITE_APP_ENV wins. Set on process.env before
+// Vite loads env, so it reaches both import.meta.env and %VITE_APP_ENV% in index.html.
+process.env.VITE_APP_ENV ||= process.env.VERCEL_ENV || 'development'
+
 export default defineConfig({
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },

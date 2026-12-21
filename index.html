@@ -9,7 +9,9 @@
       // Boot step of the storage layer's localStorage adapter (src/lib/store/adapters/local.ts):
       // set the theme before the first paint so dark mode doesn't flash white. Same key format as the adapter.
       try {
-        var ui = JSON.parse(localStorage.getItem('studyhub:v1:app/ui') || 'null')
+        // same prefix rule as STORAGE_PREFIX: Vercel preview deploys keep their own progress
+        var prefix = '%VITE_APP_ENV%' === 'preview' ? 'studyhub-preview:v1:' : 'studyhub:v1:'
+        var ui = JSON.parse(localStorage.getItem(prefix + 'app/ui') || 'null')
         var mode = ui && ui.records && ui.records.theme && ui.records.theme.v
         if (mode === 'auto') mode = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
         if (mode === 'dark' || mode === 'light') document.documentElement.dataset.theme = mode
