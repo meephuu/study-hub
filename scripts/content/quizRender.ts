@@ -12,6 +12,7 @@ import remarkRehype from 'remark-rehype'
 import rehypeKatex from 'rehype-katex'
 import rehypeStringify from 'rehype-stringify'
 import type { QuizSet } from '../../src/lib/content/schemas'
+import { questionHash } from './hash'
 
 const md = unified().use(remarkParse).use(remarkGfm).use(remarkMath).use(remarkRehype).use(rehypeKatex).use(rehypeStringify)
 
@@ -26,19 +27,7 @@ export function renderInline(text: string): string {
   return m && !m[1].includes('<p>') ? m[1] : html
 }
 
-/** FNV-1a, 32 bit, hex: tiny and the same everywhere. */
-export function fnv1a(s: string): string {
-  let h = 0x811c9dc5
-  for (let i = 0; i < s.length; i++) {
-    h ^= s.charCodeAt(i)
-    h = Math.imul(h, 0x01000193)
-  }
-  return (h >>> 0).toString(16).padStart(8, '0')
-}
-
-/** Changes when the choices or the accepted answers change; a reworded prompt or explanation keeps old answers valid. */
-export const questionHash = (q: { choices: string[]; answer: number[] }) =>
-  fnv1a(JSON.stringify({ c: q.choices.map((c) => c.trim()), a: [...q.answer].sort((x, y) => x - y) }))
+export { fnv1a, questionHash } from './hash'
 
 export interface RenderedQuestion extends Omit<QuizSet['questions'][number], 'prompt' | 'choices' | 'explanation'> {
   /** HTML */

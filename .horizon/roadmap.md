@@ -56,14 +56,14 @@ New milestones and tasks can leave out the {#id}; Horizon adds one.
 - [x] Review session: keys + swipe
 - [x] Deck list + browser + flags
 
-## M6 · Roadmap + Plan {status:active}
+## M6 · Roadmap + Plan {status:done}
 
-- [ ] Roadmap completion + path view
-- [ ] Plan generator (unit tested)
-- [ ] Today checklist, slipped, edit, rebuild
-- [ ] Home + Overview wired to today()/stats()
+- [x] Roadmap completion + path view
+- [x] Plan generator (unit tested)
+- [x] Today checklist, slipped, edit, rebuild
+- [x] Home + Overview wired to today()/stats()
 
-## M7 · Deploy {status:planned}
+## M7 · Deploy {status:active}
 
 - [ ] GitHub repo + push
 - [ ] Vercel project linked

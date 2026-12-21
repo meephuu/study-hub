@@ -2,24 +2,36 @@ import { Link } from 'react-router'
 import { rankedSubjects, subjectKind } from '@/lib/content/registry'
 import type { SubjectConfig } from '@/lib/content/subject'
 import { formatLong, today } from '@/lib/dates'
-import { ButtonLink } from '@/components/ui/Button'
 import { Countdown, EmptyState, IndexTab, SubjectName } from '@/components/ui/SubjectBits'
+import { progressParts, TodayItems } from '@/modules/today'
+import { useSubjectsProgress, type SubjectProgress } from '@/modules/stats'
 import { usePageTitle } from '../title'
 import styles from './Home.module.css'
 
-/** Home: every subject at a glance, nearest deadline first (DESIGN §2.3). Due cards and plan items arrive in M5/M6. */
+/** Home: every subject at a glance, nearest deadline first (DESIGN §2.3): due cards, today's plan, progress. */
 export function Home() {
   usePageTitle('Home')
   const subjects = rankedSubjects().filter((s) => !s.archived)
   const archived = rankedSubjects().filter((s) => s.archived)
   const n = subjects.length
+  const progress = useSubjectsProgress(subjects)
+  const due = subjects.map((s) => progress.get(s.id)!.flash.dueTotal)
+  const totalDue = due.reduce((a, b) => a + b, 0)
+  const withDue = due.filter((d) => d > 0).length
+  const tomorrow = subjects.reduce((a, s) => a + (progress.get(s.id)!.flash.forecast[1] ?? 0), 0)
+  const summary =
+    n === 0
+      ? 'No subjects yet'
+      : totalDue > 0
+        ? `${totalDue} ${totalDue === 1 ? 'card' : 'cards'} due across ${withDue} ${withDue === 1 ? 'subject' : 'subjects'}`
+        : `All caught up${tomorrow ? ` · next due tomorrow, ${tomorrow} cards` : ''}`
 
   return (
     <>
       <div className={styles.pagehead}>
         <div>
           <h1>{formatLong(today())}</h1>
-          <p>{n === 0 ? 'No subjects yet' : `${n} ${n === 1 ? 'subject' : 'subjects'}`}</p>
+          <p>{summary}</p>
         </div>
       </div>
       {n === 0 ? (
@@ -27,7 +39,7 @@ export function Home() {
       ) : (
         <div className={styles.cards}>
           {subjects.map((s) => (
-            <SubjectCard key={s.id} subject={s} />
+            <SubjectCard key={s.id} subject={s} progress={progress.get(s.id)!} />
           ))}
         </div>
       )}
@@ -47,7 +59,8 @@ export function Home() {
   )
 }
 
-export function SubjectCard({ subject: s }: { subject: SubjectConfig }) {
+export function SubjectCard({ subject: s, progress }: { subject: SubjectConfig; progress: SubjectProgress }) {
+  const parts = progressParts(s, progress)
   return (
     <article className={styles.card} data-subject={s.id}>
       <IndexTab />
@@ -61,11 +74,9 @@ export function SubjectCard({ subject: s }: { subject: SubjectConfig }) {
         <Countdown subject={s} />
       </div>
       <div className={styles.due}>
-        <span className="muted">Flashcards and today's plan appear here soon.</span>
-        <ButtonLink to={`/${s.id}`} size="sm" variant="ghost">
-          Open
-        </ButtonLink>
+        <TodayItems subject={s} p={progress} compact />
       </div>
+      {parts.length > 0 && <div className={styles.progress}>{parts.join(' · ')}</div>}
     </article>
   )
 }

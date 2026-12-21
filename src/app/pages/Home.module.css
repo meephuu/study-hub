@@ -69,6 +69,13 @@
   border-top: 1px solid var(--line);
   font-size: 15px;
 }
+.due > * {
+  flex: 1;
+}
+.progress {
+  font-size: var(--step--1);
+  color: var(--muted);
+}
 .archived {
   margin-top: 32px;
   color: var(--muted);

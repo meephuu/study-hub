@@ -11,6 +11,8 @@ export const MODULE_PAGES: Partial<Record<ModuleIdT, LazyExoticComponent<Compone
   summary: lazy(() => import('./summary/SummaryPage')),
   quiz: lazy(() => import('./quiz/QuizPage')),
   flashcards: lazy(() => import('./flashcards/FlashcardsPage')),
+  roadmap: lazy(() => import('./roadmap/RoadmapPage')),
+  plan: lazy(() => import('./plan/PlanPage')),
 }
 
 /** What each module will hold, for its "Coming soon" page. */

@@ -2,6 +2,7 @@
  * Content checks for `npm run validate` (docs/DESIGN.md §4.6). Pure functions over already-read files so
  * they can be unit tested; `scripts/validate.ts` does the file and git IO.
  */
+import { questionHash } from './hash'
 import { parse as parseYaml } from 'yaml'
 import type { z } from 'zod'
 import {
@@ -65,10 +66,10 @@ export interface ChapterIndex {
 }
 export interface SubjectIndex {
   chapters: ChapterIndex[]
-  quiz: { id: string; title: string; questions: number; questionIds: string[]; tags: string[]; topic?: string; toeicPart?: number; chapter?: string; status: 'draft' | 'ready' }[]
+  quiz: { id: string; title: string; questions: number; questionIds: string[]; questionHashes: string[]; tags: string[]; topic?: string; toeicPart?: number; chapter?: string; status: 'draft' | 'ready' }[]
   decks: { id: string; title: string; newPerDay?: number; cardIds: string[]; status: 'draft' | 'ready' }[]
   roadmap: Roadmap | null
-  links: { id: string; title: string; section?: string; minutes?: number; kind: string }[]
+  links: { id: string; title: string; section?: string; minutes?: number; kind: string; url: string }[]
 }
 export type ContentIndex = { format: 1; subjects: Record<string, SubjectIndex> }
 
@@ -383,6 +384,7 @@ export function checkSubject(s: SubjectFiles, sharedMdxNames: readonly string[])
       title: x.title,
       questions: x.questions.length,
       questionIds: x.questions.map((q) => q.id),
+      questionHashes: x.questions.map(questionHash),
       tags: [...new Set(x.questions.flatMap((q) => q.tags ?? []))].sort(),
       topic: x.topic,
       toeicPart: x.toeicPart,
@@ -391,7 +393,7 @@ export function checkSubject(s: SubjectFiles, sharedMdxNames: readonly string[])
     })),
     decks: decks.map((d) => ({ id: d.id, title: d.title, newPerDay: d.newPerDay, cardIds: d.cards.map((c) => c.id), status: status(d.status) })),
     roadmap,
-    links: (links?.links ?? []).map(({ id, title, section, minutes, kind }) => ({ id, title, section, minutes, kind })),
+    links: (links?.links ?? []).map(({ id, title, section, minutes, kind, url }) => ({ id, title, section, minutes, kind, url })),
   }
   return { errors, warnings, index, ids }
 }
