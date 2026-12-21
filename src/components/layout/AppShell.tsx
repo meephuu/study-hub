@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import { useLocation, useMatches, useNavigate } from 'react-router'
 import { useSidebarCollapsed } from '@/app/ui'
 import { findSubject } from '@/lib/content/registry'
+import { setFavicon } from '@/lib/favicon'
 import { useAutoHideScrollbar } from '@/lib/hooks'
 import { sectionFromPath, sectionsOf } from '@/modules/registry'
 import { Icon } from '../ui/Icon'
@@ -65,6 +66,10 @@ export function AppShell({ children }: { children: ReactNode }) {
     const sameSubject = subject && p.subject === subject.id && p.index >= 0 && sectionIndex >= 0
     enterPage(mainRef.current, sameSubject ? (sectionIndex > p.index ? 1 : -1) : 0)
   }, [pageKey, subject, sectionIndex, focus])
+
+  // tab icon: white cap, or the cap in the current subject's highlighter colour
+  const band = subject?.colors.band
+  useEffect(() => setFavicon(band), [band])
 
   // close the drawer on navigation
   useEffect(() => setDrawer(false), [pathname])
