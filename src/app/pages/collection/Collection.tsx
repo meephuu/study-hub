@@ -16,6 +16,7 @@ import fc from '@/modules/flashcards/Flashcards.module.css'
 import { QuestionCard } from '@/modules/quiz/QuestionCard'
 import type { Status } from '@/modules/quiz/data'
 import { sectionsOf } from '@/modules/registry'
+import { currentScheme } from '@/styles/themes'
 import { usePageTitle } from '../../title'
 import Content from './content.mdx'
 import { CopyPre, Demo, Item, Snippet } from './parts'
@@ -296,9 +297,30 @@ function templates(): Template[] {
   ]
 }
 
+/** "light" / "dark" as the app shows it now (follows the theme toggle and "follow system"). */
+function useScheme() {
+  const [scheme, setScheme] = useState(currentScheme)
+  useEffect(() => {
+    const o = new MutationObserver(() => setScheme(currentScheme()))
+    o.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+    return () => o.disconnect()
+  }, [])
+  return scheme
+}
+
+/** The preview for the current theme; a missing dark shot falls back to the light one. */
+function useShotSrc(tp: Template): [string | undefined, (src: string) => void] {
+  const scheme = useScheme()
+  const [failed, setFailed] = useState<string[]>([])
+  const light = `/collection/${shotOf(tp.title)}.webp`
+  const dark = `/collection/${shotOf(tp.title)}-dark.webp`
+  const order = scheme === 'dark' ? [dark, light] : [light]
+  return [order.find((x) => !failed.includes(x)), (src) => setFailed((f) => (f.includes(src) ? f : [...f, src]))]
+}
+
 function Preview({ tp, onOpen }: { tp: Template; onOpen: () => void }) {
-  const [missing, setMissing] = useState(false)
-  if (missing || !tp.example)
+  const [src, fail] = useShotSrc(tp)
+  if (!src || !tp.example)
     return (
       <div className={s.shotMissing}>
         {tp.example ? (
@@ -312,9 +334,14 @@ function Preview({ tp, onOpen }: { tp: Template; onOpen: () => void }) {
     )
   return (
     <button type="button" className={s.shot} onClick={onOpen} aria-label={`Show the ${tp.title} preview bigger`}>
-      <img src={`/collection/${shotOf(tp.title)}.webp`} alt={`${tp.title} page`} loading="lazy" width={1280} height={800} onError={() => setMissing(true)} />
+      <img key={src} src={src} alt={`${tp.title} page`} loading="lazy" width={1280} height={800} onError={() => fail(src)} />
     </button>
   )
+}
+
+function BigPreview({ tp }: { tp: Template }) {
+  const [src, fail] = useShotSrc(tp)
+  return src ? <img key={src} src={src} alt={`${tp.title} page`} onError={() => fail(src)} /> : null
 }
 
 function PageTemplates() {
@@ -329,7 +356,7 @@ function PageTemplates() {
   return (
     <>
       <p className={s.note}>
-        Every page is made from content files and progress; add the file and the page appears. Click a preview to see it bigger. Previews are screenshots with no progress:
+        Every page is made from content files and progress; add the file and the page appears. Click a preview to see it bigger. Previews are screenshots with no progress, in light and dark to match the app:
         run <code>npm run shots</code> (with the app running) after a page changes.
       </p>
       <ul className={s.templates}>
@@ -350,7 +377,7 @@ function PageTemplates() {
       {big && (
         <div className={s.lightbox} role="dialog" aria-modal="true" aria-label={`${big.title} preview`} onClick={() => setBig(null)}>
           <figure onClick={(e) => e.stopPropagation()}>
-            <img src={`/collection/${shotOf(big.title)}.webp`} alt={`${big.title} page`} />
+            <BigPreview tp={big} />
             <figcaption>
               <b>{big.title}</b> <code className={s.where}>{big.url}</code>
               <button type="button" className={s.lbClose} onClick={() => setBig(null)} aria-label="Close">
