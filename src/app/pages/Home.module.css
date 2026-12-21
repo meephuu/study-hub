@@ -36,8 +36,7 @@
 .top {
   display: flex;
   justify-content: space-between;
-  /* countdown / goal sits on the title's baseline row (Phu 2026-12-21) */
-  align-items: flex-end;
+  align-items: flex-start;
   gap: 12px;
 }
 .titles {
