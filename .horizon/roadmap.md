@@ -50,13 +50,13 @@ New milestones and tasks can leave out the {#id}; Horizon adds one.
 - [x] Topic stats + retry wrong
 - [x] Attempts history + outdated hash
 
-## M5 · Flashcards {status:active}
+## M5 · Flashcards {status:done}
 
-- [ ] FSRS glue, queue, limits
-- [ ] Review session: keys + swipe
-- [ ] Deck list + browser + flags
+- [x] FSRS glue, queue, limits
+- [x] Review session: keys + swipe
+- [x] Deck list + browser + flags
 
-## M6 · Roadmap + Plan {status:planned}
+## M6 · Roadmap + Plan {status:active}
 
 - [ ] Roadmap completion + path view
 - [ ] Plan generator (unit tested)

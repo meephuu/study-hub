@@ -294,6 +294,7 @@ export function checkSubject(s: SubjectFiles, sharedMdxNames: readonly string[])
     }
     const deck = parsed.data
     if (deck.id !== name) errors.push({ file, path: 'id', message: `"${deck.id}" must equal the file name "${name}"` })
+    if (deck.id === 'review') errors.push({ file, path: 'id', message: '"review" is reserved (the URL of the review session)' })
     checkRefs(file, 'sources', deck.sources)
     dupes(deck.cards.map((c) => c.id)).forEach((d) => errors.push({ file, path: 'cards', message: `duplicate card id "${d}"` }))
     deck.cards.forEach((c, i) => {
