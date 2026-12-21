@@ -1,4 +1,5 @@
 import { useState, type CSSProperties } from 'react'
+import { Route, Routes, useParams } from 'react-router'
 import { usePageTitle } from '@/app/title'
 import { Icon } from '@/components/ui/Icon'
 import { EmptyState } from '@/components/ui/SubjectBits'
@@ -8,10 +9,36 @@ import { formatShort, today } from '@/lib/dates'
 import { sectionsOf } from '@/modules/registry'
 import { linksOpened, markLinkOpened } from '../linkStats'
 import { LinkCard, type LinkItem } from './LinkCard'
+import { PracticeList } from './PracticeList'
+import { VideoPage } from './VideoPage'
 import s from './Links.module.css'
 
-/** `/:subject/links` – external resources as preview cards (DESIGN §5.6): picture, tab colour, date, open ↗. */
+/**
+ * Everything under `/:subject/links/*`: the list, and one video page per YouTube link (`/:subject/links/:id`).
+ * The list has two looks, picked by the data: a links.json with `sections` gets the practice page (sections with
+ * folded intros, chips, Next up, stats; docs/TOEIC-LISTENING.md §3), one without keeps the plain card grid.
+ */
 export default function LinksPage() {
+  const subject = useRequiredSubject()
+  const section = sectionsOf(subject).find((x) => x.id === 'links')!
+  const practice = indexOf(subject.id).linkSections.length > 0
+  return (
+    <Routes>
+      <Route index element={practice ? <PracticeList section={section} /> : <SiteList />} />
+      <Route path=":id" element={<VideoRoute />} />
+    </Routes>
+  )
+}
+
+function VideoRoute() {
+  const { id = '' } = useParams()
+  const subject = useRequiredSubject()
+  const section = sectionsOf(subject).find((x) => x.id === 'links')!
+  return <VideoPage key={id} section={section} linkId={id} />
+}
+
+/** `/:subject/links` without sections – external resources as preview cards (DESIGN §5.6): picture, tab colour, date, open ↗. */
+function SiteList() {
   const subject = useRequiredSubject()
   const section = sectionsOf(subject).find((x) => x.id === 'links')!
   usePageTitle(section.title, subject.shortTitle)
@@ -29,7 +56,10 @@ export default function LinksPage() {
     )
   }
 
-  const dated = links.filter((l) => l.date).map((l) => l.date!).sort()
+  const dated = links
+    .filter((l) => l.date)
+    .map((l) => l.date!)
+    .sort()
   const done = dated.filter((d) => d < now).length
   const open = (l: LinkItem) => {
     markLinkOpened(subject.id, l.id)

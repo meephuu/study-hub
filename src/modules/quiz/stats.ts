@@ -10,6 +10,7 @@ import { store, type Namespace } from '@/lib/store'
 interface Attempt {
   pick: number[]
   correct: boolean
+  at: string
   h: string
 }
 interface AnswerRecord {
@@ -23,6 +24,8 @@ export interface SetProgress {
   right: number
   /** right / total (0–1) */
   score: number
+  /** time of the latest answer that still counts */
+  lastAt?: string
 }
 export interface QuizStats {
   sets: Map<string, SetProgress>
@@ -45,6 +48,7 @@ export function quizStats(subject: SubjectConfig): QuizStats {
       if (!rec || rec.open || !last || last.h !== set.questionHashes[i]) return
       p.answered++
       if (last.pick.length > 0 && last.correct) p.right++
+      if (!p.lastAt || last.at > p.lastAt) p.lastAt = last.at
     })
     p.score = p.total ? p.right / p.total : 0
     sets.set(set.id, p)

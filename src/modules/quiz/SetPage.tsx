@@ -1,12 +1,14 @@
-import { Suspense, use, useEffect, useState } from 'react'
+import { Suspense, use, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { usePageTitle } from '@/app/title'
 import { ComingSoon } from '@/components/layout/ComingSoon'
 import { useFocusMode } from '@/components/layout/focus'
+import { VideoPlayer, type VideoPlayerHandle } from '@/components/media/VideoPlayer'
 import { Icon } from '@/components/ui/Icon'
 import { useRequiredSubject } from '@/lib/content/SubjectContext'
 import type { Section } from '@/modules/registry'
 import { isOpenable, loadSet, pct, reopen, setIndexOf, setScore, type QuizSetData } from './data'
+import { AnswerSheet } from './AnswerSheet'
 import { SetBody, useFilter, useQuizRecords, type Filter } from './SetBody'
 import s from './Quiz.module.css'
 
@@ -56,7 +58,10 @@ function SetView({ section, promise, draft }: { section: Section; promise: Promi
   const [reveal, setReveal] = useState(false)
   const [filter, setFilter, visible] = useFilter(set, recs)
   const sc = setScore(set, recs)
-  useSetKeys()
+  const sheet = set.kind === 'answer-sheet'
+  const player = useRef<VideoPlayerHandle>(null)
+  const seek = set.media ? (sec: number) => player.current?.seek(sec) : undefined
+  useSetKeys(!sheet)
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -88,35 +93,46 @@ function SetView({ section, promise, draft }: { section: Section; promise: Promi
       </div>
 
       <div className={s.setInner}>
-        <div className={s.toolbar}>
-          <div className={s.seg} role="group" aria-label="Show questions">
-            {FILTERS.map(([v, label]) => (
-              <button key={v} type="button" aria-pressed={filter === v} onClick={() => setFilter(v)}>
-                {label}
-              </button>
-            ))}
+        {set.media && (
+          <div className={s.setVideo}>
+            <VideoPlayer ref={player} videoId={set.media.youtube} start={set.media.start} title={set.title} />
           </div>
-          <div className={s.tools}>
-            <button type="button" className={`${s.ghost} ${reveal ? s.on : ''}`} aria-pressed={reveal} onClick={() => setReveal(!reveal)}>
-              {reveal ? 'Hide answers' : 'Show all answers'}
-            </button>
-            <button
-              type="button"
-              className={s.ghost}
-              disabled={sc.done === 0}
-              onClick={() => {
-                reopen(subject.id, set.id, set.questions.map((q) => q.id))
-                setFilter('all')
-              }}
-            >
-              Redo set
-            </button>
-          </div>
-        </div>
-        <p className={s.hint}>
-          <kbd>A</kbd>–<kbd>D</kbd> or <kbd>1</kbd>–<kbd>4</kbd> answer the next question · <kbd>Enter</kbd> go to the next unanswered one
-        </p>
-        <SetBody subjectId={subject.id} lang={subject.lang} set={set} recs={recs} reveal={reveal} visible={visible} filter={filter} />
+        )}
+        {sheet ? (
+          <AnswerSheet subjectId={subject.id} lang={subject.lang} set={set} recs={recs} onSeek={seek} />
+        ) : (
+          <>
+            <div className={s.toolbar}>
+              <div className={s.seg} role="group" aria-label="Show questions">
+                {FILTERS.map(([v, label]) => (
+                  <button key={v} type="button" aria-pressed={filter === v} onClick={() => setFilter(v)}>
+                    {label}
+                  </button>
+                ))}
+              </div>
+              <div className={s.tools}>
+                <button type="button" className={`${s.ghost} ${reveal ? s.on : ''}`} aria-pressed={reveal} onClick={() => setReveal(!reveal)}>
+                  {reveal ? 'Hide answers' : 'Show all answers'}
+                </button>
+                <button
+                  type="button"
+                  className={s.ghost}
+                  disabled={sc.done === 0}
+                  onClick={() => {
+                    reopen(subject.id, set.id, set.questions.map((q) => q.id))
+                    setFilter('all')
+                  }}
+                >
+                  Redo set
+                </button>
+              </div>
+            </div>
+            <p className={s.hint}>
+              <kbd>A</kbd>–<kbd>D</kbd> or <kbd>1</kbd>–<kbd>4</kbd> answer the next question · <kbd>Enter</kbd> go to the next unanswered one
+            </p>
+            <SetBody subjectId={subject.id} lang={subject.lang} set={set} recs={recs} reveal={reveal} visible={visible} filter={filter} onSeek={seek} />
+          </>
+        )}
         {sc.done === sc.total && (
           <div className={s.done}>
             <p>
@@ -144,8 +160,9 @@ function currentCard(): HTMLElement | null {
 }
 
 /** Keyboard (DESIGN §2.2): A–D or 1–4 pick a choice on the current card, Enter goes to the next unanswered card. */
-export function useSetKeys() {
+export function useSetKeys(enabled = true) {
   useEffect(() => {
+    if (!enabled) return
     const onKey = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey || typing(e.target)) return
       const k = e.key.toLowerCase()
@@ -167,5 +184,5 @@ export function useSetKeys() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [])
+  }, [enabled])
 }

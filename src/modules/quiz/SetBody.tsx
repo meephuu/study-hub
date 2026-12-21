@@ -41,10 +41,12 @@ interface Props {
   reveal: boolean
   visible: Set<string> | null
   filter: Filter
+  /** a video beside the set (video page): replay buttons and trap tags */
+  onSeek?: (seconds: number) => void
 }
 
 /** The questions of one set; questions sharing a passage are grouped with the passage beside them (stacked on phones). */
-export function SetBody({ subjectId, lang, set, recs, reveal, visible, filter }: Props) {
+export function SetBody({ subjectId, lang, set, recs, reveal, visible, filter, onSeek }: Props) {
   const shown = set.questions.filter((q) => !visible || visible.has(q.id))
   if (shown.length === 0)
     return <p className={s.empty}>{filter === 'wrong' ? 'No wrong answers in this set.' : 'Every question in this set is answered.'}</p>
@@ -66,6 +68,8 @@ export function SetBody({ subjectId, lang, set, recs, reveal, visible, filter }:
         onPick={(i) => recordAttempt(subjectId, set.id, q, [i])}
         onShowAnswer={() => recordAttempt(subjectId, set.id, q, [])}
         onTryAgain={() => reopen(subjectId, set.id, [q.id])}
+        onSeek={onSeek}
+        showTags={!!onSeek}
       />
     )
   }

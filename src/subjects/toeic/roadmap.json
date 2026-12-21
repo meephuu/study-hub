@@ -197,6 +197,44 @@
       ]
     },
     {
+      "id": "s8-listening",
+      "title": "Listening Part 1–4",
+      "goal": "Practise all four listening parts on the Listening page: official samples, answer sheets and each part's strategy",
+      "topics": [
+        {
+          "id": "listening-part1",
+          "title": "Part 1 Photographs",
+          "hours": 1,
+          "links": [{ "link": "iibc-sample-part1" }, { "quiz": "listening-morksensei-part1", "minScore": 0.8 }, { "quiz": "listening-eee-part1-test1", "minScore": 0.8 }]
+        },
+        {
+          "id": "listening-part2",
+          "title": "Part 2 Question–response",
+          "hours": 0.5,
+          "links": [{ "link": "iibc-sample-part2" }, { "quiz": "listening-eee-part2-test1", "minScore": 0.8 }]
+        },
+        {
+          "id": "listening-part3",
+          "title": "Part 3 Conversations",
+          "hours": 1.5,
+          "links": [{ "link": "iibc-sample-part3" }, { "quiz": "listening-morksensei-part3", "minScore": 0.8 }, { "quiz": "listening-eee-part3-where", "minScore": 0.8 }]
+        },
+        {
+          "id": "listening-part4",
+          "title": "Part 4 Talks",
+          "hours": 1,
+          "links": [{ "link": "iibc-sample-part4" }, { "quiz": "listening-eee-part4-problem", "minScore": 0.8 }]
+        },
+        {
+          "id": "listening-full-test",
+          "title": "One full listening test",
+          "hours": 2.5,
+          "notes": "Watch it in one go without pausing, check with the key at the end of the video, then press Mark done.",
+          "links": [{ "link": "weup-test-01" }]
+        }
+      ]
+    },
+    {
       "id": "s7-review",
       "title": "Review",
       "goal": "Go over every rule once more and fix the questions you got wrong",

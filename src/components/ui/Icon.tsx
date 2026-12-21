@@ -94,6 +94,15 @@ const PATHS = {
       <path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10" />
     </>
   ),
+  play: <path d="M8 5.5v13l10.5-6.5z" />,
+  pause: <path d="M8.5 5.5v13M15.5 5.5v13" />,
+  back5: (
+    <>
+      <path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" />
+      <path d="M13.8 9h-3l-.4 3a2.2 2.2 0 1 1-.4 2.6" />
+    </>
+  ),
+  loop: <path d="M17 3l3 3-3 3M20 6H8a4 4 0 0 0-4 4v1M7 21l-3-3 3-3M4 18h12a4 4 0 0 0 4-4v-1" />,
 }
 
 export type IconName = keyof typeof PATHS

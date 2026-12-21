@@ -1,0 +1,507 @@
+{
+  "id": "listening-eee-part2-test1",
+  "title": "Part 2 Question–response · Test 1 (answer sheet)",
+  "topic": "Listening · Part 2",
+  "toeicPart": 2,
+  "status": "ready",
+  "kind": "answer-sheet",
+  "media": {
+    "youtube": "iOuzxLMHrQc"
+  },
+  "questions": [
+    {
+      "id": "q07",
+      "prompt": "Question 7",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "คำถาม Yes/No ว่าทำรายงานเสร็จหรือยัง → A ตอบ Yes และบอกว่าส่งไปแล้วเมื่อเช้า\n\n- B ตอบสถานที่ (คำตอบของ Where)\n- C ตอบกำหนดเวลา ไม่ได้บอกว่าเสร็จหรือยัง",
+      "media": {
+        "start": 28
+      },
+      "tags": [
+        "yes-no"
+      ]
+    },
+    {
+      "id": "q08",
+      "prompt": "Question 8",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "ถาม **Where** ห้องประชุม → B ชั้นสอง\n\n- A ตอบเวลา (คำตอบของ When)\n- C แสดงความเห็น ไม่เกี่ยวกับคำถาม",
+      "media": {
+        "start": 49
+      },
+      "tags": [
+        "wh-question",
+        "wrong-wh"
+      ]
+    },
+    {
+      "id": "q09",
+      "prompt": "Question 9",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "ขอความช่วยเหลือ (*Can you help me…?*) → B ได้เลย\n\n- A ใช้ *helpful* เสียงคล้าย *help* แต่ไม่ได้ตอบคำขอ\n- C ตอบสถานที่",
+      "media": {
+        "start": 67
+      },
+      "tags": [
+        "request",
+        "similar-sound"
+      ]
+    },
+    {
+      "id": "q10",
+      "prompt": "Question 10",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "ถาม **What time** → C 10 โมง\n\n- A ตอบสถานที่\n- B *About an hour ago* เป็นอดีต แต่คำถามถามเวลาที่ประชุมจะเริ่ม",
+      "media": {
+        "start": 86
+      },
+      "tags": [
+        "wh-question",
+        "wrong-wh"
+      ]
+    },
+    {
+      "id": "q11",
+      "prompt": "Question 11",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "ถามว่าคุณ Lee อยู่ในห้องไหม → A ไม่อยู่ เพิ่งออกไป\n\n- B บอกว่าทำงานกับเขา ไม่ได้ตอบว่าอยู่หรือไม่\n- C ตอบ Yes แต่ต่อด้วย \"he left…\" ขัดกันเอง",
+      "media": {
+        "start": 104
+      },
+      "tags": [
+        "yes-no"
+      ]
+    },
+    {
+      "id": "q12",
+      "prompt": "Question 12",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "ถาม **When** สินค้าจะมาถึง → B ต้นสัปดาห์หน้า\n\n- A ใช้ *shipped* ซ้ำรากคำ *shipment* และบอกวันส่ง ไม่ใช่วันถึง\n- C ตอบวิธีส่ง (คำตอบของ How)",
+      "media": {
+        "start": 123
+      },
+      "tags": [
+        "wh-question",
+        "repeated-word"
+      ]
+    },
+    {
+      "id": "q13",
+      "prompt": "Question 13",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "ถาม **Who** รับผิดชอบ → C ฝ่ายการเงิน (ตอบเป็นแผนกก็นับเป็น \"ใคร\" ได้)\n\n- A ตอบจำนวนหน้า\n- B ซ้ำคำ *reviewed* แต่ไม่ได้บอกว่าใคร",
+      "media": {
+        "start": 132
+      },
+      "tags": [
+        "wh-question",
+        "repeated-word"
+      ]
+    },
+    {
+      "id": "q14",
+      "prompt": "Question 14",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "ถามว่ามีคนบอก**เหตุผล**ที่เลื่อนประชุมไหม → B ใช่ คนขาดหลายคน (ให้เหตุผลตรง)\n\n- A ตอบเวลา\n- C ตอบ No แล้วบอกว่าประกาศเมื่อไร ไม่ใช่เหตุผล",
+      "media": {
+        "start": 160
+      },
+      "tags": [
+        "yes-no"
+      ]
+    },
+    {
+      "id": "q15",
+      "prompt": "Question 15",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "เสนอว่าควรจองห้องใหญ่ขึ้นไหม → A ใช่ แบบนั้นดีกว่า\n\n- B ตอบที่ตั้งห้อง\n- C ซ้ำคำ *reserved* แต่ไม่ได้ตอบข้อเสนอ",
+      "media": {
+        "start": 180
+      },
+      "tags": [
+        "suggestion",
+        "repeated-word"
+      ]
+    },
+    {
+      "id": "q16",
+      "prompt": "Question 16",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "**Negative question** \"ยังไม่ได้ส่งรายงานค่าใช้จ่ายเหรอ\" → B ยังไม่ส่งจนกว่าจะได้ใบเสร็จ (ตอบอ้อม ๆ ว่ายัง)\n\n- A เรื่องลิฟต์ ไม่เกี่ยว\n- C ใช้ *expensive* เสียงคล้าย *expense*",
+      "media": {
+        "start": 199
+      },
+      "tags": [
+        "negative-question",
+        "similar-sound",
+        "indirect"
+      ]
+    },
+    {
+      "id": "q17",
+      "prompt": "Question 17",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "*Would you mind…?* ขอให้อยู่ทำงานต่อ → C ได้ อยู่ต่ออีกหน่อยได้\n\n- A พูดถึงการเช็กตารางพรุ่งนี้เช้า ไม่ได้ตอบคำขอ\n- B ขึ้นต้น No (ซึ่งกับ *Would you mind* แปลว่ายอม) แต่ต่อด้วยเรื่องรายงานที่ไม่เกี่ยว",
+      "media": {
+        "start": 222
+      },
+      "tags": [
+        "request"
+      ]
+    },
+    {
+      "id": "q18",
+      "prompt": "Question 18",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "**Negative question** \"เราต้องโทรหาลูกค้าวันนี้ไม่ใช่เหรอ\" → A ใช่ จะโทรบ่ายนี้\n\n- B ซ้ำคำ *call*\n- C ตอบสถานที่",
+      "media": {
+        "start": 243
+      },
+      "tags": [
+        "negative-question",
+        "repeated-word"
+      ]
+    },
+    {
+      "id": "q19",
+      "prompt": "Question 19",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "ถาม **How** (ผลเป็นอย่างไร) → B ดีกว่าที่คาด\n\n- A เล่าเรื่องการซ้อม ไม่ใช่ผลลัพธ์\n- C ตอบสถานที่",
+      "media": {
+        "start": 264
+      },
+      "tags": [
+        "wh-question"
+      ]
+    },
+    {
+      "id": "q20",
+      "prompt": "Question 20",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "ถามว่าถ้าเครื่องพิมพ์เสียควรทำอย่างไร → C ลองรีสตาร์ทก่อน\n\n- A พูดถึงกระดาษ (คำที่เกี่ยวกับเครื่องพิมพ์ แต่ไม่ได้ตอบ)\n- B ตอบเรื่องการส่งของ",
+      "media": {
+        "start": 283
+      },
+      "tags": [
+        "related-word"
+      ]
+    },
+    {
+      "id": "q21",
+      "prompt": "Question 21",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "ขอให้ส่งไฟล์อีกครั้ง → B ได้เลย จะส่งใหม่\n\n- A คนที่ไม่ได้รับไฟล์คือคนถาม ไม่ใช่คนตอบ\n- C ซ้ำคำ *file*",
+      "media": {
+        "start": 305
+      },
+      "tags": [
+        "request",
+        "repeated-word"
+      ]
+    },
+    {
+      "id": "q22",
+      "prompt": "Question 22",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "*Why not…?* คือ**ข้อเสนอ** (ย้ายประชุมไปออนไลน์) ไม่ได้ถามเหตุผล → A น่าจะสะดวกกว่า\n\n- B บอกว่าประชุมถูกยกเลิก ไม่เข้ากับการเสนอให้ย้าย\n- C ตอบสถานที่",
+      "media": {
+        "start": 326
+      },
+      "tags": [
+        "suggestion",
+        "wrong-wh"
+      ]
+    },
+    {
+      "id": "q23",
+      "prompt": "Question 23",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "*Wouldn't it be better to…?* คือข้อเสนอให้รอการยืนยัน → A ใช่ ทำแบบนั้นกัน\n\n- B ซ้ำคำ *confirmation*\n- C ตอบเวลา",
+      "media": {
+        "start": 338
+      },
+      "tags": [
+        "suggestion",
+        "repeated-word"
+      ]
+    },
+    {
+      "id": "q24",
+      "prompt": "Question 24",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "ถาม **How** ลดต้นทุน (ถามวิธี) → B โดยต่อรองสัญญากับซัพพลายเออร์ใหม่ (*By + V-ing* ตอบ How ตรงที่สุด)\n\n- A ตอบโอกาส/สถานที่\n- C ตอบจุดประสงค์ (*For…*)",
+      "media": {
+        "start": 367
+      },
+      "tags": [
+        "wh-question"
+      ]
+    },
+    {
+      "id": "q25",
+      "prompt": "Question 25",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "**Negative question** \"ตัวเลขสูงกว่าที่คาดไปหน่อยไม่ใช่เหรอ\" → A ใช่ ควรตรวจอีกรอบ\n\n- B บอกว่าบันทึกไว้ที่ไหน ไม่ได้ตอบ\n- C พูดถึงไตรมาสก่อน ไม่เกี่ยว",
+      "media": {
+        "start": 389
+      },
+      "tags": [
+        "negative-question"
+      ]
+    },
+    {
+      "id": "q26",
+      "prompt": "Question 26",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "ขอให้ช่วยเตือนเรื่องประชุมทีหลัง → A ได้ จะส่งข้อความบ่ายนี้\n\n- B ซ้ำคำ *meeting*\n- C *I was reminded* ซ้ำรากคำ *remind* แต่กลับเป็นคนถูกเตือน",
+      "media": {
+        "start": 412
+      },
+      "tags": [
+        "request",
+        "repeated-word"
+      ]
+    },
+    {
+      "id": "q27",
+      "prompt": "Question 27",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "ประโยคบอกเล่า + *right?* ขอคำยืนยันว่าเก็บขยะทุกวันศุกร์ → A สัปดาห์นี้ย้ายเป็นวันพฤหัส (แก้ข้อมูลแทนการตอบ yes/no)\n\n- B ซ้ำคำ *garbage*\n- C ซ้ำคำ *Friday*",
+      "media": {
+        "start": 432
+      },
+      "tags": [
+        "tag-question",
+        "indirect",
+        "repeated-word"
+      ]
+    },
+    {
+      "id": "q28",
+      "prompt": "Question 28",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "ถามว่าคุณ Reyes เตือนเรื่องประชุมไหม → B เธอส่งข้อความมาเมื่อเช้า (= เตือนแล้ว โดยไม่ต้องพูด Yes)\n\n- A ซ้ำคำ *meeting*\n- C ชมคุณ Reyes แต่ไม่ได้ตอบคำถาม",
+      "media": {
+        "start": 453
+      },
+      "tags": [
+        "yes-no",
+        "indirect"
+      ]
+    },
+    {
+      "id": "q29",
+      "prompt": "Question 29",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "ถามว่ามีปัญหาในการชี้แจงขั้นตอนไหม → B พนักงานบางคนสับสน (= มีปัญหา)\n\n- A ซ้ำคำ *instructions*\n- C ซ้ำคำ *gave out*",
+      "media": {
+        "start": 476
+      },
+      "tags": [
+        "yes-no",
+        "indirect",
+        "repeated-word"
+      ]
+    },
+    {
+      "id": "q30",
+      "prompt": "Question 30",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "ถาม **Why** Anna ย้ายแผนก → C ได้ตำแหน่งที่ดีกว่า (ให้เหตุผล)\n\n- A ใช้ *transferred* ซ้ำ แต่เป็นการโอนเอกสาร\n- B ตอบที่ตั้งแผนก",
+      "media": {
+        "start": 499
+      },
+      "tags": [
+        "wh-question",
+        "repeated-word"
+      ]
+    },
+    {
+      "id": "q31",
+      "prompt": "Question 31",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "ประโยคบอกเล่าที่**ขอบคุณ** คำตอบที่เป็นธรรมชาติคือรับคำขอบคุณ → A \"ไม่เป็นไร ดีใจที่ออกมาดี\"\n\nฟังซ้ำแล้วดูว่า B และ C ตอบคำขอบคุณหรือแค่ซ้ำคำในประโยค",
+      "media": {
+        "start": 523
+      },
+      "tags": [
+        "statement"
+      ]
+    }
+  ]
+}

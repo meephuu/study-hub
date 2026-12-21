@@ -1,0 +1,316 @@
+{
+  "id": "listening-eee-part4-problem",
+  "title": "Part 4 Talks · Identify the problem (answer sheet)",
+  "topic": "Listening · Part 4",
+  "toeicPart": 4,
+  "status": "ready",
+  "kind": "answer-sheet",
+  "media": {
+    "youtube": "al9l-NwULpc"
+  },
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "Question 1",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "ผู้พูดแจ้งว่า**เก้าอี้ 4 ตัวเบาะเสียหาย** → A สินค้าบางชิ้นเสียหาย\n\nคำตอบ**ถอดความ (paraphrase)**: chairs → items, damaged cushions → damaged ตัวเลือกอื่นเป็นปัญหาการส่งของแบบอื่นที่ไม่ได้พูดถึง",
+      "media": {
+        "start": 34
+      },
+      "tags": [
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "q02",
+      "prompt": "Question 2",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "พนักงานแพ็กของ**ลาป่วย 3 คน** → C คนทำงานไม่พอ (too few workers)\n\nไม่ได้พูดว่าของมาช้า เครื่องเสีย หรือไม่มีคู่มือ ปัญหาคือ \"คน\" ไม่พอ",
+      "media": {
+        "start": 79
+      },
+      "tags": [
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "q03",
+      "prompt": "Question 3",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "หน้า**ชำระเงิน**บนเว็บไซต์ปิดเองก่อนขึ้นหน้ายืนยัน → B ลูกค้าซื้อของออนไลน์ไม่สำเร็จ\n\nไม่เกี่ยวกับการเลือกที่นั่ง ตั๋วผิด หรือถูกเก็บเงินเกิน",
+      "media": {
+        "start": 122
+      },
+      "tags": [
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "q04",
+      "prompt": "Question 4",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "มี**น้ำหยดจากเพดาน**ห้อง Cedar Room → D ห้องที่จองไว้ต้องซ่อม จึงต้องย้ายงาน\n\n- *room is too small*: เหตุผลไม่ใช่ขนาดห้อง\n- ตัวเลือกเรื่องงานอื่นซ้อนหรืออุปกรณ์นำเสนอ: ไม่ได้พูดถึง",
+      "media": {
+        "start": 166
+      },
+      "tags": [
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "q05",
+      "prompt": "Question 5",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "รถบรรทุก**ทำลังสินค้าหล่น**กลางสี่แยก เหลือช่องจราจรเปิดอยู่ช่องเดียว → C มีสิ่งของขวางเลน\n\n- *road construction*: ทีมงานกำลังเก็บกวาด ไม่ใช่ก่อสร้าง\n- *a bus has broken down*: มีพูดถึงสายรถเมล์ แต่ไม่ได้บอกว่ารถเสีย",
+      "media": {
+        "start": 216
+      },
+      "tags": [
+        "paraphrase",
+        "mentioned-not-answer"
+      ]
+    },
+    {
+      "id": "q06",
+      "prompt": "Question 6",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "รูปที่ส่งมา**เบลอเมื่อขยาย**เพราะความละเอียดต่ำ → B รูปไม่คมเมื่อขยายใหญ่\n\nไม่ได้บอกว่าข้อความผิดหรือขนาดหน้าผิด",
+      "media": {
+        "start": 267
+      },
+      "tags": [
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "q07",
+      "prompt": "Question 7",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "โฆษณาบอกราคากาต้มน้ำ 29 ดอลลาร์ แต่**เครื่องคิดเงินคิดราคาปกติ 39** → D ส่วนลดไม่ถูกนำมาใช้\n\n- *discount has expired*: ส่วนลดยังใช้ได้ พนักงานลดให้เองได้ ปัญหาอยู่ที่ระบบ\n- *item has sold out*: ไม่ได้บอกว่าของหมด",
+      "media": {
+        "start": 310
+      },
+      "tags": [
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "q08",
+      "prompt": "Question 8",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "รายงานนับ**คำสั่งซื้อขายส่งรายการเดียวซ้ำสองครั้ง** → A ธุรกรรมหนึ่งถูกนับสองครั้ง\n\n- *branches were left out*: กลับด้าน ยอดภาคเหนือถูกนับเกิน ไม่ได้ขาด\n- ค่าใช้จ่ายหรือช่วงเวลารายงาน: ไม่ได้พูดถึง",
+      "media": {
+        "start": 350
+      },
+      "tags": [
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "q09",
+      "prompt": "Question 9",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "ผู้เช่าคนก่อน**ขยายเวลาเช่า**เพราะเที่ยวบินขากลับถูกยกเลิก รถตู้ที่จองไว้จึงไม่ว่าง → C รถที่จองจะไม่มีให้\n\nไม่ได้บอกว่าลูกค้าจองวันผิด จ่ายเงินไม่ผ่าน หรือสาขาปิด",
+      "media": {
+        "start": 398
+      },
+      "tags": [
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "q10",
+      "prompt": "Question 10",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "บัตรผ่าน**ถูกปฏิเสธที่ทางเข้าลานจอดรถ** แต่ยังใช้ที่ประตูล็อบบี้ได้ และช่างกำลังตรวจ**เครื่องอ่านบัตร** → B เครื่องอ่านบัตรเสีย\n\n- *cards have expired*: บัตรยังใช้ที่อื่นได้ และไม่ต้องขอบัตรใหม่\n- *parking lot is full* / *gate is damaged*: ไม่ได้พูดถึง",
+      "media": {
+        "start": 440
+      },
+      "tags": [
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "q11",
+      "prompt": "Question 11",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "ไฟล์แนบที่มี**รายชื่อและเมนูอาหารมังสวิรัติ**เปิดไม่ได้ จึงขอให้พิมพ์ข้อมูลลงอีเมล → D เข้าถึงข้อมูลเรื่องอาหารบางส่วนไม่ได้\n\n- *meal choice is no longer offered*: ไม่ได้บอกว่ายกเลิกเมนู\n- *guest total exceeds the booking*: จำนวนแขกมีครบแล้ว ไม่ต้องส่งใหม่",
+      "media": {
+        "start": 486
+      },
+      "tags": [
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "q12",
+      "prompt": "Question 12",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "ผู้เข้าชม**เดินตามลูกศรเก่า**เข้าทางเดินสำหรับพนักงาน → A ผู้เข้าชมถูกบอกทางผิด จึงต้องทำป้ายใหม่\n\nไม่ได้พูดถึงทางเข้าที่แออัดหรือห้องที่ปิด",
+      "media": {
+        "start": 530
+      },
+      "tags": [
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "q13",
+      "prompt": "Question 13",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "ลิงก์ไฟล์ฝึกหัดพาไปหน้าที่**ต้องขออนุมัติจากผู้ดูแลระบบ** → C ผู้เข้าอบรมเข้าถึงไฟล์ออนไลน์ไม่ได้\n\n- *computers lack the software*: คอมพิวเตอร์ในห้องมีไฟล์ให้แล้ว\n- *registration details are missing*: ลิงก์มาจากอีเมลลงทะเบียน แต่ข้อมูลลงทะเบียนไม่ได้หาย",
+      "media": {
+        "start": 568
+      },
+      "tags": [
+        "paraphrase",
+        "mentioned-not-answer"
+      ]
+    },
+    {
+      "id": "q14",
+      "prompt": "Question 14",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "โฆษณาตู้เย็น**ความจุสูง**สำหรับออฟฟิศ เปิดด้วยคำถามว่าตู้เย็นในออฟฟิศ**เต็มไปด้วยข้าวกล่องตั้งแต่ 10 โมงเช้า**หรือเปล่า → B พื้นที่เก็บของไม่พอ\n\n- *food is not staying cold*: ไม่ได้พูดถึงความเย็นเลย ปัญหาคือที่ไม่พอ",
+      "media": {
+        "start": 618
+      },
+      "tags": [
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "q15",
+      "prompt": "Question 15",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "ซัพพลายเออร์แจ้งว่า**เสื้อแจ็กเก็ตบนปกแค็ตตาล็อกจะไม่ผลิตฤดูนี้** ต้องเปลี่ยนรูปปก → D สินค้าที่เป็นจุดเด่นถูกถอนออก\n\n- *a photograph has been used twice*: ต้องเปลี่ยนรูป แต่ไม่ได้ใช้ซ้ำ\n- *deadline has been missed*: ยังมีเวลาถึงบ่ายนี้",
+      "media": {
+        "start": 666
+      },
+      "tags": [
+        "paraphrase",
+        "mentioned-not-answer"
+      ]
+    }
+  ]
+}

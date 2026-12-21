@@ -3,7 +3,7 @@
  * `src/lib/content/schemas.ts`; keep them in step when a schema changes.
  */
 import type { Card } from '@/lib/content/schemas'
-import type { QuizQuestion } from '@/modules/quiz/data'
+import type { QuizQuestion, QuizSetData } from '@/modules/quiz/data'
 
 /** An original practice question, already "rendered" (prompt / choices / explanation are HTML). */
 export const SAMPLE_QUESTION: QuizQuestion = {
@@ -16,6 +16,23 @@ export const SAMPLE_QUESTION: QuizQuestion = {
   tags: ['prepositions'],
   difficulty: 1,
   h: 'collection',
+}
+
+/** A three-row answer sheet (kind "answer-sheet"): the video asks the questions, the sheet only holds A–D. */
+export const SAMPLE_SHEET: QuizSetData = {
+  id: 'collection-sheet',
+  title: 'Sample answer sheet',
+  kind: 'answer-sheet',
+  questions: [1, 2, 3].map((n, i) => ({
+    id: `q${n}`,
+    prompt: `<p>Question ${n}</p>`,
+    choices: ['A', 'B', 'C', 'D'],
+    answer: [[1, 2, 0][i]],
+    explanation: `<p>The reason in our own words, written from the video's captions. Choice ${'BCA'[i]} matches what the speaker says.</p>`,
+    tags: ['paraphrase'],
+    media: { start: 36 + i * 25 },
+    h: `collection-sheet-${n}`,
+  })),
 }
 
 export const SAMPLE_CARD: Card = {
@@ -206,17 +223,23 @@ Next chapter: ...
     id: 'links',
     title: 'Links',
     path: 'src/subjects/<id>/links.json',
-    note: 'Open every link and check it plays and matches the title before adding it; checkedAt is required.',
+    note: 'Open every link and check it plays and matches the title before adding it; checkedAt is required. All the rest is optional: with sections, every link needs a section id; youtube plays the video inside the site on /:subject/links/:id; quiz shows that set beside it (kind "answer-sheet" for practice-test videos).',
     lang: 'json',
     code: `{
+  "sections": [
+    { "id": "part1", "title": "Part 1 · Photographs", "short": "Part 1", "intro": "**Markdown** strategy block, folded", "tags": ["part1"] }
+  ],
+  "tags": [{ "id": "thai", "label": "In Thai" }],
   "links": [
     {
-      "id": "intro-video",
-      "title": "How the internet works",
+      "id": "part1-test-1",
+      "title": "Part 1 practice · Test 1",
       "url": "https://www.youtube.com/watch?v=...",
       "kind": "youtube",
-      "section": "Basics",
-      "minutes": 12,
+      "section": "part1",
+      "youtube": { "id": "..." },
+      "quiz": "listening-part1-test-1",
+      "minutes": 8,
       "checkedAt": "2026-12-21",
       "channel": "..."
     }

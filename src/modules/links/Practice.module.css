@@ -1,0 +1,357 @@
+/* The Links page with sections (practice videos and sites): header stats, Next up, filter chips, folded
+ * section intros, and the practice card (LinkCard look + thumbnail, quiz badge, Done). Card base classes
+ * come from Links.module.css. */
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: 20px;
+}
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--step-0);
+}
+.stats > span + span::before {
+  content: '·';
+  margin: 0 8px;
+}
+.stats :global(.num) {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* Next up */
+.next {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding: 12px 14px;
+  border-radius: var(--radius-lg);
+  background: var(--sheet);
+  box-shadow:
+    var(--shadow),
+    inset 3px 0 0 var(--hl);
+}
+.nextThumb {
+  width: 120px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+  flex: none;
+  background: var(--sheet-2);
+}
+.nextText {
+  min-width: 0;
+  flex: 1;
+}
+.nextLabel {
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+.nextTitle {
+  font-size: var(--step-1);
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 2px 0;
+}
+.start {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--btn);
+  color: var(--btn-text);
+  font-weight: 500;
+  text-decoration: none;
+  flex: none;
+}
+.start:hover {
+  opacity: 0.88;
+}
+.start:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.allDone {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 20px;
+  color: var(--muted);
+}
+
+/* chips */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.chips button {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--sheet);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--step-0);
+  cursor: pointer;
+}
+.chips button:hover {
+  border-color: var(--line-strong);
+}
+.chips button[aria-pressed='true'] {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--sheet);
+}
+.chips button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* sections */
+.group {
+  margin-top: 32px;
+}
+.groupHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.groupHead h2 {
+  margin-bottom: 8px;
+}
+.groupDone {
+  color: var(--muted);
+  font-size: var(--step--1);
+  white-space: nowrap;
+}
+
+/* folded intro (strategy block) */
+.intro {
+  max-width: 78ch;
+  margin: 0 0 4px;
+  border-radius: var(--radius-m);
+  background: var(--sheet);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.intro summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+.intro summary::-webkit-details-marker {
+  display: none;
+}
+.intro summary::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-right: 1.7px solid currentColor;
+  border-bottom: 1.7px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 0.15s;
+  flex: none;
+}
+.intro[open] summary::before {
+  transform: rotate(45deg);
+}
+.intro summary:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+  border-radius: var(--radius-m);
+}
+.introBody {
+  padding: 0 16px 4px 18px;
+  font-size: 15px;
+  line-height: 1.7;
+  max-width: none;
+}
+.introBody > :first-child {
+  margin-top: 0;
+}
+.introBody h3 {
+  font-size: var(--step-1);
+  margin: 16px 0 4px;
+}
+.introBody ul,
+.introBody ol {
+  padding-left: 22px;
+}
+.introBody table {
+  font-size: 14px;
+}
+.introSources {
+  margin: 0;
+  padding: 6px 18px 14px;
+  color: var(--muted);
+  font-size: var(--step--1);
+}
+.introSources a {
+  color: inherit;
+}
+
+/* practice card */
+.card {
+  isolation: isolate;
+}
+.card:has(.cover:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.cover {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+}
+/* the whole card is the link; the footer buttons sit above it */
+.cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: 0;
+}
+.thumb {
+  aspect-ratio: 16 / 9;
+}
+/* an external site without a screenshot: its host instead of an empty picture */
+.site {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 6px;
+  height: 100%;
+  padding: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+.siteHost {
+  color: var(--text);
+  font-size: var(--step-1);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.siteKind {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--sheet);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: var(--step--1);
+}
+.thumb img {
+  object-position: center;
+}
+.length {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.78);
+  color: #fff;
+  font-size: var(--step--1);
+  font-weight: 500;
+}
+.note {
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.badges {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+}
+.badge {
+  padding: 1px 9px;
+  border-radius: 999px;
+  background: var(--sheet-2);
+  color: var(--text);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.badgeOn {
+  background: color-mix(in srgb, var(--hl) 38%, transparent);
+}
+.done {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ok);
+  font-weight: 500;
+  font-size: var(--step--1);
+  white-space: nowrap;
+}
+.mark,
+.undo {
+  position: relative;
+  z-index: 1;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--sheet);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--step--1);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.undo {
+  min-height: 26px;
+  padding: 0 8px;
+  margin-left: 4px;
+  color: var(--muted);
+}
+.mark:hover,
+.undo:hover {
+  border-color: var(--line-strong);
+}
+
+@media (max-width: 560px) {
+  .next {
+    flex-wrap: wrap;
+    gap: 10px 12px;
+  }
+  .nextThumb {
+    width: 96px;
+  }
+  .start {
+    width: 100%;
+    justify-content: center;
+  }
+  .chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: -16px;
+    padding: 2px 16px 6px;
+    scrollbar-width: none;
+  }
+  .chips button {
+    flex: none;
+  }
+}

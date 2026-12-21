@@ -1,0 +1,72 @@
+{
+  "id": "listening-e2-part1-tips",
+  "title": "Part 1 tips (E2)",
+  "topic": "Listening · Part 1",
+  "toeicPart": 1,
+  "status": "ready",
+  "media": {
+    "youtube": "SaV2m8jtaRI"
+  },
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "Which tense does Mark say Part 1 statements often use?",
+      "choices": [
+        "Present continuous",
+        "Past perfect",
+        "Future simple",
+        "Past continuous"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Mark บอกว่าประโยคใน Part 1 มักใช้ **present continuous** เช่น *The boy is sleeping* เพราะรูปแสดงสิ่งที่กำลังเกิดขึ้นตอนนี้\n\n- อดีต (past perfect, past continuous) และอนาคต (future simple) มองไม่เห็นในรูปเดียว",
+      "media": {
+        "start": 77
+      },
+      "tags": [
+        "tense"
+      ]
+    },
+    {
+      "id": "q02",
+      "prompt": "Why does Mark tell you to ask yourself how the people in the photo feel?",
+      "choices": [
+        "Some statements need an inference, not just what you can see",
+        "The test asks you to describe your own feelings",
+        "Feelings are printed under each photo",
+        "Part 1 only tests feelings"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "บางข้อต้อง**อนุมาน (inference)** เช่น เด็กเล่นเกมโดยมีแม่ยืนหน้าบึ้งอยู่ข้างหลัง ประโยคที่ยากกว่าอาจพูดถึงอารมณ์ของแม่ ไม่ใช่แค่การกระทำที่เห็น\n\n- ข้อสอบไม่ได้ให้บรรยายความรู้สึกตัวเอง\n- ไม่มีข้อความพิมพ์ใต้รูป\n- Part 1 ส่วนใหญ่ยังถามการกระทำและสิ่งที่เห็น ไม่ใช่อารมณ์อย่างเดียว",
+      "media": {
+        "start": 86
+      },
+      "tags": [
+        "inference"
+      ]
+    },
+    {
+      "id": "q03",
+      "prompt": "In the example photo, why is 'The woman is cleaning her glasses' not the best answer?",
+      "choices": [
+        "She has taken her glasses off, but she isn't cleaning them",
+        "There are no glasses in the photo",
+        "She is still wearing her glasses",
+        "She is cleaning the office"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "ผู้หญิงถอดแว่นออกแล้วก็จริง แต่**ไม่ได้กำลังเช็ดแว่น** ประโยคจึงถูกแค่ครึ่งเดียว ส่วน *taking a break* ตรงกว่าเพราะเธอหยุดทำงานอยู่\n\n- มีแว่นในรูป และเธอไม่ได้สวมอยู่\n- *cleaning the office* เป็นอีกตัวเลือกที่ผิดตั้งแต่แรก",
+      "media": {
+        "start": 225
+      },
+      "tags": [
+        "half-right"
+      ]
+    }
+  ]
+}

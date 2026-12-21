@@ -12,11 +12,11 @@ export default defineSubject({
   study: { minutesPerDay: 60, days: ['mon', 'tue', 'wed', 'thu', 'fri', 'sat'] },
   modules: [
     { module: 'overview' },
-    { module: 'summary', label: 'Guide' },
+    { module: 'summary', label: 'Reading' },
     { module: 'flashcards' },
     { module: 'quiz' },
     { module: 'roadmap' },
-    { module: 'links', label: 'Listening videos' },
+    { module: 'links', label: 'Listening' },
   ],
   sources: [
     {
@@ -43,7 +43,7 @@ export default defineSubject({
       note: 'General grammar reference. The page "Past simple or present perfect?" was opened and read on 2026-12-21; other topic pages were not opened one by one (the site blocks automated checks).',
     },
   ],
-  summary: { lessonsHeading: 'Guide', extrasHeading: 'Review' },
+  summary: { lessonsHeading: 'Reading', extrasHeading: 'Review' },
   style: { prose: 'highlighter' },
   widgets: () => import('./widgets'),
 })

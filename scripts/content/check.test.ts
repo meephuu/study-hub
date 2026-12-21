@@ -104,6 +104,68 @@ describe('checkSubject', () => {
   })
 })
 
+describe('links', () => {
+  const link = (over: object = {}) => ({ id: 'v1', title: 'Video', url: 'https://www.youtube.com/watch?v=abcdefghijk', kind: 'youtube', checkedAt: '2026-12-21', ...over })
+  const links = (ls: object[], extra: object = {}) => JSON.stringify({ ...extra, links: ls })
+
+  it('accepts a youtube link with a quiz and sections, and renders the intro', () => {
+    const r = checkSubject(
+      subject({ links: links([link({ youtube: { id: 'abcdefghijk' }, quiz: 'set-1', section: 'p1', tags: ['full-test'] })], { sections: [{ id: 'p1', title: 'Part 1', intro: '**Bold**' }] }) }),
+      SHARED,
+    )
+    expect(r.errors).toEqual([])
+    expect(r.index?.links[0]).toMatchObject({ youtube: { id: 'abcdefghijk' }, quiz: 'set-1', tags: ['full-test'] })
+    expect(r.index?.linkSections[0].introHtml).toBe('<p><strong>Bold</strong></p>')
+  })
+
+  it('needs the quiz to exist', () => {
+    expect(messages(subject({ links: links([link({ youtube: { id: 'abcdefghijk' }, quiz: 'nope' })]) }))).toContain('demo/links.json › links[0].quiz: "nope" is not a quiz set of demo')
+  })
+
+  it('needs youtube.id to match the url', () => {
+    expect(messages(subject({ links: links([link({ youtube: { id: 'zzzzzzzzzzz' } })]) }))).toContain(
+      'demo/links.json › links[0].youtube.id: "zzzzzzzzzzz" does not match the url (video id "abcdefghijk")',
+    )
+    const site = link({ url: 'https://example.com/', youtube: { id: 'abcdefghijk' } })
+    expect(messages(subject({ links: links([site]) }))).toContain('demo/links.json › links[0].youtube.id: "abcdefghijk" does not match the url (not a YouTube video url)')
+  })
+
+  it('needs a known section once sections exist', () => {
+    const sections = { sections: [{ id: 'p1', title: 'Part 1' }] }
+    expect(messages(subject({ links: links([link({ section: 'p9' })], sections) }))).toContain('demo/links.json › links[0].section: "p9" is not a section id (p1)')
+    expect(messages(subject({ links: links([link()], sections) })).some((m) => m.includes('links[0].section: missing'))).toBe(true)
+    // without sections, section stays a free heading (Y3T1 Final)
+    expect(messages(subject({ links: links([link({ section: 'Anything' })]) }))).toEqual([])
+  })
+
+  it('checks tags against the tag list and section tags', () => {
+    const extra = { tags: [{ id: 'full-test', label: 'Full tests' }], sections: [{ id: 'p1', title: 'P1', tags: ['part1'] }] }
+    const ok = link({ section: 'p1', tags: ['full-test', 'part1'] })
+    expect(messages(subject({ links: links([ok], extra) }))).toEqual([])
+    expect(messages(subject({ links: links([link({ section: 'p1', tags: ['other'] })], extra) }))).toContain('demo/links.json › links[0].tags[0]: "other" is not in tags[] or a section\'s tags')
+  })
+
+  it('still needs checkedAt on every link', () => {
+    const { checkedAt: _, ...bare } = link()
+    void _
+    expect(messages(subject({ links: links([bare]) })).some((m) => m.includes('links[0].checkedAt'))).toBe(true)
+  })
+
+  it('checks the set video against the link video', () => {
+    const sheet = JSON.stringify({ id: 'set-1', title: 'S', kind: 'answer-sheet', media: { youtube: 'xxxxxxxxxxx' }, questions: [{ id: 'q01', prompt: 'Question 1', choices: ['A', 'B', 'C'], answer: [1], explanation: 'e', media: { start: 10 } }] })
+    expect(messages(subject({ quiz: { 'set-1': sheet }, links: links([link({ youtube: { id: 'abcdefghijk' }, quiz: 'set-1' })]) }))).toContain(
+      'demo/links.json › links[0].quiz: set "set-1" plays video "xxxxxxxxxxx", this link plays "abcdefghijk"',
+    )
+  })
+
+  it('warns when an answer-sheet row has no start time', () => {
+    const sheet = JSON.stringify({ id: 'set-1', title: 'S', kind: 'answer-sheet', questions: [{ id: 'q01', prompt: 'Question 1', choices: ['A', 'B'], answer: [1], explanation: 'e' }] })
+    const r = checkSubject(subject({ quiz: { 'set-1': sheet } }), SHARED)
+    expect(r.errors).toEqual([])
+    expect(r.warnings.map((w) => w.path)).toContain('questions[0].media.start')
+  })
+})
+
 describe('id stability', () => {
   const before = idsFromFiles({ 'chapters/intro.mdx': chapter(), 'quiz/set-1.json': set({}) })
 

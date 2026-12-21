@@ -9,6 +9,6 @@ export type { ChapterIndex, SubjectIndex }
 
 const INDEX = raw as unknown as ContentIndex
 
-const EMPTY: SubjectIndex = { chapters: [], quiz: [], decks: [], roadmap: null, links: [] }
+const EMPTY: SubjectIndex = { chapters: [], quiz: [], decks: [], roadmap: null, links: [], linkSections: [], linkTags: [] }
 
 export const indexOf = (subjectId: string): SubjectIndex => INDEX.subjects[subjectId] ?? EMPTY

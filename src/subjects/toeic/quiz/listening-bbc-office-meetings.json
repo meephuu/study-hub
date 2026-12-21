@@ -1,0 +1,132 @@
+{
+  "id": "listening-bbc-office-meetings",
+  "title": "Office English: Meetings (BBC)",
+  "topic": "Listening · Ear training",
+  "toeicPart": 3,
+  "status": "ready",
+  "media": {
+    "youtube": "m2UD0-IC7iY"
+  },
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "What is this episode mainly about?",
+      "choices": [
+        "How to speak up in meetings and get your ideas heard",
+        "How to write a meeting agenda",
+        "How to run an online meeting",
+        "How to ask for a pay rise"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "ต้นรายการบอกหัวข้อตรง ๆ: **พูดในที่ประชุมและทำให้คนฟังไอเดียเรา**\n\n- *agenda*: พูดถึงแค่ช่วงท้าย ไม่ใช่หัวข้อหลัก\n- ประชุมออนไลน์ / ขอขึ้นเงินเดือน: ไม่ได้พูดถึง",
+      "media": {
+        "start": 28
+      },
+      "tags": [
+        "gist"
+      ]
+    },
+    {
+      "id": "q02",
+      "prompt": "Why does Pippa suggest saying 'I'm responsible for…' instead of giving your job title?",
+      "choices": [
+        "A job title often doesn't show what you actually do",
+        "Job titles are too long to say",
+        "Saying your job title is rude in Britain",
+        "Clients don't care about your role"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "เธอบอกว่าในภาษาอังกฤษ**ชื่อตำแหน่งมักไม่ได้บอกว่าเราทำอะไรจริง ๆ** การบอกว่ารับผิดชอบอะไรจึงมีประโยชน์กว่า\n\n- ไม่ได้พูดว่ายาวหรือไม่สุภาพ\n- ไม่ได้พูดถึงลูกค้า",
+      "media": {
+        "start": 149
+      },
+      "tags": [
+        "reason"
+      ]
+    },
+    {
+      "id": "q03",
+      "prompt": "Which phrase do the presenters give as a polite way to disagree?",
+      "choices": [
+        "I like that idea, but my thinking is a bit different.",
+        "I think that idea is rubbish.",
+        "Could I add a thought?",
+        "For those who don't know me…"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "*I like that idea, but my thinking is a bit different* คือวิธี**ไม่เห็นด้วยแบบสุภาพ**\n\n- *rubbish*: เป็นตัวอย่างของสิ่งที่**ไม่ควร**พูด\n- *Could I add a thought?*: ขออนุญาตเข้าร่วมวง ไม่ใช่การแย้ง\n- *For those who don't know me*: ใช้แนะนำตัว",
+      "media": {
+        "start": 289
+      },
+      "tags": [
+        "phrase"
+      ]
+    },
+    {
+      "id": "q04",
+      "prompt": "When you need to interrupt and no pause comes, what do the presenters say people usually do first?",
+      "choices": [
+        "Apologise",
+        "Wait silently for a pause",
+        "Raise their hand",
+        "Send a message after the meeting"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Phil บอกว่าปกติ**เริ่มด้วยการขอโทษ** เช่น *I'm sorry. Can I just ask…*\n\n- *wait for a pause*: เป็นวิธีที่ Phil ใช้เมื่อ**มี**ช่วงเงียบ แต่คำถามบอกว่าไม่มีช่วงเงียบ\n- ยกมือ / ส่งข้อความ: ไม่ได้พูดถึง",
+      "media": {
+        "start": 389
+      },
+      "tags": [
+        "detail"
+      ]
+    },
+    {
+      "id": "q05",
+      "prompt": "On an agenda, what does 'AOB' stand for?",
+      "choices": [
+        "Any other business",
+        "Action on budget",
+        "After our break",
+        "All on board"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "*AOB* = **any other business** ช่วงท้ายวาระประชุมสำหรับเรื่องอื่น ๆ ที่ไม่ได้อยู่ในวาระ",
+      "media": {
+        "start": 520
+      },
+      "tags": [
+        "vocabulary"
+      ]
+    },
+    {
+      "id": "q06",
+      "prompt": "What will the next episode be about?",
+      "choices": [
+        "Reminding people to do something and chasing them up",
+        "Giving presentations",
+        "Preparing for job interviews",
+        "Writing e-mails to clients"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "ท้ายรายการบอกว่าตอนหน้าจะพูดถึง**การเตือนให้คนทำอะไรและการตามงาน (chase up)** คำถามแบบ \"จะเกิดอะไรต่อ\" มักตอบได้จากประโยคท้าย ๆ\n\nตัวเลือกอื่นไม่ได้ถูกพูดถึง",
+      "media": {
+        "start": 597
+      },
+      "tags": [
+        "next"
+      ]
+    }
+  ]
+}

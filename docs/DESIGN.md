@@ -62,7 +62,8 @@ Next.js would only pay off with server rendering or server-side data, and v1 has
 | `/:subject/flashcards/:deck` | Deck browser | card list, search, per-card state |
 | `/:subject/roadmap` | Roadmap | stages → topics with completion |
 | `/:subject/plan` | Study plan | today + days list, edit, reschedule |
-| `/:subject/links` | Resources | external links (e.g. TOEIC listening videos); only when the subject has `links.json` |
+| `/:subject/links` | Resources | external links; with `sections` the practice list (TOEIC Listening); only when the subject has `links.json` |
+| `/:subject/links/:id` | Video page | a link with `youtube`: the player and its quiz beside it |
 | *later* `/:subject/mock`, `/:subject/mock/:exam` | Mock exam | reserved |
 | *later* `/dashboard`, `/:subject/notes` | Dashboard, notes | reserved |
 
@@ -161,9 +162,9 @@ export default defineSubject({
     { module: 'flashcards' },
     { module: 'quiz' },
     { module: 'plan' },
-    { module: 'summary', label: 'Guide' },
+    { module: 'summary', label: 'Reading' },
     { module: 'roadmap' },
-    { module: 'links', label: 'Listening videos' },
+    { module: 'links', label: 'Listening' },
   ],
   sources: [
     { id: 'ets-lr', title: 'TOEIC Listening and Reading Test', publisher: 'ETS', url: '…' },
@@ -624,10 +625,10 @@ The TOEIC Listening & Reading test (format to be re-verified against ETS in the 
 Mapping:
 
 - **Overview**: target 600+, optional target date, the table above with ETS source, study settings.
-- **Guide** (Summary module): `00-format`, one chapter per part (`l1-photographs` … `r7-reading-comprehension`) with strategies and distractor patterns, grammar chapters for Part 5/6 (`g1-tenses`, `g2-word-forms`, `g3-prepositions`, …), a cheat sheet (`C`).
+- **Reading** (Summary module; first called Guide): `00-format`, one chapter per Reading part (`r5` … `r7-reading-comprehension`) with strategies and distractor patterns, grammar chapters for Part 5/6 (`g1-tenses`, `g2-word-forms`, `g3-prepositions`, …), a cheat sheet (`C`).
 - **Flashcards**: business-vocabulary decks by theme (`vocab-office`, `vocab-finance`, `vocab-travel`, `vocab-hr`, `vocab-marketing`, `vocab-manufacturing`, …), `grammar-patterns`, `collocations`; `meaningTh` and examples on every card.
-- **Quiz**: original sets tagged by `toeicPart` 5, 6, 7 (Reading); Listening parts get **no quiz in v1** (no audio), the `media` field is reserved.
-- **Listening videos** (`links.json`): checked YouTube practice per Part 1–4.
+- **Quiz**: original sets tagged by `toeicPart` 5, 6, 7 (Reading); Listening sets (`listening-*`, `toeicPart` 1–4) belong to a video: `media.start` is a replay button.
+- **Listening** (`links.json`): a section per Part 1–4 with a folded strategy block, checked videos played inside the site with an answer sheet or original questions beside them (see `docs/TOEIC-LISTENING.md`).
 - **Roadmap** (example shape): format & baseline → Part 5 grammar core → vocabulary foundation → Part 2/3 listening patterns → Part 6/7 reading strategies → timed practice. Each topic links chapters, decks, sets and videos with hours.
 - **Plan**: generated from that roadmap and the TOEIC study settings.
 
@@ -709,3 +710,4 @@ Things that turned out differently in practice. Each was reported to Phu in the 
 | after M6 | `/kitchen-sink` became **`/collection`** (first called Gallery), linked in the sidebar footer, full-width masonry card grid in every part (Phu, 2026-12-21): chapter components live with their MDX (Copy buttons), app UI parts, study tools (question card, flashcard), page templates with screenshot previews (`npm run shots` → `public/collection/`, click opens bigger), and copy-paste snippets for every content file (`src/app/pages/collection/`). `/kitchen-sink` and `/gallery` redirect; both and `collection` are reserved ids | one place to check components and to start a new subject's files; snippets in `samples.ts` must follow the schemas |
 | after M7 | Subject widgets on `/collection`: `SubjectWidgets` gained an optional `collection` list (`{ name, title, note?, code? }`, `name` = key in `mdxComponents`); the Collection page loads every subject's `widgets()` lazily and shows each listed widget live with its MDX, under a new **Subject widgets** part. First user: TOEIC (`TenseTimeline`, `ClueFinder`, `SentenceSplitter`), 2026-12-21 | Phu wants every component in the Collection; the page stays subject-agnostic (it reads whatever a subject lists) |
 | after M7 | TOEIC Listening design (Phu, 2026-12-21; spec `docs/TOEIC-LISTENING.md`, not built yet): section labels Guide → **Reading**, Listening videos → **Listening** (ids and URLs unchanged); the Links module gains optional `sections` (with a Markdown intro), `tags`, `youtube` and `quiz` per link, a video page `/:subject/links/:id` with an embedded player (`youtube-nocookie`) and the linked quiz beside it; quiz sets gain optional `kind: 'answer-sheet'` and set-level `media`; question `media.start` becomes a replay button. Listening strategy lives on the Listening page, not in chapters. Study plan turned off for TOEIC for now | Phu wants one Listening page with practice + quizzes; reusing quiz progress keeps retry, topic stats and roadmap ticks working; all new fields are generic and optional, so Y3T1 Final's links page is unchanged |
+| after M7 | TOEIC Listening built (2026-12-21): **done rule** for a link = Mark done (`d:<id>` in `<subject>/links`), or its quiz fully answered, or (no video) opened (`o:<id>`); minutes this week = `minutes` of items done since Monday; quiz average = right / answered over linked sets. **Answer sheet** marks live in `<subject>/quiz` → `sheet:<set>` until Check answers, which records normal attempts (so retry, topic stats and roadmap ticks just work). **Chips** come from the data: one per section (matches the section or any of its `tags`), one per tag not owned by a section, plus Has quiz; the filter is in the URL (`?f=`). **Video page layout** uses a container query (side by side at ≥ 820 px content width) so the sidebar state doesn't matter; below 768 px the player is sticky under the top bar. `LinksPage` routes: index = practice list when the subject has `sections`, else the old grid (Y3T1 unchanged). Roadmap stage `s8-listening` placed before Review (array order; id says 8). YouTube embeds need a page referrer (opening an embed URL directly shows Error 153; inside the site it plays) | spec `docs/TOEIC-LISTENING.md`; everything generic and optional, no TOEIC words in module code |

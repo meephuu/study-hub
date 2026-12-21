@@ -1,0 +1,113 @@
+{
+  "id": "listening-morksensei-part1",
+  "title": "Part 1 strategies (Morksensei)",
+  "topic": "Listening · Part 1",
+  "toeicPart": 1,
+  "status": "ready",
+  "media": {
+    "youtube": "tvLb0iGnwQo"
+  },
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "According to the video, which verb forms do most Part 1 statements use?",
+      "choices": [
+        "Simple present or present continuous",
+        "Past simple or past perfect",
+        "Future forms with *will*",
+        "Conditionals with *if*"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "ผู้สอนบอกว่ากริยาใน Part 1 ส่วนใหญ่เป็น **simple present** หรือ **present continuous** และเป็นประโยคสั้น ๆ เพราะรูปแสดงสิ่งที่เห็นตอนนี้\n\n- อดีต อนาคต และเงื่อนไข เป็นสิ่งที่รูปเดียวแสดงไม่ได้",
+      "media": {
+        "start": 156
+      },
+      "tags": [
+        "tense"
+      ]
+    },
+    {
+      "id": "q02",
+      "prompt": "Which of these is NOT one of the three things Part 1 statements are usually about?",
+      "choices": [
+        "What happened before the photo was taken",
+        "The activity",
+        "The general situation",
+        "Spatial relationships"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "สามเรื่องที่ Part 1 มักถามคือ **การกระทำ (activity)**, **สถานการณ์โดยรวม (general situation)** และ**ตำแหน่ง (spatial relationships)** เช่น next to, across from\n\nสิ่งที่เกิด**ก่อน**ถ่ายรูปมองไม่เห็นในรูป จึงไม่ใช่หนึ่งในสามเรื่องนี้",
+      "media": {
+        "start": 167
+      },
+      "tags": [
+        "statement-types"
+      ]
+    },
+    {
+      "id": "q03",
+      "prompt": "What does the video suggest doing when you think a statement is correct?",
+      "choices": [
+        "Keep your pencil on that choice until you hear a better one",
+        "Mark it and stop listening to the rest",
+        "Write the whole statement down",
+        "Wait for the audio to play again"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Bonus tactic 2: วาง**ดินสอค้างไว้**ที่ตัวเลือกที่คิดว่าถูก ถ้าได้ยินตัวเลือกที่ดีกว่าค่อยย้าย แล้วรีบไปข้อต่อไป\n\n- หยุดฟังเลยไม่ได้ เพราะตัวเลือกหลังอาจดีกว่า\n- จดทั้งประโยคไม่ทัน\n- เสียงในข้อสอบเล่น**ครั้งเดียว** ไม่มีรอบสอง",
+      "media": {
+        "start": 344
+      },
+      "tags": [
+        "test-tactic"
+      ]
+    },
+    {
+      "id": "q04",
+      "prompt": "In the cat example, 'The cat is in front of the tire' is correct. Why is 'The tire is in front of the cat' wrong?",
+      "choices": [
+        "It swaps the two nouns, so the position is reversed",
+        "'Tire' is the wrong noun",
+        "It uses the wrong tense",
+        "It talks about a different animal"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "ใช้ preposition เดียวกัน (*in front of*) และคำนามเดียวกัน แต่**สลับประธานกับกรรม** ความหมายตำแหน่งจึงกลับด้าน เป็นกับดักที่ฟังเผิน ๆ แล้วเหมือนถูก\n\n- คำนาม *tire* ถูกต้อง มีอยู่ในรูป\n- ทั้งสองประโยคใช้ present simple เหมือนกัน\n- ไม่มีสัตว์อื่น",
+      "media": {
+        "start": 521
+      },
+      "tags": [
+        "preposition",
+        "word-order"
+      ]
+    },
+    {
+      "id": "q05",
+      "prompt": "Which pair is the 'similar sound' trap the video warns about?",
+      "choices": [
+        "*pointing* / *painting*",
+        "*holding* / *carrying*",
+        "*next to* / *beside*",
+        "*project* / *presentation*"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "*pointing* (ชี้) กับ *painting* (ทาสี) **เสียงคล้ายกันแต่ความหมายต่างกัน** ตัวเลือกหลอกใน Part 1 ชอบใช้คู่แบบนี้\n\n- *holding* / *carrying*: เสียงไม่เหมือนกัน เป็นแค่กริยาคนละตัว\n- *next to* / *beside*: ความหมายเดียวกัน ไม่ใช่กับดักเรื่องเสียง\n- *project* / *presentation*: เสียงไม่คล้ายกัน",
+      "media": {
+        "start": 563
+      },
+      "tags": [
+        "similar-sound"
+      ]
+    }
+  ]
+}

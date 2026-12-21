@@ -3,6 +3,8 @@
  * they can be unit tested; `scripts/validate.ts` does the file and git IO.
  */
 import { questionHash } from './hash'
+import { renderBlock } from './quizRender'
+import { youtubeIdFromUrl } from '../../src/lib/youtube'
 import { parse as parseYaml } from 'yaml'
 import type { z } from 'zod'
 import {
@@ -66,7 +68,20 @@ export interface ChapterIndex {
 }
 export interface SubjectIndex {
   chapters: ChapterIndex[]
-  quiz: { id: string; title: string; questions: number; questionIds: string[]; questionHashes: string[]; tags: string[]; topic?: string; toeicPart?: number; chapter?: string; status: 'draft' | 'ready' }[]
+  quiz: {
+    id: string
+    title: string
+    questions: number
+    questionIds: string[]
+    questionHashes: string[]
+    tags: string[]
+    topic?: string
+    toeicPart?: number
+    chapter?: string
+    status: 'draft' | 'ready'
+    kind?: 'questions' | 'answer-sheet'
+    media?: { youtube: string; start?: number }
+  }[]
   decks: { id: string; title: string; newPerDay?: number; cardIds: string[]; status: 'draft' | 'ready' }[]
   roadmap: Roadmap | null
   links: {
@@ -82,7 +97,16 @@ export interface SubjectIndex {
     date?: string
     dateLabel?: string
     image?: string
+    tags?: string[]
+    youtube?: { id: string; start?: number }
+    quiz?: string
+    channel?: string
+    checkedAt?: string
   }[]
+  /** links.json `sections`, intro rendered to HTML (empty when the file has none) */
+  linkSections: { id: string; title: string; short?: string; introTitle?: string; introHtml?: string; tags?: string[]; sources?: { ref: string; at?: string }[] }[]
+  /** links.json `tags` (chip labels) */
+  linkTags: { id: string; label: string }[]
 }
 export type ContentIndex = { format: 1; subjects: Record<string, SubjectIndex> }
 
@@ -281,6 +305,12 @@ export function checkSubject(s: SubjectFiles, sharedMdxNames: readonly string[])
       })
       ids.add(`question:${set.id}/${q.id}`)
     })
+    if (set.kind === 'answer-sheet')
+      set.questions.forEach((q, i) => {
+        if (q.media?.start === undefined) warnings.push({ file, path: `questions[${i}].media.start`, message: 'an answer-sheet row should say when its question starts (for the replay button)' })
+      })
+    if (set.media && set.questions.some((q) => q.media?.youtube && q.media.youtube !== set.media!.youtube))
+      warnings.push({ file, path: 'questions', message: "a question's media.youtube differs from the set's video; its replay button seeks the set's video" })
     set.passages?.forEach((p, i) =>
       p.images?.forEach((img, j) => {
         if (!assetExists(s.assets, img.src)) errors.push({ file, path: `passages[${i}].images[${j}].src`, message: `"${img.src}" is not in ${s.id}/assets/` })
@@ -333,8 +363,38 @@ export function checkSubject(s: SubjectFiles, sharedMdxNames: readonly string[])
       if (!parsed.success) errors.push(...zodIssues(file, parsed.error))
       else {
         links = parsed.data
-        dupes(links.links.map((l) => l.id)).forEach((d) => errors.push({ file, path: 'links', message: `duplicate link id "${d}"` }))
-        links.links.forEach((l) => ids.add(`link:${l.id}`))
+        const L = links
+        dupes(L.links.map((l) => l.id)).forEach((d) => errors.push({ file, path: 'links', message: `duplicate link id "${d}"` }))
+        dupes((L.sections ?? []).map((x) => x.id)).forEach((d) => errors.push({ file, path: 'sections', message: `duplicate section id "${d}"` }))
+        dupes((L.tags ?? []).map((x) => x.id)).forEach((d) => errors.push({ file, path: 'tags', message: `duplicate tag id "${d}"` }))
+        L.sections?.forEach((x, i) => checkRefs(file, `sections[${i}].sources`, x.sources))
+        const sectionIds = new Set((L.sections ?? []).map((x) => x.id))
+        const knownTags = L.tags ? new Set([...L.tags.map((x) => x.id), ...(L.sections ?? []).flatMap((x) => x.tags ?? [])]) : null
+        const setById = new Map(sets.map((x) => [x.id, x]))
+        L.links.forEach((l, i) => {
+          ids.add(`link:${l.id}`)
+          if (L.sections) {
+            if (!l.section) errors.push({ file, path: `links[${i}].section`, message: `missing: this file has sections, so every link needs one (${[...sectionIds].join(', ')})` })
+            else if (!sectionIds.has(l.section)) errors.push({ file, path: `links[${i}].section`, message: `"${l.section}" is not a section id (${[...sectionIds].join(', ')})` })
+          }
+          l.tags?.forEach((tag, j) => {
+            if (knownTags && !knownTags.has(tag)) errors.push({ file, path: `links[${i}].tags[${j}]`, message: `"${tag}" is not in tags[] or a section's tags` })
+          })
+          if (l.youtube) {
+            const fromUrl = youtubeIdFromUrl(l.url)
+            if (fromUrl !== l.youtube.id) errors.push({ file, path: `links[${i}].youtube.id`, message: `"${l.youtube.id}" does not match the url (${fromUrl ? `video id "${fromUrl}"` : 'not a YouTube video url'})` })
+            if (l.kind !== 'youtube') errors.push({ file, path: `links[${i}].kind`, message: 'a link with `youtube` must have kind "youtube"' })
+          }
+          if (l.quiz) {
+            const qs = setById.get(l.quiz)
+            if (!qs) errors.push({ file, path: `links[${i}].quiz`, message: `"${l.quiz}" is not a quiz set of ${s.id}` })
+            else {
+              if (!l.youtube) warnings.push({ file, path: `links[${i}].quiz`, message: 'a quiz beside a link only shows on the video page, which needs `youtube`' })
+              if (qs.media && l.youtube && qs.media.youtube !== l.youtube.id)
+                errors.push({ file, path: `links[${i}].quiz`, message: `set "${qs.id}" plays video "${qs.media.youtube}", this link plays "${l.youtube.id}"` })
+            }
+          }
+        })
       }
     }
   }
@@ -403,10 +463,12 @@ export function checkSubject(s: SubjectFiles, sharedMdxNames: readonly string[])
       toeicPart: x.toeicPart,
       chapter: x.chapter,
       status: status(x.status),
+      kind: x.kind,
+      media: x.media,
     })),
     decks: decks.map((d) => ({ id: d.id, title: d.title, newPerDay: d.newPerDay, cardIds: d.cards.map((c) => c.id), status: status(d.status) })),
     roadmap,
-    links: (links?.links ?? []).map(({ id, title, section, minutes, kind, url, subtitle, note, color, date, dateLabel, image }) => ({
+    links: (links?.links ?? []).map(({ id, title, section, minutes, kind, url, subtitle, note, color, date, dateLabel, image, tags, youtube, quiz, channel, checkedAt }) => ({
       id,
       title,
       section,
@@ -419,7 +481,22 @@ export function checkSubject(s: SubjectFiles, sharedMdxNames: readonly string[])
       date,
       dateLabel,
       image,
+      tags,
+      youtube,
+      quiz,
+      channel,
+      checkedAt,
     })),
+    linkSections: (links?.sections ?? []).map(({ id, title, short, intro, introTitle, tags, sources }) => ({
+      id,
+      title,
+      short,
+      introTitle,
+      introHtml: intro ? renderBlock(intro) : undefined,
+      tags,
+      sources,
+    })),
+    linkTags: links?.tags ?? [],
   }
   return { errors, warnings, index, ids }
 }

@@ -1,0 +1,135 @@
+{
+  "id": "listening-morksensei-part3",
+  "title": "Part 3 strategies (Morksensei)",
+  "topic": "Listening · Part 3",
+  "toeicPart": 3,
+  "status": "ready",
+  "media": {
+    "youtube": "lR6MUWc9nZg"
+  },
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "According to the video, where is the answer to the first question (topic or purpose) usually heard?",
+      "choices": [
+        "Near the beginning of the conversation",
+        "In the middle of the conversation",
+        "At the very end",
+        "After the questions are read aloud"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "คำถามแรกของแต่ละบทมักถาม**หัวข้อหรือจุดประสงค์** และคำตอบมักอยู่**ต้นบทสนทนา** ส่วนคำถามสุดท้ายมักตอบได้จากช่วงท้าย\n\n- ช่วงท้ายคือที่ของคำถามสุดท้าย (เช่น จะทำอะไรต่อ)\n- ถ้ารอให้คำถามถูกอ่านจบค่อยฟัง จะพลาดเนื้อหาไปแล้ว",
+      "media": {
+        "start": 124
+      },
+      "tags": [
+        "question-order"
+      ]
+    },
+    {
+      "id": "q02",
+      "prompt": "Why should you be careful when a choice uses the exact words you heard?",
+      "choices": [
+        "It may be a distractor; correct answers often say the same idea in other words",
+        "It is always the correct answer",
+        "Exact words only appear in Part 4",
+        "It means the question has a graphic"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "ตัวเลือกที่ใช้**คำเดียวกับที่ได้ยินเป๊ะ ๆ** อาจเป็นตัวหลอก คำตอบที่ถูกมักเป็น**การถอดความ (paraphrase)**\n\n- ไม่ได้ถูกเสมอไป\n- กับดักนี้มีทุกพาร์ต ไม่ใช่แค่ Part 4\n- ไม่เกี่ยวกับคำถามที่มีกราฟิก",
+      "media": {
+        "start": 263
+      },
+      "tags": [
+        "same-word"
+      ]
+    },
+    {
+      "id": "q03",
+      "prompt": "Why does the man suggest sharing a taxi?",
+      "choices": [
+        "To reduce expenses while the company is cutting costs",
+        "Because the bus is full",
+        "Because the woman is running late",
+        "To get to the conference early"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "ผู้ชายบอกว่าแชร์แท็กซี่จะ**ลดค่าใช้จ่าย** และบริษัทกำลัง**ลดต้นทุน**อยู่\n\n- รถบัสเต็ม / ผู้หญิงสาย: ไม่มีในบท\n- ถึงงานเร็วขึ้น: เขาจะไปสนามบิน เหตุผลคือเรื่องเงิน ไม่ใช่เวลา",
+      "media": {
+        "start": 565
+      },
+      "tags": [
+        "detail"
+      ]
+    },
+    {
+      "id": "q04",
+      "prompt": "Why does the woman have to leave early tomorrow?",
+      "choices": [
+        "The trip will take all day",
+        "Her flight leaves at dawn",
+        "Check-in opens in the morning",
+        "She wants to avoid traffic"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "เธอนั่ง**รถบัส**ไปงานประชุม และบอกว่า**ใช้เวลาทั้งวัน**กว่าจะถึง จึงต้องออกเช้า\n\n- *flight*: เธอบอกว่าไม่ได้บิน (*I'm not flying*)\n- *check-in*: เช็กอินเริ่ม**ตอนเย็น**\n- รถติด: ไม่ได้พูดถึง",
+      "media": {
+        "start": 573
+      },
+      "tags": [
+        "detail",
+        "who-says-what"
+      ]
+    },
+    {
+      "id": "q05",
+      "prompt": "What does the woman mean when she says she 'banked' her overtime?",
+      "choices": [
+        "She saved the extra hours to use as time off later",
+        "She put her overtime pay in a bank",
+        "She asked her bank for a loan",
+        "She spent the hours on a holiday last week"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "*bank* ในที่นี้เป็นกริยา แปลว่า**เก็บสะสมไว้ใช้ทีหลัง** เธอทำโอทีสัปดาห์ก่อนแล้วเก็บชั่วโมงไว้ ใช้แทนวันลาพักร้อน\n\n- ความหมาย \"ธนาคาร\" เป็นกับดักคำพ้อง (homonym)\n- ไม่มีเรื่องกู้เงิน\n- เธอ*ไม่*ได้ใช้วันหยุด จึงไม่เสียวันลา",
+      "media": {
+        "start": 589
+      },
+      "tags": [
+        "vocabulary",
+        "homonym"
+      ]
+    },
+    {
+      "id": "q06",
+      "prompt": "When does check-in for the conference start?",
+      "choices": [
+        "In the evening",
+        "Early in the morning",
+        "At lunchtime",
+        "The day after tomorrow"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "ประโยคสุดท้ายของผู้หญิง: เช็กอิน**ยังไม่เริ่มจนถึงตอนเย็น** (*isn't until the evening*)\n\n- *early in the morning*: คือเวลาที่เธอจะออกเดินทาง ไม่ใช่เวลาเช็กอิน\n- กลางวัน / วันมะรืน: ไม่ได้พูดถึง",
+      "media": {
+        "start": 589
+      },
+      "tags": [
+        "detail",
+        "not-until"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "id": "listening-bbc-6min-future-of-work",
+  "title": "6 Minute English: the future of work (BBC)",
+  "topic": "Listening · Ear training",
+  "toeicPart": 3,
+  "status": "ready",
+  "media": {
+    "youtube": "s1HxJVusR2w"
+  },
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "What working arrangement is Neil's quiz question about?",
+      "choices": [
+        "A four-day working week for the same pay",
+        "Working from home every day",
+        "Robots replacing office staff",
+        "A six-hour working day"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "คำถามของ Neil เกี่ยวกับ**สัปดาห์ทำงาน 4 วันโดยได้เงินเท่าเดิม**\n\n- *working from home* / *robots*: เป็นคำทำนายอื่นที่พูดถึงก่อนหน้า ไม่ใช่เรื่องของคำถาม\n- ทำงานวันละ 6 ชั่วโมง: ไม่มีในรายการ",
+      "media": {
+        "start": 69
+      },
+      "tags": [
+        "detail",
+        "mentioned-not-answer"
+      ]
+    },
+    {
+      "id": "q02",
+      "prompt": "What percentage of the companies in the 2023 trial planned to keep the shorter week?",
+      "choices": [
+        "92%",
+        "52%",
+        "72%",
+        "60%"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "เฉลย: **92%** ของบริษัทจะทำต่อ\n\n- 52%: เป็นคำตอบที่ Beth เดา (ผิด)\n- 72%: ตัวเลือกหนึ่งของคำถาม\n- 60: จำนวนบริษัทที่เข้าร่วม ไม่ใช่เปอร์เซ็นต์",
+      "media": {
+        "start": 301
+      },
+      "tags": [
+        "number"
+      ]
+    },
+    {
+      "id": "q03",
+      "prompt": "What does Professor Burchell think about predictions of big cuts in working time?",
+      "choices": [
+        "He is sceptical because past predictions often didn't come true",
+        "He thinks they will come true very soon",
+        "He believes AI will end all jobs",
+        "He says working time has already halved"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "เขาบอกว่าต้อง**สงสัยไว้ก่อน (sceptical)** เพราะคำทำนายแบบนี้มีมาร้อยปีแล้วแต่**ไม่เคยเกิดขึ้นจริง** (track record ไม่ดี)\n\n- เขาบอกว่าเวลาทำงานลดลง**ช้า ๆ** ไม่ได้ลดลงครึ่งหนึ่งแล้ว\n- เรื่อง AI เป็นของผู้พูดอีกคน",
+      "media": {
+        "start": 139
+      },
+      "tags": [
+        "opinion"
+      ]
+    },
+    {
+      "id": "q04",
+      "prompt": "What worries Andrew Palmer?",
+      "choices": [
+        "Jobs may disappear before new ones appear",
+        "Machines will get rid of all jobs",
+        "Workers will refuse to use AI",
+        "Economists will stop making predictions"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "เขากังวลเรื่อง**ลำดับเวลา (sequencing risk)**: งานบางอย่างจะหายไปจาก AI แต่งานใหม่อาจไม่เกิดขึ้น**ในเวลาเดียวกัน**\n\n- เขาพูดชัดว่า**ไม่ได้**คิดว่าเครื่องจักรจะทำให้งานหายหมด\n- ตัวเลือกอื่นไม่มีในรายการ",
+      "media": {
+        "start": 234
+      },
+      "tags": [
+        "opinion"
+      ]
+    },
+    {
+      "id": "q05",
+      "prompt": "In the programme, if something 'crops up', it…",
+      "choices": [
+        "appears or happens unexpectedly",
+        "grows slowly over many years",
+        "is removed because nobody wants it",
+        "happens exactly as predicted"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "*crop up* = **เกิดขึ้นหรือโผล่มาแบบไม่คาดคิด**\n\n- *removed because nobody wants it*: คือความหมายของ *get rid of*\n- *happens as predicted*: ใกล้กับ *come to pass*\n- ค่อย ๆ โต: ไม่ใช่ความหมายนี้",
+      "media": {
+        "start": 343
+      },
+      "tags": [
+        "vocabulary"
+      ]
+    }
+  ]
+}

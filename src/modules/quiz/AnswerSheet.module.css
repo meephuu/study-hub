@@ -1,0 +1,232 @@
+/* AnswerSheet: a compact A–D grid for practice-test videos, like a paper answer sheet. */
+.sheet {
+  border-radius: var(--radius-lg);
+  background: var(--sheet);
+  box-shadow: var(--shadow);
+  padding: 16px 16px 14px;
+  min-width: 0;
+}
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.title {
+  font-size: var(--step-1);
+  font-weight: 600;
+}
+.score {
+  font-size: var(--step-2);
+  white-space: nowrap;
+}
+.score b {
+  font-weight: 600;
+}
+
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.row {
+  border-top: 1px solid var(--line);
+  padding: 6px 4px;
+}
+.row:first-child {
+  border-top: 0;
+}
+.current {
+  background: color-mix(in srgb, var(--hl) 14%, transparent);
+  border-radius: var(--radius-s);
+}
+.line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+}
+.no {
+  width: 2ch;
+  text-align: right;
+  color: var(--muted);
+  font-size: var(--step-0);
+  flex: none;
+}
+.bubbles {
+  display: flex;
+  gap: 6px;
+}
+.bubble {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--sheet);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--step-0);
+  font-weight: 500;
+  cursor: pointer;
+}
+.bubble:hover:not([aria-disabled]) {
+  border-color: var(--text);
+}
+.bubble:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.bubble[aria-disabled] {
+  cursor: default;
+}
+.bPicked {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--sheet);
+}
+.bRight {
+  border-color: var(--ok);
+  background: var(--ok);
+  color: var(--sheet);
+}
+.bWrong {
+  border-color: var(--bad);
+  background: var(--bad-soft);
+  color: var(--bad);
+  text-decoration: line-through;
+}
+.bDim {
+  opacity: 0.4;
+}
+.end {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+.verdict {
+  display: grid;
+  place-items: center;
+}
+.right .verdict {
+  color: var(--ok);
+}
+.wrong .verdict {
+  color: var(--bad);
+}
+.seek,
+.why {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--sheet);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--step--1);
+  cursor: pointer;
+}
+.seek:hover,
+.why:hover {
+  border-color: var(--line-strong);
+}
+.why[aria-expanded='true'] {
+  background: var(--sheet-2);
+}
+.explain {
+  margin: 4px 0 6px calc(2ch + 10px);
+  padding: 8px 12px;
+  border-radius: var(--radius-m);
+  background: var(--tip-soft);
+  font-size: var(--step-0);
+  line-height: 1.6;
+}
+.explain :global(p) {
+  margin: 2px 0;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+.tag {
+  padding: 1px 9px;
+  border-radius: 999px;
+  background: var(--sheet);
+  color: var(--muted);
+  font-size: var(--step--1);
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.primary,
+.ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3em;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: var(--step-0);
+  cursor: pointer;
+}
+.primary {
+  border: 1px solid transparent;
+  background: var(--btn);
+  color: var(--btn-text);
+  font-weight: 500;
+}
+.primary:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.ghost {
+  border: 1px solid var(--line);
+  background: var(--sheet);
+  color: var(--text);
+}
+.ghost:hover {
+  border-color: var(--line-strong);
+}
+.result {
+  margin: 0;
+  font-size: var(--step-0);
+}
+.hint {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: var(--step--1);
+}
+.hint kbd {
+  padding: 0 5px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font: inherit;
+  font-size: 11px;
+}
+
+@media (max-width: 380px) {
+  .bubble {
+    width: 34px;
+    height: 34px;
+  }
+  .line {
+    gap: 8px;
+  }
+}

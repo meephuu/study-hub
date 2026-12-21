@@ -1,0 +1,92 @@
+{
+  "id": "listening-e2-listening-overview",
+  "title": "Listening overview (E2)",
+  "topic": "Listening · Overview",
+  "status": "ready",
+  "media": {
+    "youtube": "KC-rMeoYAks"
+  },
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "Before the Part 1 statements play, what does the presenter tell you to focus on?",
+      "choices": [
+        "The nouns and verbs in the picture",
+        "The printed statements",
+        "The question numbers",
+        "The speakers' accents"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "ก่อนเสียงเริ่ม ให้ดูรูปแล้วนึก**คำนาม (nouns)** และ**กริยา (verbs)** ว่าเห็นอะไร ใครทำอะไร\n\n- *printed statements*: Part 1 ไม่มีประโยคพิมพ์ให้อ่าน ได้ยินอย่างเดียว\n- *question numbers* / *accents*: ไม่ได้ช่วยเดาคำตอบ วิดีโอไม่ได้พูดถึง",
+      "media": {
+        "start": 38
+      },
+      "tags": [
+        "part1"
+      ]
+    },
+    {
+      "id": "q02",
+      "prompt": "In Part 2, how many responses do you hear after each question or statement?",
+      "choices": [
+        "Three",
+        "Two",
+        "Four",
+        "Five"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Part 2 ได้ยินคำถามหรือประโยค 1 ประโยค แล้วตามด้วยคำตอบ **3** ตัวเลือก (A–C) ต่างจาก Part อื่นที่มี 4 ตัวเลือก\n\n- Four: คือจำนวนตัวเลือกของ Part 1, 3, 4\n- Two / Five: ไม่มี Part ไหนใช้",
+      "media": {
+        "start": 70
+      },
+      "tags": [
+        "part2"
+      ]
+    },
+    {
+      "id": "q03",
+      "prompt": "In Part 3, what does the presenter say to look at first?",
+      "choices": [
+        "The question prompt",
+        "The photograph",
+        "The full transcript",
+        "The answer sheet only"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Part 3 ให้ดู**คำถาม (question prompt)** ก่อน แล้วค่อยดูตัวเลือก จะได้รู้ว่าต้องฟังหาอะไร\n\n- *photograph*: รูปมีเฉพาะ Part 1\n- *transcript*: ข้อสอบไม่มีบทพูดให้อ่าน\n- *answer sheet only*: ต้องอ่านคำถามในข้อสอบก่อน",
+      "media": {
+        "start": 117
+      },
+      "tags": [
+        "part3"
+      ]
+    },
+    {
+      "id": "q04",
+      "prompt": "In which parts can you read the answer options?",
+      "choices": [
+        "Parts 3 and 4",
+        "Parts 1 and 2",
+        "All four parts",
+        "Only Part 1"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "วิดีโอบอกว่า Part 3 และ Part 4 **อ่านคำถามและตัวเลือกได้** ส่วน Part 1 และ 2 ตัวเลือกเป็นเสียงอย่างเดียว\n\n- *Parts 1 and 2*: กลับด้าน สองพาร์ตนี้ได้ยินตัวเลือกอย่างเดียว\n- *All four* / *Only Part 1*: ไม่ตรงกับวิดีโอ",
+      "media": {
+        "start": 126
+      },
+      "tags": [
+        "part3",
+        "part4"
+      ]
+    }
+  ]
+}

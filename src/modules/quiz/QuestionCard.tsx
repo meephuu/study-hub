@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { figureUrl } from '@/components/content/Figure'
 import { Icon } from '@/components/ui/Icon'
+import { formatTime } from '@/lib/youtube'
 import { LETTERS, type QuizQuestion, type Status } from './data'
 import s from './Quiz.module.css'
 
@@ -26,9 +27,13 @@ interface Props {
   onPick: (i: number) => void
   onShowAnswer?: () => void
   onTryAgain?: () => void
+  /** a video beside the question: once answered, `media.start` becomes a "▶ 2:41" replay button */
+  onSeek?: (seconds: number) => void
+  /** show the question's tags (trap types) after answering */
+  showTags?: boolean
 }
 
-export function QuestionCard({ subjectId, q, label, status, pick = [], peek = false, outdated, lang, onPick, onShowAnswer, onTryAgain }: Props) {
+export function QuestionCard({ subjectId, q, label, status, pick = [], peek = false, outdated, lang, onPick, onShowAnswer, onTryAgain, onSeek, showTags }: Props) {
   const answered = status !== 'new'
   const shown = answered || peek
   const [zoom, setZoom] = useState<string | null>(null)
@@ -92,9 +97,23 @@ export function QuestionCard({ subjectId, q, label, status, pick = [], peek = fa
         <div className={s.explain} lang={lang}>
           <span className={s.explainTag}>Explanation</span>
           <div dangerouslySetInnerHTML={{ __html: q.explanation }} />
+          {showTags && !!q.tags?.length && (
+            <div className={s.qTags}>
+              {q.tags.map((t) => (
+                <span key={t} className={s.qTag}>
+                  {t}
+                </span>
+              ))}
+            </div>
+          )}
         </div>
       )}
       <div className={s.cardFoot}>
+        {shown && onSeek && q.media?.start !== undefined && (
+          <button type="button" className={s.ghost} onClick={() => onSeek(q.media!.start!)} title="Play this part of the video again">
+            <Icon name="play" size={14} /> <span className="num">{formatTime(q.media.start)}</span>
+          </button>
+        )}
         {q.answer.length > 1 && shown && <span className="small muted">This question accepts {q.answer.length} answers.</span>}
         {!shown && onShowAnswer && (
           <button type="button" className={s.ghost} onClick={onShowAnswer}>

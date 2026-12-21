@@ -1,8 +1,9 @@
-import { useEffect, useState, type ComponentType } from 'react'
+import { useEffect, useRef, useState, type ComponentType } from 'react'
 import { CalloutLegend } from '@/components/content/Callout'
 import { mdxComponents } from '@/components/content/mdxComponents'
 import { FloatingPanel } from '@/components/panel/FloatingPanel'
 import { EXAMPLE_TAB } from '@/components/panel/exampleTab'
+import { VideoPlayer, type VideoPlayerHandle } from '@/components/media/VideoPlayer'
 import { Button } from '@/components/ui/Button'
 import { Icon, type IconName } from '@/components/ui/Icon'
 import { Sheet } from '@/components/ui/Sheet'
@@ -14,7 +15,9 @@ import { addDays, today } from '@/lib/dates'
 import { CardBack, CardFront } from '@/modules/flashcards/CardFace'
 import { LinkCard, type LinkItem } from '@/modules/links/LinkCard'
 import fc from '@/modules/flashcards/Flashcards.module.css'
+import { AnswerSheet } from '@/modules/quiz/AnswerSheet'
 import { QuestionCard } from '@/modules/quiz/QuestionCard'
+import { useQuizRecords } from '@/modules/quiz/SetBody'
 import type { Status } from '@/modules/quiz/data'
 import { sectionsOf } from '@/modules/registry'
 import { useSubjectsProgress } from '@/modules/stats'
@@ -23,7 +26,7 @@ import { currentScheme } from '@/styles/themes'
 import { usePageTitle } from '../../title'
 import Content from './content.mdx'
 import { CopyPre, Demo, Item, Snippet } from './parts'
-import { FILE_SNIPPETS, FOLDER_TREE, SAMPLE_CARD, SAMPLE_QUESTION } from './samples'
+import { FILE_SNIPPETS, FOLDER_TREE, SAMPLE_CARD, SAMPLE_QUESTION, SAMPLE_SHEET } from './samples'
 import s from './Collection.module.css'
 
 const PARTS = [
@@ -303,6 +306,8 @@ function StudyTools() {
         />
       </Demo>
 
+      <VideoDemo />
+
       <Demo title="Flashcard" where="modules/flashcards/CardFace.tsx" note="Tap the card to turn it. In a review the grade buttons sit under it.">
         <div data-subject={base?.id} className={s.cardStage}>
           <div className={`${fc.fcard} ${revealed ? fc.revealed : ''}`} role="button" tabIndex={0} onClick={() => setRevealed(!revealed)} onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && setRevealed(!revealed)}>
@@ -314,6 +319,33 @@ function StudyTools() {
         </div>
       </Demo>
     </div>
+  )
+}
+
+/** A linked video (the first one in any subject's links.json) and a sample answer sheet that seeks it. */
+function VideoDemo() {
+  const recs = useQuizRecords('collection')
+  const player = useRef<VideoPlayerHandle>(null)
+  const video = SUBJECTS.flatMap((x) => indexOf(x.id).links).find((l) => l.youtube)?.youtube?.id ?? 'KC-rMeoYAks'
+  return (
+    <>
+      <Demo
+        title="Video player"
+        where="components/media/VideoPlayer.tsx"
+        note="YouTube (youtube-nocookie) inside the site: play, −5 s, speed 0.75 / 1 / 1.25, Loop A–B, time. Keys: Space, ←, L. If the video can't play here it shows a link to YouTube. ref.seek(seconds) jumps."
+        code={`<VideoPlayer ref={player} videoId={link.youtube.id} title={link.title} onFirstPlay={() => markLinkOpened(subject.id, link.id)} />`}
+      >
+        <VideoPlayer ref={player} videoId={video} title="Sample video" keys={false} />
+      </Demo>
+      <Demo
+        title="Answer sheet"
+        where="modules/quiz/AnswerSheet.tsx"
+        note='For a practice-test video (set kind "answer-sheet"): mark A–D while it plays, Check answers saves them as normal quiz answers, then each row shows right / wrong, the reason and a replay button.'
+        code={`<AnswerSheet subjectId={subject.id} set={set} recs={recs} onSeek={(sec) => player.current?.seek(sec)} />`}
+      >
+        <AnswerSheet subjectId="collection" lang="en" set={SAMPLE_SHEET} recs={recs} onSeek={(sec) => player.current?.seek(sec)} keys={false} />
+      </Demo>
+    </>
   )
 }
 
@@ -344,6 +376,11 @@ function templates(): Template[] {
   const firstSet = quiz && indexOf(quiz.subj.id).quiz[0]
   const firstDeck = cards && indexOf(cards.subj.id).decks[0]
   const overview = sec('overview')
+  // the Links page with sections (TOEIC Listening) and one of its videos with an answer sheet
+  const practice = live.find((x) => indexOf(x.id).linkSections.length > 0)
+  const practiceTo = practice && sectionsOf(practice).find((x) => x.id === 'links')?.to
+  const sheetSets = practice ? new Set(indexOf(practice.id).quiz.filter((q) => q.kind === 'answer-sheet').map((q) => q.id)) : new Set<string>()
+  const videoLink = practice && indexOf(practice.id).links.find((l) => l.youtube && l.quiz && sheetSets.has(l.quiz))
   return [
     { title: 'Home', url: '/', what: 'Due cards and today’s plan for every subject, nearest deadline first.', from: 'every subject config + progress', example: '/' },
     { title: 'Subject overview', url: '/:subject', what: 'Goal and countdown, today, progress per module, current stage, Continue.', from: 'subject config + progress', example: overview?.to },
@@ -355,6 +392,20 @@ function templates(): Template[] {
     { title: 'Review session', url: '/:subject/flashcards/review', what: 'Focus page: card, Again / Hard / Good / Easy, swipe, undo.', from: 'decks + review log', example: cards ? `${cards.to}/review` : undefined },
     { title: 'Deck browser', url: '/:subject/flashcards/:deck', what: 'Search and filter a deck’s cards, see when each is due.', from: 'decks/<id>.json', example: cards && firstDeck ? `${cards.to}/${firstDeck.id}` : undefined },
     { title: 'Roadmap', url: '/:subject/roadmap', what: 'Stages and topics as a path, ticks from progress, Mark done.', from: 'roadmap.json', example: sec('roadmap')?.to },
+    {
+      title: 'Links page',
+      url: '/:subject/links',
+      what: 'With sections: folded strategy blocks, filter chips, Next up, done count, video and site cards. Without: the plain site grid.',
+      from: 'links.json + quiz/*.json',
+      example: practiceTo,
+    },
+    {
+      title: 'Video page',
+      url: '/:subject/links/:id',
+      what: 'The video inside the site with its quiz or answer sheet beside it; replay buttons jump the video.',
+      from: 'links.json (youtube, quiz) + quiz/<id>.json',
+      example: practiceTo && videoLink ? `${practiceTo}/${videoLink.id}` : undefined,
+    },
     { title: 'Study plan', url: '/:subject/plan', what: 'Dated tasks from the roadmap: today, slipped, next 14 days, rebuild.', from: 'roadmap.json + study time in the config', example: sec('plan')?.to },
     { title: 'Settings', url: '/settings', what: 'Theme, export / import progress, reset.', from: 'app', example: '/settings' },
     { title: 'Not found', url: 'any unknown path', what: 'Friendly 404 with a way home.', from: 'app', example: '/no-such-page' },

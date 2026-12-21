@@ -31,7 +31,7 @@ Decision: chapters lean on basics and go deep on clue words and traps; g3, g7 an
 | Chapters (extra) | `cheat-sheet` (no `C`) |
 | Quiz sets (28) | `format-check` (8), `diagnostic` (24), one set per grammar chapter + `g3-tenses-2`, `g7-connectors-2`, `g10-passive-2`, `part5-vocab-1/2`, `part5-mixed-1/2/3`, `part6-set-1/2` (2 texts × 4 each), `part7-single-1` (9), `part7-single-2`, `part7-multi-1/2` (2 sets × 5 each), `part5-sample-1` (2, the original sample) |
 | Decks (16, 421 cards) | 12 theme decks `vocab-*`, plus `collocations`, `confusing-words`, `business-meanings`, `connectors` |
-| Roadmap | 7 stages, matching the course order in chapter 01 |
+| Roadmap | 8 stages, matching the course order in chapter 01 (Listening is stage 7 in order, id `s8-listening`) |
 | Widgets (`widgets/`) | `TenseTimeline` (g3; `only="past,since"` to pick presets), `ClueFinder` (g7 `topic="connector"`, g10 `topic="passive"`, r5 all; topics: tense, connector, passive, agreement, form), `SentenceSplitter` (g2, g4). Sentences use `___` for the blank and `[word]` for a clue (`tokens.ts`); the splitter uses `S:` / `V:` / `{label: words}`. Items are original and live in each component file |
 
 Quiz passages are Markdown: a dollar sign must be written `\\$` in JSON (remark-math runs on quiz text), and single line breaks in e-mail headers end with `\` (hard break).
@@ -41,8 +41,20 @@ Decks were written in a compact pipe format and converted with a script (session
 
 - Reading content (Parts 5–7) complete and `ready`.
 - `part5-sample-1` stays at 2 questions (its ids are in use); the mixed sets replace it as practice.
-- Later: Listening chapters (l1–l4) with curated YouTube links (open and check every link first), a timed mock exam, a full original Reading test.
+- Listening is on the Listening page (no chapters). Later: a timed mock exam, a full original Reading test.
 
-## Listening (planned, 2026-12-21)
+## Listening (built 2026-12-21)
 
-Design approved, not built: see `docs/TOEIC-LISTENING.md`. Sections will be renamed Guide → Reading and Listening videos → Listening (labels only). Listening strategy goes in folded blocks on the Listening page, not in chapters. Quiz sets for videos will be `quiz/listening-<link id>.json`. The Study plan section is turned off for now (Phu, 2026-12-21).
+Spec: `docs/TOEIC-LISTENING.md`. Data: `links.json` (7 sections: start, part1–4, full-tests, ear-training; tag `thai`), quiz sets `quiz/listening-<link id>.json`.
+
+| Kind | Items |
+|---|---|
+| Official | ETS sample test PDF, ETS prepare page, IIBC (TOEIC in Japan) official samples per Part with audio: `sample01`–`04` = Part 1–4 |
+| Answer sheets | English Exam Essentials: Part 1 Test 1 (6), Part 2 Test 1 (25, numbered 7–31), Part 3 "Where" (15), Part 4 "Problem" (15). Keys read on screen; `media.start` from the caption timestamps ("Number N") |
+| Original questions | E2 overview (4), E2 Part 1 (3), Morksensei Part 1 (5) and Part 3 (6), BBC Office English meetings (6), BBC 6 Minute English future of work (5); written from the captions, `media.start` at the moment the answer is said |
+| No quiz | ครูดิว Thai strategy videos (5), Weup Test 01 and English Plaza #60 (full tests, key at the end of each video), BBC "Talking on the phone" (no captions) |
+
+- Every video checked 2026-12-21 through YouTube's player API: playable, embeddable, channel and length. Skipped on purpose: "(Reuploaded)" tests and anything that looks like ETS material.
+- Strategy blocks cite only ETS Handbook p.1 for the counts; the tips themselves are general advice.
+- Roadmap stage `s8-listening` (placed before Review): Part topics need the official sample opened + the Part's sets at 80 %; the full-test topic needs Mark done on Weup Test 01.
+- To do: answer sheets for the two full tests (needs each question's start time).

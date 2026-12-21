@@ -138,9 +138,14 @@ export type ChapterFrontmatter = z.infer<typeof ChapterFrontmatterSchema>
 
 /* ---------------- quiz set (§4.2) ---------------- */
 
+/** an 11-character YouTube video id */
+export const YouTubeId = z.string().regex(/^[A-Za-z0-9_-]{11}$/, 'must be an 11-character YouTube video id')
+/** `start` (seconds into the set's or link's video) becomes a replay button on the question */
 const Media = z
-  .object({ audio: z.string().optional(), youtube: z.string().optional(), start: z.number().min(0).optional() })
+  .object({ audio: z.string().optional(), youtube: YouTubeId.optional(), start: z.number().min(0).optional() })
   .strict()
+/** a whole set's video, so a set opened on its own can show the same player */
+const SetMedia = z.object({ youtube: YouTubeId, start: z.number().int().min(0).optional() }).strict()
 const QuizImage = z.object({ src: z.string().min(1), alt: z.string().min(1), after: z.enum(['prompt', 'choices']).optional() }).strict()
 const Difficulty = z.union([z.literal(1), z.literal(2), z.literal(3)])
 const ToeicPart = z.number().int().min(1).max(7)
@@ -177,6 +182,9 @@ export const QuizSetSchema = z
     /** optional link back to the chapter this set belongs to */
     chapter: Id.optional(),
     status: z.enum(['draft', 'ready']).optional(),
+    /** 'answer-sheet': a compact A–D grid checked at the end (for practice-test videos); default 'questions' */
+    kind: z.enum(['questions', 'answer-sheet']).optional(),
+    media: SetMedia.optional(),
     sources: z.array(SourceRef).optional(),
     passages: z.array(PassageSchema).optional(),
     questions: z.array(QuestionSchema).min(1),
@@ -262,8 +270,28 @@ export type RoadmapLink = z.infer<typeof RoadmapLinkSchema>
 
 /* ---------------- links (§4.5) ---------------- */
 
+export const LinkSectionSchema = z
+  .object({
+    id: Id,
+    title: z.string().min(1),
+    /** short label for the filter chip (default: title) */
+    short: z.string().min(1).max(24).optional(),
+    /** Markdown, shown folded under the section title (a strategy block) */
+    intro: z.string().min(1).optional(),
+    /** title of the folded intro (default "How it works") */
+    introTitle: z.string().min(1).optional(),
+    /** links with one of these tags also show under this section's chip */
+    tags: z.array(Id).optional(),
+    sources: z.array(SourceRef).optional(),
+  })
+  .strict()
+
 export const LinksSchema = z
   .object({
+    /** groups in this order; with `sections`, every link's `section` must name one */
+    sections: z.array(LinkSectionSchema).optional(),
+    /** chip labels for tags (default: the tag id in words) */
+    tags: z.array(z.object({ id: Id, label: z.string().min(1).max(24) }).strict()).optional(),
     links: z.array(
       z
         .object({
@@ -286,12 +314,19 @@ export const LinksSchema = z
           dateLabel: z.string().optional(),
           /** preview picture under public/, e.g. /links/<subject>/<id>.webp (taken by `npm run shots:links`) */
           image: z.string().regex(/^\/[a-z0-9/_.-]+\.(webp|png|jpg)$/).optional(),
+          /** filter chips */
+          tags: z.array(Id).optional(),
+          /** plays inside the site on the video page /:subject/links/:id; `id` must match the url */
+          youtube: z.object({ id: YouTubeId, start: z.number().int().min(0).optional() }).strict().optional(),
+          /** a quiz set of this subject shown beside the video */
+          quiz: Id.optional(),
         })
         .strict(),
     ),
   })
   .strict()
 export type Links = z.infer<typeof LinksSchema>
+export type LinkSection = z.infer<typeof LinkSectionSchema>
 
 /* ---------------- retired ids (§4.6) ---------------- */
 

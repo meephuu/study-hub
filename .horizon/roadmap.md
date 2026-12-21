@@ -144,29 +144,31 @@ Decks follow the contexts in the ETS handbook (p.3–4). Every card: meaning, Th
 - [x] Subject widgets part on /collection {tags:widget}
 - [ ] Paraphrase matcher widget for Part 7 (idea, not asked for yet) {tags:widget}
 
-## TOEIC · Listening {status:planned}
+## TOEIC · Listening {status:active}
 
-Design approved by Phu 2026-12-21, not built. Full spec: docs/TOEIC-LISTENING.md (read it first). Videos play inside the site; two quiz types (answer sheet for practice-test videos, original questions from captions); strategy lives on the Listening page, no Listening chapters; ~20 checked items; no TTS.
+Design approved by Phu 2026-12-21; built 2026-12-21 (local, not pushed). Full spec: docs/TOEIC-LISTENING.md (read it first). Videos play inside the site; two quiz types (answer sheet for practice-test videos, original questions from captions); strategy lives on the Listening page, no Listening chapters; ~20 checked items; no TTS.
 
 - [-] l1–l4 Listening chapters (replaced: strategy blocks on the Listening page) {tags:listening}
-- [ ] Rename sections: Guide → Reading, Listening videos → Listening {tags:listening}
+- [x] Rename sections: Guide → Reading, Listening videos → Listening {tags:listening}
   Labels only; module ids and URLs stay. Also lessonsHeading and chapter 01's page table.
-- [ ] Links + quiz schemas: sections, tags, youtube, quiz, quiz kind, set media {tags:listening,schema}
-  - [ ] validate checks (quiz exists, youtube id matches url, section ids) + tests
-- [ ] VideoPlayer component (embedded, −5 s, speed, A–B loop, seek) {tags:listening,component}
-- [ ] Video page /:subject/links/:id with the quiz beside the video {tags:listening}
-  - [ ] Done tracking (quiz checked or Mark done)
-  - [ ] Replay buttons from question media.start
-- [ ] AnswerSheet component for practice-test videos {tags:listening,component}
-- [ ] Listening page: sections with folded strategy, chips, Next up, stats, YouTube cards {tags:listening}
+- [x] Links + quiz schemas: sections, tags, youtube, quiz, quiz kind, set media {tags:listening,schema}
+  - [x] validate checks (quiz exists, youtube id matches url, section ids) + tests
+- [x] VideoPlayer component (embedded, −5 s, speed, A–B loop, seek) {tags:listening,component}
+- [x] Video page /:subject/links/:id with the quiz beside the video {tags:listening}
+  - [x] Done tracking (quiz checked or Mark done)
+  - [x] Replay buttons from question media.start
+- [x] AnswerSheet component for practice-test videos {tags:listening,component}
+- [x] Listening page: sections with folded strategy, chips, Next up, stats, YouTube cards {tags:listening}
   Y3T1 Final's links page must stay as it is.
-- [ ] Content: ~20 checked videos and sites (legit channels only) {tags:listening,content}
-  - [ ] Answer sheets for practice-test videos
-  - [ ] Original questions from captions (3–6 per video)
-  - [ ] Strategy blocks for Parts 1–4 with ETS citations
-- [ ] Listening roadmap stage (Phu didn't answer; build and mention it) {tags:listening,roadmap}
-- [ ] Collection entries + page shots for the new pieces {tags:listening}
-- [ ] Check 1280/390, light/dark; HANDOFF, DESIGN §11, commit locally {tags:listening}
+- [x] Content: ~20 checked videos and sites (legit channels only) {tags:listening,content}
+  - [x] Answer sheets for practice-test videos
+  - [x] Original questions from captions (3–6 per video)
+  - [x] Strategy blocks for Parts 1–4 with ETS citations
+- [x] Listening roadmap stage (Phu didn't answer; build and mention it) {tags:listening,roadmap}
+- [x] Collection entries + page shots for the new pieces {tags:listening}
+- [x] Check 1280/390, light/dark; HANDOFF, DESIGN §11, commit locally {tags:listening}
+- [ ] Answer sheets for the two full listening tests (Weup Test 01, English Plaza #60) {tags:listening,content}
+  100 rows each; keys are at the end of each video; needs each question's start time from the captions.
 
 ## TOEIC · Practice tests (later) {status:planned}
 

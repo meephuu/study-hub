@@ -1,0 +1,160 @@
+/* Video page: the player and the practice panel side by side when the content area is wide (container
+ * query), stacked otherwise; on phones the player stays on top (sticky) while the quiz scrolls. */
+.page {
+  min-width: 0;
+  container-type: inline-size;
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  color: var(--muted);
+  font-size: var(--step-0);
+  text-decoration: none;
+}
+.back:hover {
+  color: var(--text);
+}
+.h1 {
+  margin: 2px 0 0;
+  font-size: var(--step-3);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--name);
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin: 6px 0 18px;
+  color: var(--muted);
+  font-size: var(--step-0);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+@container (min-width: 820px) {
+  .layout {
+    grid-template-columns: minmax(0, 58fr) minmax(320px, 42fr);
+    gap: 24px;
+  }
+  .videoCol {
+    position: sticky;
+    top: 16px;
+  }
+}
+/* phones: the player stays on screen under the top bar while the questions scroll */
+@media (max-width: 767px) {
+  /* the column is only as tall as the player, so a sticky child could never move: let its children join the grid */
+  .videoCol {
+    display: contents;
+  }
+  .sticky {
+    position: sticky;
+    top: var(--topbar-h);
+    z-index: 5;
+    margin: 0 -16px;
+    padding: 8px 16px 8px;
+    background: var(--desk);
+    box-shadow: 0 6px 10px -8px rgba(0, 0, 0, 0.35);
+  }
+}
+.note {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: var(--step-0);
+}
+.introWrap {
+  margin-top: 14px;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.questions,
+.noQuiz {
+  border-radius: var(--radius-lg);
+  background: var(--sheet);
+  box-shadow: var(--shadow);
+  padding: 16px;
+  min-width: 0;
+}
+.questions :global([data-q]) {
+  box-shadow: none;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+}
+.qHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.qTitle {
+  font-size: var(--step-1);
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.qDone {
+  margin: 12px 0 0;
+  font-size: var(--step-0);
+}
+.noQuiz p {
+  margin: 4px 0 12px;
+}
+.primary,
+.ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: var(--step-0);
+  cursor: pointer;
+}
+.primary {
+  border: 1px solid transparent;
+  background: var(--btn);
+  color: var(--btn-text);
+  font-weight: 500;
+}
+.ghost {
+  min-height: 34px;
+  border: 1px solid var(--line);
+  background: var(--sheet);
+  color: var(--text);
+}
+.nextLink {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 16px;
+  border-radius: var(--radius-lg);
+  background: var(--sheet);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text);
+  text-decoration: none;
+}
+.nextLink:hover {
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+.nextTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 500;
+}

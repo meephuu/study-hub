@@ -1,0 +1,452 @@
+{
+  "sections": [
+    {
+      "id": "start",
+      "title": "Start here",
+      "short": "Start here",
+      "introTitle": "How to use this page",
+      "intro": "Listening มี **100 ข้อ ประมาณ 45 นาที** แบ่งเป็น 4 Part และเสียงเล่น**ครั้งเดียว** (ดูบท *Test format*)\n\n1. เปิดวิดีโอในเว็บ ทำ**กระดาษคำตอบ (answer sheet)** หรือคำถามข้างวิดีโอไปพร้อมกัน\n2. กด **Check answers** แล้วอ่านเหตุผล ข้อที่ผิดกด **▶ m:ss** เพื่อฟังช่วงนั้นซ้ำ\n3. ใช้ **−5 s**, ความเร็ว **0.75×** และ **Loop A–B** ฟังประโยคที่ฟังไม่ออกจนจับคำได้\n\nวิดีโอที่ไม่มีคำถาม (เช่น คลิปภาษาไทยของครูดิว) ดูจบแล้วกด **Mark done**",
+      "sources": [
+        {
+          "ref": "ets-handbook",
+          "at": "p.1"
+        }
+      ]
+    },
+    {
+      "id": "part1",
+      "title": "Part 1 · Photographs",
+      "short": "Part 1 Photos",
+      "tags": [
+        "part1"
+      ],
+      "introTitle": "How Part 1 works",
+      "sources": [
+        {
+          "ref": "ets-handbook",
+          "at": "p.1"
+        }
+      ],
+      "intro": "**6 ข้อ** ดูรูป 1 รูป ฟังประโยค **4 ประโยค (A–D)** เลือกประโยคที่บรรยายรูปถูก (ETS Handbook หน้า 1) ประโยคไม่ได้พิมพ์ไว้ ได้ยินอย่างเดียว\n\n- **ก่อนเสียงเริ่ม** ดูรูปแล้วนึกคำนาม (nouns) และกริยา (verbs): ใคร ทำอะไร อยู่ตรงไหน\n- บรรยายเฉพาะสิ่งที่**เห็นในรูป** ตัวเลือกที่พูดถึงสิ่งที่ไม่มีในรูป (ลูกค้า รถ คนกำลังยกของ) ตัดได้ทันที\n- **รูปมีคน** → ฟังการกระทำ *is holding / are talking* · **รูปไม่มีคน** → ฟังสภาพและตำแหน่ง *are arranged / is next to*\n- *is being + V3* = **กำลังถูกทำอยู่** ต้องเห็นคนกำลังทำ · *has been + V3* = **ถูกทำเสร็จแล้ว** เห็นแค่ผลลัพธ์\n- ระวัง**คำเสียงคล้าย** เช่น *pointing / painting*, *walking / working* และประโยคที่ถูกครึ่งเดียว (กริยาถูก แต่กรรมผิด)"
+    },
+    {
+      "id": "part2",
+      "title": "Part 2 · Question–response",
+      "short": "Part 2 Q&R",
+      "tags": [
+        "part2"
+      ],
+      "introTitle": "How Part 2 works",
+      "sources": [
+        {
+          "ref": "ets-handbook",
+          "at": "p.1"
+        }
+      ],
+      "intro": "**25 ข้อ** ฟังคำถามหรือประโยค 1 ประโยค แล้วเลือกคำตอบจาก **3 ตัวเลือก (A–C)** (ETS Handbook หน้า 1) ไม่มีอะไรพิมพ์ให้อ่าน\n\n- **ฟังคำแรกให้ชัด**: *Who / When / Where / Why / How* บอกว่าคำตอบต้องเป็นคน เวลา สถานที่ เหตุผล หรือวิธี ตัวเลือกที่ตอบผิดประเภท (wrong WH) ตัดได้เลย\n- คำตอบที่ถูกมักเป็น**คำตอบอ้อม (indirect)** เช่น *I'll check.*, *Ask Ms. Lee.*, *It was moved to Thursday.*\n- คำถาม Yes/No ไม่จำเป็นต้องตอบด้วย Yes/No\n- ระวังตัวเลือกที่**ซ้ำคำหรือเสียงคล้าย**กับคำถาม (*expense / expensive*) มักเป็นตัวหลอก\n- *Why don't we…? / Why not…?* คือ**ข้อเสนอ** ไม่ได้ถามเหตุผล · *Would you mind…?* ตอบ *Not at all / Sure* = ยอม"
+    },
+    {
+      "id": "part3",
+      "title": "Part 3 · Conversations",
+      "short": "Part 3 Conversations",
+      "tags": [
+        "part3"
+      ],
+      "introTitle": "How Part 3 works",
+      "sources": [
+        {
+          "ref": "ets-handbook",
+          "at": "p.1"
+        }
+      ],
+      "intro": "**39 ข้อ = บทสนทนา 13 บท บทละ 3 คำถาม** บางข้อมีกราฟิกให้ดู (ETS Handbook หน้า 1) คำถามและตัวเลือกพิมพ์อยู่ในข้อสอบ อ่านได้\n\n- **อ่าน 3 คำถามก่อนเสียงเริ่ม** ขีดเส้นใต้ว่าถามใคร (man / woman) และถามอะไร\n- คำตอบมาตาม**ลำดับคำถาม**: ข้อแรกมักอยู่ต้นบท (หัวข้อ สถานที่ จุดประสงค์) ข้อสุดท้ายมักอยู่ท้ายบท (จะทำอะไรต่อ)\n- คำตอบที่ถูกมักเป็น**การถอดความ (paraphrase)** ตัวเลือกที่ใช้คำเดียวกับที่ได้ยินเป๊ะ ๆ ให้ระวัง\n- ฟังว่า**ใครพูดอะไร**: ตัวหลอกชอบเอาสิ่งที่อีกคนพูดมาใส่\n- คำถาม *What does the man mean when he says \"…\"?* ต้องดูบริบทก่อนและหลังประโยคนั้น ไม่ใช่ความหมายตามตัวอักษร\n- คำถามกราฟิก: ดูตาราง/แผนที่ก่อน แล้วฟังข้อมูลที่ใช้**จับคู่**กับกราฟิก"
+    },
+    {
+      "id": "part4",
+      "title": "Part 4 · Talks",
+      "short": "Part 4 Talks",
+      "tags": [
+        "part4"
+      ],
+      "introTitle": "How Part 4 works",
+      "sources": [
+        {
+          "ref": "ets-handbook",
+          "at": "p.1"
+        }
+      ],
+      "intro": "**30 ข้อ = คนพูดคนเดียว 10 เรื่อง เรื่องละ 3 คำถาม** (ETS Handbook หน้า 1) เช่น ประกาศ ข้อความเสียง (voicemail) ทัวร์ โฆษณา รายงานข่าว\n\n- อ่าน 3 คำถามก่อนเสียงเริ่มเหมือน Part 3\n- **ประโยคแรก ๆ** บอกว่าใครพูด พูดกับใคร และพูดเรื่องอะไร (purpose)\n- คำบอกปัญหา: *however, unfortunately, I'm afraid* · คำบอกคำขอ: *please, could you, make sure*\n- คำถามท้ายมักถามว่า**ผู้ฟังต้องทำอะไรต่อ** (*What are listeners asked to do?*) คำตอบอยู่ช่วงท้าย\n- ตัวเลือกส่วนใหญ่**ถอดความ**จากบทพูด เช่น *four chairs have damaged cushions* → *some items are damaged*"
+    },
+    {
+      "id": "full-tests",
+      "title": "Full listening tests",
+      "short": "Full tests",
+      "introTitle": "How to do a full test",
+      "intro": "ชุดเต็ม Part 1–4 (100 ข้อ) จากช่องสอนภาษาที่เขียนข้อสอบเอง ไม่ใช่ข้อสอบ ETS\n\n- ทำรวดเดียวโดยไม่หยุดวิดีโอ ใช้กระดาษคำตอบของตัวเอง (หรือกระดาษทดในมือถือ)\n- เฉลยอยู่ท้ายวิดีโอ (ดูเวลาในคำอธิบายของแต่ละชุด) ตรวจแล้วกลับไปฟังข้อที่ผิดพร้อมบทพูด\n- ยังไม่มีกระดาษคำตอบในเว็บสำหรับชุดเต็ม: ทำเสร็จแล้วกด **Mark done**"
+    },
+    {
+      "id": "ear-training",
+      "title": "Ear training · business English",
+      "short": "Ear training",
+      "introTitle": "Why these videos",
+      "intro": "บทสนทนาเรื่องงานจริงจาก BBC Learning English ไม่ใช่ข้อสอบ แต่ใช้คำและสถานการณ์แบบเดียวกับ Part 3–4 (ประชุม โทรศัพท์ การทำงาน)\n\nคำถามข้างวิดีโอเขียนขึ้นเองในแบบ TOEIC: ใจความหลัก รายละเอียด ความหมายของวลี และ \"จะเกิดอะไรต่อ\""
+    }
+  ],
+  "tags": [
+    {
+      "id": "thai",
+      "label": "In Thai"
+    }
+  ],
+  "links": [
+    {
+      "id": "e2-listening-overview",
+      "title": "TOEIC Listening overview",
+      "url": "https://www.youtube.com/watch?v=KC-rMeoYAks",
+      "kind": "youtube",
+      "section": "start",
+      "minutes": 4,
+      "checkedAt": "2026-12-21",
+      "channel": "E2 TOEIC",
+      "note": "ภาพรวม 4 Part ใน 3 นาที: แต่ละ Part ได้ยินอะไร อ่านอะไรได้บ้าง",
+      "youtube": {
+        "id": "KC-rMeoYAks"
+      },
+      "quiz": "listening-e2-listening-overview"
+    },
+    {
+      "id": "ets-sample-test",
+      "title": "Official sample test (PDF)",
+      "url": "https://www.ets.org/content/dam/ets-org/pdfs/toeic/toeic-listening-reading-sample-test.pdf",
+      "kind": "official",
+      "section": "start",
+      "checkedAt": "2026-12-21",
+      "channel": "ETS",
+      "note": "ตัวอย่างข้อสอบ Listening & Reading ทางการจาก ETS ดูหน้าตาโจทย์จริงก่อนเริ่มฝึก"
+    },
+    {
+      "id": "ets-prepare",
+      "title": "Prepare for the TOEIC test",
+      "url": "https://www.ets.org/toeic/test-takers/prepare.html",
+      "kind": "official",
+      "section": "start",
+      "checkedAt": "2026-12-21",
+      "channel": "ETS",
+      "note": "หน้าเตรียมสอบทางการของ ETS"
+    },
+    {
+      "id": "kru-dew-listening-5-techniques",
+      "title": "5 เทคนิค Listening ฟังไม่ออกก็ตอบถูก",
+      "url": "https://www.youtube.com/watch?v=VF0fat1vhnU",
+      "kind": "youtube",
+      "section": "start",
+      "minutes": 18,
+      "checkedAt": "2026-12-21",
+      "channel": "ติวสอบ TOEIC กับ ครูดิว",
+      "note": "ภาพรวมเทคนิคทุก Part เป็นภาษาไทย",
+      "tags": [
+        "thai"
+      ],
+      "youtube": {
+        "id": "VF0fat1vhnU"
+      }
+    },
+    {
+      "id": "iibc-sample-part1",
+      "title": "Official Part 1 samples (with audio)",
+      "url": "https://www.iibc-global.org/toeic/test/lr/about/format/sample01.html",
+      "kind": "official",
+      "section": "part1",
+      "minutes": 5,
+      "checkedAt": "2026-12-21",
+      "channel": "IIBC (TOEIC in Japan)",
+      "note": "ตัวอย่างทางการ 2 รูป พร้อมไฟล์เสียงและเฉลย หน้าเว็บเป็นภาษาญี่ปุ่น แต่เสียงและตัวเลือกเป็นภาษาอังกฤษ"
+    },
+    {
+      "id": "e2-part1-tips",
+      "title": "Part 1 tips with one example photo",
+      "url": "https://www.youtube.com/watch?v=SaV2m8jtaRI",
+      "kind": "youtube",
+      "section": "part1",
+      "minutes": 5,
+      "checkedAt": "2026-12-21",
+      "channel": "E2 TOEIC",
+      "note": "ดูรูปแล้วถามตัวเองว่าใคร ทำอะไร ที่ไหน รู้สึกอย่างไร",
+      "youtube": {
+        "id": "SaV2m8jtaRI"
+      },
+      "quiz": "listening-e2-part1-tips"
+    },
+    {
+      "id": "morksensei-part1",
+      "title": "Part 1 strategies: statement types, verbs, prepositions",
+      "url": "https://www.youtube.com/watch?v=tvLb0iGnwQo",
+      "kind": "youtube",
+      "section": "part1",
+      "minutes": 11,
+      "checkedAt": "2026-12-21",
+      "channel": "MORKSENSEI",
+      "note": "4 กลยุทธ์ + กับดักคำเสียงคล้าย",
+      "youtube": {
+        "id": "tvLb0iGnwQo"
+      },
+      "quiz": "listening-morksensei-part1"
+    },
+    {
+      "id": "eee-part1-test1",
+      "title": "Part 1 practice · Test 1 (6 photos)",
+      "url": "https://www.youtube.com/watch?v=tCD4IIi6lv4",
+      "kind": "youtube",
+      "section": "part1",
+      "minutes": 8,
+      "checkedAt": "2026-12-21",
+      "channel": "English Exam Essentials",
+      "note": "ทำครบ 6 ข้อก่อน แล้วค่อยดูเฉลยท้ายวิดีโอ",
+      "youtube": {
+        "id": "tCD4IIi6lv4"
+      },
+      "quiz": "listening-eee-part1-test1"
+    },
+    {
+      "id": "kru-dew-part1",
+      "title": "เทคนิค Part 1 Photographs",
+      "url": "https://www.youtube.com/watch?v=lhY94iSVdhk",
+      "kind": "youtube",
+      "section": "part1",
+      "minutes": 20,
+      "checkedAt": "2026-12-21",
+      "channel": "ติวสอบ TOEIC กับ ครูดิว",
+      "tags": [
+        "thai"
+      ],
+      "youtube": {
+        "id": "lhY94iSVdhk"
+      }
+    },
+    {
+      "id": "iibc-sample-part2",
+      "title": "Official Part 2 samples (with audio)",
+      "url": "https://www.iibc-global.org/toeic/test/lr/about/format/sample02.html",
+      "kind": "official",
+      "section": "part2",
+      "minutes": 5,
+      "checkedAt": "2026-12-21",
+      "channel": "IIBC (TOEIC in Japan)",
+      "note": "ตัวอย่างทางการ 4 ข้อ (ข้อ 7–10) พร้อมไฟล์เสียงและเฉลย หน้าเว็บเป็นภาษาญี่ปุ่น"
+    },
+    {
+      "id": "eee-part2-test1",
+      "title": "Part 2 practice · Test 1 (25 questions)",
+      "url": "https://www.youtube.com/watch?v=iOuzxLMHrQc",
+      "kind": "youtube",
+      "section": "part2",
+      "minutes": 12,
+      "checkedAt": "2026-12-21",
+      "channel": "English Exam Essentials",
+      "note": "ชุดเต็ม 25 ข้อเหมือนข้อสอบจริง (ข้อ 7–31)",
+      "youtube": {
+        "id": "iOuzxLMHrQc"
+      },
+      "quiz": "listening-eee-part2-test1"
+    },
+    {
+      "id": "kru-dew-part2",
+      "title": "5 เทคนิค Part 2 ฟังไม่ออกก็ตอบถูก",
+      "url": "https://www.youtube.com/watch?v=akdEl14fseE",
+      "kind": "youtube",
+      "section": "part2",
+      "minutes": 19,
+      "checkedAt": "2026-12-21",
+      "channel": "ติวสอบ TOEIC กับ ครูดิว",
+      "tags": [
+        "thai"
+      ],
+      "youtube": {
+        "id": "akdEl14fseE"
+      }
+    },
+    {
+      "id": "iibc-sample-part3",
+      "title": "Official Part 3 samples (with audio)",
+      "url": "https://www.iibc-global.org/toeic/test/lr/about/format/sample03.html",
+      "kind": "official",
+      "section": "part3",
+      "minutes": 10,
+      "checkedAt": "2026-12-21",
+      "channel": "IIBC (TOEIC in Japan)",
+      "note": "ตัวอย่างทางการ 3 บทสนทนา (ข้อ 32–40) พร้อมไฟล์เสียงและเฉลย หน้าเว็บเป็นภาษาญี่ปุ่น"
+    },
+    {
+      "id": "morksensei-part3",
+      "title": "Part 3 strategies + one example conversation",
+      "url": "https://www.youtube.com/watch?v=lR6MUWc9nZg",
+      "kind": "youtube",
+      "section": "part3",
+      "minutes": 15,
+      "checkedAt": "2026-12-21",
+      "channel": "MORKSENSEI",
+      "note": "อ่านตัวเลือกก่อน ระวังคำซ้ำ ฟังว่าใครพูดอะไร",
+      "youtube": {
+        "id": "lR6MUWc9nZg"
+      },
+      "quiz": "listening-morksensei-part3"
+    },
+    {
+      "id": "eee-part3-where",
+      "title": "Part 3 practice · Where are the speakers? (15 conversations)",
+      "url": "https://www.youtube.com/watch?v=WWFpheL_-Cg",
+      "kind": "youtube",
+      "section": "part3",
+      "minutes": 16,
+      "checkedAt": "2026-12-21",
+      "channel": "English Exam Essentials",
+      "note": "ฝึกคำถามสถานที่: ฟังเบาะแสอย่างน้อย 2 คำก่อนตอบ",
+      "youtube": {
+        "id": "WWFpheL_-Cg"
+      },
+      "quiz": "listening-eee-part3-where"
+    },
+    {
+      "id": "kru-dew-part3",
+      "title": "4 เทคนิค Part 3 Short Conversations",
+      "url": "https://www.youtube.com/watch?v=bj_ocYp5mBA",
+      "kind": "youtube",
+      "section": "part3",
+      "minutes": 32,
+      "checkedAt": "2026-12-21",
+      "channel": "ติวสอบ TOEIC กับ ครูดิว",
+      "tags": [
+        "thai"
+      ],
+      "youtube": {
+        "id": "bj_ocYp5mBA"
+      }
+    },
+    {
+      "id": "iibc-sample-part4",
+      "title": "Official Part 4 samples (with audio)",
+      "url": "https://www.iibc-global.org/toeic/test/lr/about/format/sample04.html",
+      "kind": "official",
+      "section": "part4",
+      "minutes": 8,
+      "checkedAt": "2026-12-21",
+      "channel": "IIBC (TOEIC in Japan)",
+      "note": "ตัวอย่างทางการ 2 เรื่อง (ข้อ 71–76) พร้อมไฟล์เสียงและเฉลย หน้าเว็บเป็นภาษาญี่ปุ่น"
+    },
+    {
+      "id": "eee-part4-problem",
+      "title": "Part 4 practice · Identify the problem (15 talks)",
+      "url": "https://www.youtube.com/watch?v=al9l-NwULpc",
+      "kind": "youtube",
+      "section": "part4",
+      "minutes": 16,
+      "checkedAt": "2026-12-21",
+      "channel": "English Exam Essentials",
+      "note": "ฟังว่าอะไรผิดพลาด คำตอบมักใช้คำต่างจากบทพูด",
+      "youtube": {
+        "id": "al9l-NwULpc"
+      },
+      "quiz": "listening-eee-part4-problem"
+    },
+    {
+      "id": "kru-dew-part4",
+      "title": "เจาะ Part 4 Short Talks 30 ข้อ",
+      "url": "https://www.youtube.com/watch?v=HCMWhl7c_Qw",
+      "kind": "youtube",
+      "section": "part4",
+      "minutes": 39,
+      "checkedAt": "2026-12-21",
+      "channel": "ติวสอบ TOEIC กับ ครูดิว",
+      "tags": [
+        "thai"
+      ],
+      "youtube": {
+        "id": "HCMWhl7c_Qw"
+      }
+    },
+    {
+      "id": "weup-test-01",
+      "title": "Full listening practice test 01 (100 questions)",
+      "url": "https://www.youtube.com/watch?v=0D-vG9oiOvg",
+      "kind": "youtube",
+      "section": "full-tests",
+      "minutes": 81,
+      "checkedAt": "2026-12-21",
+      "channel": "English With Weup",
+      "note": "Part 1 เริ่ม 0:37, Part 2 3:17, Part 3 11:05, Part 4 27:19 · บทพูด 41:04 · เฉลย 1:19:22",
+      "tags": [
+        "part1",
+        "part2",
+        "part3",
+        "part4"
+      ],
+      "youtube": {
+        "id": "0D-vG9oiOvg"
+      }
+    },
+    {
+      "id": "english-plaza-60",
+      "title": "Part 1–4 listening practice #60 (100 questions)",
+      "url": "https://www.youtube.com/watch?v=M8h1TuFoV5w",
+      "kind": "youtube",
+      "section": "full-tests",
+      "minutes": 44,
+      "checkedAt": "2026-12-21",
+      "channel": "English Plaza",
+      "note": "Part 1 เริ่ม 0:28, Part 2 3:52, Part 3 13:06, Part 4 28:04 · เฉลย 42:22",
+      "tags": [
+        "part1",
+        "part2",
+        "part3",
+        "part4"
+      ],
+      "youtube": {
+        "id": "M8h1TuFoV5w"
+      }
+    },
+    {
+      "id": "bbc-office-meetings",
+      "title": "Office English: speaking up in meetings",
+      "url": "https://www.youtube.com/watch?v=m2UD0-IC7iY",
+      "kind": "youtube",
+      "section": "ear-training",
+      "minutes": 11,
+      "checkedAt": "2026-12-21",
+      "channel": "BBC Learning English",
+      "note": "วลีแนะนำตัว แย้งอย่างสุภาพ และขอแทรกในที่ประชุม",
+      "youtube": {
+        "id": "m2UD0-IC7iY"
+      },
+      "quiz": "listening-bbc-office-meetings"
+    },
+    {
+      "id": "bbc-6min-future-of-work",
+      "title": "6 Minute English: what is the future of work?",
+      "url": "https://www.youtube.com/watch?v=s1HxJVusR2w",
+      "kind": "youtube",
+      "section": "ear-training",
+      "minutes": 7,
+      "checkedAt": "2026-12-21",
+      "channel": "BBC Learning English",
+      "note": "สองคนคุยกัน + เสียงสัมภาษณ์ ฝึกจับตัวเลขและความเห็น",
+      "youtube": {
+        "id": "s1HxJVusR2w"
+      },
+      "quiz": "listening-bbc-6min-future-of-work"
+    },
+    {
+      "id": "bbc-english-at-work-phone",
+      "title": "English at Work: talking on the phone",
+      "url": "https://www.youtube.com/watch?v=yzPX6zmaBdg",
+      "kind": "youtube",
+      "section": "ear-training",
+      "minutes": 6,
+      "checkedAt": "2026-12-21",
+      "channel": "BBC Learning English",
+      "note": "ซีรีส์ English at Work ตอนการคุยโทรศัพท์ที่ทำงาน (วิดีโอไม่มีคำบรรยาย จึงยังไม่มีคำถาม)",
+      "youtube": {
+        "id": "yzPX6zmaBdg"
+      }
+    }
+  ]
+}
