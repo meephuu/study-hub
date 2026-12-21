@@ -1,0 +1,2237 @@
+{
+  "id": "listening-full-weup-test-01",
+  "title": "Full listening test 01 · 100 questions (answer sheet)",
+  "topic": "Listening · Full test",
+  "status": "ready",
+  "kind": "answer-sheet",
+  "media": {
+    "youtube": "0D-vG9oiOvg"
+  },
+  "questions": [
+    {
+      "id": "q001",
+      "prompt": "Question 1",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "เรือหลายลำ**จอดลอยน้ำ**อยู่ในท่าเรือ น้ำนิ่งจนเห็นเงาสะท้อน → A *floating in the water*\n\n- B: เรือจอดอยู่ในท่า ไม่ได้แล่นกลางทะเล (*sailing on the open sea*)\n- C: เรือจอดเรียงกัน ไม่ได้ชนกัน\n- D: *is being moved* ต้องเห็นคนกำลังเข็นเรือลงน้ำ แต่ในรูปไม่มีคน",
+      "toeicPart": 1,
+      "section": "Part 1 · Photographs",
+      "media": {
+        "start": 67
+      },
+      "tags": [
+        "object-state",
+        "being-done"
+      ]
+    },
+    {
+      "id": "q002",
+      "prompt": "Question 2",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "บนถนนมี**ลูกศรสีขาวทาไว้**บนพื้น → D *Arrows have been marked on the pavement* (present perfect passive = สภาพที่ทำเสร็จแล้ว)\n\n- A: ไม่มีคนเดินข้ามถนน\n- B: รถยังวิ่งได้ ไม่ได้ติดขัด\n- C: รถในรูปวิ่งไปทางเดียวกัน ไม่เห็นรถสวนสองทิศ",
+      "toeicPart": 1,
+      "section": "Part 1 · Photographs",
+      "media": {
+        "start": 88
+      },
+      "tags": [
+        "object-state",
+        "not-in-photo"
+      ]
+    },
+    {
+      "id": "q003",
+      "prompt": "Question 3",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "ผู้ชายกำลังปีนหน้าผาหิน → C *wearing a safety helmet* (ฟัง *wearing* = สภาพที่สวมอยู่)\n\n- A: เขากำลังปีนขึ้น ไม่ได้เดินลงเนิน\n- B: ไม่มีการตัดเชือก\n- D: เขาปีนหิน ไม่ใช่บันได",
+      "toeicPart": 1,
+      "section": "Part 1 · Photographs",
+      "media": {
+        "start": 107
+      },
+      "tags": [
+        "action"
+      ]
+    },
+    {
+      "id": "q004",
+      "prompt": "Question 4",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "ผู้หญิง**ยื่นมือดูผลไม้**ที่แผง → A\n\n- B: ไม่มีใครกำลังทำป้ายราคา (ป้ายติดอยู่แล้ว)\n- C: ไม่มีใครกำลังใส่ผลไม้ลงตะกร้า\n- D: คนในรูปไม่ได้กอดอก",
+      "toeicPart": 1,
+      "section": "Part 1 · Photographs",
+      "media": {
+        "start": 130
+      },
+      "tags": [
+        "action",
+        "not-in-photo"
+      ]
+    },
+    {
+      "id": "q005",
+      "prompt": "Question 5",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "คนงานสองคนอยู่บนเสาไฟ **กำลังจัดการสายไฟ** → D\n\n- A: ไม่มีการปิดถนน\n- B: สายไม่ได้ม้วนเก็บเป็นขด\n- C: พวกเขาอยู่บนเสา ไม่ใช่หน้าผา (คำว่า *ladder* ใส่มาให้หลง)",
+      "toeicPart": 1,
+      "section": "Part 1 · Photographs",
+      "media": {
+        "start": 152
+      },
+      "tags": [
+        "action"
+      ]
+    },
+    {
+      "id": "q006",
+      "prompt": "Question 6",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "มี**ทางดิน/รอยล้อ**พาดผ่านทุ่งหญ้า → B *Tracks are visible across the field*\n\n- A: เป็นทางดินกลางทุ่ง ไม่ใช่ถนนผ่านป่า\n- C: ในรูปไม่มีคน\n- D: มีโรงนา แต่ไม่มีเครื่องจักรจอดอยู่",
+      "toeicPart": 1,
+      "section": "Part 1 · Photographs",
+      "media": {
+        "start": 176
+      },
+      "tags": [
+        "object-state",
+        "not-in-photo"
+      ]
+    },
+    {
+      "id": "q007",
+      "prompt": "Question 7",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "ถาม **What time** เที่ยวบินออก → C มีกำหนดออก 7:30\n\n- A *By 3:00* แปลว่า “ภายใน” ใช้กับกำหนดเสร็จ ไม่ใช่เวลาออก\n- B บอกความถี่ (คำตอบของ How often)",
+      "toeicPart": 2,
+      "section": "Part 2 · Question–Response",
+      "media": {
+        "start": 218
+      },
+      "tags": [
+        "wh-question",
+        "wrong-wh"
+      ]
+    },
+    {
+      "id": "q008",
+      "prompt": "Question 8",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "ถาม **Where** วางแว่นไว้ไหน → B ในออฟฟิศ\n\n- A ตอบวิธีเดินทาง (How)\n- C ตอบเวลา (When)",
+      "toeicPart": 2,
+      "section": "Part 2 · Question–Response",
+      "media": {
+        "start": 239
+      },
+      "tags": [
+        "wh-question",
+        "wrong-wh"
+      ]
+    },
+    {
+      "id": "q009",
+      "prompt": "Question 9",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "ถาม **When** พรีเซนต์จะจบ → C อีกราว 2 ชั่วโมง\n\n- A ตอบเหมือนนัดกันไว้แล้ว\n- B ตอบสถานที่ (*Over there* ซ้ำกับ *be over*)",
+      "toeicPart": 2,
+      "section": "Part 2 · Question–Response",
+      "media": {
+        "start": 255
+      },
+      "tags": [
+        "wh-question",
+        "repeated-word"
+      ]
+    },
+    {
+      "id": "q010",
+      "prompt": "Question 10",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "ถาม **Why** มาสาย → A งานก่อสร้างถนนทำให้ล่าช้า (*held me up*)\n\n- B บอกเวลาเลิกงาน\n- C ตอบ Yes กับคำถาม Why ไม่ได้ และซ้ำคำ *supervisor*",
+      "toeicPart": 2,
+      "section": "Part 2 · Question–Response",
+      "media": {
+        "start": 271
+      },
+      "tags": [
+        "wh-question",
+        "repeated-word"
+      ]
+    },
+    {
+      "id": "q011",
+      "prompt": "Question 11",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "ถาม **When** มาแล็บครั้งล่าสุด → C เมื่อวานกับหัวหน้า\n\n- A *lasts* เสียงคล้าย *last*\n- B ตอบ No กับคำถาม Wh- ไม่ได้",
+      "toeicPart": 2,
+      "section": "Part 2 · Question–Response",
+      "media": {
+        "start": 290
+      },
+      "tags": [
+        "wh-question",
+        "similar-sound"
+      ]
+    },
+    {
+      "id": "q012",
+      "prompt": "Question 12",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "ถามว่ามีใครใช้เครื่องนี้เป็นไหม → C มี David ใช้เป็น\n\n- A ตอบเหมือนชมการเลือก\n- B บอกว่าไม่รู้วิธี แล้วต่อด้วย “Thank you” ไม่เข้ากัน",
+      "toeicPart": 2,
+      "section": "Part 2 · Question–Response",
+      "media": {
+        "start": 308
+      },
+      "tags": [
+        "yes-no"
+      ]
+    },
+    {
+      "id": "q013",
+      "prompt": "Question 13",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "ถาม **Where** ที่จอดรถใกล้สุด → A ฝั่งตรงข้ามถนน\n\n- B ตอบจุดประสงค์ (*park* ซ้ำ)\n- C ตอบเวลา",
+      "toeicPart": 2,
+      "section": "Part 2 · Question–Response",
+      "media": {
+        "start": 326
+      },
+      "tags": [
+        "wh-question",
+        "repeated-word"
+      ]
+    },
+    {
+      "id": "q014",
+      "prompt": "Question 14",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "ถาม **How late** วันเสาร์เปิดถึงกี่โมง → B วันหยุดสุดสัปดาห์เปิดถึง 3 ทุ่ม\n\n- A ตอบ Yes กับคำถาม How ไม่ได้ และพูดถึง “วันนี้”\n- C ซ้ำคำ *open* แต่เป็นเรื่องเปิดร้านใหม่",
+      "toeicPart": 2,
+      "section": "Part 2 · Question–Response",
+      "media": {
+        "start": 342
+      },
+      "tags": [
+        "wh-question",
+        "repeated-word"
+      ]
+    },
+    {
+      "id": "q015",
+      "prompt": "Question 15",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "**Negative question** “ไม่คิดว่าเราต้องใช้เวลาเตรียมเพิ่มเหรอ” → C ใช่ ต้องการจริง ๆ\n\n- A ขึ้นต้น *Because* แต่ไม่ได้เป็นเหตุผลของอะไร\n- B บอกเวลาเริ่ม ไม่ได้ตอบความเห็น",
+      "toeicPart": 2,
+      "section": "Part 2 · Question–Response",
+      "media": {
+        "start": 363
+      },
+      "tags": [
+        "negative-question"
+      ]
+    },
+    {
+      "id": "q016",
+      "prompt": "Question 16",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "ถามแบบเลือก (ผู้จัดการ หรือ ฝ่ายคุ้มครองผู้บริโภค) → C ขึ้นอยู่กับลักษณะปัญหา (*It depends* ตอบคำถามเลือกได้)\n\n- A ตอบ Yes กับคำถามเลือกไม่ได้\n- B พูดว่าลูกค้าไม่พอใจ ไม่ได้ตอบว่าส่งไปที่ไหน",
+      "toeicPart": 2,
+      "section": "Part 2 · Question–Response",
+      "media": {
+        "start": 382
+      },
+      "tags": [
+        "choice",
+        "indirect"
+      ]
+    },
+    {
+      "id": "q017",
+      "prompt": "Question 17",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "ถาม **When** ต้องตอบกลับ → B ภายในสิ้นสัปดาห์นี้\n\n- A บอกว่าเป็นงานเลี้ยงเกษียณ (คำตอบของ What)\n- C ตอบ Yes กับคำถาม When ไม่ได้",
+      "toeicPart": 2,
+      "section": "Part 2 · Question–Response",
+      "media": {
+        "start": 399
+      },
+      "tags": [
+        "wh-question",
+        "wrong-wh"
+      ]
+    },
+    {
+      "id": "q018",
+      "prompt": "Question 18",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "ถาม **How many** คนสมัครทุน → B อย่างน้อย 20 คน\n\n- A ซ้ำคำ *apply* แต่เป็นเรื่องตัวเอง\n- C *application* ซ้ำรากคำ และตอบจุดประสงค์",
+      "toeicPart": 2,
+      "section": "Part 2 · Question–Response",
+      "media": {
+        "start": 417
+      },
+      "tags": [
+        "wh-question",
+        "repeated-word"
+      ]
+    },
+    {
+      "id": "q019",
+      "prompt": "Question 19",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "เสนอเอาชาให้อีกถ้วย → A ไม่ล่ะ ขอบคุณ ถ้วยเดียวพอ\n\n- B ตอบที่ตั้ง\n- C ตอบเหมือนมีคนถามทาง",
+      "toeicPart": 2,
+      "section": "Part 2 · Question–Response",
+      "media": {
+        "start": 436
+      },
+      "tags": [
+        "offer"
+      ]
+    },
+    {
+      "id": "q020",
+      "prompt": "Question 20",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "ถาม **Why** การรีโนเวทล่าช้า → B ต้องได้ใบอนุญาตก่อน\n\n- A ตอบ Yes กับคำถาม Why ไม่ได้\n- C ซ้ำคำ *delayed* แต่บอกระยะเวลา",
+      "toeicPart": 2,
+      "section": "Part 2 · Question–Response",
+      "media": {
+        "start": 454
+      },
+      "tags": [
+        "wh-question",
+        "repeated-word"
+      ]
+    },
+    {
+      "id": "q021",
+      "prompt": "Question 21",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "**Tag question** “จะไปยิมอีกแล้วใช่ไหม” → A ใช่ ไปตั้งแต่วันอังคารที่แล้ว\n\n- B พูดถึงการพบกันเมื่อนานมาแล้ว ไม่เกี่ยว\n- C *fitness room* เกี่ยวกับยิม แต่บอกเวลาปิด ไม่ได้ตอบ",
+      "toeicPart": 2,
+      "section": "Part 2 · Question–Response",
+      "media": {
+        "start": 471
+      },
+      "tags": [
+        "tag-question",
+        "related-word"
+      ]
+    },
+    {
+      "id": "q022",
+      "prompt": "Question 22",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "ถามแบบเลือก (มีเวลาตรวจอันนี้ไหม หรือคุณ Andrews ต้องการตัวอยู่) → C ได้ ตรวจตอนนี้เลย\n\n- A ตอบเวลา\n- B ซ้ำคำ *need* แต่ไม่ได้ความ",
+      "toeicPart": 2,
+      "section": "Part 2 · Question–Response",
+      "media": {
+        "start": 489
+      },
+      "tags": [
+        "choice",
+        "repeated-word"
+      ]
+    },
+    {
+      "id": "q023",
+      "prompt": "Question 23",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "ขอให้เบาเสียงวิทยุ (*I'd appreciate it if…*) → C ขอโทษ จะเบาให้\n\n- A ซ้ำคำ *turn* แต่เป็นเปิดไฟ\n- B ซ้ำคำ *down* แต่เป็นการบอกทาง",
+      "toeicPart": 2,
+      "section": "Part 2 · Question–Response",
+      "media": {
+        "start": 507
+      },
+      "tags": [
+        "request",
+        "repeated-word"
+      ]
+    },
+    {
+      "id": "q024",
+      "prompt": "Question 24",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "ถาม **What time** เวิร์กช็อปเริ่ม → B อีกครึ่งชั่วโมง\n\n- A *started working* ซ้ำรากคำ *start* แต่พูดถึงคนเริ่มงาน\n- C บอกว่าเขาไม่อยู่วันศุกร์",
+      "toeicPart": 2,
+      "section": "Part 2 · Question–Response",
+      "media": {
+        "start": 525
+      },
+      "tags": [
+        "wh-question",
+        "repeated-word"
+      ]
+    },
+    {
+      "id": "q025",
+      "prompt": "Question 25",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "ถามแบบเลือก (เครื่องพอไหม หรือควรสั่งเพิ่ม) → B ยังมีเหลือเยอะ\n\n- A ซ้ำคำ *machine* แต่บอกว่าใช้ไม่เป็น\n- C ตอบจุดประสงค์",
+      "toeicPart": 2,
+      "section": "Part 2 · Question–Response",
+      "media": {
+        "start": 544
+      },
+      "tags": [
+        "choice",
+        "repeated-word"
+      ]
+    },
+    {
+      "id": "q026",
+      "prompt": "Question 26",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "ถาม **Which hotel** → B โรงแรมที่อยู่ข้างศูนย์ประชุม\n\n- A ฟังเหมือนพนักงานโรงแรมบอกว่าห้องเต็ม\n- C บอกช่วงวัน",
+      "toeicPart": 2,
+      "section": "Part 2 · Question–Response",
+      "media": {
+        "start": 561
+      },
+      "tags": [
+        "wh-question"
+      ]
+    },
+    {
+      "id": "q027",
+      "prompt": "Question 27",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "ถาม **Why** ไม่เอาเอกสารมาประชุม → A ลืมไปหยิบ\n\n- B ตอบ No และใช้ *he* ไม่ตรงกับคำถาม\n- C บอกจำนวนหน้า",
+      "toeicPart": 2,
+      "section": "Part 2 · Question–Response",
+      "media": {
+        "start": 579
+      },
+      "tags": [
+        "wh-question"
+      ]
+    },
+    {
+      "id": "q028",
+      "prompt": "Question 28",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "**Statement** “คืนนี้อยากดูหนัง” → B ฟังดูดีนะ\n\n- A *read* ไม่เข้ากับหนัง\n- C พูดเหมือนดูมาแล้ว (อดีต)",
+      "toeicPart": 2,
+      "section": "Part 2 · Question–Response",
+      "media": {
+        "start": 596
+      },
+      "tags": [
+        "statement"
+      ]
+    },
+    {
+      "id": "q029",
+      "prompt": "Question 29",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "**Tag question** “วันนี้จะไปอบรมคอมพิวเตอร์ใช่ไหม” → B ถามกลับว่าเป็นภาคบังคับไม่ใช่เหรอ (= ต้องไปอยู่แล้ว)\n\n- A ตอบ No แต่เหตุผลเรื่องเมื่อวานไม่เข้ากัน\n- C ซ้ำคำ *computer* แต่ไม่ได้ตอบ",
+      "toeicPart": 2,
+      "section": "Part 2 · Question–Response",
+      "media": {
+        "start": 613
+      },
+      "tags": [
+        "tag-question",
+        "indirect"
+      ]
+    },
+    {
+      "id": "q030",
+      "prompt": "Question 30",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "**Tag question** “ถ้าล่าช้าเขาจะคืนเงินใช่ไหม” → B ใช่ เป็นนโยบายบริษัท\n\n- A พูดเรื่องจ่ายเงินสด\n- C ซ้ำคำ *money*",
+      "toeicPart": 2,
+      "section": "Part 2 · Question–Response",
+      "media": {
+        "start": 631
+      },
+      "tags": [
+        "tag-question",
+        "repeated-word"
+      ]
+    },
+    {
+      "id": "q031",
+      "prompt": "Question 31",
+      "choices": [
+        "A",
+        "B",
+        "C"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "**Statement** “นึกว่าเช้านี้ออกไปพบลูกค้า” → B เปล่า ประชุมถูกยกเลิก (*called off*)\n\n- A ใช้ *he* และซ้ำคำ *visits* ไม่ใช่เรื่องของผู้ฟัง\n- C *them* ไม่มีอะไรให้อ้างถึง",
+      "toeicPart": 2,
+      "section": "Part 2 · Question–Response",
+      "media": {
+        "start": 648
+      },
+      "tags": [
+        "statement",
+        "repeated-word"
+      ]
+    },
+    {
+      "id": "q032",
+      "prompt": "Question 32",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "ผู้ชายบอกว่า**อินเทอร์เน็ตช้ามาก**จนกระทบงาน → D\n\n- A: ไม่ได้บอกว่าคอมเสีย\n- B: เขาอยาก*เปลี่ยน*ผู้ให้บริการ ไม่ใช่ผู้ให้บริการปิดตัว\n- C: technical support ถูกพูดถึงตอนชม Rogers",
+      "toeicPart": 3,
+      "section": "Part 3 · Conversations",
+      "media": {
+        "start": 694
+      },
+      "tags": [
+        "detail",
+        "mentioned-not-answer"
+      ]
+    },
+    {
+      "id": "q033",
+      "prompt": "Question 33",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "ผู้หญิงชมว่า Rogers มีพนักงานบริการดีและ **technical support ดีที่สุด** → A\n\n- B, C, D: ไม่มีเรื่องคืนเงิน คอมมือสอง หรือซ่อมฟรี",
+      "toeicPart": 3,
+      "section": "Part 3 · Conversations",
+      "media": {
+        "start": 694
+      },
+      "tags": [
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "q034",
+      "prompt": "Question 34",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "ผู้หญิงบอกว่า**ตอนโทรให้บอกชื่อเธอ** เพื่อได้ส่วนลดและเครดิตแนะนำเพื่อน → B\n\n- A, D: ไม่ได้ให้ไปร้านหรือส่งอีเมล\n- C: ฟังคล้าย แต่สิ่งที่ขอคือ “บอกชื่อเธอ” ไม่ใช่ขอคุยกับพนักงาน",
+      "toeicPart": 3,
+      "section": "Part 3 · Conversations",
+      "media": {
+        "start": 694
+      },
+      "tags": [
+        "detail"
+      ]
+    },
+    {
+      "id": "q035",
+      "prompt": "Question 35",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Maria บอกว่าบ่ายนี้**แฟกซ์ไปแล้วสองครั้ง** → B\n\n- A: การโทรคือสิ่งที่ผู้ชายขอให้ทำต่อ ยังไม่ได้ทำ\n- C, D: ไม่ได้พูดถึง",
+      "toeicPart": 3,
+      "section": "Part 3 · Conversations",
+      "media": {
+        "start": 762
+      },
+      "tags": [
+        "detail",
+        "mentioned-not-answer"
+      ]
+    },
+    {
+      "id": "q036",
+      "prompt": "Question 36",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "ผู้ชายต้องบอกลูกค้าว่าของจะมาเมื่อไร จึงขอให้โทร**ตามเรื่องการส่งของ** → A\n\n- B: ไม่ได้ร้องเรียนลูกค้า\n- C, D: ไม่มีของทดแทนหรือเอกสาร",
+      "toeicPart": 3,
+      "section": "Part 3 · Conversations",
+      "media": {
+        "start": 762
+      },
+      "tags": [
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "q037",
+      "prompt": "Question 37",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "ฝ่ายส่งของปิดเมื่อเช้า ของยังไม่ได้ส่ง ทั้งคู่จึงกังวลเรื่อง**ส่งของให้ลูกค้าให้ทัน** → A\n\n- B: ไม่มีการยกเลิก\n- C: ไม่ได้ขาดข้อมูลลูกค้า\n- D: เครื่องแฟกซ์ใช้ได้ (ส่งไปสองครั้งแล้ว)",
+      "toeicPart": 3,
+      "section": "Part 3 · Conversations",
+      "media": {
+        "start": 762
+      },
+      "tags": [
+        "inference"
+      ]
+    },
+    {
+      "id": "q038",
+      "prompt": "Question 38",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "รถไฟเลื่อนไปสองชั่วโมง **ตอนนี้คาดว่าจะออก 7 โมง** → C\n\n- D: 9 โมงคือเวลานัดประชุมที่ London\n- A, B: ไม่ได้พูดถึง",
+      "toeicPart": 3,
+      "section": "Part 3 · Conversations",
+      "media": {
+        "start": 826
+      },
+      "tags": [
+        "detail",
+        "mentioned-not-answer"
+      ]
+    },
+    {
+      "id": "q039",
+      "prompt": "Question 39",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Angela กังวลว่าจะ**ไปไม่ทันประชุม 9 โมง**กับพาร์ตเนอร์ → B\n\n- A: ผู้ชายยืนยันเวลาออกได้แล้ว\n- C, D: ไม่มีเรื่องข้อมูลติดต่อหายหรือเอกสารหาย",
+      "toeicPart": 3,
+      "section": "Part 3 · Conversations",
+      "media": {
+        "start": 826
+      },
+      "tags": [
+        "detail"
+      ]
+    },
+    {
+      "id": "q040",
+      "prompt": "Question 40",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "ผู้ชายตั้งใจจะติดต่อพาร์ตเนอร์อยู่แล้วเพื่อ**ยืนยันว่าได้รับเอกสาร**ที่ส่งไปวันนี้ → C\n\n- A, B: ไม่ได้พูดถึงพรีเซนต์หรือที่พัก\n- D: ไม่ได้ขอทาง",
+      "toeicPart": 3,
+      "section": "Part 3 · Conversations",
+      "media": {
+        "start": 826
+      },
+      "tags": [
+        "detail"
+      ]
+    },
+    {
+      "id": "q041",
+      "prompt": "Question 41",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "ขอให้ Julie **เลื่อนนัดบ่ายโมง** (*push back*) → B\n\n- A: คนที่จะพบประธานคือผู้ชายเอง\n- C, D: ไม่ได้ขอให้เธอทำ",
+      "toeicPart": 3,
+      "section": "Part 3 · Conversations",
+      "media": {
+        "start": 893
+      },
+      "tags": [
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "q042",
+      "prompt": "Question 42",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "ประธานบอกว่า**ลูกค้าจะมาตอนบ่ายสอง** ผู้ชายต้องอยู่ด้วย → A\n\n- B: เขาไปประชุมกับประธาน ไม่ได้โทรไป\n- C: *emergency* คือประชุมด่วน ไม่ใช่ห้องฉุกเฉิน\n- D: ไม่ได้ย้ายออฟฟิศ",
+      "toeicPart": 3,
+      "section": "Part 3 · Conversations",
+      "media": {
+        "start": 893
+      },
+      "tags": [
+        "detail",
+        "similar-sound"
+      ]
+    },
+    {
+      "id": "q043",
+      "prompt": "Question 43",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "ลูกค้ามาบ่ายสอง จึงนัดใหม่**4 โมงเย็น** → D\n\n- A: 1 โมงคือนัดเดิมที่ถูกเลื่อน\n- B: 2 โมงคือเวลาลูกค้ามา\n- C: ไม่ได้พูดถึง",
+      "toeicPart": 3,
+      "section": "Part 3 · Conversations",
+      "media": {
+        "start": 893
+      },
+      "tags": [
+        "detail",
+        "mentioned-not-answer"
+      ]
+    },
+    {
+      "id": "q044",
+      "prompt": "Question 44",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "ผู้หญิงบอกว่า**ตู้ ATM ข้างล็อบบี้มีคนต่อคิวยาว** → C\n\n- A: ธนาคารไม่ได้ปิด\n- B: ตู้อีกเครื่องปิดตรวจตามรอบ แต่คนที่บอกคือผู้ชาย ไม่ใช่ปัญหาที่ผู้หญิงพูด\n- D: ไม่มีเรื่องค่าธรรมเนียม",
+      "toeicPart": 3,
+      "section": "Part 3 · Conversations",
+      "media": {
+        "start": 958
+      },
+      "tags": [
+        "detail",
+        "mentioned-not-answer"
+      ]
+    },
+    {
+      "id": "q045",
+      "prompt": "Question 45",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "“I'm kind of in a hurry” ตามด้วยต้องใช้เงินสด**ก่อนบินไปโตรอนโต** → C ต้องรีบไปขึ้นเครื่อง\n\n- A, D: ไม่ได้พูดถึงงานหรือนัด\n- B: ไม่ได้พูดถึงแท็กซี่",
+      "toeicPart": 3,
+      "section": "Part 3 · Conversations",
+      "media": {
+        "start": 958
+      },
+      "tags": [
+        "implied-meaning"
+      ]
+    },
+    {
+      "id": "q046",
+      "prompt": "Question 46",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "ผู้ชายแนะนำให้**ถอนเงินกับพนักงานธนาคาร**ที่ปลายเคาน์เตอร์ → A\n\n- B: ไม่มีสาขาอื่นในบทสนทนา\n- C, D: ไม่ได้แนะนำให้เลื่อนเที่ยวบินหรือร้องเรียน",
+      "toeicPart": 3,
+      "section": "Part 3 · Conversations",
+      "media": {
+        "start": 958
+      },
+      "tags": [
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "q047",
+      "prompt": "Question 47",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "นัดเจอกันเพื่อฉลอง**การเกษียณของ Jim** → D\n\n- A: ไม่ใช่การเลื่อนตำแหน่ง\n- B, C: banquet hall และโรงแรมคือสถานที่จัด ไม่ใช่เหตุผลที่ฉลอง",
+      "toeicPart": 3,
+      "section": "Part 3 · Conversations",
+      "media": {
+        "start": 1042
+      },
+      "tags": [
+        "detail",
+        "mentioned-not-answer"
+      ]
+    },
+    {
+      "id": "q048",
+      "prompt": "Question 48",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "บัตรเชิญเขียนว่า **7:00** → C\n\n- D: 7:30 คือเวลาที่ผู้หญิงจะไปถึง (ช้าเพราะแวะร้านเบเกอรี่)\n- A, B: ไม่ได้พูดถึง",
+      "toeicPart": 3,
+      "section": "Part 3 · Conversations",
+      "media": {
+        "start": 1042
+      },
+      "tags": [
+        "detail",
+        "mentioned-not-answer"
+      ]
+    },
+    {
+      "id": "q049",
+      "prompt": "Question 49",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "ผู้หญิงต้อง**แวะร้านเบเกอรี่ก่อน** → C\n\n- A: banquet hall คือที่จัดงาน\n- B: ไม่ได้พูดถึงล็อบบี้\n- D: ซูเปอร์มาร์เก็ตเป็นแค่จุดสังเกตข้างโรงแรม",
+      "toeicPart": 3,
+      "section": "Part 3 · Conversations",
+      "media": {
+        "start": 1042
+      },
+      "tags": [
+        "detail",
+        "mentioned-not-answer"
+      ]
+    },
+    {
+      "id": "q050",
+      "prompt": "Question 50",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "William ดีใจเพราะ**ได้รางวัลจากผลงานศิลปะ** → B\n\n- A: ภาพสีน้ำมันคือสิ่งที่เพิ่งเริ่มทำ ไม่ใช่เหตุผลที่ดีใจ\n- C, D: ไม่ได้พูดถึง",
+      "toeicPart": 3,
+      "section": "Part 3 · Conversations",
+      "media": {
+        "start": 1108
+      },
+      "tags": [
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "q051",
+      "prompt": "Question 51",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "เขาหวังจะ**เข้าเวิร์กช็อปปั้นรูป**ช่วงฤดูใบไม้ร่วง → B\n\n- A: *fall* คือช่วงเวลา ไม่ใช่ไปเที่ยว\n- C, D: ไม่ได้พูดถึง",
+      "toeicPart": 3,
+      "section": "Part 3 · Conversations",
+      "media": {
+        "start": 1108
+      },
+      "tags": [
+        "detail"
+      ]
+    },
+    {
+      "id": "q052",
+      "prompt": "Question 52",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "สัปดาห์นี้เขา**เริ่มวาดภาพสีน้ำมันใหม่** → A\n\n- D: งานปั้น (*sculpture*) คือแผนในอนาคต\n- B, C: ไม่ได้พูดถึง",
+      "toeicPart": 3,
+      "section": "Part 3 · Conversations",
+      "media": {
+        "start": 1108
+      },
+      "tags": [
+        "detail",
+        "mentioned-not-answer"
+      ]
+    },
+    {
+      "id": "q053",
+      "prompt": "Question 53",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "ผู้ชายถามว่าประชุมอีก 3 วันไม่ใช่เหรอ ผู้หญิงแก้ว่า**อีก 2 วัน** → B\n\n- C: 3 วันคือที่ผู้ชายเข้าใจผิด\n- A, D: ไม่ได้พูดถึง",
+      "toeicPart": 3,
+      "section": "Part 3 · Conversations",
+      "media": {
+        "start": 1171
+      },
+      "tags": [
+        "detail",
+        "mentioned-not-answer"
+      ]
+    },
+    {
+      "id": "q054",
+      "prompt": "Question 54",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "ผู้หญิงอยาก**ซ้อมพรีเซนต์ล่วงหน้า** เพราะต้องนำเสนอต่อผู้บริหาร → A\n\n- B, D: ไม่ได้พูดถึง\n- C: ผู้บริหารคือผู้ฟังในวันจริง ไม่ใช่การนัดคุย",
+      "toeicPart": 3,
+      "section": "Part 3 · Conversations",
+      "media": {
+        "start": 1171
+      },
+      "tags": [
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "q055",
+      "prompt": "Question 55",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "ผู้ชายเสนอจะนั่งดูการซ้อมแล้ว**ให้คำแนะนำ** → C จะให้ feedback\n\n- A: ไม่ได้จองห้อง\n- B: ไม่มีการเลื่อนประชุม\n- D: ไม่เกี่ยวกับงานของเขา",
+      "toeicPart": 3,
+      "section": "Part 3 · Conversations",
+      "media": {
+        "start": 1171
+      },
+      "tags": [
+        "implied-meaning"
+      ]
+    },
+    {
+      "id": "q056",
+      "prompt": "Question 56",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "ผู้ชายตอบเรื่องค่าเข้าชมและเสนอคูปองให้ → น่าจะเป็น**พนักงานจุดบริการ**ที่ทางเข้า → A\n\n- B: ร้านขายของที่ระลึกคือที่ที่โทรหาผู้หญิง ไม่ใช่ผู้ชาย\n- C, D: ไม่มีเบาะแส",
+      "toeicPart": 3,
+      "section": "Part 3 · Conversations",
+      "media": {
+        "start": 1244
+      },
+      "tags": [
+        "inference"
+      ]
+    },
+    {
+      "id": "q057",
+      "prompt": "Question 57",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "ผู้หญิงจะไปร้านขายของที่ระลึก**เพื่อรับโปสเตอร์ที่สั่งไว้** → C\n\n- A: ไม่ได้ไปพบเจ้าของร้าน\n- B: เธอไม่ได้ตั้งใจเข้าชม (ค่าเข้าแพงกว่าที่คิด)\n- D: ไม่ใช่ห้าง",
+      "toeicPart": 3,
+      "section": "Part 3 · Conversations",
+      "media": {
+        "start": 1244
+      },
+      "tags": [
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "q058",
+      "prompt": "Question 58",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "ผู้ชายเสนอ**คูปองลดครึ่งราคา** → C\n\n- D: ราคาผู้สูงอายุเป็นแค่ราคาที่บอกตอนแรก ไม่ใช่สิ่งที่เขาเสนอ\n- A, B: ไม่ได้พูดถึง",
+      "toeicPart": 3,
+      "section": "Part 3 · Conversations",
+      "media": {
+        "start": 1244
+      },
+      "tags": [
+        "detail",
+        "mentioned-not-answer"
+      ]
+    },
+    {
+      "id": "q059",
+      "prompt": "Question 59",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "ตอนนี้**มีแต่สีขาว**ในสต็อก → A\n\n- B, C: สีดำหรือสีเงินต้องสั่ง\n- D: ไม่ได้พูดถึง",
+      "toeicPart": 3,
+      "section": "Part 3 · Conversations",
+      "media": {
+        "start": 1314
+      },
+      "tags": [
+        "detail",
+        "mentioned-not-answer"
+      ]
+    },
+    {
+      "id": "q060",
+      "prompt": "Question 60",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "รุ่น 21 นิ้ว**จ่ายเพิ่ม $200** → C\n\n- A, B, D: ไม่ได้พูดถึง",
+      "toeicPart": 3,
+      "section": "Part 3 · Conversations",
+      "media": {
+        "start": 1314
+      },
+      "tags": [
+        "detail"
+      ]
+    },
+    {
+      "id": "q061",
+      "prompt": "Question 61",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "จะได้รับ**ภายใน 10 วันทำการ** ≈ สองสัปดาห์ → B (paraphrase ตัวเลข)\n\n- A: หนึ่งสัปดาห์สั้นไป\n- C, D: นานเกิน",
+      "toeicPart": 3,
+      "section": "Part 3 · Conversations",
+      "media": {
+        "start": 1314
+      },
+      "tags": [
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "q062",
+      "prompt": "Question 62",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "คืนนี้เป็น**รอบเปิดตัวของละครเวที** (*opening show*) → A\n\n- B, C, D: ไม่มีงานมอบรางวัล การซ้อม หรือการฉายหนัง",
+      "toeicPart": 3,
+      "section": "Part 3 · Conversations",
+      "media": {
+        "start": 1386
+      },
+      "tags": [
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "q063",
+      "prompt": "Question 63",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "ขอให้**จัดบูธ เก้าอี้ และโต๊ะ**สำหรับแจกโบรชัวร์ → C *arrange some furniture*\n\n- A: รูปนักแสดงเขาจัดไปแล้ว\n- B: กะงานที่พูดถึงเป็นของ Liam\n- D: ไม่มีเรื่องอาหาร",
+      "toeicPart": 3,
+      "section": "Part 3 · Conversations",
+      "media": {
+        "start": 1386
+      },
+      "tags": [
+        "paraphrase",
+        "mentioned-not-answer"
+      ]
+    },
+    {
+      "id": "q064",
+      "prompt": "Question 64",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "จุดถ่ายรูปคือ**ด้านซ้ายของทางเข้า หลังโต๊ะประชาสัมพันธ์** → ในผัง Area B อยู่หลัง Information desk → B\n\n- A: อยู่ตรงหน้าทางเข้า\n- C: อยู่ตรงกลาง\n- D: อยู่ทางขวา หลัง Refreshment Stand",
+      "toeicPart": 3,
+      "section": "Part 3 · Conversations",
+      "media": {
+        "start": 1386
+      },
+      "tags": [
+        "graphic"
+      ]
+    },
+    {
+      "id": "q065",
+      "prompt": "Question 65",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "ผู้ชายถามว่า**มีเมาส์รุ่น ProClick Mini ในสต็อกไหม** → D\n\n- A, B, C: ไม่ได้ถามความนิยม อายุการใช้งาน หรือน้ำหนัก",
+      "toeicPart": 3,
+      "section": "Part 3 · Conversations",
+      "media": {
+        "start": 1471
+      },
+      "tags": [
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "q066",
+      "prompt": "Question 66",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "ราคา $50 ลด 20% = **$40** แต่คูปองใช้ได้กับ**ยอดเกิน $100** เท่านั้น → C ยอดซื้อต่ำไป\n\n- A: หมดอายุ 31 ธ.ค. 2026 ยังใช้ได้\n- B: ไม่ได้พูดถึง\n- D: คูปองเขียนว่าใช้กับของลดราคาได้ด้วย",
+      "toeicPart": 3,
+      "section": "Part 3 · Conversations",
+      "media": {
+        "start": 1471
+      },
+      "tags": [
+        "graphic"
+      ]
+    },
+    {
+      "id": "q067",
+      "prompt": "Question 67",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "ผู้หญิงเสนอ**พาไปที่เคาน์เตอร์จ่ายเงิน** → C\n\n- A: ลูกค้าบอกว่าต้องการแค่นี้\n- B, D: ไม่ได้พูดถึง",
+      "toeicPart": 3,
+      "section": "Part 3 · Conversations",
+      "media": {
+        "start": 1471
+      },
+      "tags": [
+        "next-action"
+      ]
+    },
+    {
+      "id": "q068",
+      "prompt": "Question 68",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "ผู้จัดการฝ่ายบุคคลโทรนัด**สัมภาษณ์งาน** → D\n\n- A, B: ไม่มีงานจัดสวนหรืองานเลี้ยง\n- C: เป็นการบอกทางไปบริษัท ไม่ใช่การย้ายออฟฟิศ",
+      "toeicPart": 3,
+      "section": "Part 3 · Conversations",
+      "media": {
+        "start": 1550
+      },
+      "tags": [
+        "main-idea"
+      ]
+    },
+    {
+      "id": "q069",
+      "prompt": "Question 69",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "ตึกอยู่**ติดถนน Madison Avenue และติดทะเลสาบ** → Building A1 → A\n\n- B: A2 ติดทะเลสาบแต่อยู่ฝั่ง Maple Lane\n- C, D: B1, B2 อยู่ฝั่งที่จอดรถ ไม่ติดทะเลสาบ",
+      "toeicPart": 3,
+      "section": "Part 3 · Conversations",
+      "media": {
+        "start": 1550
+      },
+      "tags": [
+        "graphic"
+      ]
+    },
+    {
+      "id": "q070",
+      "prompt": "Question 70",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "ให้**จอดในช่องที่เขียนว่า visitor** แล้วจะไม่โดนใบสั่ง → D\n\n- A: ผู้ชายถามว่าต้องใช้ permit ไหม คำตอบคือไม่ต้อง\n- B, C: ไม่ได้พูดถึง",
+      "toeicPart": 3,
+      "section": "Part 3 · Conversations",
+      "media": {
+        "start": 1550
+      },
+      "tags": [
+        "detail",
+        "mentioned-not-answer"
+      ]
+    },
+    {
+      "id": "q071",
+      "prompt": "Question 71",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "Katie โทรมาเพราะ**ยังไม่ได้รับเงินค่าติดตั้งโมเด็ม** → D\n\n- A, B, C: ไม่ได้ขอข้อมูลติดต่อ นัดติดตั้ง หรือเสนอแพ็กเกจ",
+      "toeicPart": 4,
+      "section": "Part 4 · Talks",
+      "media": {
+        "start": 1668
+      },
+      "tags": [
+        "purpose"
+      ]
+    },
+    {
+      "id": "q072",
+      "prompt": "Question 72",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "ขอให้คุณ Clifford **โทรกลับมาที่เบอร์ที่ให้ไว้** → B\n\n- A, C, D: ไม่ได้ขอให้อีเมล ไปที่สำนักงาน หรือสมัครบริการ",
+      "toeicPart": 4,
+      "section": "Part 4 · Talks",
+      "media": {
+        "start": 1668
+      },
+      "tags": [
+        "detail"
+      ]
+    },
+    {
+      "id": "q073",
+      "prompt": "Question 73",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "*at your earliest convenience* = **เร็วที่สุดเท่าที่สะดวก** → B\n\n- A: จันทร์–เสาร์ 8 โมงถึง 6 โมงเย็นคือเวลาทำการ ไม่ใช่เวลาที่คาดว่าจะได้ยินจากเขา\n- C, D: ไม่ได้พูดถึง",
+      "toeicPart": 4,
+      "section": "Part 4 · Talks",
+      "media": {
+        "start": 1668
+      },
+      "tags": [
+        "paraphrase",
+        "mentioned-not-answer"
+      ]
+    },
+    {
+      "id": "q074",
+      "prompt": "Question 74",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "โรงละคร Riverside Playhouse **ถูก North Bay Productions ซื้อไป**เมื่อต้นปี → B\n\n- A, D: ไม่ได้บอกว่าขยายกิจการหรือสร้างละครใหม่\n- C: คนแถลงข่าวคือโฆษก ไม่ได้บอกว่า North Bay เป็นผู้จัด",
+      "toeicPart": 4,
+      "section": "Part 4 · Talks",
+      "media": {
+        "start": 1738
+      },
+      "tags": [
+        "detail",
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "q075",
+      "prompt": "Question 75",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "คนอยากดูเยอะเพราะ**แฟน ๆ อยากดู Daniel Brooks** → C นักแสดงมีชื่อเสียง\n\n- A, B: ไม่ได้บอกว่าที่นั่งน้อยหรือตั๋วถูก\n- D: ไม่ได้บอกว่าแสดงนาน",
+      "toeicPart": 4,
+      "section": "Part 4 · Talks",
+      "media": {
+        "start": 1738
+      },
+      "tags": [
+        "implied-meaning"
+      ]
+    },
+    {
+      "id": "q076",
+      "prompt": "Question 76",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "แนะนำให้**ดูผังที่นั่งใหม่บนเว็บไซต์** → D (paraphrase เป็น *online map*)\n\n- A, C: ไม่ได้ให้โทรหรือไปงานแถลงข่าว\n- B: บอกวันเปิดขายตั๋ว แต่ไม่ได้แนะนำให้ซื้อเร็ว",
+      "toeicPart": 4,
+      "section": "Part 4 · Talks",
+      "media": {
+        "start": 1738
+      },
+      "tags": [
+        "paraphrase",
+        "mentioned-not-answer"
+      ]
+    },
+    {
+      "id": "q077",
+      "prompt": "Question 77",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "ทุกคนกำลัง**ทำอัปเดตล่าสุดของแอปมือถือ** → B\n\n- D: security เป็นหัวข้อเวิร์กช็อป ไม่ใช่งานที่ทำอยู่\n- A, C: ไม่ได้พูดถึง",
+      "toeicPart": 4,
+      "section": "Part 4 · Talks",
+      "media": {
+        "start": 1824
+      },
+      "tags": [
+        "detail",
+        "mentioned-not-answer"
+      ]
+    },
+    {
+      "id": "q078",
+      "prompt": "Question 78",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "ยอมเลื่อน deadline ให้หนึ่งวัน**เพื่อให้มาเวิร์กช็อปได้** แปลว่าเวิร์กช็อปมีค่ามาก → C\n\n- A, B, D: ไม่ได้บอกว่าขอบเขตงานเปลี่ยน ทีมขาดทักษะ หรือ deadline เดิมผิด",
+      "toeicPart": 4,
+      "section": "Part 4 · Talks",
+      "media": {
+        "start": 1824
+      },
+      "tags": [
+        "implied-meaning"
+      ]
+    },
+    {
+      "id": "q079",
+      "prompt": "Question 79",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "หลายแผนกจะส่งทีมมาและ**ที่นั่งมีจำกัด** → D\n\n- A, B: ไม่มีค่าเข้าหรือการเปลี่ยนวิทยากร\n- C: มีพูดว่าคาดหวังให้มา แต่เหตุผลที่ให้ลงทะเบียนเร็วคือที่นั่งจำกัด",
+      "toeicPart": 4,
+      "section": "Part 4 · Talks",
+      "media": {
+        "start": 1824
+      },
+      "tags": [
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "q080",
+      "prompt": "Question 80",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "“ขอบคุณที่โทรมา**ห้องสมุดของมหาวิทยาลัย**” → D\n\n- A: *political archives* เป็นส่วนหนึ่งของห้องสมุด\n- B, C: ไม่ได้พูดถึง",
+      "toeicPart": 4,
+      "section": "Part 4 · Talks",
+      "media": {
+        "start": 1910
+      },
+      "tags": [
+        "detail",
+        "mentioned-not-answer"
+      ]
+    },
+    {
+      "id": "q081",
+      "prompt": "Question 81",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "ห้องสมุดเปิด 8 โมงถึง**บ่าย 4 (4 p.m.)** จันทร์–ศุกร์ → C\n\n- A, B, D: ไม่ตรงกับเวลาที่บอก",
+      "toeicPart": 4,
+      "section": "Part 4 · Talks",
+      "media": {
+        "start": 1910
+      },
+      "tags": [
+        "detail"
+      ]
+    },
+    {
+      "id": "q082",
+      "prompt": "Question 82",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "นัดกับ Edward Phillips ได้ที่**เบอร์ต่อ 15** → C\n\n- A: กด 1 เพื่อฟังรายชื่อเบอร์ต่อ ไม่ใช่ทางติดต่อเขา\n- B: ให้พนักงานต้อนรับโทรกลับเป็นอีกเรื่อง\n- D: ไม่ได้พูดถึง",
+      "toeicPart": 4,
+      "section": "Part 4 · Talks",
+      "media": {
+        "start": 1910
+      },
+      "tags": [
+        "detail",
+        "mentioned-not-answer"
+      ]
+    },
+    {
+      "id": "q083",
+      "prompt": "Question 83",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "โทรมาเรื่อง**ไฟเตือนเบรกติดเป็นพัก ๆ** หลังเพิ่งเข้าศูนย์ → A แจ้งปัญหารถ\n\n- B, C, D: ไม่ได้ขอราคา ทดลองขับ หรือยกเลิกสัญญา",
+      "toeicPart": 4,
+      "section": "Part 4 · Talks",
+      "media": {
+        "start": 1980
+      },
+      "tags": [
+        "purpose"
+      ]
+    },
+    {
+      "id": "q084",
+      "prompt": "Question 84",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "เพิ่งตรวจรถไปเมื่อสองสัปดาห์ก่อน จึง**แปลกใจที่ยังมีปัญหา** → A ไม่เป็นไปตามที่คาด\n\n- B, C, D: ไม่ได้สื่อว่าต้องทำขั้นตอนเพิ่ม ล่าช้า หรือสังเกตยาก",
+      "toeicPart": 4,
+      "section": "Part 4 · Talks",
+      "media": {
+        "start": 1980
+      },
+      "tags": [
+        "implied-meaning"
+      ]
+    },
+    {
+      "id": "q085",
+      "prompt": "Question 85",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "อยากให้**ช่างดูรถอีกครั้ง** และให้โทรกลับมานัดเวลา → C\n\n- A, B, D: ไม่ได้ขอรถใหม่ รายงาน หรือขยายประกัน",
+      "toeicPart": 4,
+      "section": "Part 4 · Talks",
+      "media": {
+        "start": 1980
+      },
+      "tags": [
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "q086",
+      "prompt": "Question 86",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "ช่างจะมา**ทาสีออฟฟิศปีกตะวันตก** → B ข้อมูลเรื่องการตกแต่งภายใน\n\n- A: HR ถูกพูดถึงเพื่อถามที่ย้าย ไม่ใช่เรื่องรับสมัครงาน\n- C, D: ไม่ได้พูดถึง",
+      "toeicPart": 4,
+      "section": "Part 4 · Talks",
+      "media": {
+        "start": 2072
+      },
+      "tags": [
+        "paraphrase",
+        "mentioned-not-answer"
+      ]
+    },
+    {
+      "id": "q087",
+      "prompt": "Question 87",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "ให้**ติดต่อคุณ Peters ฝ่าย HR** เพื่อถามว่าจะย้ายไปไหน → A\n\n- D: Newport Painters คือบริษัททาสี\n- B, C: ไม่ได้พูดถึง",
+      "toeicPart": 4,
+      "section": "Part 4 · Talks",
+      "media": {
+        "start": 2072
+      },
+      "tags": [
+        "paraphrase",
+        "mentioned-not-answer"
+      ]
+    },
+    {
+      "id": "q088",
+      "prompt": "Question 88",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "ให้**เก็บไฟล์ลับออกให้หมด**ภายในวันจันทร์ → D\n\n- A, B: ไม่ได้ให้ทำความสะอาดหรือปิดคอม\n- C: ติดต่อ HR คือการถามที่ย้าย ไม่ใช่สิ่งที่ต้องทำวันจันทร์",
+      "toeicPart": 4,
+      "section": "Part 4 · Talks",
+      "media": {
+        "start": 2072
+      },
+      "tags": [
+        "paraphrase",
+        "mentioned-not-answer"
+      ]
+    },
+    {
+      "id": "q089",
+      "prompt": "Question 89",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "ประกาศ**ส่วนลดในร้าน** (กระดาษลด 20%, บัตรสมาชิกลดเพิ่ม 5%) → A\n\n- B, C, D: ไม่มีเรื่องนโยบาย เวลาเปิด หรือแนะนำพนักงาน",
+      "toeicPart": 4,
+      "section": "Part 4 · Talks",
+      "media": {
+        "start": 2153
+      },
+      "tags": [
+        "main-idea"
+      ]
+    },
+    {
+      "id": "q090",
+      "prompt": "Question 90",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Kendra Williams เป็น **sales manager** ของร้าน → A ผู้จัดการร้าน\n\n- B, C, D: ไม่ตรง (คอมพิวเตอร์เป็นสินค้า ไม่ใช่อาชีพเธอ)",
+      "toeicPart": 4,
+      "section": "Part 4 · Talks",
+      "media": {
+        "start": 2153
+      },
+      "tags": [
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "q091",
+      "prompt": "Question 91",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "ให้หยิบ**แคตตาล็อกฤดูใบไม้ร่วงเล่มใหม่**ตอนออกจากร้าน → C\n\n- A, B: แฟกซ์และกระดาษเป็นสินค้าลดราคา ไม่ใช่ของฟรี\n- D: บัตรสมาชิกถูกพูดถึงเรื่องส่วนลด",
+      "toeicPart": 4,
+      "section": "Part 4 · Talks",
+      "media": {
+        "start": 2153
+      },
+      "tags": [
+        "detail",
+        "mentioned-not-answer"
+      ]
+    },
+    {
+      "id": "q092",
+      "prompt": "Question 92",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "ระบบใหม่จะเริ่ม**เดือนหน้า** → D\n\n- B: 2 สัปดาห์คือเวลาติดตั้ง\n- C: สิ้นเดือนคือกำหนดสำรองไฟล์\n- A: ไม่ได้พูดถึง",
+      "toeicPart": 4,
+      "section": "Part 4 · Talks",
+      "media": {
+        "start": 2234
+      },
+      "tags": [
+        "detail",
+        "mentioned-not-answer"
+      ]
+    },
+    {
+      "id": "q093",
+      "prompt": "Question 93",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "ระบบใหม่ช่วยให้**ติดต่อกันได้มีประสิทธิภาพขึ้น** → A\n\n- B: การกันข้อมูลหายเป็นเหตุผลให้สำรองไฟล์ ไม่ใช่ประโยชน์ของระบบ\n- C, D: ไม่ได้พูดถึง",
+      "toeicPart": 4,
+      "section": "Part 4 · Talks",
+      "media": {
+        "start": 2234
+      },
+      "tags": [
+        "paraphrase",
+        "mentioned-not-answer"
+      ]
+    },
+    {
+      "id": "q094",
+      "prompt": "Question 94",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "ไฟล์เก่าจะไม่ถูกย้ายไปให้ จึงขอให้**สำรอง (back up) ไฟล์** → C\n\n- A, B: ไม่ได้พูดถึงบัตรหรืออีเมล\n- D: ไม่ได้ให้เขียนไฟล์ใหม่บนระบบใหม่",
+      "toeicPart": 4,
+      "section": "Part 4 · Talks",
+      "media": {
+        "start": 2234
+      },
+      "tags": [
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "q095",
+      "prompt": "Question 95",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "ผู้พูดดูแล**ความเห็นลูกค้าและวิเคราะห์ข้อมูล** → C research analyst\n\n- A: ดีไซน์เสื้อเป็นสิ่งที่ลูกค้าชม เขาไม่ใช่ดีไซเนอร์\n- B, D: ไม่มีเบาะแส",
+      "toeicPart": 4,
+      "section": "Part 4 · Talks",
+      "media": {
+        "start": 2306
+      },
+      "tags": [
+        "inference"
+      ]
+    },
+    {
+      "id": "q096",
+      "prompt": "Question 96",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "**ส่งแบบสำรวจ**ให้สมาชิกเมื่อวันศุกร์ที่แล้ว → B\n\n- A, C, D: ไม่ได้พูดถึง",
+      "toeicPart": 4,
+      "section": "Part 4 · Talks",
+      "media": {
+        "start": 2306
+      },
+      "tags": [
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "q097",
+      "prompt": "Question 97",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "ลูกค้าบ่นเรื่อง**เสื้อที่ขายดีอันดับสอง** → ในกราฟอันดับสองคือ ForceWear 32% → B\n\n- A: SportEase Tee ขายดีที่สุด (40%)\n- C: AeroDry Pro (เสื้อตัวใหม่) ได้คำชม\n- D: AirFlow X ขายน้อยที่สุด",
+      "toeicPart": 4,
+      "section": "Part 4 · Talks",
+      "media": {
+        "start": 2306
+      },
+      "tags": [
+        "graphic"
+      ]
+    },
+    {
+      "id": "q098",
+      "prompt": "Question 98",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "เธอไปร่วมเปิดตัวสินค้าในงาน **International Electronics Fair** → C งานแสดงเทคโนโลยี\n\n- A, B, D: ไม่ได้พูดถึง",
+      "toeicPart": 4,
+      "section": "Part 4 · Talks",
+      "media": {
+        "start": 2385
+      },
+      "tags": [
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "q099",
+      "prompt": "Question 99",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "นโยบาย: **ค่าอาหารเบิกได้ไม่เกิน $100 ต่อมื้อ** → รายการร้านอาหาร 0104 ยอด $160 → A\n\n- B, C: ตั๋วเครื่องบินและโรงแรมไม่ใช่ค่าอาหาร\n- D: ร้านอิเล็กทรอนิกส์ไม่ใช่ค่าอาหาร",
+      "toeicPart": 4,
+      "section": "Part 4 · Talks",
+      "media": {
+        "start": 2385
+      },
+      "tags": [
+        "graphic"
+      ]
+    },
+    {
+      "id": "q100",
+      "prompt": "Question 100",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "ขอให้**มาที่ออฟฟิศพรุ่งนี้ราว 11 โมง** เพราะอยากคุยต่อหน้า ไม่ใช่ทางโทรศัพท์ → B\n\n- A: ไม่ได้ขอให้ยืนยันการซื้อ\n- C: เธอส่ง statement มาทางอีเมลแล้ว",
+      "toeicPart": 4,
+      "section": "Part 4 · Talks",
+      "media": {
+        "start": 2385
+      },
+      "tags": [
+        "detail"
+      ]
+    }
+  ]
+}

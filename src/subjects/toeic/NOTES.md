@@ -50,11 +50,10 @@ Spec: `docs/TOEIC-LISTENING.md`. Data: `links.json` (7 sections: start, part1–
 | Kind | Items |
 |---|---|
 | Official | ETS sample test PDF, ETS prepare page, IIBC (TOEIC in Japan) official samples per Part with audio: `sample01`–`04` = Part 1–4 |
-| Answer sheets | English Exam Essentials: Part 1 Test 1 (6), Part 2 Test 1 (25, numbered 7–31), Part 3 "Where" (15), Part 4 "Problem" (15). Keys read on screen; `media.start` from the caption timestamps ("Number N") |
+| Answer sheets | English Exam Essentials: Part 1 Test 1 (6), Part 2 Test 1 (25, numbered 7–31), Part 3 "Where" (15), Part 4 "Problem" (15). Keys read on screen; `media.start` from the caption timestamps ("Number N"). Full tests (100 each): Weup Test 01 (key from weupenglish.com's answer page), English Plaza #60 (answer slide at 42:22); both keys checked against captions + question slides; Part 3–4 rows start at their conversation |
 | Original questions | E2 overview (4), E2 Part 1 (3), Morksensei Part 1 (5) and Part 3 (6), BBC Office English meetings (6), BBC 6 Minute English future of work (5); written from the captions, `media.start` at the moment the answer is said |
-| No quiz | ครูดิว Thai strategy videos (5), Weup Test 01 and English Plaza #60 (full tests, key at the end of each video), BBC "Talking on the phone" (no captions) |
+| No quiz | ครูดิว Thai strategy videos (5), BBC "Talking on the phone" (no captions) |
 
 - Every video checked 2026-12-21 through YouTube's player API: playable, embeddable, channel and length. Skipped on purpose: "(Reuploaded)" tests and anything that looks like ETS material.
 - Strategy blocks cite only ETS Handbook p.1 for the counts; the tips themselves are general advice.
 - Roadmap stage `s8-listening` (placed before Review): Part topics need the official sample opened + the Part's sets at 80 %; the full-test topic needs Mark done on Weup Test 01.
-- To do: answer sheets for the two full tests (needs each question's start time).

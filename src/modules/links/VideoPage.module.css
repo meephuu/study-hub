@@ -50,6 +50,12 @@
     top: 16px;
   }
 }
+/* tablets (768–1099 px): the top bar and the section tabs (~45 px) stick too; keep the player below them */
+@media (min-width: 768px) and (max-width: 1099px) {
+  .videoCol {
+    top: calc(var(--topbar-h) + 61px);
+  }
+}
 /* phones: the player stays on screen under the top bar while the questions scroll */
 @media (max-width: 767px) {
   /* the column is only as tall as the player, so a sticky child could never move: let its children join the grid */

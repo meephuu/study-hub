@@ -167,7 +167,7 @@ Design approved by Phu 2026-12-21; built 2026-12-21 (local, not pushed). Full sp
 - [x] Listening roadmap stage (Phu didn't answer; build and mention it) {tags:listening,roadmap}
 - [x] Collection entries + page shots for the new pieces {tags:listening}
 - [x] Check 1280/390, light/dark; HANDOFF, DESIGN §11, commit locally {tags:listening}
-- [ ] Answer sheets for the two full listening tests (Weup Test 01, English Plaza #60) {tags:listening,content}
+- [x] Answer sheets for the two full listening tests (Weup Test 01, English Plaza #60) {tags:listening,content}
   100 rows each; keys are at the end of each video; needs each question's start time from the captions.
 
 ## TOEIC · Practice tests (later) {status:planned}

@@ -9,6 +9,9 @@ import s from './AnswerSheet.module.css'
 type Draft = Record<string, number>
 const draftKey = (setId: string) => `sheet:${setId}`
 
+/** the number the video says: "Question 7" (rendered as `<p>Question 7</p>`) → 7, so a Part 2 sheet starts at 7; else the row's position */
+const questionNo = (prompt: string, i: number) => Number(/^(?:<p>)?\s*Question (\d+)\s*(?:<\/p>)?\s*$/.exec(prompt)?.[1] ?? i + 1)
+
 const typing = (t: EventTarget | null) => {
   const el = t as HTMLElement | null
   return !!el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))
@@ -38,7 +41,9 @@ export function AnswerSheet({ subjectId, lang, set, recs, onSeek, keys = true }:
   const [toggled, setToggled] = useState<Set<string>>(new Set())
   const rows = set.questions.map((q, i) => ({
     q,
-    no: i + 1,
+    no: questionNo(q.prompt, i),
+    // a full test groups its rows by Part: a heading where `section` changes
+    group: q.section && q.section !== set.questions[i - 1]?.section ? q.section : undefined,
     st: questionState(q, recs.get(answerKey(set.id, q.id))),
   }))
   const open = rows.filter((r) => r.st.status === 'new')
@@ -108,7 +113,7 @@ export function AnswerSheet({ subjectId, lang, set, recs, onSeek, keys = true }:
       </header>
 
       <ol className={s.rows}>
-        {rows.map(({ q, no, st }) => {
+        {rows.map(({ q, no, group, st }) => {
           const checked = st.status !== 'new'
           const pick = checked ? st.last?.pick[0] : draft[q.id]
           const right = st.status === 'right'
@@ -120,6 +125,7 @@ export function AnswerSheet({ subjectId, lang, set, recs, onSeek, keys = true }:
               className={`${s.row} ${checked ? (right ? s.right : s.wrong) : ''} ${firstEmpty?.q.id === q.id && keys ? s.current : ''}`}
               data-q={q.id}
             >
+              {group && <div className={s.group}>{group}</div>}
               <div className={s.line}>
                 <span className={`${s.no} num`}>{no}</span>
                 <div className={s.bubbles} role="group" aria-label={`Question ${no}`}>

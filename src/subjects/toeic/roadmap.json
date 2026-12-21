@@ -229,8 +229,8 @@
           "id": "listening-full-test",
           "title": "One full listening test",
           "hours": 2.5,
-          "notes": "Watch it in one go without pausing, check with the key at the end of the video, then press Mark done.",
-          "links": [{ "link": "weup-test-01" }]
+          "notes": "Watch it in one go without pausing and mark the answer sheet beside the video, then check. Replay the questions you got wrong.",
+          "links": [{ "link": "weup-test-01" }, { "quiz": "listening-full-weup-test-01", "minScore": 0.6 }]
         }
       ]
     },

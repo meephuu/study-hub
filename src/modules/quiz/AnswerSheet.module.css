@@ -37,6 +37,16 @@
 .row:first-child {
   border-top: 0;
 }
+/* Part heading inside a full-test sheet (on the first row of each Part) */
+.group {
+  margin: 10px 0 4px;
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--muted);
+}
+.row:first-child .group {
+  margin-top: 0;
+}
 .current {
   background: color-mix(in srgb, var(--hl) 14%, transparent);
   border-radius: var(--radius-s);
@@ -48,7 +58,7 @@
   min-height: 40px;
 }
 .no {
-  width: 2ch;
+  width: 3ch;
   text-align: right;
   color: var(--muted);
   font-size: var(--step-0);
