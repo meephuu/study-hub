@@ -461,7 +461,21 @@ Every record is stored as `{ v: value, u: updatedAt (ISO ms), d?: deleted }`, so
 - **Size:** the review log is the only thing that grows (~40 bytes/review; a year of daily reviews ≈ 1 MB). Settings shows storage used; above 3 MB it offers "compact log" (keeps the last 18 months). An IndexedDB adapter is the fallback if this is ever hit; same interface.
 - Device id (`app/device`) is generated once and stamped on log entries.
 
-### 6.3 Future Supabase adapter (designed, not built)
+### 6.3 Cloud save (passcode, built 2026-12-22)
+
+Phu's choice (2026-12-21) over Supabase login: one private file on **Vercel Blob**, behind a passcode. No accounts.
+
+- **Server:** `api/progress.ts` (Vercel function; logic in `api/_lib/progressHandler.ts`). `GET` returns the saved progress file; `PUT` takes this device's export, **merges it into the saved file on the server** (`src/lib/sync/mergeFiles.ts`: per-record LWW by `u` + log union by id, the same rule as Import → Merge) and returns the merged file. The write is compare-and-swap on the blob's ETag (`ifMatch`), retried up to 4 times, so two devices saving at once never lose each other's changes. Blob `study-hub/progress.json` (private; preview deploys use `progress-preview.json`).
+- **Protection:** header `x-sync-passcode` compared in constant time (SHA-256 + `timingSafeEqual`) with env var `SYNC_PASSCODE`; HTTPS only; after 5 wrong passcodes from one address, 15 min of 429 (per function instance, best effort: the long passcode is the real protection); body limit 4 MB; `cache-control: no-store`. 503 `not-configured` when `SYNC_PASSCODE` or `BLOB_READ_WRITE_TOKEN` is missing. The site itself stays public (content is on GitHub anyway).
+- **Client:** `src/lib/sync/cloudSave.ts` (pure, deps injected; tests run two "devices" against the real handler) + `src/app/cloudSave.ts` (the app instance). Save = PUT export → import the merged answer (merge). Load = GET → import (merge). Automatic (default on, per device): save on app open, 5 s after the last change (`store.onAnyChange`), when the tab is hidden with a change waiting, when it comes back after > 1 min, and when back online. Its own imports don't trigger a save. Wrong passcode / rate limit stop automatic saves until the passcode is entered again.
+- **Device-local:** passcode, last-sync time and the auto switch live in `app/device`, which export/import/cloud never include. "Last backup" (`app/settings`) keeps this device's value after a cloud import.
+- **Settings → Cloud save:** passcode field (Turn on / Try again, Show), status (Up to date / Changes waiting to save / Saving… / Not saved), last synced, Save now / Load now, auto checkbox, Turn off on this device, clear messages for wrong passcode, too many tries, offline, not set up, too big, busy.
+- **Local dev:** Vite doesn't run Vercel functions; `scripts/vite/devCloudSave.ts` answers `/api/progress` in `npm run dev` with the same handler and an in-memory store (lost on restart). Passcode `dev-passcode`, or `SYNC_PASSCODE` from the environment; `SYNC_PASSCODE=off` shows the "not set up" state.
+- **Setup (Phu, once):** Vercel → project → Storage → Create → Blob (private) → connect to the project (adds `BLOB_READ_WRITE_TOKEN`); Settings → Environment Variables → `SYNC_PASSCODE` (Production) → redeploy.
+
+### 6.3b Later option: Supabase adapter (designed, not built)
+
+If the one-file cloud save ever gets too big or too slow (many MB of review log), or real login is wanted, this replaces it. The merge rule stays the same.
 
 Tables (RLS: `user_id = auth.uid()`):
 
@@ -489,7 +503,7 @@ create table progress_logs (
 ### 6.4 Export / import
 
 - Settings → **Export progress** downloads `study-hub-progress-YYYY-MM-DD.json` = `{ app: 'study-hub', format: 1, exportedAt, deviceId, namespaces: { [ns]: { schema, records, logs } } }`.
-- **Import** validates the file, shows what it contains (subjects, counts, date), then **Merge** (per-record LWW + log union, the same rule as sync) or **Replace**. A backup export of the current state is downloaded automatically before Replace.
+- **Import** validates the file, shows what it contains (subjects, counts, date), then **Merge** (per-record LWW + log union, the same rule as cloud save) or **Replace**. A backup export of the current state is downloaded automatically before Replace.
 - Reminder: a small "Last backup: 12 days ago" line in Settings (no nagging popups).
 
 ## 7. Visual design

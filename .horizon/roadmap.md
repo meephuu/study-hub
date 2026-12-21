@@ -170,9 +170,17 @@ Design approved by Phu 2026-12-21; built 2026-12-21 (local, not pushed). Full sp
 - [x] Answer sheets for the two full listening tests (Weup Test 01, English Plaza #60) {tags:listening,content}
   100 rows each; keys are at the end of each video; needs each question's start time from the captions.
 
-## Login + cloud sync (Supabase) {status:planned}
+## Cloud save (passcode) {status:active}
 
-One account, progress saved online and merged across laptop and phone; plan in docs/DESIGN.md §6.3. Tasks to be added in the next session.
+Progress saved online (one private Vercel Blob file behind a passcode) and merged across laptop and phone; docs/DESIGN.md §6.3. Replaces the Supabase login plan for now (kept as §6.3b).
+
+- [x] /api/progress function: passcode check, rate limit, size limit, server-side merge with compare-and-swap {tags:sync}
+- [x] Dev stand-in for npm run dev (in-memory) {tags:sync}
+- [x] Client sync: Save / Load, automatic save after changes and on open {tags:sync}
+- [x] Settings → Cloud save box (passcode, status, errors) {tags:sync}
+- [x] Unit tests: two devices merging, wrong passcode, offline, not configured, race {tags:sync}
+- [ ] Phu: connect a Vercel Blob store and set SYNC_PASSCODE in Vercel {tags:sync}
+- [ ] Push, then test on the live site: laptop + phone merging {tags:sync}
 
 ## TOEIC · Practice tests (later) {status:planned}
 
