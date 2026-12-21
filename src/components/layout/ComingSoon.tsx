@@ -16,7 +16,7 @@ export function ComingSoon({
   back?: { to: string; label: string }
 }) {
   return (
-    <div style={{ padding: 'var(--space-6) 0', maxWidth: 'var(--content-w)' }}>
+    <div style={{ padding: 'var(--space-6) 0', maxWidth: 'var(--content-w)', marginInline: 'auto' }}>
       <p style={{ margin: 0, fontSize: 'var(--step-2)', fontWeight: 500 }}>{title}</p>
       {children && <p className="muted" style={{ margin: '6px 0 0' }}>{children}</p>}
       {back && (

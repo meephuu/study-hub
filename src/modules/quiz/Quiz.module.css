@@ -4,6 +4,8 @@
 /* ---------- overview page ---------- */
 .page {
   max-width: var(--content-w);
+  /* narrow page: centred in the content area */
+  margin-inline: auto;
 }
 .kind {
   font-size: var(--step--1);

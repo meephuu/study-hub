@@ -1,6 +1,8 @@
 /* Chapter page: the template layout in the Highlighted Sheet look (docs/mockup chapter screen). */
 .chap {
   max-width: var(--content-w);
+  /* narrow page: centred in the content area */
+  margin-inline: auto;
 }
 .article {
   min-width: 0;

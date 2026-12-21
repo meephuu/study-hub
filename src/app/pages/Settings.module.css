@@ -1,5 +1,7 @@
 .page {
   max-width: var(--content-w);
+  /* narrow page: centred in the content area */
+  margin-inline: auto;
 }
 .h1 {
   margin: 0 0 24px;
