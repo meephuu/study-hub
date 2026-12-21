@@ -61,12 +61,13 @@
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
-/* <mark> = a key sentence: a taller band than bold terms, so it stands out among them */
+/* <mark> = a key sentence: a taller band than bold terms, so it stands out among them.
+ * --mark-alpha (themes.ts) is full in light; low in dark, so light text on the band stays easy to read */
 .prose mark {
   background: linear-gradient(
     transparent 30%,
-    color-mix(in srgb, var(--hl) calc(var(--band-alpha) * 80% + 20%), transparent) 30%,
-    color-mix(in srgb, var(--hl) calc(var(--band-alpha) * 80% + 20%), transparent) 88%,
+    color-mix(in srgb, var(--hl) var(--mark-alpha), transparent) 30%,
+    color-mix(in srgb, var(--hl) var(--mark-alpha), transparent) 88%,
     transparent 88%
   );
 }
