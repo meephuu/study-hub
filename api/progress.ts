@@ -6,7 +6,9 @@
 import { BlobPreconditionFailedError, get, put } from '@vercel/blob'
 import { createLimiter, handleProgress, PASSCODE_HEADER, type ProgressStorage } from './_lib/progressHandler.js'
 
-const PATHNAME = 'study-hub/progress.json'
+// preview deploys keep their own copy, like their own browser storage (DESIGN §8)
+const env = process.env.VERCEL_ENV ?? 'production'
+const PATHNAME = env === 'production' ? 'study-hub/progress.json' : `study-hub/progress-${env}.json`
 const limiter = createLimiter()
 
 const blobStorage: ProgressStorage = {

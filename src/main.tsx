@@ -13,6 +13,7 @@ import { NotFound } from './app/pages/NotFound'
 import { Settings } from './app/pages/Settings'
 import { SectionPage } from './app/subject/SectionPage'
 import { SubjectLayout } from './app/subject/SubjectLayout'
+import { startCloudSave } from './app/cloudSave'
 import { registerStoreSchemas } from './app/storeSchemas'
 import { getThemeMode } from './app/ui'
 import { SUBJECTS } from './lib/content/registry'
@@ -23,6 +24,7 @@ const Collection = lazy(() => import('./app/pages/collection/Collection').then((
 registerStoreSchemas()
 applyTheme(theme, SUBJECTS.map((s) => ({ id: s.id, colors: s.colors })))
 applyThemeMode(getThemeMode())
+startCloudSave()
 
 const router = createBrowserRouter([
   {
