@@ -61,15 +61,22 @@
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
-/* <mark> = a key sentence: a taller band than bold terms, so it stands out among them.
- * --mark-alpha (themes.ts) is full in light; low in dark, so light text on the band stays easy to read */
+/* <mark> = a key sentence: a solid band over the whole text box (taller than the band on bold terms), so it stands out among them.
+ * --mark-alpha (themes.ts) is full in light; low in dark, so light text on the band stays easy to read.
+ * The colour is a deeper, more saturated version of the subject's highlighter (OKLCH: lightness × 0.97,
+ * chroma × 1.16, hue − 2; TOEIC #ffe45c → about #ffd91a, still inside sRGB); browsers without relative colour
+ * syntax keep the first, plain declaration. */
 .prose mark {
   background: linear-gradient(
-    transparent 30%,
-    color-mix(in srgb, var(--hl) var(--mark-alpha), transparent) 30%,
-    color-mix(in srgb, var(--hl) var(--mark-alpha), transparent) 88%,
-    transparent 88%
+    color-mix(in srgb, var(--hl) var(--mark-alpha), transparent) 0%,
+    color-mix(in srgb, var(--hl) var(--mark-alpha), transparent) 100%
   );
+  background: linear-gradient(
+    color-mix(in srgb, oklch(from var(--hl) calc(l * 0.97) calc(c * 1.16) calc(h - 2)) var(--mark-alpha), transparent) 0%,
+    color-mix(in srgb, oklch(from var(--hl) calc(l * 0.97) calc(c * 1.16) calc(h - 2)) var(--mark-alpha), transparent) 100%
+  );
+  /* padding grows the painted box (the text box is shorter than the line); layout does not move */
+  padding-block: 0.12em;
 }
 /* table headers are already bold – no band there; bold inside a mark sits on the mark's band */
 .prose th strong,
