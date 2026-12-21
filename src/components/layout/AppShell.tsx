@@ -101,8 +101,10 @@ export function AppShell({ children }: { children: ReactNode }) {
       <aside ref={sidebarRef} className={`${styles.sidebar} ${drawer ? styles.open : ''}`} aria-hidden={undefined}>
         <SubjectSidebar
           current={subject}
+          rail={collapsed && !drawer}
           onNavigate={() => setDrawer(false)}
           onCollapse={() => setCollapsed(true)}
+          onExpand={() => setCollapsed(false)}
           onShortcuts={() => setShortcuts(true)}
           drawerSlot={setDrawerSlot}
         />
@@ -116,12 +118,6 @@ export function AppShell({ children }: { children: ReactNode }) {
         className={styles.subnav}
       />
       {drawer && <div className={styles.scrim} onClick={() => setDrawer(false)} aria-hidden />}
-
-      {collapsed && (
-        <button className={styles.expand} onClick={() => setCollapsed(false)} aria-label="Expand sidebar" title="Expand sidebar ( [ )">
-          <Icon name="right" size={18} />
-        </button>
-      )}
 
       <div className={styles.column}>
         <header className={styles.topbar} data-topbar>

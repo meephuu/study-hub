@@ -30,6 +30,8 @@
   --radius-lg: 14px;
 
   --sidebar-w: 264px;
+  /* collapsed sidebar: icon rail */
+  --rail-w: 68px;
   --content-w: 760px;
   --toc-w: 220px;
   /* a module's own menu next to the sidebar (Summary: chapters) */

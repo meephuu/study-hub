@@ -45,35 +45,11 @@
   display: none;
 }
 
-.collapsed .sidebar {
-  display: none;
-}
-/* room for the round › button that brings the sidebar back */
-.collapsed .subnav {
-  padding-top: 52px;
-}
-.expand {
-  position: fixed;
-  top: 16px;
-  left: 16px;
-  z-index: 25;
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: var(--sheet);
-  box-shadow: var(--shadow);
-  font-size: var(--step-0);
-  color: var(--muted);
-}
-.expand:hover {
-  color: var(--text);
-}
-.collapsed .main {
-  padding-top: 64px;
+/* collapsed on desktop: the sidebar shrinks to a thin icon rail (SubjectSidebar `rail`) */
+@media (min-width: 1100px) {
+  .collapsed .sidebar {
+    width: var(--rail-w);
+  }
 }
 
 /* focus mode: a full-screen task (quiz set, retry, later the review session); same tree, chrome hidden */
@@ -85,7 +61,6 @@
 .focusOn .topbar,
 .focusOn .sectionTabs,
 .focusOn .bottomTabs,
-.focusOn .expand,
 .focusOn .scrim {
   display: none !important;
 }
@@ -109,14 +84,8 @@
   .collapsed .subnav {
     display: none;
   }
-  .expand {
-    display: none;
-  }
   .collapsed .sidebar {
     display: block;
-  }
-  .collapsed .main {
-    padding-top: 24px;
   }
   .sidebar {
     position: fixed;

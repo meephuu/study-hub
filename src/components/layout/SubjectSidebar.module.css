@@ -142,3 +142,97 @@
     min-height: 44px;
   }
 }
+
+/* rail-only bits are hidden in the full sidebar (and in the drawer) */
+.chip,
+.secIcon {
+  display: none;
+}
+.markWide {
+  display: contents;
+}
+
+/* ---------- thin rail (desktop, collapsed) ---------- */
+@media (min-width: 1100px) {
+  .rail {
+    align-items: center;
+    gap: 14px;
+    padding: 18px 10px 16px;
+  }
+  .rail .brandRow {
+    justify-content: center;
+    padding: 0;
+  }
+  .rail .brand,
+  .rail .label,
+  .rail .text,
+  .rail .markWide,
+  .rail .empty {
+    display: none;
+  }
+  .rail > div,
+  .rail .nav {
+    width: 100%;
+  }
+  /* a hairline between Home, the subjects and the footer, like the label used to */
+  .rail > div {
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+  .rail .foot {
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+  .rail .nav a,
+  .rail .nav button {
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    min-height: 0;
+    margin: 0 auto;
+    padding: 0;
+    border-radius: 12px;
+    color: var(--muted);
+  }
+  .rail .nav a:hover,
+  .rail .nav button:hover,
+  .rail .nav .on {
+    color: var(--text);
+  }
+  /* subject: a letter chip in the subject's highlighter colour */
+  .rail .chip {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    background: var(--hl);
+    color: #1a1a1a;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  /* the open subject's sections: icons right under its chip */
+  .rail .sub {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 4px 0 6px;
+    padding: 4px 0;
+    border-left: 0;
+    border-radius: 14px;
+    background: var(--sheet-2);
+  }
+  .rail .secIcon {
+    display: grid;
+  }
+  .rail .sub a {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+  }
+  .rail .sub a.subOn {
+    background: var(--sheet);
+    box-shadow: inset 0 0 0 1px var(--line);
+    color: var(--ink);
+  }
+}

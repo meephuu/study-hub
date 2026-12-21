@@ -96,3 +96,4 @@ Next, Phu to choose: **TOEIC sample content** (format chapter with ETS citations
 - 2026-12-21 · Collection: dark-mode previews too (`<page>-dark.webp`, shown when the app is dark; falls back to the light one). `npm run shots` switches the theme with the sidebar button and takes both.
 - 2026-12-21 · M7: first push, Vercel linked by Phu, live checks. New rule from Phu: commit locally, push only when Phu says OK (in `CLAUDE.md`).
 - 2026-12-21 · App icon (Phu): graduation cap (black with a thin white edge, yellow tassel) as the static `public/favicon.svg`, linked in `index.html`; the runtime-generated sheet icon in `themes.ts` is gone. Committed locally, not pushed.
+- 2026-12-21 · Collapsed sidebar is now a thin icon rail (Phu): `SubjectSidebar` `rail` prop, `--rail-w: 68px`, letter chips for subjects, section icons for the open subject, tooltips; the floating › button is gone. Checked 1440 light + dark, phone drawer stays full. Committed locally, not pushed.
