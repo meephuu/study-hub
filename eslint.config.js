@@ -34,7 +34,7 @@ export default tseslint.config(
     rules: { 'no-restricted-globals': 'off', 'no-restricted-properties': 'off' },
   },
   {
-    files: ['scripts/**', '*.config.{js,ts}'],
+    files: ['scripts/**', 'api/**', '*.config.{js,ts}'],
     languageOptions: { globals: globals.node },
   },
 )

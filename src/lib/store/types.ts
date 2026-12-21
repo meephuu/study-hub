@@ -76,6 +76,8 @@ export interface ProgressStore {
   append<T>(ns: Namespace, log: string, entry: T): LogRecord<T>
   readLog<T>(ns: Namespace, log: string): LogRecord<T>[]
   subscribe(ns: Namespace, listener: () => void): () => void
+  /** called (synchronously) whenever any namespace changes, this tab or another; used by cloud save */
+  onAnyChange(listener: (ns: string) => void): () => void
   /** changes each time anything in the namespace changes (for memoised selectors) */
   version(ns: Namespace): number
   batch(fn: () => void): void

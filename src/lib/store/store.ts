@@ -57,6 +57,7 @@ export function createStore(adapter: StorageAdapter): ProgressStore {
   const logs = new Map<string, LogRecord[]>()
   const versions = new Map<string, number>()
   const listeners = new Map<string, Set<() => void>>()
+  const anyListeners = new Set<(ns: string) => void>()
   const dirtyNs = new Set<string>()
   const dirtyLogs = new Set<string>()
   const registry: [string, NamespaceMigrations][] = []
@@ -128,6 +129,7 @@ export function createStore(adapter: StorageAdapter): ProgressStore {
 
   function notify(ns: string) {
     versions.set(ns, (versions.get(ns) ?? 0) + 1)
+    anyListeners.forEach((l) => l(ns))
     if (batchDepth > 0) {
       pendingNotify.add(ns)
       return
@@ -195,6 +197,10 @@ export function createStore(adapter: StorageAdapter): ProgressStore {
       if (!set) listeners.set(ns, (set = new Set()))
       set.add(listener)
       return () => set!.delete(listener)
+    },
+    onAnyChange(listener: (ns: string) => void) {
+      anyListeners.add(listener)
+      return () => anyListeners.delete(listener)
     },
     version(ns: Namespace) {
       return versions.get(ns) ?? 0

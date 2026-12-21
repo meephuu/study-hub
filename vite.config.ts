@@ -8,6 +8,7 @@ import remarkGfm from 'remark-gfm'
 import remarkMath from 'remark-math'
 import rehypeKatex from 'rehype-katex'
 import rehypeSlug from 'rehype-slug'
+import { devCloudSave } from './scripts/vite/devCloudSave'
 import { quizSets } from './scripts/vite/quizSets'
 import { remarkMarkParagraph } from './scripts/vite/remarkMarkParagraph'
 
@@ -55,6 +56,7 @@ export default defineConfig({
     react({ include: /\.(mdx|tsx|ts)$/ }),
     katexWoff2Only(),
     quizSets(),
+    devCloudSave(),
   ],
   server: { port: 5173 },
 })

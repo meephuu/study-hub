@@ -1,0 +1,66 @@
+/**
+ * Vercel function: cloud save of the progress file (DESIGN §6.3). Logic in ./_lib/progressHandler.ts.
+ * Needs two env vars in the Vercel project: SYNC_PASSCODE (Phu's passcode) and BLOB_READ_WRITE_TOKEN
+ * (added by connecting a Vercel Blob store). The file is a private blob; only this function can read it.
+ */
+import { BlobPreconditionFailedError, get, put } from '@vercel/blob'
+import { createLimiter, handleProgress, PASSCODE_HEADER, type ProgressStorage } from './_lib/progressHandler.js'
+
+const PATHNAME = 'study-hub/progress.json'
+const limiter = createLimiter()
+
+const blobStorage: ProgressStorage = {
+  async read() {
+    const res = await get(PATHNAME, { access: 'private', useCache: false })
+    if (!res || res.statusCode !== 200) return null
+    return { text: await new Response(res.stream).text(), etag: res.blob.etag }
+  },
+  async write(text, etag) {
+    try {
+      await put(PATHNAME, text, {
+        access: 'private',
+        contentType: 'application/json',
+        addRandomSuffix: false,
+        cacheControlMaxAge: 60,
+        ...(etag ? { ifMatch: etag } : { allowOverwrite: false }),
+      })
+      return true
+    } catch (e) {
+      // someone wrote first (etag changed), or the first file was created meanwhile
+      if (e instanceof BlobPreconditionFailedError) return false
+      if (!etag && e instanceof Error && /exist/i.test(e.message)) return false
+      throw e
+    }
+  },
+}
+
+async function handle(request: Request): Promise<Response> {
+  try {
+    return await respond(request)
+  } catch (e) {
+    console.error('cloud save failed', e)
+    return Response.json({ error: 'server', message: 'The cloud save server had a problem. Try again later.' }, { status: 500 })
+  }
+}
+
+async function respond(request: Request): Promise<Response> {
+  const h = request.headers
+  const res = await handleProgress(
+    {
+      method: request.method,
+      passcode: h.get(PASSCODE_HEADER),
+      ip: (h.get('x-forwarded-for') ?? '').split(',')[0].trim() || h.get('x-real-ip') || 'unknown',
+      body: request.method === 'PUT' ? await request.text() : null,
+      secure: (h.get('x-forwarded-proto') ?? 'https') === 'https',
+    },
+    {
+      passcode: process.env.SYNC_PASSCODE,
+      storage: process.env.BLOB_READ_WRITE_TOKEN ? blobStorage : null,
+      limiter,
+    },
+  )
+  return Response.json(res.body, { status: res.status, headers: { 'cache-control': 'no-store', ...res.headers } })
+}
+
+export const GET = handle
+export const PUT = handle
