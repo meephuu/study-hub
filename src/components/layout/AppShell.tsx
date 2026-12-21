@@ -8,6 +8,7 @@ import { Icon } from '../ui/Icon'
 import { TabMark } from '../ui/SubjectBits'
 import { ShortcutSheet } from './ShortcutSheet'
 import { SubNavContext } from './SubNav'
+import { useFocusRequested } from './focus'
 import { BottomTabs, SectionTabs } from './SubjectMenu'
 import { SubjectSidebar } from './SubjectSidebar'
 import styles from './AppShell.module.css'
@@ -34,7 +35,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { pathname } = useLocation()
   const navigate = useNavigate()
   const matches = useMatches()
-  const focus = matches.some((m) => (m.handle as RouteHandle | undefined)?.focus)
+  const focusRequested = useFocusRequested()
+  const focus = focusRequested || matches.some((m) => (m.handle as RouteHandle | undefined)?.focus)
   const subject = findSubject(pathname.split('/')[1]) ?? null
   const section = subject ? sectionFromPath(subject, pathname) : undefined
 
@@ -84,8 +86,6 @@ export function AppShell({ children }: { children: ReactNode }) {
     return () => window.removeEventListener('keydown', onKey)
   }, [navigate, setCollapsed, subject])
 
-  if (focus) return <div className={styles.focus}>{children}</div>
-
   const slots = { column: subnavEl, drawer: drawerSlot, closeDrawer: () => setDrawer(false) }
 
   const title = subject ? (section && section.path ? section.title : subject.shortTitle) : (PAGE_TITLES[pathname] ?? 'Study Hub')
@@ -94,9 +94,9 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <SubNavContext.Provider value={slots}>
     <div
-      className={`${styles.shell} ${collapsed ? styles.collapsed : ''} ${hasBottom ? styles.hasBottom : ''}`}
+      className={`${styles.shell} ${collapsed ? styles.collapsed : ''} ${hasBottom && !focus ? styles.hasBottom : ''} ${focus ? styles.focusOn : ''}`}
       data-sidebar={collapsed ? 'collapsed' : 'open'}
-      style={{ '--bottom-offset': hasBottom ? 'var(--bottombar-h)' : '0px' } as CSSProperties}
+      style={{ '--bottom-offset': hasBottom && !focus ? 'var(--bottombar-h)' : '0px' } as CSSProperties}
     >
       <aside ref={sidebarRef} className={`${styles.sidebar} ${drawer ? styles.open : ''}`} aria-hidden={undefined}>
         <SubjectSidebar

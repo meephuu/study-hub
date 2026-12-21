@@ -1,10 +1,13 @@
-import type { ComponentType } from 'react'
+import { lazy, type ComponentType } from 'react'
 import { ExampleWidget } from '../interactive/ExampleWidget'
 import { Callout, Def, Example, Tip, Warn } from './Callout'
 import { Compare, CompareItem } from './Compare'
 import { Figure } from './Figure'
 import { Solution } from './Solution'
 import type { SharedMdxName } from './mdxNames'
+
+// lazy, so the quiz code loads only for chapters that end with a set
+const QuizSet = lazy(() => import('@/modules/quiz/QuizSetEmbed'))
 
 /**
  * Components every chapter's MDX can use without importing them (shared library).
@@ -27,4 +30,6 @@ export const mdxComponents: Record<SharedMdxName, ComponentType<any>> = {
   Figure,
   // widgets
   ExampleWidget,
+  // Quiz module: <QuizSet id="set-id" /> (shares answers with the Quiz section)
+  QuizSet,
 }

@@ -76,9 +76,25 @@
   padding-top: 64px;
 }
 
-.focus {
-  min-height: 100vh;
-  background: var(--desk);
+/* focus mode: a full-screen task (quiz set, retry, later the review session); same tree, chrome hidden */
+.shell.focusOn {
+  grid-template-columns: minmax(0, 1fr);
+}
+.focusOn .sidebar,
+.focusOn .subnav,
+.focusOn .topbar,
+.focusOn .sectionTabs,
+.focusOn .bottomTabs,
+.focusOn .expand,
+.focusOn .scrim {
+  display: none !important;
+}
+.shell.focusOn .column {
+  grid-column: 1;
+}
+.shell.focusOn .main,
+.shell.focusOn.hasBottom .main {
+  padding: 0;
 }
 
 @media (max-width: 1099px) {

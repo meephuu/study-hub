@@ -44,13 +44,13 @@ New milestones and tasks can leave out the {#id}; Horizon adds one.
 - [x] Chapter page: header, TOC, search, progress bar
 - [x] Reading position + read tracking
 
-## M4 · Quiz module {status:active}
+## M4 · Quiz module {status:done}
 
-- [ ] Set page + overview
-- [ ] Topic stats + retry wrong
-- [ ] Attempts history + outdated hash
+- [x] Set page + overview
+- [x] Topic stats + retry wrong
+- [x] Attempts history + outdated hash
 
-## M5 · Flashcards {status:planned}
+## M5 · Flashcards {status:active}
 
 - [ ] FSRS glue, queue, limits
 - [ ] Review session: keys + swipe

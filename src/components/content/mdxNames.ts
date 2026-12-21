@@ -14,6 +14,8 @@ export const SHARED_MDX_NAMES = [
   'CompareItem',
   'Figure',
   'ExampleWidget',
+  // Quiz module: a question set at the end of a chapter
+  'QuizSet',
 ] as const
 
 export type SharedMdxName = (typeof SHARED_MDX_NAMES)[number]

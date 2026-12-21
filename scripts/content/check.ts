@@ -155,6 +155,16 @@ function figureSrcs(body: string): { src: string; line: number }[] {
   return out
 }
 
+function quizSetRefs(body: string): { id: string; line: number }[] {
+  const out: { id: string; line: number }[] = []
+  blankOut(body)
+    .split('\n')
+    .forEach((line, i) => {
+      for (const m of line.matchAll(/<QuizSet\b[^>]*?\bid=["']([^"']+)["']/g)) out.push({ id: m[1], line: i + 1 })
+    })
+  return out
+}
+
 /** Same lookup as the Figure component: relative path or base name, extension optional. */
 export function assetExists(assets: string[], src: string): boolean {
   const strip = (s: string) => s.replace(/\.\w+$/, '')
@@ -195,6 +205,7 @@ export function checkSubject(s: SubjectFiles, sharedMdxNames: readonly string[])
 
   /* chapters */
   const chapters: ChapterFrontmatter[] = []
+  const quizRefs: { file: string; line: number; id: string }[] = []
   for (const [name, text] of Object.entries(s.chapters).sort(([a], [b]) => a.localeCompare(b))) {
     const file = at(`chapters/${name}.mdx`)
     const fm = splitFrontmatter(text)
@@ -220,6 +231,7 @@ export function checkSubject(s: SubjectFiles, sharedMdxNames: readonly string[])
     for (const f of figureSrcs(fm.body)) {
       if (!assetExists(s.assets, f.src)) errors.push({ file, path: `line ${fm.bodyLine + f.line - 1}`, message: `Figure src "${f.src}" is not in ${s.id}/assets/` })
     }
+    for (const r of quizSetRefs(fm.body)) quizRefs.push({ file, line: fm.bodyLine + r.line - 1, id: r.id })
     chapters.push(ch)
     ids.add(`chapter:${ch.id}`)
   }
@@ -238,6 +250,7 @@ export function checkSubject(s: SubjectFiles, sharedMdxNames: readonly string[])
     }
     const set = parsed.data
     if (set.id !== name) errors.push({ file, path: 'id', message: `"${set.id}" must equal the file name "${name}"` })
+    if (set.id === 'retry') errors.push({ file, path: 'id', message: '"retry" is reserved (the URL of the retry session)' })
     checkRefs(file, 'sources', set.sources)
     const passageIds = new Set((set.passages ?? []).map((p) => p.id))
     dupes((set.passages ?? []).map((p) => p.id)).forEach((d) => errors.push({ file, path: 'passages', message: `duplicate passage id "${d}"` }))
@@ -262,6 +275,10 @@ export function checkSubject(s: SubjectFiles, sharedMdxNames: readonly string[])
     sets.push(set)
     ids.add(`quiz:${set.id}`)
   }
+
+  // <QuizSet id="…" /> in chapters must name a set of this subject
+  const setIds = new Set(sets.map((x) => x.id))
+  for (const r of quizRefs) if (!setIds.has(r.id)) errors.push({ file: r.file, path: `line ${r.line}`, message: `<QuizSet id="${r.id}"> is not a quiz set of ${s.id}` })
 
   /* decks */
   const decks: Deck[] = []

@@ -9,6 +9,7 @@ import type { ModuleIdT } from '@/lib/content/schemas'
 export const MODULE_PAGES: Partial<Record<ModuleIdT, LazyExoticComponent<ComponentType>>> = {
   overview: lazy(() => import('./overview/OverviewPage')),
   summary: lazy(() => import('./summary/SummaryPage')),
+  quiz: lazy(() => import('./quiz/QuizPage')),
 }
 
 /** What each module will hold, for its "Coming soon" page. */
