@@ -16,7 +16,6 @@ export default defineSubject({
     { module: 'flashcards' },
     { module: 'quiz' },
     { module: 'roadmap' },
-    { module: 'plan' },
     { module: 'links', label: 'Listening videos' },
   ],
   sources: [
