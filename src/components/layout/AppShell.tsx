@@ -24,7 +24,7 @@ export interface RouteHandle {
   focus?: boolean
 }
 
-const PAGE_TITLES: Record<string, string> = { '/settings': 'Settings', '/gallery': 'Gallery' }
+const PAGE_TITLES: Record<string, string> = { '/settings': 'Settings', '/collection': 'Collection' }
 
 function isTyping(t: EventTarget | null) {
   const el = t as HTMLElement | null

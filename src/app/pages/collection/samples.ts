@@ -1,5 +1,5 @@
 /**
- * Sample data and copy-paste snippets for the gallery page. The snippets follow the zod schemas in
+ * Sample data and copy-paste snippets for the collection page. The snippets follow the zod schemas in
  * `src/lib/content/schemas.ts`; keep them in step when a schema changes.
  */
 import type { Card } from '@/lib/content/schemas'
@@ -7,7 +7,7 @@ import type { QuizQuestion } from '@/modules/quiz/data'
 
 /** An original practice question, already "rendered" (prompt / choices / explanation are HTML). */
 export const SAMPLE_QUESTION: QuizQuestion = {
-  id: 'gallery-q1',
+  id: 'collection-q1',
   prompt: '<p>Please send the signed contract ___ the end of the week.</p>',
   choices: ['by', 'until', 'since', 'during'],
   answer: [0],
@@ -15,7 +15,7 @@ export const SAMPLE_QUESTION: QuizQuestion = {
     '<p><strong>by</strong> + a time = no later than that time, which fits a one-time action like <em>send</em>.</p><ul><li><em>until</em> is for something that goes on up to a time (<em>wait until Friday</em>), not a single action.</li><li><em>since</em> needs a starting point in the past and a perfect tense.</li><li><em>during</em> is for something that happens within a period, not a deadline.</li></ul>',
   tags: ['prepositions'],
   difficulty: 1,
-  h: 'gallery',
+  h: 'collection',
 }
 
 export const SAMPLE_CARD: Card = {

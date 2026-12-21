@@ -92,9 +92,9 @@ export function SubjectSidebar({ current, onNavigate, onCollapse, onShortcuts, d
           </button>
         </li>
         <li>
-          <NavLink to="/gallery" className={({ isActive }) => (isActive ? styles.on : undefined)} onClick={onNavigate}>
+          <NavLink to="/collection" className={({ isActive }) => (isActive ? styles.on : undefined)} onClick={onNavigate}>
             <Icon name="grid" />
-            Gallery
+            Collection
           </NavLink>
         </li>
         <li>

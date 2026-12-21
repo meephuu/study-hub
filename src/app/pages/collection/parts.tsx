@@ -1,5 +1,5 @@
 import { useRef, useState, type ReactNode } from 'react'
-import s from './Gallery.module.css'
+import s from './Collection.module.css'
 
 /** A copy button for a code block (the text is read from the block, so MDX fences work too). */
 function CopyButton({ get }: { get: () => string }) {
@@ -20,7 +20,7 @@ function CopyButton({ get }: { get: () => string }) {
   )
 }
 
-/** `pre` for the gallery's MDX: the usual code block plus a Copy button. */
+/** `pre` for the collection's MDX: the usual code block plus a Copy button. */
 export function CopyPre(props: React.HTMLAttributes<HTMLPreElement>) {
   const ref = useRef<HTMLPreElement>(null)
   return (
@@ -44,7 +44,7 @@ export function Snippet({ code, label }: { code: string; label?: string }) {
   )
 }
 
-/** One gallery item: name, what it's for, the live thing, and how to use it. */
+/** One collection item: name, what it's for, the live thing, and how to use it. */
 export function Demo({ title, where, children, code, note }: { title: string; where?: string; children: ReactNode; code?: string; note?: ReactNode }) {
   return (
     <article className={s.demo}>
@@ -55,6 +55,20 @@ export function Demo({ title, where, children, code, note }: { title: string; wh
       {note && <p className={s.note}>{note}</p>}
       <div className={s.live}>{children}</div>
       {code && <Snippet code={code} />}
+    </article>
+  )
+}
+
+/** A chapter component in the collection's MDX: a card whose body is chapter prose (live box + MDX snippet). */
+export function Item({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <article className={s.demo}>
+      <header className={s.demoHead}>
+        <h3>{title}</h3>
+      </header>
+      <div className={`prose ${s.itemProse}`} data-prose="highlighter">
+        {children}
+      </div>
     </article>
   )
 }

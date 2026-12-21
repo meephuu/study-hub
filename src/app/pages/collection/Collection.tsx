@@ -19,9 +19,9 @@ import type { Status } from '@/modules/quiz/data'
 import { sectionsOf } from '@/modules/registry'
 import { usePageTitle } from '../../title'
 import Content from './content.mdx'
-import { CopyPre, Demo, Snippet } from './parts'
+import { CopyPre, Demo, Item, Snippet } from './parts'
 import { FILE_SNIPPETS, FOLDER_TREE, SAMPLE_CARD, SAMPLE_QUESTION } from './samples'
-import s from './Gallery.module.css'
+import s from './Collection.module.css'
 
 const PARTS = [
   { id: 'content', title: 'Chapter components' },
@@ -31,16 +31,16 @@ const PARTS = [
   { id: 'files', title: 'Content files' },
 ] as const
 
-/** /gallery: every shared component live, the page templates with an example of each, and content-file snippets. */
-export function Gallery() {
-  usePageTitle('Gallery')
+/** /collection: every shared component live, the page templates with an example of each, and content-file snippets. */
+export function Collection() {
+  usePageTitle('Collection')
   return (
     <div className={s.page}>
-      <h1 className={s.h1}>Gallery</h1>
+      <h1 className={s.h1}>Collection</h1>
       <p className={s.lead}>
         Every shared component and page template in one place, with the code to use it. Check a change here in light and dark, at desktop and phone width.
       </p>
-      <nav className={s.chips} aria-label="Gallery parts">
+      <nav className={s.chips} aria-label="Collection parts">
         {PARTS.map((p) => (
           <a key={p.id} href={`#${p.id}`}>
             {p.title}
@@ -50,9 +50,13 @@ export function Gallery() {
 
       <section id="content" className={s.part}>
         <h2 className={s.h2}>Chapter components</h2>
+        <p className={s.note}>
+          Every box a chapter can use, shown live, with the MDX to write under it. In a chapter these need no import. Leave a blank line inside each component and never
+          indent with spaces.
+        </p>
         <CalloutLegend />
-        <div className="prose" data-prose="highlighter" style={{ marginTop: 16 }}>
-          <Content components={{ ...mdxComponents, pre: CopyPre }} />
+        <div className={s.grid} style={{ marginTop: 16 }}>
+          <Content components={{ ...mdxComponents, pre: CopyPre, Item }} />
         </div>
       </section>
 
@@ -77,12 +81,16 @@ export function Gallery() {
           A subject is one folder. Copy a file below, change the ids and text, then run <code>npm run validate</code>: it checks every file against its schema and the
           links between them.
         </p>
-        <Snippet code={FOLDER_TREE} label="Folder layout" />
-        {FILE_SNIPPETS.map((f) => (
-          <Demo key={f.id} title={f.title} where={f.path} note={f.note}>
-            <Snippet code={f.code} label={f.lang} />
+        <div className={s.grid}>
+          <Demo title="Folder layout" where="src/subjects/<id>/">
+            <Snippet code={FOLDER_TREE} />
           </Demo>
-        ))}
+          {FILE_SNIPPETS.map((f) => (
+            <Demo key={f.id} title={f.title} where={f.path} note={f.note}>
+              <Snippet code={f.code} label={f.lang} />
+            </Demo>
+          ))}
+        </div>
       </section>
 
       <FloatingPanel title="Reference" buttonLabel="Tables" tabs={[EXAMPLE_TAB, { ...EXAMPLE_TAB, id: 'second', label: 'Second tab' }]} />
@@ -210,7 +218,7 @@ function StudyTools() {
     <div className={s.grid}>
       <Demo title="Question card" where="modules/quiz/QuestionCard.tsx" note="Pick an answer: instant feedback and the explanation. Used by quiz sets, retry and chapter embeds.">
         <QuestionCard
-          subjectId="gallery"
+          subjectId="collection"
           q={SAMPLE_QUESTION}
           label="1"
           status={status}

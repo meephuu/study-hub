@@ -18,7 +18,7 @@ import { getThemeMode } from './app/ui'
 import { SUBJECTS } from './lib/content/registry'
 import { applyTheme, applyThemeMode } from './styles/themes'
 
-const Gallery = lazy(() => import('./app/pages/gallery/Gallery').then((m) => ({ default: m.Gallery })))
+const Collection = lazy(() => import('./app/pages/collection/Collection').then((m) => ({ default: m.Collection })))
 
 registerStoreSchemas()
 applyTheme(theme, SUBJECTS.map((s) => ({ id: s.id, colors: s.colors })))
@@ -31,15 +31,16 @@ const router = createBrowserRouter([
       { path: '/', element: <Home /> },
       { path: '/settings', element: <Settings /> },
       {
-        path: '/gallery',
+        path: '/collection',
         element: (
           <Suspense fallback={null}>
-            <Gallery />
+            <Collection />
           </Suspense>
         ),
       },
-      // the old name of the gallery
-      { path: '/kitchen-sink', element: <Navigate to="/gallery" replace /> },
+      // old names of the collection page
+      { path: '/gallery', element: <Navigate to="/collection" replace /> },
+      { path: '/kitchen-sink', element: <Navigate to="/collection" replace /> },
       {
         path: '/:subjectId',
         element: <SubjectLayout />,
