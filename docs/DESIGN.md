@@ -149,7 +149,7 @@ import { defineSubject } from '@/lib/content/subject'
 export default defineSubject({
   id: 'toeic',                       // = folder name = URL segment, forever
   title: 'TOEIC Listening & Reading',
-  shortTitle: 'TOEIC L&R',
+  shortTitle: 'TOEIC',
   type: 'skill',                     // 'course' | 'skill'
   lang: 'th',                        // content language; chapters may override
   colors: { band: '#ffe45c', name: '#a67c00', ink: '#7a5c00', inkDark: '#ffe45c' },
@@ -571,14 +571,11 @@ Per-subject **content style** (`style` in the config) can choose: `prose: 'plain
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "framework": "vite",
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }],
-  "headers": [
-    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
-  ]
+  "rewrites": [{ "source": "/((?!assets/).*)", "destination": "/index.html" }]
 }
 ```
 
-Vercel serves real files (`/assets/*`, favicon) before rewrites, so only app routes fall through to `index.html`.
+Vercel serves real files (`/assets/*`, favicon) before rewrites, so only app routes fall through to `index.html`. **`/assets/*` is never rewritten** and has **no long cache header** (2026-12-21): with the old catch-all rewrite + `immutable`, a chunk requested while a deploy was still rolling out got `index.html` back and browsers kept it for a year (the Links page lost its styles). A missing asset now 404s, and Vercel's default caching (revalidate with ETag) applies. Build file names are `name.hash.ext` (`vite.config.ts`), which also moved every file to a new URL so no browser keeps a bad copy.
 - **Deploys:** push to `main` → production; any other branch → **preview deploy** with its own URL and its own storage prefix (`studyhub-preview:v1:`). `vite.config.ts` sets `VITE_APP_ENV` from Vercel's `VERCEL_ENV`, so nothing is set in the dashboard; `index.html`'s theme boot script uses the same rule. Node 22 (`engines` in `package.json`).
 - Env vars: none required in v1; reserved names in §6.3.
 - Optional GitHub Action later: `npm ci && npm run validate && npm run typecheck && npm test` on PRs.

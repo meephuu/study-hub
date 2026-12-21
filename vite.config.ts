@@ -29,6 +29,17 @@ function katexWoff2Only(): Plugin {
 process.env.VITE_APP_ENV ||= process.env.VERCEL_ENV || 'development'
 
 export default defineConfig({
+  build: {
+    rollupOptions: {
+      // `name.hash.ext` (not Vite's default `name-hash.ext`): changed 2026-12-21 so every file got a new URL
+      // after a deploy race left browsers holding index.html under a stylesheet's URL (DESIGN §8)
+      output: {
+        entryFileNames: 'assets/[name].[hash].js',
+        chunkFileNames: 'assets/[name].[hash].js',
+        assetFileNames: 'assets/[name].[hash][extname]',
+      },
+    },
+  },
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },

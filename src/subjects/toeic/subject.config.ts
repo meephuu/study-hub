@@ -3,7 +3,7 @@ import { defineSubject } from '@/lib/content/subject'
 export default defineSubject({
   id: 'toeic',
   title: 'TOEIC Listening & Reading',
-  shortTitle: 'TOEIC L&R',
+  shortTitle: 'TOEIC',
   type: 'skill',
   lang: 'th',
   colors: { band: '#ffe45c', name: '#a67c00', ink: '#7a5c00', inkDark: '#ffe45c' },
