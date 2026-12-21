@@ -111,6 +111,7 @@ Run in `web/` (Node 22+, plain npm on Windows):
 | `npm test` | vitest: pure logic (theme helpers now; store, scheduler, plan generator later) |
 | `npm run lint` | ESLint (typescript-eslint, react-hooks, the localStorage rule) |
 | `npm run preview` | serve `dist/` on http://localhost:4173 (falls back to `index.html` for app routes, like the Vercel rewrite) |
+| `npm run shots [-- <url>]` | with the app running (default http://localhost:5173), screenshots every page template into `public/collection/*.webp` for the Collection page (uses installed Chrome / Edge, fresh profile, light, 1280 × 800); re-run after a page changes |
 
 Browser checks from Claude's built-in browser use `.claude/launch.json` in the session folder (`preview` / `dev`).
 

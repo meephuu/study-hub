@@ -14,7 +14,8 @@
     "validate": "tsx scripts/validate.ts",
     "test": "vitest run",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "shots": "tsx scripts/screenshots.ts"
   },
   "dependencies": {
     "@fontsource/google-sans": "^5.3.5",

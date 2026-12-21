@@ -1,5 +1,4 @@
-import { useState } from 'react'
-import { Link } from 'react-router'
+import { useEffect, useState } from 'react'
 import { CalloutLegend } from '@/components/content/Callout'
 import { mdxComponents } from '@/components/content/mdxComponents'
 import { FloatingPanel } from '@/components/panel/FloatingPanel'
@@ -261,6 +260,9 @@ interface Template {
   example?: string
 }
 
+/** file name of a template's preview: public/collection/<shot>.webp (made by `npm run shots`) */
+const shotOf = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+
 function templates(): Template[] {
   const live = SUBJECTS.filter((x) => !x.archived)
   const sec = (module: string) => {
@@ -294,31 +296,70 @@ function templates(): Template[] {
   ]
 }
 
+function Preview({ tp, onOpen }: { tp: Template; onOpen: () => void }) {
+  const [missing, setMissing] = useState(false)
+  if (missing || !tp.example)
+    return (
+      <div className={s.shotMissing}>
+        {tp.example ? (
+          <>
+            No preview yet · run <code>npm run shots</code>
+          </>
+        ) : (
+          'No example content yet'
+        )}
+      </div>
+    )
+  return (
+    <button type="button" className={s.shot} onClick={onOpen} aria-label={`Show the ${tp.title} preview bigger`}>
+      <img src={`/collection/${shotOf(tp.title)}.webp`} alt={`${tp.title} page`} loading="lazy" width={1280} height={800} onError={() => setMissing(true)} />
+    </button>
+  )
+}
+
 function PageTemplates() {
+  const list = templates()
+  const [big, setBig] = useState<Template | null>(null)
+  useEffect(() => {
+    if (!big) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setBig(null)
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [big])
   return (
     <>
-      <p className={s.note}>Every page is made from content files and progress; add the file and the page appears. Open an example to see the template with real data.</p>
+      <p className={s.note}>
+        Every page is made from content files and progress; add the file and the page appears. Click a preview to see it bigger. Previews are screenshots with no progress:
+        run <code>npm run shots</code> (with the app running) after a page changes.
+      </p>
       <ul className={s.templates}>
-        {templates().map((tp) => (
-          <li key={tp.title}>
-            <div className={s.tplHead}>
-              <b>{tp.title}</b>
-              <code className={s.where}>{tp.url}</code>
-            </div>
-            <p>{tp.what}</p>
-            <div className={s.tplFoot}>
+        {list.map((tp) => (
+          <li key={tp.title} data-shot={shotOf(tp.title)} data-example={tp.example}>
+            <Preview tp={tp} onOpen={() => setBig(tp)} />
+            <div className={s.tplBody}>
+              <div className={s.tplHead}>
+                <b>{tp.title}</b>
+                <code className={s.where}>{tp.url}</code>
+              </div>
+              <p>{tp.what}</p>
               <span className="small muted">From {tp.from}</span>
-              {tp.example ? (
-                <Link to={tp.example} className={s.open}>
-                  Open example <Icon name="right" size={14} />
-                </Link>
-              ) : (
-                <span className="small muted">No example yet</span>
-              )}
             </div>
           </li>
         ))}
       </ul>
+      {big && (
+        <div className={s.lightbox} role="dialog" aria-modal="true" aria-label={`${big.title} preview`} onClick={() => setBig(null)}>
+          <figure onClick={(e) => e.stopPropagation()}>
+            <img src={`/collection/${shotOf(big.title)}.webp`} alt={`${big.title} page`} />
+            <figcaption>
+              <b>{big.title}</b> <code className={s.where}>{big.url}</code>
+              <button type="button" className={s.lbClose} onClick={() => setBig(null)} aria-label="Close">
+                <Icon name="x" size={18} />
+              </button>
+            </figcaption>
+          </figure>
+        </div>
+      )}
     </>
   )
 }
