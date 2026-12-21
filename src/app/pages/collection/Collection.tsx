@@ -24,10 +24,10 @@ import { FILE_SNIPPETS, FOLDER_TREE, SAMPLE_CARD, SAMPLE_QUESTION } from './samp
 import s from './Collection.module.css'
 
 const PARTS = [
-  { id: 'content', title: 'Chapter components' },
-  { id: 'ui', title: 'App UI' },
-  { id: 'tools', title: 'Study tools' },
   { id: 'pages', title: 'Page templates' },
+  { id: 'tools', title: 'Study tools' },
+  { id: 'ui', title: 'App UI' },
+  { id: 'content', title: 'Chapter components' },
   { id: 'files', title: 'Content files' },
 ] as const
 
@@ -48,6 +48,21 @@ export function Collection() {
         ))}
       </nav>
 
+      <section id="pages" className={s.part}>
+        <h2 className={s.h2}>Page templates</h2>
+        <PageTemplates />
+      </section>
+
+      <section id="tools" className={s.part}>
+        <h2 className={s.h2}>Study tools</h2>
+        <StudyTools />
+      </section>
+
+      <section id="ui" className={s.part}>
+        <h2 className={s.h2}>App UI</h2>
+        <UiParts />
+      </section>
+
       <section id="content" className={s.part}>
         <h2 className={s.h2}>Chapter components</h2>
         <p className={s.note}>
@@ -58,21 +73,6 @@ export function Collection() {
         <div className={s.grid} style={{ marginTop: 16 }}>
           <Content components={{ ...mdxComponents, pre: CopyPre, Item }} />
         </div>
-      </section>
-
-      <section id="ui" className={s.part}>
-        <h2 className={s.h2}>App UI</h2>
-        <UiParts />
-      </section>
-
-      <section id="tools" className={s.part}>
-        <h2 className={s.h2}>Study tools</h2>
-        <StudyTools />
-      </section>
-
-      <section id="pages" className={s.part}>
-        <h2 className={s.h2}>Page templates</h2>
-        <PageTemplates />
       </section>
 
       <section id="files" className={s.part}>
