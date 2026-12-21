@@ -163,7 +163,7 @@ const block = (sel: string, p: Palette, scheme: Scheme) => {
   const thumb = isLight ? '26, 26, 26' : '236, 236, 234'
   const vars = Object.entries(p).map(([k, v]) => `${k}:${v};`).join('')
   return (
-    `${sel}{color-scheme:${scheme};${vars}--shadow:${SHADOW[scheme]};--band-alpha:${isLight ? 1 : 0.42};--mark-alpha:${isLight ? '100%' : '32%'};` +
+    `${sel}{color-scheme:${scheme};${vars}--shadow:${SHADOW[scheme]};--band-alpha:${isLight ? 1 : 0.42};--mark-alpha:${isLight ? '100%' : '32%'};--bold-alpha:${isLight ? '80%' : '55%'};` +
     `--scroll-thumb:rgba(${thumb},${isLight ? 0.22 : 0.18});--scroll-thumb-hover:rgba(${thumb},${isLight ? 0.4 : 0.34});}`
   )
 }

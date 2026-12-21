@@ -48,15 +48,23 @@
 .prose strong {
   font-weight: 700;
 }
-/* highlighter band through the lower part of the letters (about 52–80 % of the line box) */
+/* highlighter band through the lower part of the letters (about 45–82 % of the text box), in the same deeper
+ * highlighter colour as <mark> (see below); --bold-alpha (themes.ts) is 80 % light, 55 % dark.
+ * The first declaration is the fallback for browsers without relative colour syntax. */
 .prose[data-prose='highlighter'] strong,
 .prose mark {
   color: inherit;
   background: linear-gradient(
-    transparent 52%,
-    color-mix(in srgb, var(--hl) calc(var(--band-alpha) * 80%), transparent) 52%,
-    color-mix(in srgb, var(--hl) calc(var(--band-alpha) * 80%), transparent) 80%,
-    transparent 80%
+    transparent 45%,
+    color-mix(in srgb, var(--hl) var(--bold-alpha), transparent) 45%,
+    color-mix(in srgb, var(--hl) var(--bold-alpha), transparent) 82%,
+    transparent 82%
+  );
+  background: linear-gradient(
+    transparent 45%,
+    color-mix(in srgb, oklch(from var(--hl) calc(l * 0.97) calc(c * 1.16) calc(h - 2)) var(--bold-alpha), transparent) 45%,
+    color-mix(in srgb, oklch(from var(--hl) calc(l * 0.97) calc(c * 1.16) calc(h - 2)) var(--bold-alpha), transparent) 82%,
+    transparent 82%
   );
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
