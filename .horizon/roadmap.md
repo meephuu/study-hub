@@ -170,6 +170,10 @@ Design approved by Phu 2026-12-21; built 2026-12-21 (local, not pushed). Full sp
 - [x] Answer sheets for the two full listening tests (Weup Test 01, English Plaza #60) {tags:listening,content}
   100 rows each; keys are at the end of each video; needs each question's start time from the captions.
 
+## Login + cloud sync (Supabase) {status:planned}
+
+One account, progress saved online and merged across laptop and phone; plan in docs/DESIGN.md §6.3. Tasks to be added in the next session.
+
 ## TOEIC · Practice tests (later) {status:planned}
 
 - [ ] Timed mock exam module (75-min Reading timer, per-part results) {tags:feature}
