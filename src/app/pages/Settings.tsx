@@ -110,6 +110,7 @@ function CloudPanel() {
             type={show ? 'text' : 'password'}
             name="sync-passcode"
             autoComplete="current-password"
+            inputMode="numeric"
             placeholder="Passcode"
             aria-label="Cloud save passcode"
             value={code}

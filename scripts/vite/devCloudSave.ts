@@ -9,6 +9,7 @@ import { createLimiter, createMemoryStorage, handleProgress, PASSCODE_HEADER } f
 
 export function devCloudSave(): Plugin {
   const storage = createMemoryStorage()
+  const lock = createMemoryStorage()
   const limiter = createLimiter()
   const passcode = process.env.SYNC_PASSCODE === 'off' ? undefined : (process.env.SYNC_PASSCODE ?? 'dev-passcode')
   return {
@@ -27,7 +28,7 @@ export function devCloudSave(): Plugin {
             body: chunks.length ? Buffer.concat(chunks).toString('utf8') : null,
             secure: true, // localhost
           },
-          { passcode, storage, limiter },
+          { passcode, storage, lock, limiter },
         )
         res.statusCode = out.status
         res.setHeader('content-type', 'application/json')

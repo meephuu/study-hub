@@ -8,18 +8,20 @@ import { createLimiter, handleProgress, PASSCODE_HEADER, type ProgressStorage } 
 
 // preview deploys keep their own copy, like their own browser storage (DESIGN §8)
 const env = process.env.VERCEL_ENV ?? 'production'
-const PATHNAME = env === 'production' ? 'study-hub/progress.json' : `study-hub/progress-${env}.json`
+const suffix = env === 'production' ? '' : `-${env}`
+const PATHNAME = `study-hub/progress${suffix}.json`
+const LOCK_PATHNAME = `study-hub/lock${suffix}.json`
 const limiter = createLimiter()
 
-const blobStorage: ProgressStorage = {
+const blobStorage = (pathname: string): ProgressStorage => ({
   async read() {
-    const res = await get(PATHNAME, { access: 'private', useCache: false })
+    const res = await get(pathname, { access: 'private', useCache: false })
     if (!res || res.statusCode !== 200) return null
     return { text: await new Response(res.stream).text(), etag: res.blob.etag }
   },
   async write(text, etag) {
     try {
-      await put(PATHNAME, text, {
+      await put(pathname, text, {
         access: 'private',
         contentType: 'application/json',
         addRandomSuffix: false,
@@ -34,7 +36,9 @@ const blobStorage: ProgressStorage = {
       throw e
     }
   },
-}
+})
+const progressBlob = blobStorage(PATHNAME)
+const lockBlob = blobStorage(LOCK_PATHNAME)
 
 async function handle(request: Request): Promise<Response> {
   try {
@@ -57,7 +61,8 @@ async function respond(request: Request): Promise<Response> {
     },
     {
       passcode: process.env.SYNC_PASSCODE,
-      storage: process.env.BLOB_READ_WRITE_TOKEN ? blobStorage : null,
+      storage: process.env.BLOB_READ_WRITE_TOKEN ? progressBlob : null,
+      lock: process.env.BLOB_READ_WRITE_TOKEN ? lockBlob : null,
       limiter,
     },
   )

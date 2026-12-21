@@ -178,6 +178,7 @@ Progress saved online (one private Vercel Blob file behind a passcode) and merge
 - [x] Dev stand-in for npm run dev (in-memory) {tags:sync}
 - [x] Client sync: Save / Load, automatic save after changes and on open {tags:sync}
 - [x] Settings → Cloud save box (passcode, status, errors) {tags:sync}
+- [x] Shared lockout for a 6-digit passcode (10 wrong an hour → 1 h lock) {tags:sync}
 - [x] Unit tests: two devices merging, wrong passcode, offline, not configured, race {tags:sync}
 - [ ] Phu: connect a Vercel Blob store and set SYNC_PASSCODE in Vercel {tags:sync}
 - [ ] Push, then test on the live site: laptop + phone merging {tags:sync}

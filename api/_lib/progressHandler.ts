@@ -7,6 +7,9 @@
  *   PUT  → { file: ProgressFile, savedAt }             merge the upload into what is saved, return the result
  *
  * The passcode comes in the `x-sync-passcode` header and is compared in constant time with SYNC_PASSCODE.
+ * Two limits on wrong passcodes: a cheap per-address one in memory, and a shared lockout saved in its own blob
+ * (every address, every server instance): LOCK_MAX misses within LOCK_WINDOW_MS lock cloud save for LOCK_MS.
+ * The shared one is what makes a short (6-digit) passcode safe: 10 guesses an hour ≈ 11 years for 10^6 codes.
  */
 import { createHash, timingSafeEqual } from 'node:crypto'
 import { looksLikeProgressFile, mergeProgressFiles } from '../../src/lib/sync/mergeFiles.js'
@@ -68,6 +71,56 @@ export type Limiter = ReturnType<typeof createLimiter>
 
 const digest = (s: string) => createHash('sha256').update(s, 'utf8').digest()
 
+export const LOCK_MAX = 10
+export const LOCK_WINDOW_MS = 60 * 60_000
+export const LOCK_MS = 60 * 60_000
+
+interface LockState {
+  /** wrong passcodes since windowStart */
+  misses: number
+  windowStart: number
+  lockedUntil: number
+}
+
+const readLock = async (lock: ProgressStorage): Promise<{ state: LockState; etag: string | null }> => {
+  const saved = await lock.read()
+  const empty: LockState = { misses: 0, windowStart: 0, lockedUntil: 0 }
+  if (!saved) return { state: empty, etag: null }
+  try {
+    return { state: { ...empty, ...(JSON.parse(saved.text) as Partial<LockState>) }, etag: saved.etag }
+  } catch {
+    return { state: empty, etag: saved.etag }
+  }
+}
+
+/** count one wrong passcode in the shared lock (compare-and-swap, so parallel guesses are all counted) */
+async function recordMiss(lock: ProgressStorage, now: number): Promise<LockState> {
+  for (let attempt = 0; attempt < 6; attempt++) {
+    const { state, etag } = await readLock(lock)
+    const fresh = now - state.windowStart > LOCK_WINDOW_MS
+    const next: LockState = {
+      misses: fresh ? 1 : state.misses + 1,
+      windowStart: fresh ? now : state.windowStart,
+      lockedUntil: state.lockedUntil,
+    }
+    if (next.misses >= LOCK_MAX) {
+      next.lockedUntil = now + LOCK_MS
+      next.misses = 0
+      next.windowStart = now
+    }
+    if (await lock.write(JSON.stringify(next), etag)) return next
+  }
+  // could not write (heavy contention): fail closed for this request
+  return { misses: 0, windowStart: now, lockedUntil: now + LOCK_MS }
+}
+
+const lockedErr = (until: number, now: number) => {
+  const secs = Math.max(1, Math.ceil((until - now) / 1000))
+  return err(429, 'rate-limited', `Too many wrong passcodes. Cloud save is locked for ${Math.ceil(secs / 60)} min.`, {
+    'retry-after': String(secs),
+  })
+}
+
 /** Constant-time compare (hashing first makes both sides the same length). */
 export function passcodeMatches(given: string, expected: string): boolean {
   return timingSafeEqual(digest(given), digest(expected))
@@ -81,17 +134,30 @@ const err = (status: number, error: string, message: string, headers?: Record<st
 
 export async function handleProgress(
   req: ProgressRequest,
-  deps: { passcode: string | undefined; storage: ProgressStorage | null; limiter: Limiter },
+  deps: {
+    passcode: string | undefined
+    storage: ProgressStorage | null
+    /** the shared lockout's own blob */
+    lock: ProgressStorage | null
+    limiter: Limiter
+    now?: () => number
+  },
 ): Promise<ProgressResponse> {
+  const now = (deps.now ?? Date.now)()
   if (req.method !== 'GET' && req.method !== 'PUT') return err(405, 'method', 'Use GET or PUT.', { allow: 'GET, PUT' })
   if (!req.secure) return err(403, 'https', 'Cloud save only works over HTTPS.')
-  if (!deps.passcode || !deps.storage)
+  if (!deps.passcode || !deps.storage || !deps.lock)
     return err(503, 'not-configured', 'Cloud save is not set up on the server (SYNC_PASSCODE or the Blob store is missing).')
 
   const wait = deps.limiter.blockedFor(req.ip)
   if (wait > 0) return err(429, 'rate-limited', `Too many wrong passcodes. Try again in ${Math.ceil(wait / 60)} min.`, { 'retry-after': String(wait) })
+  // while locked, nobody gets in, not even with the right passcode (so guesses during a lock are worthless)
+  const { state } = await readLock(deps.lock)
+  if (state.lockedUntil > now) return lockedErr(state.lockedUntil, now)
   if (!req.passcode || !passcodeMatches(req.passcode, deps.passcode)) {
     deps.limiter.miss(req.ip)
+    const next = await recordMiss(deps.lock, now)
+    if (next.lockedUntil > now) return lockedErr(next.lockedUntil, now)
     return err(401, 'wrong-passcode', 'Wrong passcode.')
   }
 

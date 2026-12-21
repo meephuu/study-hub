@@ -52,7 +52,7 @@ export class CloudError extends Error {
 
 const MESSAGES: Record<CloudErrorKind, string> = {
   'wrong-passcode': 'Wrong passcode. Check it and enter it again.',
-  'rate-limited': 'Too many wrong passcodes. Wait a few minutes and try again.',
+  'rate-limited': 'Too many wrong passcodes. Cloud save is locked for up to an hour; try again later.',
   offline: "Can't reach the server. Check your internet connection; it will try again when you're back online.",
   'not-configured': 'Cloud save is not set up on the server yet (Vercel Blob store or SYNC_PASSCODE missing).',
   'too-large': 'Your progress is too big for cloud save (over 4 MB). Export a file instead.',
@@ -98,7 +98,7 @@ export function createCloudSave(deps: CloudSaveDeps) {
     } catch {
       throw new CloudError('offline', MESSAGES.offline)
     }
-    type Body = { file?: unknown; error?: string } | null
+    type Body = { file?: unknown; error?: string; message?: string } | null
     let json: Body
     try {
       json = (await res.json()) as Body
@@ -119,7 +119,8 @@ export function createCloudSave(deps: CloudSaveDeps) {
                 : res.status === 409
                   ? 'busy'
                   : 'server'
-      throw new CloudError(kind, MESSAGES[kind])
+      // the lock message says how many minutes are left
+      throw new CloudError(kind, kind === 'rate-limited' && json?.message ? json.message : MESSAGES[kind])
     }
     if (json?.file == null) return null
     const file = deps.validate(json.file)
@@ -175,12 +176,14 @@ export function createCloudSave(deps: CloudSaveDeps) {
     return running
   }
 
-  /** errors that need Phu (not a retry) stop automatic saves until the passcode is entered again */
-  const autoBlocked = () => status.error?.kind === 'wrong-passcode' || status.error?.kind === 'rate-limited'
+  /** a wrong passcode needs Phu: automatic saves stop until it is entered again. During a lock, saves after
+   *  each change stop too, but opening the app (or coming back to it) still tries once. */
+  const autoBlocked = () => status.error?.kind === 'wrong-passcode'
+  const changeSavesBlocked = () => autoBlocked() || status.error?.kind === 'rate-limited'
   const autoOn = () => !!passcode() && store.get<boolean>(DEVICE_NS, AUTO_KEY) !== false
 
   function schedule() {
-    if (!autoOn() || autoBlocked()) return
+    if (!autoOn() || changeSavesBlocked()) return
     if (!status.pending) setStatus({ pending: true })
     if (timer) clearTimeout(timer)
     timer = setTimeout(() => void sync('save'), debounceMs)
@@ -225,7 +228,7 @@ export function createCloudSave(deps: CloudSaveDeps) {
     },
     /** a change is waiting: save it now (page about to be hidden) */
     flushPending() {
-      if (status.pending && autoOn() && !autoBlocked()) return sync('save')
+      if (status.pending && autoOn() && !changeSavesBlocked()) return sync('save')
       return Promise.resolve()
     },
     dispose() {

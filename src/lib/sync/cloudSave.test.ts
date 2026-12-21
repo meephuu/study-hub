@@ -9,20 +9,29 @@ import { looksLikeProgressFile, mergeProgressFiles } from './mergeFiles'
 const CODE = 'correct horse battery staple'
 
 /** a fake /api/progress backed by the real handler */
-function server(opts: { passcode?: string; storage?: ProgressStorage | null } = {}) {
+function server(opts: { passcode?: string; storage?: ProgressStorage | null; perAddress?: number } = {}) {
   const storage = opts.storage === undefined ? createMemoryStorage() : opts.storage
-  const limiter = createLimiter(3)
+  const lock = createMemoryStorage()
+  const limiter = createLimiter(opts.perAddress ?? 3)
   let online = true
+  let ip = '1.2.3.4'
+  let clock = Date.parse('2026-12-22T10:00:00Z')
   const fetchFn = (async (_url: string, init?: RequestInit) => {
     if (!online) throw new TypeError('Failed to fetch')
     const h = new Headers(init?.headers)
     const out = await handleProgress(
-      { method: init?.method ?? 'GET', passcode: h.get('x-sync-passcode'), ip: '1.2.3.4', body: (init?.body as string) ?? null, secure: true },
-      { passcode: 'passcode' in opts ? opts.passcode : CODE, storage, limiter },
+      { method: init?.method ?? 'GET', passcode: h.get('x-sync-passcode'), ip, body: (init?.body as string) ?? null, secure: true },
+      { passcode: 'passcode' in opts ? opts.passcode : CODE, storage, lock, limiter, now: () => clock },
     )
     return new Response(JSON.stringify(out.body), { status: out.status })
   }) as typeof fetch
-  return { fetchFn, storage, setOnline: (v: boolean) => (online = v) }
+  return {
+    fetchFn,
+    storage,
+    setOnline: (v: boolean) => (online = v),
+    setIp: (v: string) => (ip = v),
+    advance: (ms: number) => (clock += ms),
+  }
 }
 
 function device(fetchFn: typeof fetch) {
@@ -49,6 +58,39 @@ describe('passcode', () => {
     await cloud.saveNow()
     await cloud.saveNow()
     expect(cloud.status().error?.kind).toBe('rate-limited')
+  })
+
+  it('shared lockout: 10 wrong guesses from any addresses lock everyone (even the right passcode) for an hour', async () => {
+    const s = server({ perAddress: 100 })
+    const attacker = device(s.fetchFn)
+    await attacker.cloud.connect('000000')
+    for (let i = 1; i < 9; i++) {
+      s.setIp(`10.0.0.${i}`)
+      await attacker.cloud.saveNow()
+      expect(attacker.cloud.status().error?.kind).toBe('wrong-passcode')
+    }
+    s.setIp('10.0.0.99')
+    await attacker.cloud.saveNow() // 10th miss
+    expect(attacker.cloud.status().error?.kind).toBe('rate-limited')
+    expect(attacker.cloud.status().error?.message).toMatch(/locked for 60 min/)
+
+    s.setIp('5.5.5.5')
+    const phu = device(s.fetchFn)
+    await phu.cloud.connect(CODE)
+    expect(phu.cloud.status().error?.kind).toBe('rate-limited')
+    s.advance(61 * 60_000)
+    await phu.cloud.saveNow()
+    expect(phu.cloud.status().state).toBe('idle')
+  })
+
+  it('misses older than the window do not add up', async () => {
+    const s = server({ perAddress: 100 })
+    const d = device(s.fetchFn)
+    await d.cloud.connect('111111')
+    for (let i = 0; i < 8; i++) await d.cloud.saveNow() // 9 misses
+    s.advance(61 * 60_000)
+    await d.cloud.saveNow() // window restarted: 1 miss
+    expect(d.cloud.status().error?.kind).toBe('wrong-passcode')
   })
 
   it('not configured / offline are reported as such', async () => {
