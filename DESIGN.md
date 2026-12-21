@@ -37,10 +37,9 @@ typography:
     letterSpacing: "-0.015em"
   countdown:
     fontFamily: "Google Sans, system-ui, sans-serif"
-    fontSize: "52px"
-    fontWeight: 700
-    lineHeight: 0.9
-    letterSpacing: "-0.03em"
+    fontSize: "14px"
+    fontWeight: 500
+    lineHeight: 1.35
   headline:
     fontFamily: "Google Sans, system-ui, sans-serif"
     fontSize: "26px"
@@ -131,7 +130,7 @@ The app is for daily, repeated use by one person: reviewing flashcards on a phon
 - One highlighter colour per subject (`--hl` band, `--name` for the subject name, `--ink` for small accents), set by `[data-subject]` on `<html>`.
 - Google Sans everywhere (Thai, Latin and Greek), self-hosted; weights 400 / 500 / 700.
 - Black pill buttons; soft shadows on sheets; thin lines inside them.
-- One loud numeral per screen at most (the countdown).
+- No loud numerals: the countdown and the goal are paragraph-size text (Phu 2026-12-21).
 
 ## Colors
 
@@ -169,7 +168,7 @@ Neutral paper and ink, with a single highlighter hue per subject and four fixed 
 
 ### Hierarchy
 - **Display** (500, 34px, 1.15, −0.015em): page titles (date on Home, subject title, module title). 26px on phones.
-- **Countdown** (700, 52px, 0.9, −0.03em): days left. The only big numeral; 44px on phones.
+- **Countdown** (body size, 500; the number 700): "70 days" with the date below in muted small text, or the goal ("Target 600+") when there is no date. Paragraph size, not a display numeral (Phu 2026-12-21).
 - **Headline** (500, 26px, 1.3): `##` sections in chapters, numbered automatically in the subject ink.
 - **Title** (500, 20px): `###` sub-topics, subject names on cards, dialog titles.
 - **Body** (400, 17px, 1.75, max 70ch): reading prose. 16px on phones.

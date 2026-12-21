@@ -503,7 +503,7 @@ create table progress_logs (
 - **Highlighter ink is spent only where it marks something:** bold terms in chapter prose (the Dis-Sys habit), and nothing else. The band sits through the lower half of the letters (about 50–80 % of the line box, raised at Phu's request), not under the baseline. Numbers stay black; no tinted tiles, rings or stat walls.
 - Each subject has a **colour set**: a light band colour for tabs and highlights (TOEIC yellow `#ffe45c`, Network blue `#8fd3ff`, Dis-Sys pink `#ff8fc8`), a **name colour** of the same hue dark enough for bold large text on white (≥ 3:1: TOEIC `#a67c00`, Network `#1a86c9`, Dis-Sys `#d03587`; in dark mode the band colour itself), and a text-safe ink (≥ 4.5:1) for chapter numbers, the reading bar and active markers.
 - Dark mode: black ground, `#101010` sheets, bands at ~40 % strength, inks lightened.
-- Big countdown numerals (Google Sans 700, tabular) are the one loud element on Home.
+- Countdown and goal are paragraph-size text (the number bold, tabular), not a big numeral (Phu 2026-12-21: it felt too dominant).
 - The direction contract is in `.impeccable/surfaces/docs-mockup-index-html.md`; the decision sketches are in `.impeccable/mocks/decision/`.
 
 Fixed (brief + PRODUCT.md):

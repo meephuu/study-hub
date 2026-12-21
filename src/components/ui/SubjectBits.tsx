@@ -24,7 +24,7 @@ export function Mark({ children }: { children: ReactNode }) {
   return <mark className={styles.mark}>{children}</mark>
 }
 
-/** Days left + date, or the goal when the subject has no date. The one loud numeral on Home. */
+/** Days left + date, or the goal when the subject has no date. Paragraph size (Phu 2026-12-21: the big numeral was too loud). */
 export function Countdown({ subject, label = 'days', align = 'right' }: { subject: SubjectConfig; label?: string; align?: 'right' | 'left' }) {
   const d = daysLeft(subject)
   const date = deadlineOf(subject)
@@ -46,10 +46,10 @@ export function Countdown({ subject, label = 'days', align = 'right' }: { subjec
   }
   return (
     <div className={`${styles.cd} ${styles[align]}`}>
-      <b className={`${styles.cdNum} num`}>{d}</b>
-      <span className={styles.cdSub}>
-        {d === 1 ? 'day' : label} · {formatShort(date)}
+      <span className={styles.cdGoal}>
+        <b className="num">{d}</b> {d === 1 ? 'day' : label}
       </span>
+      <span className={styles.cdSub}>{formatShort(date)}</span>
     </div>
   )
 }

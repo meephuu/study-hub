@@ -50,22 +50,18 @@
 .left {
   align-items: flex-start;
 }
-.cdNum {
-  display: block;
-  font-size: 52px;
-  line-height: 0.9;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-}
 .cdGoal {
-  font-size: var(--step-2);
+  font-size: var(--step-0);
+  font-weight: 500;
+  line-height: 1.35;
+}
+.cdGoal b {
   font-weight: 700;
-  line-height: 1.1;
 }
 .cdSub {
   font-size: var(--step--1);
   color: var(--muted);
-  margin-top: 4px;
+  margin-top: 2px;
 }
 
 .empty {
@@ -97,8 +93,3 @@
   background: var(--text);
 }
 
-@media (max-width: 767px) {
-  .cdNum {
-    font-size: 44px;
-  }
-}
