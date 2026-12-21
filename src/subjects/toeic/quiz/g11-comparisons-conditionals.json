@@ -1,0 +1,99 @@
+{
+  "id": "g11-comparisons-conditionals",
+  "title": "g11 · Comparisons and conditionals",
+  "topic": "comparisons-conditionals",
+  "toeicPart": 5,
+  "chapter": "g11-comparisons-conditionals",
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "This year's conference attracted ___ participants than last year's.",
+      "choices": ["many", "more", "most", "much"],
+      "answer": [1],
+      "explanation": "Clue: **than** → comparative ของ many → **more**\n\n- *many* เป็นขั้นปกติ ใช้กับ than ไม่ได้\n- *most* เป็นขั้นสุด\n- *much* ใช้กับนามนับไม่ได้ และเป็นขั้นปกติ",
+      "tags": ["comparative"],
+      "difficulty": 1
+    },
+    {
+      "id": "q02",
+      "prompt": "Hanson Electronics is the ___ supplier of solar panels in the region.",
+      "choices": ["large", "larger", "largest", "most large"],
+      "answer": [2],
+      "explanation": "Clue: **the … in the region** → superlative คำพยางค์เดียวเติม -est → **largest**\n\n- *large* ขั้นปกติ\n- *larger* ขั้นกว่า ต้องมี than\n- *most large* ผิด: คำพยางค์เดียวไม่ใช้ most",
+      "tags": ["superlative"],
+      "difficulty": 1
+    },
+    {
+      "id": "q03",
+      "prompt": "The new model uses energy ___ efficiently than the previous one.",
+      "choices": ["more", "most", "much", "very"],
+      "answer": [0],
+      "explanation": "Clue: **than** + adverb หลายพยางค์ *efficiently* → comparative ใช้ **more** efficiently\n\n- *most* เป็นขั้นสุด ใช้กับ than ไม่ได้\n- *much efficiently* ผิด: much ขยาย comparative (much more efficiently) ไม่ใช่ขยาย adverb ขั้นปกติ\n- *very efficiently than* ผิด: very ไม่ทำให้เป็นขั้นกว่า",
+      "tags": ["comparative", "adverb"],
+      "difficulty": 2
+    },
+    {
+      "id": "q04",
+      "prompt": "Please reply to this message as ___ as possible.",
+      "choices": ["sooner", "soon", "soonest", "more soon"],
+      "answer": [1],
+      "explanation": "**as ___ as** ใช้รูป**ขั้นปกติ** → *as **soon** as possible*\n\n- *sooner*, *more soon* เป็นขั้นกว่า\n- *soonest* เป็นขั้นสุด",
+      "tags": ["as-as"],
+      "difficulty": 1
+    },
+    {
+      "id": "q05",
+      "prompt": "If the shipment ___ on time, we will be able to open the store on Monday.",
+      "choices": ["will arrive", "arrived", "arrives", "had arrived"],
+      "answer": [2],
+      "explanation": "Main clause ใช้ **will** → conditional type 1 → if-clause ใช้ present simple **arrives**\n\n- *will arrive* ผิด: ไม่ใช้ will ใน if-clause\n- *arrived* ใช้กับ type 2 (main clause ต้องเป็น would)\n- *had arrived* ใช้กับ type 3 (main clause ต้องเป็น would have)",
+      "tags": ["conditional-1"],
+      "difficulty": 1
+    },
+    {
+      "id": "q06",
+      "prompt": "If we had more office space, we ___ hire additional staff.",
+      "choices": ["will", "had", "would have", "would"],
+      "answer": [3],
+      "explanation": "If-clause ใช้ **past simple** (*had more space*) = สมมุติว่าตอนนี้มีพื้นที่มากกว่า (ซึ่งไม่จริง) → type 2 → **would** + V1\n\n- *will* ใช้กับ type 1 (if + present)\n- *would have* ใช้กับ type 3 และต้องตามด้วย V3 (would have hired)\n- *had hire* ผิดรูป",
+      "tags": ["conditional-2"],
+      "difficulty": 2
+    },
+    {
+      "id": "q07",
+      "prompt": "If Ms. Park had received the email, she ___ the meeting.",
+      "choices": ["would attend", "will attend", "would have attended", "attends"],
+      "answer": [2],
+      "explanation": "If-clause ใช้ **had + V3** (*had received*) = สมมุติในอดีต (จริง ๆ ไม่ได้รับอีเมล) → type 3 → **would have attended**\n\n- *would attend* = type 2 (ปัจจุบัน)\n- *will attend* = type 1\n- *attends* = present simple ไม่เข้ากับเงื่อนไข",
+      "tags": ["conditional-3"],
+      "difficulty": 2
+    },
+    {
+      "id": "q08",
+      "prompt": "___ you have any questions about your order, please call our customer service team.",
+      "choices": ["Should", "Unless", "Had", "Whether"],
+      "answer": [0],
+      "explanation": "ต้นประโยค ___ + ประธาน + **V1** (*you have*) แล้วตามด้วย *please …* → inverted conditional **Should** (= If you should have)\n\n- *Unless* (= if not) ความหมายผิด: \"ถ้าไม่มีคำถาม โปรดโทรหาเรา\"\n- *Had* ต้องตามด้วย V3 (Had you had …)\n- *Whether* ต้องมี or (not)",
+      "tags": ["inversion"],
+      "difficulty": 2
+    },
+    {
+      "id": "q09",
+      "prompt": "The supervisor recommended that Mr. Diaz ___ the safety course before using the equipment.",
+      "choices": ["completes", "complete", "completed", "completing"],
+      "answer": [1],
+      "explanation": "**recommend that + ประธาน + V1** (รูปเดิม ไม่เติม -s) → **complete**\n\n- *completes* เป็นกับดัก: ประธานเอกพจน์แต่หลัง recommend that ใช้ V1 เสมอ\n- *completed* เป็นอดีต ไม่ใช้ในโครงสร้างนี้แม้ recommended จะเป็นอดีต\n- *completing* ไม่ใช่กริยาแท้",
+      "tags": ["subjunctive"],
+      "difficulty": 3
+    },
+    {
+      "id": "q10",
+      "prompt": "The more customers we attract, ___ our profits will be.",
+      "choices": ["high", "higher", "the highest", "the higher"],
+      "answer": [3],
+      "explanation": "โครงสร้าง **the + comparative …, the + comparative …** (ยิ่ง…ยิ่ง…) ครึ่งแรกคือ *The more customers* → ครึ่งหลังต้องเป็น **the higher**\n\n- *high*, *higher* ขาด the\n- *the highest* เป็นขั้นสุด ไม่ใช่โครงสร้างนี้",
+      "tags": ["the-more"],
+      "difficulty": 2
+    }
+  ]
+}

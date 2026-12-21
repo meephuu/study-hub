@@ -1,0 +1,99 @@
+{
+  "id": "g7-conjunctions",
+  "title": "g7 · Conjunctions and transitions",
+  "topic": "conjunctions",
+  "toeicPart": 5,
+  "chapter": "g7-conjunctions",
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "The new software is easy to use, ___ it is also much faster than the old version.",
+      "choices": ["but", "and", "or", "so"],
+      "answer": [1],
+      "explanation": "ทั้งสองส่วนเป็น**ข้อดี**ไปทางเดียวกัน และมีคำว่า *also* → เพิ่มเติม → **and**\n\n- *but* ใช้กับความขัดแย้ง ซึ่งไม่มีในประโยค\n- *or* = หรือ (ทางเลือก)\n- *so* = ดังนั้น แต่ความเร็วไม่ใช่ผลของการใช้ง่าย",
+      "tags": ["coordinating"],
+      "difficulty": 1
+    },
+    {
+      "id": "q02",
+      "prompt": "___ the contract is signed, the construction work can begin.",
+      "choices": ["Once", "Despite", "However", "During"],
+      "answer": [0],
+      "explanation": "หลังช่องว่างคือ clause (*the contract is signed*) ตามด้วยจุลภาคและ clause หลัก → **subordinating conjunction** และความหมายคือ \"ทันทีที่/เมื่อ…แล้ว\" → **Once**\n\n- *Despite*, *During* เป็นบุพบท ต้องตามด้วยคำนาม\n- *However* เป็น transition ไม่ใช่คำเชื่อม clause ใน pattern นี้",
+      "tags": ["subordinating", "time"],
+      "difficulty": 1
+    },
+    {
+      "id": "q03",
+      "prompt": "Ms. Patel will either call you this afternoon ___ send you an email.",
+      "choices": ["and", "nor", "or", "but"],
+      "answer": [2],
+      "explanation": "เห็น **either** → คู่คือ **or**\n\n- *and* คู่กับ both\n- *nor* คู่กับ neither\n- *but* คู่กับ not only (… but also)",
+      "tags": ["paired"],
+      "difficulty": 1
+    },
+    {
+      "id": "q04",
+      "prompt": "The hotel offers not only free breakfast ___ a free airport shuttle.",
+      "choices": ["but also", "and", "or", "as well"],
+      "answer": [0],
+      "explanation": "เห็น **not only** → คู่คือ **but also**\n\n- *and* คู่กับ both\n- *or* คู่กับ either\n- *as well* ใช้ท้ายประโยค (… and a shuttle as well) ไม่ใช่คู่ของ not only",
+      "tags": ["paired"],
+      "difficulty": 1
+    },
+    {
+      "id": "q05",
+      "prompt": "Sales increased by 20 percent last quarter. ___, the company plans to hire more staff.",
+      "choices": ["However", "As a result", "Otherwise", "For instance"],
+      "answer": [1],
+      "explanation": "ยอดขายเพิ่ม (เหตุ) → จ้างคนเพิ่ม (ผล) → **As a result**\n\n- *However* ใช้กับความขัดแย้ง\n- *Otherwise* = มิฉะนั้น ต้องมีเงื่อนไขหรือคำสั่งก่อนหน้า\n- *For instance* = ตัวอย่างเช่น แต่การจ้างคนไม่ใช่ตัวอย่างของการที่ยอดขายเพิ่ม",
+      "tags": ["transition", "result"],
+      "difficulty": 1
+    },
+    {
+      "id": "q06",
+      "prompt": "Please save your work frequently ___ you do not lose any data.",
+      "choices": ["because", "although", "so", "so that"],
+      "answer": [3],
+      "explanation": "ส่วนหลังคือ**จุดประสงค์** (เพื่อจะได้ไม่เสียข้อมูล) → **so that**\n\n- *so* บอกผลลัพธ์ที่เกิดขึ้นแล้ว ไม่ใช่เป้าหมาย และไม่ใช้กับประโยคคำสั่งแบบนี้\n- *because* = เพราะ ความหมายผิด (การไม่เสียข้อมูลไม่ใช่สาเหตุของการบันทึก)\n- *although* = แม้ว่า ไม่เข้าความหมาย",
+      "tags": ["subordinating", "purpose"],
+      "difficulty": 2
+    },
+    {
+      "id": "q07",
+      "prompt": "The Tokyo branch focuses on sales, ___ the Osaka branch handles customer support.",
+      "choices": ["despite", "whereas", "therefore", "unless"],
+      "answer": [1],
+      "explanation": "เปรียบเทียบสองสาขาที่ทำงาน**ต่างกัน** และหลังช่องว่างเป็น clause → **whereas** (ในขณะที่)\n\n- *despite* เป็นบุพบท ต้องตามด้วยคำนาม\n- *therefore* เป็น transition ใช้หลังจุลภาคเชื่อม clause ไม่ได้ และไม่ใช่ความสัมพันธ์เหตุผล\n- *unless* = ถ้าไม่ ไม่เข้าความหมาย",
+      "tags": ["subordinating", "contrast"],
+      "difficulty": 2
+    },
+    {
+      "id": "q08",
+      "prompt": "Neither the CEO ___ the CFO was available for an interview.",
+      "choices": ["or", "and", "nor", "but"],
+      "answer": [2],
+      "explanation": "เห็น **Neither** → คู่คือ **nor**\n\n- *or* คู่กับ either\n- *and* คู่กับ both (และกริยาจะต้องเป็น were)\n- *but* ไม่คู่กับ neither",
+      "tags": ["paired"],
+      "difficulty": 1
+    },
+    {
+      "id": "q09",
+      "prompt": "You may use the company car on weekends ___ you return it with a full tank.",
+      "choices": ["as long as", "even though", "so", "whether"],
+      "answer": [0],
+      "explanation": "ส่วนหลังเป็น**เงื่อนไข** (ใช้รถได้ถ้าเติมน้ำมันเต็มถัง) → **as long as** (ตราบใดที่)\n\n- *even though* = แม้ว่า ไม่ใช่เงื่อนไข\n- *so* = ดังนั้น ความหมายกลับด้าน\n- *whether* ต้องมี or (not) และหมายถึง \"ไม่ว่า\" ไม่ใช่เงื่อนไข",
+      "tags": ["subordinating", "condition"],
+      "difficulty": 2
+    },
+    {
+      "id": "q10",
+      "prompt": "The original venue was too small for the expected number of guests. ___, the organizers moved the event to a convention center.",
+      "choices": ["In contrast", "Nevertheless", "Therefore", "Similarly"],
+      "answer": [2],
+      "explanation": "สถานที่เล็กเกินไป (เหตุ) → ย้ายงาน (ผล) → **Therefore**\n\n- *In contrast* ใช้เปรียบเทียบสองสิ่งที่ต่างกัน\n- *Nevertheless* = ถึงกระนั้น (ขัดแย้ง) แต่การย้ายงานเป็นสิ่งที่คาดได้ ไม่ขัดแย้ง\n- *Similarly* = ในทำนองเดียวกัน ไม่มีสองเรื่องที่คล้ายกัน",
+      "tags": ["transition", "result"],
+      "difficulty": 1
+    }
+  ]
+}

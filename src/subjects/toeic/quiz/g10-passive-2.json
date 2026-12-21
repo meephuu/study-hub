@@ -1,0 +1,99 @@
+{
+  "id": "g10-passive-2",
+  "title": "g10 · Passive practice 2 (voice + tense)",
+  "topic": "passive",
+  "toeicPart": 5,
+  "chapter": "g10-passive",
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "The quarterly results ___ to shareholders next Tuesday.",
+      "choices": ["will announce", "will be announced", "announced", "were announced"],
+      "answer": [1],
+      "explanation": "Voice: ผลประกอบการ**ถูก**ประกาศ ไม่มีกรรม → passive · Tense: *next Tuesday* → อนาคต → **will be announced**\n\n- *will announce* active ต้องมีกรรม\n- *announced*, *were announced* เป็นอดีต ขัดกับ next Tuesday",
+      "tags": ["voice", "future"],
+      "difficulty": 1
+    },
+    {
+      "id": "q02",
+      "prompt": "The marketing team ___ three new campaigns since January.",
+      "choices": ["has developed", "has been developed", "was developed", "is developing"],
+      "answer": [0],
+      "explanation": "Voice: ทีม**เป็นผู้**พัฒนา และมีกรรม *three new campaigns* → active · Tense: *since January* → present perfect → **has developed**\n\n- *has been developed*, *was developed* เป็น passive (ทีมถูกพัฒนา) และมีกรรมตามหลังซึ่งผิด\n- *is developing* ไม่ใช้กับ since",
+      "tags": ["voice", "perfect"],
+      "difficulty": 2
+    },
+    {
+      "id": "q03",
+      "prompt": "Before the meeting started, the documents ___ to every participant.",
+      "choices": ["had distributed", "have distributed", "distribute", "had been distributed"],
+      "answer": [3],
+      "explanation": "Voice: เอกสาร**ถูก**แจก → passive · Tense: เกิด**ก่อน**อีกเหตุการณ์ในอดีต (before the meeting started) → past perfect passive **had been distributed**\n\n- *had distributed*, *have distributed*, *distribute* เป็น active หมายความว่าเอกสารเป็นผู้แจก",
+      "tags": ["voice", "past-perfect"],
+      "difficulty": 2
+    },
+    {
+      "id": "q04",
+      "prompt": "Ms. Huang ___ head of the research division last month.",
+      "choices": ["appointed", "has appointed", "was appointed", "appoints"],
+      "answer": [2],
+      "explanation": "Ms. Huang เป็นผู้**ได้รับ**แต่งตั้ง (*be appointed + ตำแหน่ง*: passive ของ S V O C) และ *last month* = อดีต → **was appointed**\n\n- *appointed*, *has appointed*, *appoints* เป็น active หมายความว่าเธอแต่งตั้ง \"head of the division\" ให้เป็นอะไร ไม่มีความหมาย\n- ข้อนี้มีคำนามหลังช่องว่าง แต่เป็นข้อยกเว้นของ object test",
+      "tags": ["voice", "svoc"],
+      "difficulty": 2
+    },
+    {
+      "id": "q05",
+      "prompt": "The prices of raw materials ___ sharply over the past year.",
+      "choices": ["have risen", "have been risen", "were risen", "have raised"],
+      "answer": [0],
+      "explanation": "*rise* เป็น intransitive (ไม่มีกรรม ไม่มี passive) และ *over the past year* → present perfect → **have risen**\n\n- *have been risen*, *were risen* ผิด: rise ทำเป็น passive ไม่ได้\n- *have raised* (raise) เป็น transitive ต้องมีกรรม (have raised prices)",
+      "tags": ["intransitive", "rise-raise"],
+      "difficulty": 2
+    },
+    {
+      "id": "q06",
+      "prompt": "Passengers are reminded that smoking is not ___ anywhere on the train.",
+      "choices": ["allow", "allowed", "allowing", "allows"],
+      "answer": [1],
+      "explanation": "การสูบบุหรี่ **ไม่ได้รับอนุญาต** (ถูกอนุญาต) → passive *is not allowed*\n\n- *allow*, *allows* หลัง is ไม่ได้\n- *is not allowing* = (การสูบบุหรี่) ไม่ได้อนุญาต (สิ่งอื่น) ความหมายผิด",
+      "tags": ["voice"],
+      "difficulty": 1
+    },
+    {
+      "id": "q07",
+      "prompt": "The defective parts ___ by the supplier free of charge.",
+      "choices": ["will be replaced", "replaced", "will replace", "are replacing"],
+      "answer": [0],
+      "explanation": "มี **by the supplier** (ผู้ทำ) และชิ้นส่วน**ถูก**เปลี่ยน → passive → **will be replaced**\n\n- *replaced* ลำพังเป็น past simple active (ชิ้นส่วนเปลี่ยนอะไร?) หรือ V3 ที่ไม่ใช่กริยาแท้\n- *will replace*, *are replacing* เป็น active ขัดกับ by the supplier",
+      "tags": ["voice", "by-phrase"],
+      "difficulty": 1
+    },
+    {
+      "id": "q08",
+      "prompt": "The conference room ___ for a client presentation at 2 P.M. today.",
+      "choices": ["has reserved", "is reserving", "reserves", "has been reserved"],
+      "answer": [3],
+      "explanation": "ห้อง**ถูก**จอง ไม่มีกรรม → passive → **has been reserved** (จองไว้แล้ว)\n\n- *has reserved*, *is reserving*, *reserves* เป็น active หมายความว่าห้องเป็นผู้จอง",
+      "tags": ["voice", "perfect"],
+      "difficulty": 2
+    },
+    {
+      "id": "q09",
+      "prompt": "The company ___ for its excellent customer service.",
+      "choices": ["knows", "is known", "has known", "knowing"],
+      "answer": [1],
+      "explanation": "**be known for** = มีชื่อเสียงด้าน… (passive + for) → **is known**\n\n- *knows*, *has known* เป็น active หมายความว่าบริษัทรู้จัก… ไม่เข้ากับ for\n- *knowing* ไม่ใช่กริยาแท้",
+      "tags": ["passive-preposition"],
+      "difficulty": 1
+    },
+    {
+      "id": "q10",
+      "prompt": "Mr. Rossi had his assistant ___ the hotel reservation.",
+      "choices": ["confirmed", "to confirm", "confirm", "confirming"],
+      "answer": [2],
+      "explanation": "**have + คน + V1** = ให้ (คน) ทำ ผู้ช่วยเป็นผู้ทำ → **confirm**\n\n- *confirmed* (V3) ใช้เมื่อหลัง have เป็นสิ่งของ (had the reservation confirmed)\n- *to confirm* ใช้กับ get (got his assistant to confirm)\n- *confirming* ไม่ใช่รูปมาตรฐานของ causative have",
+      "tags": ["causative"],
+      "difficulty": 2
+    }
+  ]
+}

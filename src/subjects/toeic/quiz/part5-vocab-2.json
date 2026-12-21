@@ -1,0 +1,99 @@
+{
+  "id": "part5-vocab-2",
+  "title": "Part 5 · Vocabulary 2 (collocations)",
+  "topic": "vocabulary",
+  "toeicPart": 5,
+  "chapter": "v1-vocabulary",
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "The board of directors is expected to ___ a decision on the merger next week.",
+      "choices": ["do", "make", "take place", "give"],
+      "answer": [1],
+      "explanation": "**make a decision** = ตัดสินใจ (collocation ตายตัว)\n\n- *do a decision* ผิด แม้แปลไทยว่า \"ทำการตัดสินใจ\" ได้\n- *take place* = เกิดขึ้น ไม่มีกรรม\n- *give a decision* ไม่ใช่วลีปกติ",
+      "tags": ["collocation", "make-do"],
+      "difficulty": 1
+    },
+    {
+      "id": "q02",
+      "prompt": "We need to ___ an order for 500 more brochures before the trade fair.",
+      "choices": ["place", "put", "set", "lay"],
+      "answer": [0],
+      "explanation": "**place an order** = สั่งซื้อ\n\n- *put*, *set*, *lay* แปลว่า \"วาง\" เหมือนกัน แต่ไม่ใช้กับ order ในความหมายสั่งซื้อ",
+      "tags": ["collocation", "purchasing"],
+      "difficulty": 1
+    },
+    {
+      "id": "q03",
+      "prompt": "To ___ the tight deadline, the team worked over the weekend.",
+      "choices": ["reach", "achieve", "meet", "arrive"],
+      "answer": [2],
+      "explanation": "**meet a deadline** = ทำงานเสร็จทันกำหนด\n\n- *reach* ใช้กับ agreement, goal, destination ไม่ใช่ deadline\n- *achieve* ใช้กับ goal, target\n- *arrive* ไม่มีกรรม ต้องมี at/in",
+      "tags": ["collocation"],
+      "difficulty": 2
+    },
+    {
+      "id": "q04",
+      "prompt": "The concert tickets are fully ___ up to 48 hours before the event.",
+      "choices": ["reasonable", "refundable", "responsible", "reliable"],
+      "answer": [1],
+      "explanation": "**fully refundable** = คืนเงินได้เต็มจำนวน และ *up to 48 hours before* บอกเงื่อนไขการคืนเงิน\n\n- *reasonable* = สมเหตุสมผล (ราคา)\n- *responsible* = รับผิดชอบ\n- *reliable* = เชื่อถือได้",
+      "tags": ["collocation", "adverb-adjective"],
+      "difficulty": 2
+    },
+    {
+      "id": "q05",
+      "prompt": "The marketing department will ___ a survey to learn more about customer preferences.",
+      "choices": ["induce", "deduct", "conduct", "produce"],
+      "answer": [2],
+      "explanation": "**conduct a survey** = ทำแบบสำรวจ (ยังใช้กับ research, interview, inspection)\n\n- *induce* = ชักนำ ทำให้เกิด\n- *deduct* = หักออก (deduct tax)\n- *produce* = ผลิต",
+      "tags": ["collocation", "lookalike"],
+      "difficulty": 2
+    },
+    {
+      "id": "q06",
+      "prompt": "Ms. Rivera is ___ for the position because she holds the required certification.",
+      "choices": ["eligible", "legible", "edible", "visible"],
+      "answer": [0],
+      "explanation": "**eligible for** = มีคุณสมบัติ มีสิทธิ์ เหตุผลคือเธอมีใบรับรองที่กำหนด\n\n- *legible* = อ่านออก (ลายมือ)\n- *edible* = กินได้\n- *visible* = มองเห็นได้",
+      "tags": ["lookalike", "personnel"],
+      "difficulty": 2
+    },
+    {
+      "id": "q07",
+      "prompt": "The two companies ___ an agreement after months of negotiation.",
+      "choices": ["arrived", "reached", "got to", "came"],
+      "answer": [1],
+      "explanation": "**reach an agreement** = ตกลงกันได้\n\n- *arrived*, *came* ไม่มีกรรม ต้องมีบุพบท (arrive at / come to an agreement ซึ่งต้องมีบุพบทและไม่อยู่ในตัวเลือก)\n- *got to an agreement* ไม่เป็นทางการและไม่ใช่วลีมาตรฐาน",
+      "tags": ["collocation", "business"],
+      "difficulty": 2
+    },
+    {
+      "id": "q08",
+      "prompt": "Please keep your receipt as ___ of purchase.",
+      "choices": ["profit", "process", "proof", "product"],
+      "answer": [2],
+      "explanation": "**proof of purchase** = หลักฐานการซื้อ\n\n- *profit* = กำไร\n- *process* = กระบวนการ\n- *product* = สินค้า",
+      "tags": ["collocation", "purchasing"],
+      "difficulty": 1
+    },
+    {
+      "id": "q09",
+      "prompt": "Customers who are not satisfied may ___ a complaint with our service department.",
+      "choices": ["fill", "feel", "fall", "file"],
+      "answer": [3],
+      "explanation": "**file a complaint (with …)** = ยื่นเรื่องร้องเรียน\n\n- *fill* = เติม กรอก (fill out a form)\n- *feel* = รู้สึก\n- *fall* = ตก",
+      "tags": ["collocation", "business-meaning"],
+      "difficulty": 2
+    },
+    {
+      "id": "q10",
+      "prompt": "Mr. Lee will ___ the conference in Singapore on behalf of the company.",
+      "choices": ["attend", "assist", "attain", "attach"],
+      "answer": [0],
+      "explanation": "**attend a conference** = เข้าร่วมการประชุม (มีกรรมตามทันที ไม่มี to)\n\n- *assist* = ช่วยเหลือ (assist a customer)\n- *attain* = บรรลุ (attain a goal)\n- *attach* = แนบ",
+      "tags": ["collocation", "lookalike"],
+      "difficulty": 1
+    }
+  ]
+}

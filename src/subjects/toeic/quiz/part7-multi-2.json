@@ -1,0 +1,212 @@
+{
+  "id": "part7-multi-2",
+  "title": "Part 7 · Multiple passages 2",
+  "topic": "part7-multiple",
+  "toeicPart": 7,
+  "chapter": "r7-reading-comprehension",
+  "passages": [
+    {
+      "id": "p1",
+      "title": "Web page and e-mail",
+      "text": "**Harbor View Inn · Room Rates (per night)**\n\n| Room | Rate |\n|---|---|\n| Standard Room (city view) | \\$110 |\n| Deluxe Room (ocean view) | \\$150 |\n| Family Suite (ocean view, sleeps 4) | \\$220 |\n\nBreakfast is included with Deluxe Rooms and Family Suites. Guests in Standard Rooms can add breakfast for \\$15 per person per day. Free parking is available for all guests. Stays of five nights or more receive 10 percent off the total room rate.\n\n---\n\n**To:** Reservations, Harbor View Inn\\\n**From:** Diana Ruiz\\\n**Date:** May 2\\\n**Subject:** Booking request\n\nHello,\n\nI would like to book a room for my husband and me from June 10 to June 13 (three nights). We would love to see the ocean from our room, and we would like to have breakfast each morning, but we do not need a large room. Could you also tell me whether the hotel offers a shuttle from the train station? We will not be driving.\n\nThank you,\\\nDiana Ruiz"
+    },
+    {
+      "id": "p2",
+      "title": "Notice, e-mail and text message",
+      "text": "**City of Fairmont: Road Work on Main Street**\n\nFrom September 4 to September 22, Main Street between First Avenue and Fifth Avenue will be closed to cars on weekdays from 7 A.M. to 6 P.M. During this time, buses on Route 12 will use Oak Street. Main Street will be open as usual on weekends. All businesses on Main Street will remain open.\n\n---\n\n**From:** Bella's Bakery (Main Street and Third Avenue)\\\n**To:** Our mailing list\\\n**Date:** August 30\n\nDear customers,\n\nAs you may know, Main Street will be closed to traffic for almost three weeks starting next week. We want you to know that we are still open! During the road work, you can park for free in the lot behind our shop, which you can reach from Oak Street. We are also offering free delivery on weekday orders over \\$25 until the work is finished.\n\nBella\n\n---\n\n**Text message to Bella's Bakery**\\\n**Kenji Sato · Wednesday, September 10, 8:15 A.M.**\n\nHi, this is Kenji from the design office on Fifth Avenue. I'd like to order two dozen muffins for a meeting at noon today. Can you deliver them? The order should come to about \\$40."
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "passage": "p1",
+      "prompt": "Which room will Ms. Ruiz most likely book?",
+      "choices": [
+        "A Standard Room",
+        "A Deluxe Room",
+        "A Family Suite",
+        "She will not book a room."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "**ข้อเชื่อมสองข้อความ** · เธอต้องการ: เห็นทะเล + อาหารเช้า + ห้องไม่ใหญ่ · Web page: Deluxe = ocean view และรวมอาหารเช้า → **Deluxe Room**\n\n- Standard เป็น city view (เห็นเมือง ไม่เห็นทะเล)\n- Family Suite เห็นทะเลแต่เป็นห้องใหญ่ (4 คน) ซึ่งเธอบอกว่าไม่ต้องการ\n- เธอเขียนมาเพื่อจอง",
+      "tags": [
+        "cross-reference"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q02",
+      "passage": "p1",
+      "prompt": "How much will Ms. Ruiz most likely pay for the room in total?",
+      "choices": [
+        "\\$330",
+        "\\$405",
+        "\\$450",
+        "\\$660"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "**ข้อเชื่อม + คำนวณ** · Deluxe \\$150 × 3 คืน = **\\$450** · อาหารเช้ารวมแล้ว · ส่วนลด 10% ใช้กับ **5 คืนขึ้นไป** แต่เธอพัก 3 คืน → ไม่ได้ส่วนลด\n\n- \\$330 = ห้อง Standard 3 คืน\n- \\$405 = ใช้ส่วนลด 10% ผิดเงื่อนไข (กับดัก)\n- \\$660 = Family Suite 3 คืน",
+      "tags": [
+        "cross-reference",
+        "number-trap"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "q03",
+      "passage": "p1",
+      "prompt": "What information is NOT included on the Web page?",
+      "choices": [
+        "Parking for guests",
+        "The price of breakfast",
+        "A discount for longer stays",
+        "Transportation from the train station"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "**NOT question** · เช็กทีละตัว: parking ✔ (*Free parking*) · breakfast ✔ (\\$15) · discount ✔ (5 คืนขึ้นไป) · รถรับส่งจากสถานี **ไม่มี** → นี่คือสิ่งที่ Ms. Ruiz ต้องถามในอีเมล",
+      "tags": [
+        "not-question"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q04",
+      "passage": "p1",
+      "prompt": "What does Ms. Ruiz ask about?",
+      "choices": [
+        "A shuttle service",
+        "Parking fees",
+        "The size of the rooms",
+        "Late check-out"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "**detail** · *whether the hotel offers a shuttle from the train station*\n\n- เธอไม่ได้ขับรถมา จึงไม่ถามเรื่องที่จอดรถ\n- เธอบอกขนาดที่ต้องการ แต่ไม่ได้ถาม\n- ไม่มีการพูดถึงการเช็กเอาต์",
+      "tags": [
+        "detail"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q05",
+      "passage": "p1",
+      "prompt": "What is suggested about Ms. Ruiz?",
+      "choices": [
+        "She will most likely arrive by train.",
+        "She is traveling with her children.",
+        "She will stay for five nights.",
+        "She has stayed at the inn before."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "**inference** · ถามเรื่องรถรับส่ง**จากสถานีรถไฟ** + *We will not be driving* → น่าจะมา**ทางรถไฟ**\n\n- เธอพักกับสามี (*my husband and me*) ไม่มีลูก\n- พัก 3 คืน (June 10–13)\n- ไม่มีข้อมูลว่าเคยมาพัก",
+      "tags": [
+        "inference"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q06",
+      "passage": "p2",
+      "prompt": "According to the notice, what will happen on weekends during the road work?",
+      "choices": [
+        "Main Street will be closed all day.",
+        "Cars will be able to use Main Street.",
+        "Buses on Route 12 will stop running.",
+        "Businesses on Main Street will close."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "**detail** · *Main Street will be open as usual on weekends* → รถใช้ถนนได้\n\n- ปิดเฉพาะวันธรรมดา 7.00–18.00\n- รถเมล์เปลี่ยนเส้นทางไป Oak Street ไม่ได้หยุดวิ่ง\n- ร้านค้าเปิดตามปกติ (*will remain open*)",
+      "tags": [
+        "detail"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q07",
+      "passage": "p2",
+      "prompt": "What is the main purpose of the e-mail from Bella's Bakery?",
+      "choices": [
+        "To announce that the bakery will close",
+        "To tell customers how they can still shop at the bakery",
+        "To complain to the city about the road work",
+        "To advertise a new bakery location"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "**purpose** · *we are still open!* + ที่จอดรถฟรี + ส่งฟรี → บอกลูกค้าว่า**ยังซื้อได้อย่างไร**\n\n- ตรงข้าม: ร้านยังเปิด\n- ไม่ได้บ่นเรื่องถนน\n- ไม่ได้พูดถึงสาขาใหม่",
+      "tags": [
+        "purpose"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q08",
+      "passage": "p2",
+      "prompt": "How can customers reach the bakery's parking lot during the road work?",
+      "choices": [
+        "From Main Street",
+        "From Oak Street",
+        "From First Avenue",
+        "From Fifth Avenue"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "**detail** · *the lot behind our shop, which you can reach from Oak Street*\n\n- Main Street ปิดช่วงวันธรรมดา และอีเมลบอกให้เข้าทาง Oak Street\n- First Avenue และ Fifth Avenue เป็นจุดเริ่มต้นและปลายของช่วงถนนที่ปิด ไม่ใช่ทางเข้าที่จอดรถ",
+      "tags": [
+        "detail"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q09",
+      "passage": "p2",
+      "prompt": "What is indicated about Mr. Sato's order?",
+      "choices": [
+        "It qualifies for free delivery.",
+        "It will be delivered on a weekend.",
+        "It is too small to be delivered.",
+        "It must be picked up at the bakery."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "**ข้อเชื่อมสามข้อความ** · ส่งฟรีเมื่อ: วันธรรมดา + เกิน \\$25 + ระหว่างงานถนน (4–22 ก.ย.) · ข้อความของเขา: **วันพุธที่ 10 ก.ย.** และประมาณ **\\$40** → ครบทุกเงื่อนไข → ได้ส่งฟรี\n\n- วันพุธเป็นวันธรรมดา\n- \\$40 มากกว่า \\$25\n- ไม่มีอะไรบอกว่าต้องมารับเอง",
+      "tags": [
+        "cross-reference"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "q10",
+      "passage": "p2",
+      "prompt": "What is suggested about Oak Street?",
+      "choices": [
+        "It will be closed on weekdays.",
+        "It will have more bus traffic than usual in September.",
+        "Mr. Sato's office is located there.",
+        "It is being repaired."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "**inference** · ประกาศ: รถเมล์สาย 12 จะใช้ Oak Street ระหว่างงานถนน (ก.ย.) → Oak Street จะมี**รถเมล์มากกว่าปกติ**\n\n- ถนนที่ปิดคือ Main Street ไม่ใช่ Oak Street\n- สำนักงานของ Mr. Sato อยู่ที่ Fifth Avenue\n- งานซ่อมอยู่ที่ Main Street",
+      "tags": [
+        "inference"
+      ],
+      "difficulty": 2
+    }
+  ]
+}

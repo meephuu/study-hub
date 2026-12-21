@@ -1,0 +1,215 @@
+{
+  "id": "part7-multi-1",
+  "title": "Part 7 · Multiple passages 1",
+  "topic": "part7-multiple",
+  "toeicPart": 7,
+  "chapter": "r7-reading-comprehension",
+  "passages": [
+    {
+      "id": "p1",
+      "title": "Schedule and e-mail",
+      "text": "**Northwest Small Business Conference**\\\nSaturday, November 9 · Lakeview Hotel\n\n| Time | Event | Room |\n|---|---|---|\n| 9:00 A.M. | Registration and coffee | Lobby |\n| 9:30 A.M. | Opening talk: *Growing Your Online Sales*, Rachel Dunn | Grand Hall |\n| 11:00 A.M. | Workshop A: *Hiring Your First Employee* | Room 101 |\n| 11:00 A.M. | Workshop B: *Simple Bookkeeping* | Room 102 |\n| 12:30 P.M. | Lunch | Garden Room |\n| 2:00 P.M. | Panel: *Getting a Bank Loan* | Grand Hall |\n\nRegistration fee: \\$60 (includes lunch). Members of the Northwest Business Association pay \\$45.\n\n---\n\n**To:** Rachel Dunn\\\n**From:** Omar Farouk, Conference Organizer\\\n**Date:** November 4\\\n**Subject:** Saturday\n\nDear Ms. Dunn,\n\nThank you again for agreeing to speak at our conference. Unfortunately, the hotel has told us that the Grand Hall will be used for a private event until 10:00 A.M. on Saturday, so we need to move your talk to the afternoon. You would speak at 2:00 P.M., and the bank loan panel will take your 9:30 time slot in Room 101 instead.\n\nPlease let me know if this change works for you. As a speaker, you do not need to pay the registration fee, and lunch will be provided.\n\nBest regards,\\\nOmar Farouk"
+    },
+    {
+      "id": "p2",
+      "title": "Advertisement and e-mails",
+      "text": "**Green Valley Farms Market Is Hiring!**\n\nWe are looking for a Store Manager for our new location on Lake Road, opening in August. Candidates must have at least three years of experience managing a retail store. Experience with fresh food is preferred. Send applications to Carla Mendes, Director of Operations, by July 1.\n\n---\n\n**To:** Carla Mendes\\\n**From:** Victor Hale\\\n**Date:** June 25\\\n**Subject:** Store Manager position\n\nDear Ms. Mendes,\n\nI am writing to apply for the Store Manager position at your Lake Road location. For the past four years, I have managed a clothing store in the Westgate Mall, where I supervise a team of twelve. Before that, I worked for two years in the produce section of a large supermarket. I have attached my résumé and two letters of reference.\n\nSincerely,\\\nVictor Hale\n\n---\n\n**To:** Victor Hale\\\n**From:** Carla Mendes\\\n**Date:** June 28\\\n**Subject:** RE: Store Manager position\n\nDear Mr. Hale,\n\nThank you for your application. We were impressed by your experience, especially your time working with fresh produce. We would like to invite you to an interview at our main store on Hill Street on July 8 at 10 A.M. Please bring a copy of your driver's license. Let me know if this time is convenient for you.\n\nBest regards,\\\nCarla Mendes"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "passage": "p1",
+      "prompt": "What is the purpose of the e-mail?",
+      "choices": [
+        "To invite Ms. Dunn to speak at a conference",
+        "To explain a change to a schedule",
+        "To ask Ms. Dunn to pay a registration fee",
+        "To announce that a conference has been canceled"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "**purpose** · *we need to move your talk to the afternoon* → แจ้ง**การเปลี่ยนตาราง**\n\n- เธอตอบรับเป็นวิทยากรแล้ว (*Thank you again for agreeing to speak*)\n- ตรงข้าม: วิทยากร**ไม่ต้อง**จ่ายค่าลงทะเบียน\n- งานยังจัดตามเดิม",
+      "tags": [
+        "purpose"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q02",
+      "passage": "p1",
+      "prompt": "Why does the time of Ms. Dunn's talk need to change?",
+      "choices": [
+        "She has to attend another event.",
+        "A room is not available in the morning.",
+        "Too few people have registered.",
+        "The hotel is closed until 10:00 A.M."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "**detail** · *the Grand Hall will be used for a private event until 10:00 A.M.* → **ห้องไม่ว่าง**ช่วงเช้า\n\n- งาน private event เป็นของโรงแรม ไม่ใช่ของ Ms. Dunn\n- ไม่ได้พูดถึงจำนวนผู้ลงทะเบียน\n- ทั้งโรงแรมไม่ได้ปิด มีแค่ห้องเดียวที่ไม่ว่าง (การลงทะเบียน 9 โมงยังจัดที่ Lobby)",
+      "tags": [
+        "detail"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q03",
+      "passage": "p1",
+      "prompt": "Where will Ms. Dunn most likely give her talk?",
+      "choices": [
+        "In the Lobby",
+        "In the Grand Hall",
+        "In Room 101",
+        "In the Garden Room"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "**ข้อเชื่อมสองข้อความ** · อีเมล: เธอจะพูด **2:00 P.M.** (สลับกับ panel) · ตาราง: ช่วง 2:00 P.M. ใช้ห้อง **Grand Hall** และห้องนี้ไม่ว่างแค่ถึง 10 โมง → **Grand Hall**\n\n- Room 101 คือห้องที่ **panel** จะย้ายไปช่วงเช้า (กับดัก)\n- Lobby ใช้ลงทะเบียน · Garden Room ใช้ทานอาหารกลางวัน",
+      "tags": [
+        "cross-reference"
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "q04",
+      "passage": "p1",
+      "prompt": "How much does a member of the Northwest Business Association pay to attend?",
+      "choices": [
+        "Nothing",
+        "\\$45",
+        "\\$60",
+        "\\$105"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "**detail** · *Members … pay \\$45*\n\n- *Nothing* = เฉพาะวิทยากร (จากอีเมล) ไม่ใช่สมาชิกทั่วไป\n- \\$60 คือราคาปกติ\n- \\$105 คือ 60 + 45 ไม่มีความหมายในข้อความ",
+      "tags": [
+        "detail",
+        "number-trap"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q05",
+      "passage": "p1",
+      "prompt": "What is indicated about Ms. Dunn?",
+      "choices": [
+        "She will not have to pay to attend.",
+        "She is a member of the Northwest Business Association.",
+        "She will lead a workshop at 11:00 A.M.",
+        "She organized the conference."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "**detail** · *As a speaker, you do not need to pay the registration fee* → ไม่ต้องจ่าย\n\n- ไม่มีข้อมูลว่าเธอเป็นสมาชิก\n- workshop 11 โมงไม่มีชื่อผู้สอน และเธอเป็นผู้บรรยาย opening talk\n- ผู้จัดงานคือ Omar Farouk",
+      "tags": [
+        "detail"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q06",
+      "passage": "p2",
+      "prompt": "What is indicated about the new store?",
+      "choices": [
+        "It will open in August.",
+        "It is located on Hill Street.",
+        "It sells only clothing.",
+        "It already has a manager."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "**detail** · โฆษณา: *our new location on Lake Road, opening in August*\n\n- Hill Street คือ**ร้านหลัก**ที่นัดสัมภาษณ์ ไม่ใช่ร้านใหม่ (กับดักสถานที่)\n- ร้านเสื้อผ้าคือที่ทำงานปัจจุบันของ Mr. Hale\n- กำลังรับสมัครผู้จัดการอยู่",
+      "tags": [
+        "detail",
+        "place-trap"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q07",
+      "passage": "p2",
+      "prompt": "How does Mr. Hale meet the requirement in the advertisement?",
+      "choices": [
+        "He has managed a store for more than three years.",
+        "He has worked at Green Valley Farms Market before.",
+        "He lives near Lake Road.",
+        "He has a driver's license."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "**ข้อเชื่อมข้อความ** · โฆษณาต้องการ *at least three years of experience managing a retail store* · อีเมลของเขา: *For the past four years, I have managed a clothing store* → 4 ปี มากกว่า 3 ปี\n\n- เขาไม่เคยทำงานที่ Green Valley Farms\n- ไม่มีข้อมูลที่อยู่\n- ใบขับขี่เป็นเอกสารที่ขอให้นำมา ไม่ใช่คุณสมบัติในโฆษณา",
+      "tags": [
+        "cross-reference"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q08",
+      "passage": "p2",
+      "prompt": "Which part of Mr. Hale's experience matches the preferred qualification?",
+      "choices": [
+        "Supervising a team of twelve",
+        "Working in the produce section of a supermarket",
+        "Working in a shopping mall",
+        "Writing letters of reference"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "**ข้อเชื่อมสามข้อความ** · โฆษณา: *Experience with fresh food is preferred* · อีเมลของเขา: ทำงานแผนกผักผลไม้สด 2 ปี · คำตอบของ Ms. Mendes: *especially your time working with fresh produce* → **produce section**\n\n- การดูแลทีมเป็นประสบการณ์ที่ดี แต่ไม่ใช่ *fresh food*\n- ห้างเป็นแค่สถานที่ทำงาน\n- จดหมายรับรองเขียนโดยคนอื่น ไม่ใช่ประสบการณ์ของเขา",
+      "tags": [
+        "cross-reference"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q09",
+      "passage": "p2",
+      "prompt": "Where will the interview take place?",
+      "choices": [
+        "At the Lake Road store",
+        "At the Westgate Mall",
+        "At the Hill Street store",
+        "Online"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "**detail** · *an interview at our main store on Hill Street*\n\n- Lake Road คือร้านใหม่ที่จะเปิด (กับดัก: เป็นสถานที่ที่ถูกพูดถึงบ่อยที่สุด)\n- Westgate Mall คือที่ทำงานปัจจุบันของเขา\n- ไม่ได้พูดถึงการสัมภาษณ์ออนไลน์",
+      "tags": [
+        "detail",
+        "place-trap"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q10",
+      "passage": "p2",
+      "prompt": "What is Mr. Hale asked to do?",
+      "choices": [
+        "Send additional letters of reference",
+        "Bring a form of identification",
+        "Visit the Lake Road location",
+        "Submit his application by July 1"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "**detail + paraphrase** · *Please bring a copy of your driver's license* → ใบขับขี่คือ**เอกสารยืนยันตัวตน** (*a form of identification*)\n\n- เขาส่งจดหมายรับรองไปแล้วสองฉบับ และไม่มีการขอเพิ่ม\n- ไม่มีการขอให้ไปที่ Lake Road\n- เขาส่งใบสมัครไปแล้ว (June 25) กำหนด July 1 อยู่ในโฆษณา",
+      "tags": [
+        "detail",
+        "paraphrase"
+      ],
+      "difficulty": 2
+    }
+  ]
+}

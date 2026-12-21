@@ -1,0 +1,99 @@
+{
+  "id": "g10-passive",
+  "title": "g10 · Passive voice and causatives",
+  "topic": "passive",
+  "toeicPart": 5,
+  "chapter": "g10-passive",
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "The new employee handbook ___ to all staff last Monday.",
+      "choices": ["distributed", "was distributed", "has been distributed", "is distributing"],
+      "answer": [1],
+      "explanation": "Voice: คู่มือ**ถูก**แจก และหลังช่องว่างไม่มีกรรม → passive ตัด *distributed* (active) และ *is distributing*\n\nTense: *last Monday* = อดีตที่ระบุชัด → past simple passive **was distributed**\n\n- *has been distributed* passive ถูก แต่ present perfect ใช้กับ last Monday ไม่ได้",
+      "tags": ["voice", "past"],
+      "difficulty": 1
+    },
+    {
+      "id": "q02",
+      "prompt": "Our company ___ more than 200 people in its three factories.",
+      "choices": ["employs", "is employed", "was employed", "has been employed"],
+      "answer": [0],
+      "explanation": "บริษัทเป็น**ผู้**จ้างงาน และมีกรรม *more than 200 people* ตามหลัง → active **employs**\n\n- *is employed*, *was employed*, *has been employed* เป็น passive หมายความว่าบริษัทถูกจ้าง และ passive ปกติไม่มีกรรมตามแบบนี้",
+      "tags": ["voice", "object-test"],
+      "difficulty": 1
+    },
+    {
+      "id": "q03",
+      "prompt": "The annual sales conference ___ in Osaka next year.",
+      "choices": ["will hold", "is holding", "held", "will be held"],
+      "answer": [3],
+      "explanation": "การประชุม**ถูก**จัด (hold = จัดงาน) ไม่มีกรรม → passive และ *next year* = อนาคต → **will be held**\n\n- *will hold*, *is holding* เป็น active ต้องมีกรรม (The company will hold the conference)\n- *held* เป็นอดีต (หรือ V3 ลำพังที่ไม่ใช่กริยาแท้)",
+      "tags": ["voice", "future"],
+      "difficulty": 1
+    },
+    {
+      "id": "q04",
+      "prompt": "The road outside our office ___ at the moment, so traffic is heavy.",
+      "choices": ["is repairing", "has repaired", "is being repaired", "is repaired"],
+      "answer": [2],
+      "explanation": "Voice: ถนน**ถูก**ซ่อม → passive ตัด *is repairing*, *has repaired*\n\nTense: *at the moment* = กำลังเกิด → present continuous passive **is being repaired**\n\n- *is repaired* เป็น present simple passive (ซ่อมเป็นประจำ) ไม่เข้ากับ at the moment",
+      "tags": ["voice", "continuous"],
+      "difficulty": 2
+    },
+    {
+      "id": "q05",
+      "prompt": "Since the beginning of the year, three new managers ___ to lead the regional offices.",
+      "choices": ["have hired", "have been hired", "hired", "are hiring"],
+      "answer": [1],
+      "explanation": "Voice: ผู้จัดการ**ถูก**จ้าง หลังช่องว่างไม่มีกรรม (*to lead …* เป็นจุดประสงค์) → passive\n\nTense: *Since …* → present perfect → **have been hired**\n\n- *have hired*, *hired*, *are hiring* เป็น active หมายความว่าผู้จัดการเป็นผู้จ้าง แต่ไม่มีกรรมว่าจ้างใคร",
+      "tags": ["voice", "perfect"],
+      "difficulty": 2
+    },
+    {
+      "id": "q06",
+      "prompt": "Mr. Okafor ___ a promotion after only two years with the company.",
+      "choices": ["offered", "has offered", "offers", "was offered"],
+      "answer": [3],
+      "explanation": "แม้จะมีคำนาม *a promotion* ตามหลัง แต่ Mr. Okafor เป็นผู้**ได้รับ**ข้อเสนอ → passive ของ *offer someone something* (กริยา 2 กรรม) → **was offered**\n\n- *offered*, *has offered*, *offers* เป็น active หมายความว่าเขาเป็นผู้เสนอการเลื่อนตำแหน่ง (ให้ใคร?) ไม่สมเหตุสมผล\n\nนี่คือข้อยกเว้นของ object test",
+      "tags": ["voice", "two-objects"],
+      "difficulty": 3
+    },
+    {
+      "id": "q07",
+      "prompt": "The accident ___ when a forklift hit a stack of boxes in the warehouse.",
+      "choices": ["was occurred", "is occurred", "occurred", "has been occurred"],
+      "answer": [2],
+      "explanation": "*occur* เป็น **intransitive** → ไม่มีรูป passive → **occurred**\n\n- *was occurred*, *is occurred*, *has been occurred* ผิดทั้งหมด เพราะ occur ทำเป็น passive ไม่ได้",
+      "tags": ["intransitive"],
+      "difficulty": 2
+    },
+    {
+      "id": "q08",
+      "prompt": "The headquarters of Altan Foods is ___ in Chiang Mai.",
+      "choices": ["located", "locate", "locating", "location"],
+      "answer": [0],
+      "explanation": "**be located in** = ตั้งอยู่ที่ (passive + in) → **located**\n\n- *locate* (V1) ใช้หลัง is ไม่ได้\n- *is locating* = กำลังค้นหาตำแหน่ง ความหมายผิด\n- *location* เป็นคำนาม",
+      "tags": ["passive-preposition"],
+      "difficulty": 1
+    },
+    {
+      "id": "q09",
+      "prompt": "We need to have the air conditioner ___ before the summer.",
+      "choices": ["service", "serviced", "servicing", "to service"],
+      "answer": [1],
+      "explanation": "**have + สิ่งของ + V3** = ให้คนอื่นทำ…ให้ เครื่องปรับอากาศ**ถูก**ตรวจซ่อม → **serviced**\n\n- *service* (V1) ใช้เมื่อหลัง have เป็นคน (have the technician service it)\n- *servicing*, *to service* ไม่ใช่รูปของ causative แบบนี้",
+      "tags": ["causative"],
+      "difficulty": 2
+    },
+    {
+      "id": "q10",
+      "prompt": "All visitors are asked ___ at the front desk upon arrival.",
+      "choices": ["register", "registering", "to register", "registered"],
+      "answer": [2],
+      "explanation": "**be asked + to V** (passive ของ ask someone to do) → **to register**\n\n- *register*, *registering*, *registered* ไม่ใช่รูปที่ตามหลัง be asked",
+      "tags": ["passive-to"],
+      "difficulty": 1
+    }
+  ]
+}

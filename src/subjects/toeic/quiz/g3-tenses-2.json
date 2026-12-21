@@ -1,0 +1,99 @@
+{
+  "id": "g3-tenses-2",
+  "title": "g3 · Tenses practice 2 (traps)",
+  "topic": "tenses",
+  "toeicPart": 5,
+  "chapter": "g3-tenses",
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "Mr. Chen ___ the marketing report to the director yesterday afternoon.",
+      "choices": ["has submitted", "submitted", "submits", "had submitted"],
+      "answer": [1],
+      "explanation": "Clue: **yesterday afternoon** → past simple **submitted**\n\n- *has submitted* เป็นกับดักหลักของข้อนี้: present perfect ใช้กับ yesterday ไม่ได้\n- *submits* เป็นปัจจุบัน\n- *had submitted* ต้องมีเหตุการณ์อดีตอีกเรื่องที่เกิดทีหลัง",
+      "tags": ["past-vs-perfect"],
+      "difficulty": 1
+    },
+    {
+      "id": "q02",
+      "prompt": "We ___ any complaints about the new product so far.",
+      "choices": ["don't receive", "won't receive", "haven't received", "didn't receive"],
+      "answer": [2],
+      "explanation": "Clue: **so far** (จนถึงตอนนี้) → present perfect **haven't received**\n\n- *didn't receive* = จบในอดีต แต่ so far นับถึงปัจจุบัน\n- *don't receive* = ไม่เคยได้รับเป็นประจำ ไม่เข้ากับ so far\n- *won't receive* เป็นอนาคต",
+      "tags": ["present-perfect", "so-far"],
+      "difficulty": 1
+    },
+    {
+      "id": "q03",
+      "prompt": "Before she joined our company in 2022, Ms. Kaur ___ as a consultant for ten years.",
+      "choices": ["had worked", "works", "has worked", "will work"],
+      "answer": [0],
+      "explanation": "สองเหตุการณ์ในอดีต: ทำงานเป็นที่ปรึกษา 10 ปี (**ก่อน**) → เข้าบริษัทปี 2022 (ทีหลัง) เหตุการณ์ที่เกิดก่อนใช้ past perfect **had worked**\n\n- *has worked* นับถึงปัจจุบัน แต่การเป็นที่ปรึกษาจบไปแล้วตอนเธอเข้าบริษัท\n- *works*, *will work* ผิดเวลา",
+      "tags": ["past-perfect"],
+      "difficulty": 2
+    },
+    {
+      "id": "q04",
+      "prompt": "The design team ___ on the new packaging since early January.",
+      "choices": ["is working", "has been working", "works", "was working"],
+      "answer": [1],
+      "explanation": "Clue: **since early January** + งานที่ทำ**ต่อเนื่อง**จนถึงตอนนี้ → present perfect continuous **has been working**\n\n- *is working* (present continuous) ไม่ใช้กับ since\n- *works* ไม่ใช้กับ since\n- *was working* = กำลังทำอยู่ ณ จุดหนึ่งในอดีต ไม่เชื่อมถึงปัจจุบัน",
+      "tags": ["present-perfect-continuous", "since"],
+      "difficulty": 2
+    },
+    {
+      "id": "q05",
+      "prompt": "If the weather ___ good tomorrow, the company picnic will be held in the park.",
+      "choices": ["will be", "would be", "was", "is"],
+      "answer": [3],
+      "explanation": "*If* + อนาคต (tomorrow) และประโยคหลักใช้ *will* → **conditional type 1** ใน if-clause ใช้ present simple **is**\n\n- *will be* ผิดกฎ: ห้ามใช้ will ใน if-clause แบบนี้ (แม้จะมี tomorrow)\n- *would be* ใช้ในประโยคหลักของ type 2 ไม่ใช่ใน if-clause\n- *was* ใช้กับ type 2 (สมมุติ) ซึ่งประโยคหลักต้องเป็น would",
+      "tags": ["time-clause", "conditional"],
+      "difficulty": 2
+    },
+    {
+      "id": "q06",
+      "prompt": "The CEO ___ the new branch next Thursday; the visit is already on her calendar.",
+      "choices": ["visited", "is visiting", "has visited", "had visited"],
+      "answer": [1],
+      "explanation": "*next Thursday* + นัดหมายที่จัดไว้แล้ว (already on her calendar) → present continuous ใช้กับ**กำหนดการในอนาคต** **is visiting**\n\n- *visited*, *has visited*, *had visited* เป็นอดีตทั้งหมด ขัดกับ next Thursday",
+      "tags": ["present-continuous", "future"],
+      "difficulty": 2
+    },
+    {
+      "id": "q07",
+      "prompt": "Ms. Diaz worked in the Paris office for five years before she ___ to London in 2021.",
+      "choices": ["transfers", "has transferred", "transferred", "will transfer"],
+      "answer": [2],
+      "explanation": "Clue: **in 2021** (ปีในอดีต) → past simple **transferred**\n\nสังเกต: *for five years* ในประโยคนี้ใช้กับ past simple (*worked*) เพราะช่วงเวลานั้น**จบแล้ว** (เธอย้ายไปแล้ว)\n\n- *has transferred* ใช้กับ in 2021 ไม่ได้\n- *transfers*, *will transfer* ผิดเวลา",
+      "tags": ["past-simple", "for-finished"],
+      "difficulty": 2
+    },
+    {
+      "id": "q08",
+      "prompt": "The new factory ___ full production by the end of next year.",
+      "choices": ["has started", "started", "had started", "will have started"],
+      "answer": [3],
+      "explanation": "Clue: **by the end of next year** = ก่อนจุดหนึ่งในอนาคต → future perfect **will have started**\n\n- *has started*, *started*, *had started* เป็นอดีตหรือปัจจุบัน ขัดกับ next year",
+      "tags": ["future-perfect"],
+      "difficulty": 2
+    },
+    {
+      "id": "q09",
+      "prompt": "Applications for the position ___ accepted until March 31, after which the hiring committee will begin interviews.",
+      "choices": ["will be", "were", "have been", "had been"],
+      "answer": [0],
+      "explanation": "ส่วนหลังบอกอนาคต (*will begin interviews*) การรับใบสมัคร**จะ**เปิดถึง 31 มีนาคม → **will be** accepted\n\n- *were accepted until* = อดีตที่จบแล้ว ขัดกับ will begin\n- *have been accepted until* ไม่เข้ากับช่วงเวลาที่ยังไม่มาถึง\n- *had been* ต้องมีเหตุการณ์อดีตอื่นมาเทียบ",
+      "tags": ["future", "consistency"],
+      "difficulty": 2
+    },
+    {
+      "id": "q10",
+      "prompt": "The shipment was expected on Monday, but it ___ yet.",
+      "choices": ["didn't arrive", "doesn't arrive", "hasn't arrived", "won't arrive"],
+      "answer": [2],
+      "explanation": "Clue: **yet** (ในประโยคปฏิเสธ = ยัง…) → present perfect **hasn't arrived**\n\n- *didn't arrive yet* ใน TOEIC ถือว่าไม่ใช่รูปมาตรฐาน yet คู่กับ present perfect\n- *doesn't arrive* = ไม่มาเป็นประจำ\n- *won't arrive yet* ไม่เป็นธรรมชาติ และขัดกับ was expected",
+      "tags": ["present-perfect", "yet"],
+      "difficulty": 2
+    }
+  ]
+}

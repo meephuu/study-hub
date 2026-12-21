@@ -1,0 +1,290 @@
+{
+  "id": "vocab-business",
+  "title": "General business",
+  "lang": "en",
+  "newPerDay": 15,
+  "tags": [
+    "vocab",
+    "business"
+  ],
+  "status": "ready",
+  "cards": [
+    {
+      "id": "contract",
+      "front": "contract",
+      "back": "a legal written agreement",
+      "meaningTh": "สัญญา",
+      "pos": "noun",
+      "ipa": "/ˈkɒn.trækt/",
+      "example": "Both parties signed the **contract** yesterday.",
+      "exampleTh": "ทั้งสองฝ่ายเซ็นสัญญาเมื่อวานนี้"
+    },
+    {
+      "id": "negotiate",
+      "front": "negotiate",
+      "back": "to discuss something to reach an agreement",
+      "meaningTh": "เจรจาต่อรอง",
+      "pos": "verb",
+      "ipa": "/nəˈɡəʊ.ʃi.eɪt/",
+      "example": "We **negotiated** a lower price with the supplier.",
+      "exampleTh": "เราเจรจาราคาที่ต่ำลงกับซัพพลายเออร์",
+      "notes": "n. negotiation"
+    },
+    {
+      "id": "merger",
+      "front": "merger",
+      "back": "the joining of two companies into one",
+      "meaningTh": "การควบรวมกิจการ",
+      "pos": "noun",
+      "ipa": "/ˈmɜː.dʒər/",
+      "example": "The **merger** will create the country's largest bank.",
+      "exampleTh": "การควบรวมจะสร้างธนาคารที่ใหญ่ที่สุดในประเทศ",
+      "notes": "v. merge"
+    },
+    {
+      "id": "acquire",
+      "front": "acquire",
+      "back": "to buy a company",
+      "meaningTh": "เข้าซื้อกิจการ",
+      "pos": "verb",
+      "ipa": "/əˈkwaɪər/",
+      "example": "The firm **acquired** a small software company.",
+      "exampleTh": "บริษัทเข้าซื้อบริษัทซอฟต์แวร์ขนาดเล็ก",
+      "notes": "n. acquisition"
+    },
+    {
+      "id": "headquarters",
+      "front": "headquarters",
+      "back": "the main office of a company",
+      "meaningTh": "สำนักงานใหญ่",
+      "pos": "noun",
+      "ipa": "/ˌhedˈkwɔː.təz/",
+      "example": "Our **headquarters** is in Singapore.",
+      "exampleTh": "สำนักงานใหญ่ของเราอยู่ที่สิงคโปร์",
+      "notes": "= HQ"
+    },
+    {
+      "id": "branch",
+      "front": "branch",
+      "back": "one of the offices or stores of a large company",
+      "meaningTh": "สาขา",
+      "pos": "noun",
+      "ipa": "/brɑːntʃ/",
+      "example": "The bank opened a new **branch** downtown.",
+      "exampleTh": "ธนาคารเปิดสาขาใหม่ในตัวเมือง"
+    },
+    {
+      "id": "diversify",
+      "front": "diversify",
+      "back": "to start making or selling more different kinds of things",
+      "meaningTh": "ขยายความหลากหลาย (ธุรกิจ)",
+      "pos": "verb",
+      "ipa": "/daɪˈvɜː.sɪ.faɪ/",
+      "example": "The company **diversified** into home appliances.",
+      "exampleTh": "บริษัทขยายธุรกิจไปสู่เครื่องใช้ในบ้าน",
+      "notes": "n. diversification"
+    },
+    {
+      "id": "partnership",
+      "front": "partnership",
+      "back": "a business relationship between companies",
+      "meaningTh": "ความร่วมมือ, หุ้นส่วน",
+      "pos": "noun",
+      "ipa": "/ˈpɑːt.nə.ʃɪp/",
+      "example": "We formed a **partnership** with a local firm.",
+      "exampleTh": "เราร่วมมือเป็นหุ้นส่วนกับบริษัทท้องถิ่น"
+    },
+    {
+      "id": "proposal",
+      "front": "proposal",
+      "back": "a plan or idea suggested for others to consider",
+      "meaningTh": "ข้อเสนอ",
+      "pos": "noun",
+      "ipa": "/prəˈpəʊ.zəl/",
+      "example": "The board will review the **proposal** next week.",
+      "exampleTh": "คณะกรรมการจะพิจารณาข้อเสนอสัปดาห์หน้า",
+      "notes": "v. propose"
+    },
+    {
+      "id": "terms",
+      "front": "terms",
+      "back": "the conditions of an agreement",
+      "meaningTh": "เงื่อนไข",
+      "pos": "noun",
+      "ipa": "/tɜːmz/",
+      "example": "Please read the **terms** of the contract carefully.",
+      "exampleTh": "โปรดอ่านเงื่อนไขของสัญญาอย่างละเอียด",
+      "notes": "terms and conditions"
+    },
+    {
+      "id": "deal",
+      "front": "deal",
+      "back": "a business agreement",
+      "meaningTh": "ข้อตกลง",
+      "pos": "noun",
+      "ipa": "/diːl/",
+      "example": "The two firms closed the **deal** in March.",
+      "exampleTh": "สองบริษัทปิดข้อตกลงในเดือนมีนาคม",
+      "notes": "deal with = จัดการ"
+    },
+    {
+      "id": "executive",
+      "front": "executive",
+      "back": "a senior manager in a company",
+      "meaningTh": "ผู้บริหาร",
+      "pos": "noun",
+      "ipa": "/ɪɡˈzek.jə.tɪv/",
+      "example": "Several **executives** attended the meeting.",
+      "exampleTh": "ผู้บริหารหลายคนเข้าร่วมการประชุม",
+      "notes": "chief executive officer = CEO"
+    },
+    {
+      "id": "board-of-directors",
+      "front": "board of directors",
+      "back": "the group of people who control a company",
+      "meaningTh": "คณะกรรมการบริษัท",
+      "pos": "noun",
+      "ipa": "/ˌbɔːd əv daɪˈrek.təz/",
+      "example": "The **board of directors** approved the budget.",
+      "exampleTh": "คณะกรรมการบริษัทอนุมัติงบประมาณ"
+    },
+    {
+      "id": "shareholder",
+      "front": "shareholder",
+      "back": "a person who owns part of a company",
+      "meaningTh": "ผู้ถือหุ้น",
+      "pos": "noun",
+      "ipa": "/ˈʃeəˌhəʊl.dər/",
+      "example": "The annual **shareholders'** meeting is in April.",
+      "exampleTh": "การประชุมผู้ถือหุ้นประจำปีจัดในเดือนเมษายน",
+      "notes": "= stockholder"
+    },
+    {
+      "id": "objective",
+      "front": "objective",
+      "back": "something you plan to achieve",
+      "meaningTh": "วัตถุประสงค์",
+      "pos": "noun",
+      "ipa": "/əbˈdʒek.tɪv/",
+      "example": "Our main **objective** is to reduce costs.",
+      "exampleTh": "วัตถุประสงค์หลักของเราคือลดต้นทุน"
+    },
+    {
+      "id": "implement",
+      "front": "implement",
+      "back": "to start using a plan or system",
+      "meaningTh": "นำไปใช้, ดำเนินการ",
+      "pos": "verb",
+      "ipa": "/ˈɪm.plɪ.ment/",
+      "example": "The new policy will be **implemented** next month.",
+      "exampleTh": "นโยบายใหม่จะเริ่มใช้เดือนหน้า",
+      "notes": "n. implementation"
+    },
+    {
+      "id": "initiative",
+      "front": "initiative",
+      "back": "a new plan for solving a problem or reaching a goal",
+      "meaningTh": "โครงการริเริ่ม",
+      "pos": "noun",
+      "ipa": "/ɪˈnɪʃ.ə.tɪv/",
+      "example": "The recycling **initiative** has reduced waste by 30%.",
+      "exampleTh": "โครงการรีไซเคิลช่วยลดขยะลง 30%",
+      "notes": "take the initiative = ริเริ่มเอง"
+    },
+    {
+      "id": "stakeholder",
+      "front": "stakeholder",
+      "back": "a person who is affected by or interested in a business",
+      "meaningTh": "ผู้มีส่วนได้ส่วนเสีย",
+      "pos": "noun",
+      "ipa": "/ˈsteɪkˌhəʊl.dər/",
+      "example": "We consulted all **stakeholders** before the decision.",
+      "exampleTh": "เราปรึกษาผู้มีส่วนได้ส่วนเสียทุกฝ่ายก่อนตัดสินใจ"
+    },
+    {
+      "id": "announce",
+      "front": "announce",
+      "back": "to tell people something officially",
+      "meaningTh": "ประกาศ",
+      "pos": "verb",
+      "ipa": "/əˈnaʊns/",
+      "example": "The CEO **announced** the merger at a press conference.",
+      "exampleTh": "ซีอีโอประกาศการควบรวมในการแถลงข่าว",
+      "notes": "n. announcement"
+    },
+    {
+      "id": "regulation",
+      "front": "regulation",
+      "back": "an official rule",
+      "meaningTh": "กฎระเบียบ",
+      "pos": "noun",
+      "ipa": "/ˌreɡ.jəˈleɪ.ʃən/",
+      "example": "New **regulations** require all food to be labeled.",
+      "exampleTh": "กฎระเบียบใหม่กำหนดให้อาหารทุกชนิดต้องติดฉลาก"
+    },
+    {
+      "id": "comply",
+      "front": "comply",
+      "back": "to obey a rule or request",
+      "meaningTh": "ปฏิบัติตาม",
+      "pos": "verb",
+      "ipa": "/kəmˈplaɪ/",
+      "example": "All products must **comply** with safety standards.",
+      "exampleTh": "สินค้าทุกชิ้นต้องเป็นไปตามมาตรฐานความปลอดภัย",
+      "notes": "comply with · n. compliance"
+    },
+    {
+      "id": "feasible",
+      "front": "feasible",
+      "back": "possible and reasonable to do",
+      "meaningTh": "เป็นไปได้",
+      "pos": "adjective",
+      "ipa": "/ˈfiː.zə.bəl/",
+      "example": "The plan is not financially **feasible**.",
+      "exampleTh": "แผนนี้ไม่เป็นไปได้ในด้านการเงิน",
+      "notes": "n. feasibility study"
+    },
+    {
+      "id": "venture",
+      "front": "venture",
+      "back": "a new business activity that involves risk",
+      "meaningTh": "กิจการ (ใหม่ที่มีความเสี่ยง)",
+      "pos": "noun",
+      "ipa": "/ˈven.tʃər/",
+      "example": "The two firms started a joint **venture**.",
+      "exampleTh": "สองบริษัทเริ่มกิจการร่วมค้า"
+    },
+    {
+      "id": "confirm",
+      "front": "confirm",
+      "back": "to say that something is true or will happen",
+      "meaningTh": "ยืนยัน",
+      "pos": "verb",
+      "ipa": "/kənˈfɜːm/",
+      "example": "Please **confirm** your attendance by Friday.",
+      "exampleTh": "โปรดยืนยันการเข้าร่วมภายในวันศุกร์",
+      "notes": "n. confirmation"
+    },
+    {
+      "id": "establish",
+      "front": "establish",
+      "back": "to start a company or organization",
+      "meaningTh": "ก่อตั้ง",
+      "pos": "verb",
+      "ipa": "/ɪˈstæb.lɪʃ/",
+      "example": "The firm was **established** in 1998.",
+      "exampleTh": "บริษัทก่อตั้งเมื่อปี 1998",
+      "notes": "= found"
+    },
+    {
+      "id": "outsource",
+      "front": "outsource",
+      "back": "to pay another company to do work",
+      "meaningTh": "จ้างบุคคลภายนอก",
+      "pos": "verb",
+      "ipa": "/ˈaʊt.sɔːs/",
+      "example": "We **outsource** our payroll to an agency.",
+      "exampleTh": "เราจ้างบริษัทภายนอกทำบัญชีเงินเดือน"
+    }
+  ]
+}

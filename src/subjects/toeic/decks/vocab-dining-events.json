@@ -1,0 +1,274 @@
+{
+  "id": "vocab-dining-events",
+  "title": "Dining, events & entertainment",
+  "lang": "en",
+  "newPerDay": 15,
+  "tags": [
+    "vocab",
+    "events"
+  ],
+  "status": "ready",
+  "cards": [
+    {
+      "id": "venue",
+      "front": "venue",
+      "back": "the place where an event happens",
+      "meaningTh": "สถานที่จัดงาน",
+      "pos": "noun",
+      "ipa": "/ˈven.juː/",
+      "example": "The **venue** for this year's conference is the Riverside Hotel.",
+      "exampleTh": "สถานที่จัดประชุมปีนี้คือโรงแรมริเวอร์ไซด์"
+    },
+    {
+      "id": "banquet",
+      "front": "banquet",
+      "back": "a large formal dinner for many people",
+      "meaningTh": "งานเลี้ยงอาหารค่ำ (ทางการ)",
+      "pos": "noun",
+      "ipa": "/ˈbæŋ.kwɪt/",
+      "example": "The awards **banquet** will be held on Friday evening.",
+      "exampleTh": "งานเลี้ยงมอบรางวัลจะจัดขึ้นเย็นวันศุกร์"
+    },
+    {
+      "id": "reception",
+      "front": "reception",
+      "back": "1) a formal party 2) the front desk of a hotel or office",
+      "meaningTh": "งานเลี้ยงต้อนรับ; แผนกต้อนรับ",
+      "pos": "noun",
+      "ipa": "/rɪˈsep.ʃən/",
+      "example": "A **reception** for new members follows the talk.",
+      "exampleTh": "งานเลี้ยงต้อนรับสมาชิกใหม่จะจัดต่อจากการบรรยาย",
+      "notes": "n. receptionist"
+    },
+    {
+      "id": "cater",
+      "front": "cater",
+      "back": "to provide food and drinks for an event",
+      "meaningTh": "จัดเลี้ยง, จัดอาหาร",
+      "pos": "verb",
+      "ipa": "/ˈkeɪ.tər/",
+      "example": "Lunch will be **catered** by a local restaurant.",
+      "exampleTh": "ร้านอาหารท้องถิ่นจะจัดอาหารกลางวันให้",
+      "notes": "n. catering, caterer"
+    },
+    {
+      "id": "host",
+      "front": "host",
+      "back": "to organize an event and invite people to it",
+      "meaningTh": "เป็นเจ้าภาพ",
+      "pos": "verb",
+      "ipa": "/həʊst/",
+      "example": "The city will **host** the trade fair next year.",
+      "exampleTh": "เมืองนี้จะเป็นเจ้าภาพงานแสดงสินค้าปีหน้า"
+    },
+    {
+      "id": "exhibition",
+      "front": "exhibition",
+      "back": "a public show of art or products",
+      "meaningTh": "นิทรรศการ",
+      "pos": "noun",
+      "ipa": "/ˌek.sɪˈbɪʃ.ən/",
+      "example": "The museum's new **exhibition** opens on Saturday.",
+      "exampleTh": "นิทรรศการใหม่ของพิพิธภัณฑ์เปิดวันเสาร์",
+      "notes": "v. exhibit"
+    },
+    {
+      "id": "trade-fair",
+      "front": "trade fair",
+      "back": "a large event where companies show their products",
+      "meaningTh": "งานแสดงสินค้า",
+      "pos": "noun",
+      "ipa": "/ˈtreɪd ˌfeər/",
+      "example": "We met three new suppliers at the **trade fair**.",
+      "exampleTh": "เราพบซัพพลายเออร์ใหม่สามรายที่งานแสดงสินค้า",
+      "notes": "= trade show"
+    },
+    {
+      "id": "registration",
+      "front": "registration",
+      "back": "the process of putting your name on an official list",
+      "meaningTh": "การลงทะเบียน",
+      "pos": "noun",
+      "ipa": "/ˌredʒ.ɪˈstreɪ.ʃən/",
+      "example": "Online **registration** closes on May 1.",
+      "exampleTh": "การลงทะเบียนออนไลน์ปิดวันที่ 1 พฤษภาคม",
+      "notes": "v. register for"
+    },
+    {
+      "id": "admission",
+      "front": "admission",
+      "back": "1) permission to enter 2) the price of entry",
+      "meaningTh": "การเข้าชม; ค่าเข้าชม",
+      "pos": "noun",
+      "ipa": "/ədˈmɪʃ.ən/",
+      "example": "**Admission** is free for children under 12.",
+      "exampleTh": "เด็กอายุต่ำกว่า 12 ปีเข้าชมฟรี"
+    },
+    {
+      "id": "performance",
+      "front": "performance",
+      "back": "a show such as a play or concert",
+      "meaningTh": "การแสดง",
+      "pos": "noun",
+      "ipa": "/pəˈfɔː.məns/",
+      "example": "The evening **performance** starts at 8 P.M.",
+      "exampleTh": "การแสดงรอบค่ำเริ่มเวลา 2 ทุ่ม",
+      "notes": "also = ผลงาน"
+    },
+    {
+      "id": "sponsor",
+      "front": "sponsor",
+      "back": "to pay for an event in return for advertising",
+      "meaningTh": "ให้การสนับสนุน",
+      "pos": "verb",
+      "ipa": "/ˈspɒn.sər/",
+      "example": "The festival is **sponsored** by a local bank.",
+      "exampleTh": "เทศกาลได้รับการสนับสนุนจากธนาคารท้องถิ่น",
+      "notes": "n. sponsor, sponsorship"
+    },
+    {
+      "id": "keynote-speech",
+      "front": "keynote speech",
+      "back": "the main speech at a conference",
+      "meaningTh": "สุนทรพจน์หลัก",
+      "pos": "noun",
+      "ipa": "/ˈkiː.nəʊt ˌspiːtʃ/",
+      "example": "The CEO will give the **keynote speech**.",
+      "exampleTh": "ซีอีโอจะกล่าวสุนทรพจน์หลัก",
+      "notes": "keynote speaker"
+    },
+    {
+      "id": "attendee",
+      "front": "attendee",
+      "back": "a person who goes to an event",
+      "meaningTh": "ผู้เข้าร่วม",
+      "pos": "noun",
+      "ipa": "/ˌæt.enˈdiː/",
+      "example": "Each **attendee** will receive a name badge.",
+      "exampleTh": "ผู้เข้าร่วมแต่ละคนจะได้รับป้ายชื่อ"
+    },
+    {
+      "id": "cuisine",
+      "front": "cuisine",
+      "back": "a style of cooking",
+      "meaningTh": "อาหาร (ตามแบบหรือชาติ)",
+      "pos": "noun",
+      "ipa": "/kwɪˈziːn/",
+      "example": "The restaurant serves Italian **cuisine**.",
+      "exampleTh": "ร้านอาหารเสิร์ฟอาหารอิตาเลียน"
+    },
+    {
+      "id": "appetizer",
+      "front": "appetizer",
+      "back": "a small dish eaten before the main meal",
+      "meaningTh": "อาหารเรียกน้ำย่อย",
+      "pos": "noun",
+      "ipa": "/ˈæp.ɪ.taɪ.zər/",
+      "example": "We ordered two **appetizers** to share.",
+      "exampleTh": "เราสั่งอาหารเรียกน้ำย่อยสองจานมาแบ่งกัน"
+    },
+    {
+      "id": "beverage",
+      "front": "beverage",
+      "back": "a drink",
+      "meaningTh": "เครื่องดื่ม",
+      "pos": "noun",
+      "ipa": "/ˈbev.ər.ɪdʒ/",
+      "example": "Hot and cold **beverages** will be served.",
+      "exampleTh": "จะมีเครื่องดื่มร้อนและเย็นบริการ"
+    },
+    {
+      "id": "dietary-restrictions",
+      "front": "dietary restrictions",
+      "back": "foods a person cannot or will not eat",
+      "meaningTh": "ข้อจำกัดด้านอาหาร",
+      "pos": "noun",
+      "ipa": "/ˈdaɪ.ə.tər.i rɪˈstrɪk.ʃənz/",
+      "example": "Please tell us about any **dietary restrictions**.",
+      "exampleTh": "โปรดแจ้งข้อจำกัดด้านอาหาร (ถ้ามี)"
+    },
+    {
+      "id": "complimentary",
+      "front": "complimentary",
+      "back": "given free",
+      "meaningTh": "ฟรี (ให้เปล่า)",
+      "pos": "adjective",
+      "ipa": "/ˌkɒm.plɪˈmen.tər.i/",
+      "example": "Guests receive a **complimentary** breakfast.",
+      "exampleTh": "แขกได้รับอาหารเช้าฟรี",
+      "notes": "≠ complementary (ที่เสริมกัน)"
+    },
+    {
+      "id": "celebrate",
+      "front": "celebrate",
+      "back": "to do something enjoyable for a special occasion",
+      "meaningTh": "เฉลิมฉลอง",
+      "pos": "verb",
+      "ipa": "/ˈsel.ə.breɪt/",
+      "example": "The company **celebrated** its 50th anniversary.",
+      "exampleTh": "บริษัทฉลองครบรอบ 50 ปี",
+      "notes": "n. celebration"
+    },
+    {
+      "id": "anniversary",
+      "front": "anniversary",
+      "back": "the day exactly one or more years after an event",
+      "meaningTh": "วันครบรอบ",
+      "pos": "noun",
+      "ipa": "/ˌæn.ɪˈvɜː.sər.i/",
+      "example": "We're having a party for our tenth **anniversary**.",
+      "exampleTh": "เราจัดงานเลี้ยงฉลองครบรอบสิบปี"
+    },
+    {
+      "id": "gallery",
+      "front": "gallery",
+      "back": "a room or building that shows art",
+      "meaningTh": "หอศิลป์",
+      "pos": "noun",
+      "ipa": "/ˈɡæl.ər.i/",
+      "example": "The **gallery** is closed on Mondays.",
+      "exampleTh": "หอศิลป์ปิดวันจันทร์"
+    },
+    {
+      "id": "audience",
+      "front": "audience",
+      "back": "the people watching a show or listening to a speech",
+      "meaningTh": "ผู้ชม, ผู้ฟัง",
+      "pos": "noun",
+      "ipa": "/ˈɔː.di.əns/",
+      "example": "The **audience** applauded at the end of the show.",
+      "exampleTh": "ผู้ชมปรบมือตอนจบการแสดง"
+    },
+    {
+      "id": "capacity",
+      "front": "capacity",
+      "back": "the largest number of people or things a place can hold",
+      "meaningTh": "ความจุ",
+      "pos": "noun",
+      "ipa": "/kəˈpæs.ə.ti/",
+      "example": "The hall has a seating **capacity** of 500.",
+      "exampleTh": "ห้องโถงจุที่นั่งได้ 500 ที่"
+    },
+    {
+      "id": "take-place",
+      "front": "take place",
+      "back": "to happen",
+      "meaningTh": "เกิดขึ้น, จัดขึ้น",
+      "pos": "phrase",
+      "ipa": "/teɪk pleɪs/",
+      "example": "The ceremony will **take place** in the main hall.",
+      "exampleTh": "พิธีจะจัดขึ้นที่ห้องโถงใหญ่",
+      "notes": "no passive: not \"is taken place\""
+    },
+    {
+      "id": "refreshments",
+      "front": "refreshments",
+      "back": "light food and drinks",
+      "meaningTh": "ของว่างและเครื่องดื่ม",
+      "pos": "noun",
+      "ipa": "/rɪˈfreʃ.mənts/",
+      "example": "**Refreshments** will be provided during the break.",
+      "exampleTh": "จะมีของว่างและเครื่องดื่มในช่วงพัก"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "id": "g8-relative-clauses",
+  "title": "g8 · Relative clauses",
+  "topic": "relative-clauses",
+  "toeicPart": 5,
+  "chapter": "g8-relative-clauses",
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "The sales representative ___ handles our account is on vacation this week.",
+      "choices": ["who", "whom", "whose", "which"],
+      "answer": [0],
+      "explanation": "คำนามข้างหน้าเป็น**คน** (sales representative) และหลังช่องว่างเป็น**กริยา**ทันที (*handles*) → relative pronoun ที่เป็นประธาน **who**\n\n- *whom* เป็นรูปกรรม ต้องตามด้วยประธาน + กริยา\n- *whose* ต้องตามด้วยคำนาม\n- *which* ใช้กับสิ่งของ",
+      "tags": ["who"],
+      "difficulty": 1
+    },
+    {
+      "id": "q02",
+      "prompt": "The supplier ___ prices were the lowest won the contract.",
+      "choices": ["who", "whose", "which", "whom"],
+      "answer": [1],
+      "explanation": "หลังช่องว่างคือ**คำนาม** *prices* ตามด้วยกริยา *were* และหมายถึง \"ราคา**ของ**ผู้จำหน่าย\" → **whose**\n\n- *who*, *which* ต้องตามด้วยกริยาทันที (ไม่ใช่คำนาม)\n- *whom* ต้องตามด้วยประธาน + กริยาที่ขาดกรรม",
+      "tags": ["whose"],
+      "difficulty": 1
+    },
+    {
+      "id": "q03",
+      "prompt": "The candidate ___ we interviewed on Monday has accepted our offer.",
+      "choices": ["whose", "which", "whom", "what"],
+      "answer": [2],
+      "explanation": "คำนามข้างหน้าเป็นคน และ clause หลังช่องว่างมี**ประธาน + กริยา** (*we interviewed*) แต่**ขาดกรรม** (สัมภาษณ์ใคร) → รูปกรรม **whom**\n\n- *whose* ต้องตามด้วยคำนาม\n- *which* ใช้กับสิ่งของ\n- *what* ไม่ใช้เมื่อมีคำนามข้างหน้า",
+      "tags": ["whom"],
+      "difficulty": 2
+    },
+    {
+      "id": "q04",
+      "prompt": "The restaurant ___ we had lunch yesterday is famous for its seafood.",
+      "choices": ["which", "what", "who", "where"],
+      "answer": [3],
+      "explanation": "คำนามข้างหน้าเป็น**สถานที่** และ clause *we had lunch yesterday* **ครบแล้ว** (had มีกรรม = lunch) → **where** (= at which)\n\n- *which* ใช้เมื่อ clause ขาดประธานหรือกรรม (the restaurant which we visited) แต่ตรงนี้ไม่ขาด\n- *what* ไม่ใช้เมื่อมีคำนามข้างหน้า\n- *who* ใช้กับคน",
+      "tags": ["where"],
+      "difficulty": 2
+    },
+    {
+      "id": "q05",
+      "prompt": "Ms. Lin, ___ joined the company in 2020, was promoted to senior analyst.",
+      "choices": ["that", "who", "which", "whom"],
+      "answer": [1],
+      "explanation": "Non-defining clause (อยู่ระหว่าง**จุลภาค**) ขยายคน และตามด้วยกริยา *joined* → **who**\n\n- *that* ใช้หลังจุลภาคไม่ได้\n- *which* ใช้กับสิ่งของ\n- *whom* เป็นรูปกรรม แต่ตรงนี้ต้องการประธานของ joined",
+      "tags": ["who", "non-defining"],
+      "difficulty": 2
+    },
+    {
+      "id": "q06",
+      "prompt": "___ the manager suggested was to postpone the product launch.",
+      "choices": ["That", "Which", "What", "Who"],
+      "answer": [2],
+      "explanation": "ไม่มีคำนามข้างหน้า และช่องว่างแปลว่า \"**สิ่งที่**ผู้จัดการแนะนำ\" → **What** (= The thing that)\n\n- *That*, *Which* ต้องมีคำนามข้างหน้าให้ขยาย\n- *Who* หมายถึงคน แต่สิ่งที่แนะนำคือการเลื่อนงาน",
+      "tags": ["what"],
+      "difficulty": 2
+    },
+    {
+      "id": "q07",
+      "prompt": "The form ___ to this email must be signed and returned by Friday.",
+      "choices": ["attaching", "attaches", "is attached", "attached"],
+      "answer": [3],
+      "explanation": "ประโยคมีกริยาแท้แล้ว (*must be signed and returned*) ช่องว่างเป็นรูปย่อของ relative clause แบบฟอร์ม**ถูก**แนบ (passive) → V3 **attached** (= which is attached)\n\n- *attaching* = active (แบบฟอร์มแนบสิ่งอื่น) ผิดความหมาย\n- *attaches*, *is attached* เป็นกริยาแท้ จะมีกริยาแท้สองตัวโดยไม่มีคำเชื่อม",
+      "tags": ["reduced", "v3"],
+      "difficulty": 2
+    },
+    {
+      "id": "q08",
+      "prompt": "Companies ___ to participate in the trade fair should register online.",
+      "choices": ["wish", "wished", "wishing", "are wishing"],
+      "answer": [2],
+      "explanation": "กริยาแท้ของประโยคคือ *should register* ช่องว่างเป็นรูปย่อขยาย *Companies* บริษัทเป็น**ผู้**ต้องการ (active) → V-ing **wishing** (= that wish)\n\n- *wish*, *are wishing* เป็นกริยาแท้\n- *wished* (V3) จะเป็นความหมาย passive ซึ่งผิด",
+      "tags": ["reduced", "v-ing"],
+      "difficulty": 2
+    },
+    {
+      "id": "q09",
+      "prompt": "We received 50 applications, most of ___ came from recent graduates.",
+      "choices": ["them", "which", "whom", "those"],
+      "answer": [1],
+      "explanation": "*most of ___* + กริยา *came* ต่อจากจุลภาค ต้องเป็น**คำเชื่อม** ไม่ใช่สรรพนามธรรมดา และหมายถึง applications (สิ่งของ) → **which**\n\n- *them*, *those* ไม่ใช่คำเชื่อม จะเกิด comma splice (สอง clause ไม่มีคำเชื่อม)\n- *whom* ใช้กับคน แต่ applications เป็นสิ่งของ",
+      "tags": ["of-which"],
+      "difficulty": 3
+    },
+    {
+      "id": "q10",
+      "prompt": "Please send the invoice to the person to ___ you spoke on the phone.",
+      "choices": ["who", "that", "which", "whom"],
+      "answer": [3],
+      "explanation": "หลัง**บุพบท** (*to*) และหมายถึงคน → **whom**\n\n- *who*, *that* วางหลังบุพบทไม่ได้\n- *which* ใช้กับสิ่งของ",
+      "tags": ["whom", "preposition"],
+      "difficulty": 2
+    }
+  ]
+}

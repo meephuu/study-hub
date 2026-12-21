@@ -1,0 +1,225 @@
+{
+  "id": "diagnostic",
+  "title": "Diagnostic: where am I now?",
+  "topic": "diagnostic",
+  "toeicPart": 5,
+  "chapter": "01-study-method",
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "The company has hired a ___ consultant to review its hiring process.",
+      "choices": ["profession", "professional", "professionally", "professionalism"],
+      "answer": [1],
+      "explanation": "ช่องว่างอยู่ระหว่าง article *a* กับคำนาม *consultant* ตำแหน่งนี้ต้องเป็น **adjective** ขยายคำนาม → **professional**\n\n- *profession* (อาชีพ) และ *professionalism* (ความเป็นมืออาชีพ) เป็นคำนาม วางหน้า consultant แบบนี้ไม่ได้\n- *professionally* เป็น adverb ขยายคำนามไม่ได้\n\nหัวข้อ: ชนิดของคำ → บท **g1**",
+      "tags": ["word-forms"],
+      "difficulty": 1
+    },
+    {
+      "id": "q02",
+      "prompt": "Please read the safety instructions ___ before using the machine.",
+      "choices": ["careful", "carefully", "care", "caring"],
+      "answer": [1],
+      "explanation": "ประโยคครบแล้ว (read + the safety instructions) ช่องว่างขยาย**กริยา** read ว่าอ่าน**อย่างไร** จึงต้องเป็น **adverb** → **carefully**\n\n- *careful* เป็น adjective ขยายกริยาไม่ได้\n- *care* เป็นคำนาม/กริยา ใส่ตรงนี้ไม่ได้\n- *caring* (ใส่ใจผู้อื่น) เป็น adjective/participle ความหมายและหน้าที่ไม่ตรง\n\nหัวข้อ: ชนิดของคำ → บท **g1**",
+      "tags": ["word-forms"],
+      "difficulty": 1
+    },
+    {
+      "id": "q03",
+      "prompt": "The ___ of the new branch office has been delayed until March.",
+      "choices": ["open", "opened", "opening", "opens"],
+      "answer": [2],
+      "explanation": "หลัง *The* และก่อน *of* ต้องเป็น**คำนาม**ที่เป็นประธานของประโยค → **opening** (การเปิด)\n\n- *open* ในความหมาย \"การเปิด\" ไม่ใช้เป็นคำนามแบบนี้ (เป็น adjective/verb)\n- *opened* เป็นกริยาช่อง 2/3\n- *opens* เป็นกริยาผันตามประธานเอกพจน์ ไม่ใช่คำนาม\n\nหัวข้อ: ชนิดของคำ → บท **g1**",
+      "tags": ["word-forms"],
+      "difficulty": 1
+    },
+    {
+      "id": "q04",
+      "prompt": "All employees ___ a copy of the revised handbook next week.",
+      "choices": ["receiving", "to receive", "will receive", "having received"],
+      "answer": [2],
+      "explanation": "ประโยคนี้ยังไม่มี**กริยาแท้** (finite verb) และมี *next week* บอกอนาคต → **will receive**\n\n- *receiving*, *to receive*, *having received* เป็น**กริยาไม่แท้** (verbal) ใช้เป็นกริยาหลักของประโยคเองไม่ได้ ประโยคจะไม่สมบูรณ์\n\nหัวข้อ: โครงสร้างประโยค → บท **g2**",
+      "tags": ["sentence-structure"],
+      "difficulty": 1
+    },
+    {
+      "id": "q05",
+      "prompt": "Mr. Kim ___ in the accounting department since 2019.",
+      "choices": ["works", "worked", "has worked", "is working"],
+      "answer": [2],
+      "explanation": "*since 2019* = ตั้งแต่อดีตจนถึงปัจจุบัน ต้องใช้ **present perfect** → **has worked**\n\n- *works* (present simple) ไม่ใช้กับ since + จุดเวลา\n- *worked* (past simple) หมายถึงจบไปแล้ว ขัดกับ since ที่ต่อเนื่องถึงตอนนี้\n- *is working* (present continuous) ไม่ใช้กับ since\n\nหัวข้อ: tense → บท **g3**",
+      "tags": ["tenses"],
+      "difficulty": 1
+    },
+    {
+      "id": "q06",
+      "prompt": "When the shipment ___, the warehouse staff will check every box.",
+      "choices": ["arrives", "will arrive", "arrived", "arriving"],
+      "answer": [0],
+      "explanation": "ในอนุประโยคบอกเวลา (*when, after, before, as soon as, once*) ที่พูดถึงอนาคต ภาษาอังกฤษใช้ **present simple** ไม่ใช้ will → **arrives**\n\n- *will arrive* ผิดกฎนี้ (ประโยคหลักใช้ will ได้ แต่อนุประโยค when ไม่ได้)\n- *arrived* เป็นอดีต ไม่เข้ากับ *will check*\n- *arriving* ไม่ใช่กริยาแท้\n\nหัวข้อ: tense → บท **g3**",
+      "tags": ["tenses"],
+      "difficulty": 2
+    },
+    {
+      "id": "q07",
+      "prompt": "The list of approved suppliers ___ updated every month.",
+      "choices": ["are", "is", "be", "have"],
+      "answer": [1],
+      "explanation": "ประธานคือ **The list** (เอกพจน์) ส่วน *of approved suppliers* เป็นแค่ส่วนขยาย จึงใช้ **is** (*is updated* = passive)\n\n- *are* ผันตาม suppliers ซึ่งไม่ใช่ประธาน (กับดักที่พบบ่อย)\n- *be* ไม่ผันตามประธาน ใช้เป็นกริยาแท้ไม่ได้\n- *have updated* จะเป็น active ซึ่งไม่เข้าความหมาย และ list ต้องใช้ *has*\n\nหัวข้อ: subject–verb agreement → บท **g4**",
+      "tags": ["agreement"],
+      "difficulty": 2
+    },
+    {
+      "id": "q08",
+      "prompt": "Ms. Lopez prepared the presentation slides ___ because her assistant was on vacation.",
+      "choices": ["she", "her", "hers", "herself"],
+      "answer": [3],
+      "explanation": "ประโยคครบแล้ว ช่องว่างเน้นว่า**ทำเอง** (ไม่มีคนช่วย) ใช้ reflexive pronoun → **herself**\n\n- *she* เป็นรูปประธาน วางท้ายประโยคแบบนี้ไม่ได้\n- *her* เป็นกรรม/คำแสดงความเป็นเจ้าของ แต่ prepared มีกรรมแล้ว (the slides)\n- *hers* (ของเธอ) ไม่เข้าความหมาย\n\nหัวข้อ: สรรพนาม → บท **g5**",
+      "tags": ["pronouns"],
+      "difficulty": 1
+    },
+    {
+      "id": "q09",
+      "prompt": "___ applicant must submit two letters of recommendation.",
+      "choices": ["All", "Each", "Many", "Both"],
+      "answer": [1],
+      "explanation": "*applicant* เป็นคำนาม**เอกพจน์**นับได้ ไม่มี -s คำที่ใช้กับเอกพจน์คือ **Each**\n\n- *All*, *Many*, *Both* ต้องตามด้วยคำนามพหูพจน์ (all applicants, many applicants, both applicants)\n\nหัวข้อ: quantifiers → บท **g5**",
+      "tags": ["quantifiers"],
+      "difficulty": 1
+    },
+    {
+      "id": "q10",
+      "prompt": "The report must be submitted ___ Friday at 5 P.M.",
+      "choices": ["until", "by", "since", "during"],
+      "answer": [1],
+      "explanation": "**by** = ไม่เกิน/ภายในเวลานั้น (deadline) ใช้กับการกระทำที่เกิดครั้งเดียว เช่น submit\n\n- *until* = ต่อเนื่องไปจนถึง ใช้กับการกระทำที่ทำต่อเนื่อง (*stay until Friday*) การส่งรายงานไม่ได้ทำต่อเนื่อง\n- *since* ใช้กับ perfect tense บอกจุดเริ่มต้นในอดีต\n- *during* ตามด้วยช่วงเวลา (during the meeting) ไม่ใช่จุดเวลา\n\nหัวข้อ: บุพบท → บท **g6**",
+      "tags": ["prepositions"],
+      "difficulty": 2
+    },
+    {
+      "id": "q11",
+      "prompt": "___ the heavy rain, the outdoor concert started on time.",
+      "choices": ["Although", "Despite", "Because", "However"],
+      "answer": [1],
+      "explanation": "หลังช่องว่างเป็น**คำนามวลี** (*the heavy rain*) ไม่มีกริยา ต้องใช้**บุพบท** และความหมายขัดแย้งกัน (ฝนตกหนักแต่เริ่มตรงเวลา) → **Despite**\n\n- *Although* เป็นคำเชื่อม ต้องตามด้วยประโยคที่มีกริยา (although it rained heavily)\n- *Because* ความหมายผิด และต้องตามด้วยประโยคเช่นกัน\n- *However* เป็น adverb เชื่อมความ ต้องตามด้วยจุลภาคและประโยค\n\nหัวข้อ: บุพบท vs คำเชื่อม → บท **g6** และ **g7**",
+      "tags": ["prepositions", "conjunctions"],
+      "difficulty": 2
+    },
+    {
+      "id": "q12",
+      "prompt": "The new printer is ___ faster and quieter than the old one.",
+      "choices": ["either", "both", "neither", "not only"],
+      "answer": [1],
+      "explanation": "เห็น **and** อยู่หลังช่องว่าง → คู่ที่ถูกคือ **both … and**\n\n- *either* คู่กับ *or*\n- *neither* คู่กับ *nor*\n- *not only* คู่กับ *but (also)*\n\nหัวข้อ: correlative conjunctions → บท **g7**",
+      "tags": ["conjunctions"],
+      "difficulty": 1
+    },
+    {
+      "id": "q13",
+      "prompt": "The training session was very useful. ___, it lasted much longer than expected.",
+      "choices": ["Therefore", "However", "For example", "Similarly"],
+      "answer": [1],
+      "explanation": "ประโยคแรกพูดข้อดี (มีประโยชน์) ประโยคที่สองพูดข้อเสีย (นานเกินคาด) ความสัมพันธ์คือ**ขัดแย้ง** → **However**\n\n- *Therefore* = ดังนั้น (ผลลัพธ์) แต่การใช้เวลานานไม่ใช่ผลของการมีประโยชน์\n- *For example* = ยกตัวอย่าง ประโยคที่สองไม่ใช่ตัวอย่างของความมีประโยชน์\n- *Similarly* = ในทำนองเดียวกัน ใช้กับสองเรื่องที่คล้ายกัน\n\nหัวข้อ: transitions → บท **g7** (สำคัญมากใน Part 6)",
+      "tags": ["transitions"],
+      "difficulty": 1
+    },
+    {
+      "id": "q14",
+      "prompt": "Employees ___ want to join the workshop should contact Mr. Patel.",
+      "choices": ["who", "which", "whose", "whom"],
+      "answer": [0],
+      "explanation": "ช่องว่างขยาย *Employees* (คน) และทำหน้าที่เป็น**ประธาน**ของ *want* → **who**\n\n- *which* ใช้กับสิ่งของ ไม่ใช่คน\n- *whose* ต้องตามด้วยคำนาม (whose manager …)\n- *whom* เป็นรูปกรรม แต่ตรงนี้ต้องการประธานของ want\n\nหัวข้อ: relative clauses → บท **g8**",
+      "tags": ["relative-clauses"],
+      "difficulty": 1
+    },
+    {
+      "id": "q15",
+      "prompt": "Thank you for ___ our customer survey.",
+      "choices": ["complete", "completing", "to complete", "completed"],
+      "answer": [1],
+      "explanation": "หลัง**บุพบท** (*for*) กริยาต้องเป็นรูป **-ing** (gerund) → **completing**\n\n- *complete* เป็นกริยาช่อง 1 ใช้หลังบุพบทไม่ได้\n- *to complete* ไม่ใช้หลังบุพบท\n- *completed* เป็นกริยาช่อง 2/3\n\nหัวข้อ: gerunds → บท **g9**",
+      "tags": ["gerunds-infinitives"],
+      "difficulty": 1
+    },
+    {
+      "id": "q16",
+      "prompt": "The manager decided ___ the meeting to Thursday.",
+      "choices": ["moving", "move", "to move", "moved"],
+      "answer": [2],
+      "explanation": "กริยา *decide* ตามด้วย **to + verb** (infinitive) → **to move**\n\n- *moving*: decide ไม่ตามด้วย -ing\n- *move*: ต้องมี to\n- *moved*: กริยาแท้สองตัวติดกันไม่ได้ (decided moved)\n\nหัวข้อ: infinitives → บท **g9**",
+      "tags": ["gerunds-infinitives"],
+      "difficulty": 1
+    },
+    {
+      "id": "q17",
+      "prompt": "The staff were ___ by the results of the customer survey.",
+      "choices": ["surprising", "surprised", "surprise", "surprisingly"],
+      "answer": [1],
+      "explanation": "ผู้คน (*the staff*) **รู้สึก**ประหลาดใจ และมี *by* บอกสิ่งที่ทำให้รู้สึก → ใช้รูป **-ed**: **surprised**\n\n- *surprising* = น่าประหลาดใจ ใช้บรรยายสิ่งที่ทำให้รู้สึก (the results were surprising)\n- *surprise* เป็นคำนาม/กริยาช่อง 1 ไม่เข้ากับ were … by\n- *surprisingly* เป็น adverb ใช้หลัง were แทน adjective ไม่ได้\n\nหัวข้อ: participial adjectives (-ing/-ed) → บท **g9**",
+      "tags": ["participles"],
+      "difficulty": 2
+    },
+    {
+      "id": "q18",
+      "prompt": "The new product line ___ at the trade fair next month.",
+      "choices": ["will introduce", "will be introduced", "introduces", "is introducing"],
+      "answer": [1],
+      "explanation": "สินค้า (*product line*) ไม่ได้แนะนำตัวเอง แต่**ถูกแนะนำ** และไม่มีกรรมหลังช่องว่าง → **passive**: **will be introduced**\n\n- *will introduce* เป็น active ต้องมีกรรมตามหลัง (introduce something)\n- *introduces* เป็น active และเป็นปัจจุบัน ไม่เข้ากับ next month และไม่มีกรรม\n- *is introducing* เป็น active เช่นกัน\n\nหัวข้อ: passive voice → บท **g10**",
+      "tags": ["passive"],
+      "difficulty": 2
+    },
+    {
+      "id": "q19",
+      "prompt": "This year's sales figures are ___ than last year's.",
+      "choices": ["high", "higher", "highest", "more high"],
+      "answer": [1],
+      "explanation": "มีคำว่า **than** → ต้องใช้ขั้นกว่า (comparative) คำพยางค์เดียวเติม -er → **higher**\n\n- *high* เป็นขั้นปกติ ใช้กับ than ไม่ได้\n- *highest* เป็นขั้นสุด ใช้กับ the … in/of\n- *more high* ผิด: คำพยางค์เดียวไม่ใช้ more\n\nหัวข้อ: comparisons → บท **g11**",
+      "tags": ["comparisons"],
+      "difficulty": 1
+    },
+    {
+      "id": "q20",
+      "prompt": "If the order had been placed earlier, it ___ on time.",
+      "choices": ["arrives", "would arrive", "would have arrived", "will arrive"],
+      "answer": [2],
+      "explanation": "*If + had + V3* (past perfect) = เงื่อนไขที่ไม่ได้เกิดขึ้นจริงในอดีต (conditional type 3) ประโยคหลักต้องเป็น **would have + V3** → **would have arrived**\n\n- *arrives*, *will arrive* ใช้กับเงื่อนไขที่เป็นไปได้ในปัจจุบัน/อนาคต (type 1)\n- *would arrive* ใช้กับ type 2 (If + past simple)\n\nหัวข้อ: conditionals → บท **g11**",
+      "tags": ["conditionals"],
+      "difficulty": 3
+    },
+    {
+      "id": "q21",
+      "prompt": "Please ___ the attached form and return it by Friday.",
+      "choices": ["complete", "attend", "appoint", "announce"],
+      "answer": [0],
+      "explanation": "**complete a form** = กรอกแบบฟอร์มให้ครบ เป็นคำคู่ (collocation) ที่ใช้บ่อยมาก\n\n- *attend* = เข้าร่วม (attend a meeting) ใช้กับแบบฟอร์มไม่ได้\n- *appoint* = แต่งตั้ง (appoint a manager)\n- *announce* = ประกาศ ไม่เข้ากับ return it\n\nหัวข้อ: คำศัพท์และ collocation → บท **Vocabulary**",
+      "tags": ["vocabulary"],
+      "difficulty": 1
+    },
+    {
+      "id": "q22",
+      "prompt": "The hotel offers a free shuttle ___ to and from the airport.",
+      "choices": ["service", "position", "figure", "feature"],
+      "answer": [0],
+      "explanation": "**shuttle service** = บริการรถรับส่ง เป็นคำคู่ที่พบบ่อยในหัวข้อการเดินทาง\n\n- *position* = ตำแหน่ง (งาน/ที่ตั้ง) ไม่เข้ากับ to and from the airport\n- *figure* = ตัวเลข/รูปร่าง\n- *feature* = คุณสมบัติเด่นของสินค้า ไม่ใช้กับการรับส่ง\n\nหัวข้อ: ศัพท์การเดินทาง → เด็ค **Travel**",
+      "tags": ["vocabulary"],
+      "difficulty": 1
+    },
+    {
+      "id": "q23",
+      "prompt": "Ms. Chen was ___ to regional manager after five years with the company.",
+      "choices": ["promoted", "provided", "produced", "proposed"],
+      "answer": [0],
+      "explanation": "**be promoted to + ตำแหน่ง** = ได้เลื่อนตำแหน่งเป็น …\n\n- *provided* = ได้รับการจัดหาให้ (be provided with something)\n- *produced* = ถูกผลิต ใช้กับสินค้า\n- *proposed* = ถูกเสนอ ใช้กับแผน/ความคิด ไม่ใช่คนที่ได้ตำแหน่ง\n\nหัวข้อ: ศัพท์บุคลากร → เด็ค **Personnel**",
+      "tags": ["vocabulary"],
+      "difficulty": 1
+    },
+    {
+      "id": "q24",
+      "prompt": "Customers can ___ a refund within 30 days of purchase.",
+      "choices": ["request", "respond", "react", "reply"],
+      "answer": [0],
+      "explanation": "**request a refund** = ขอคืนเงิน (request + กรรมได้เลย)\n\n- *respond*, *react*, *reply* ต้องใช้บุพบท (respond **to**, react **to**, reply **to**) และความหมายคือ \"ตอบสนอง/ตอบกลับ\" ไม่ใช่ \"ขอ\"\n\nหัวข้อ: ศัพท์การซื้อขาย → เด็ค **Purchasing**",
+      "tags": ["vocabulary"],
+      "difficulty": 1
+    }
+  ]
+}

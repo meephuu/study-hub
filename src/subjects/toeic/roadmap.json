@@ -3,19 +3,216 @@
     {
       "id": "s1-format-baseline",
       "title": "Test format and first practice",
-      "goal": "Know the seven parts and try a first Part 5 set",
+      "goal": "Know the seven parts, set up the daily routine and measure where you start",
       "topics": [
         {
           "id": "test-format",
           "title": "How the test works",
           "hours": 0.5,
-          "links": [{ "chapter": "00-format" }]
+          "links": [{ "chapter": "00-format" }, { "quiz": "format-check" }]
+        },
+        {
+          "id": "study-method",
+          "title": "How to study with this site + diagnostic",
+          "hours": 1,
+          "notes": "The diagnostic only measures your start, so there is no 80% target here: taking it is enough.",
+          "links": [{ "chapter": "01-study-method" }, { "quiz": "diagnostic", "minScore": 0.01 }]
         },
         {
           "id": "first-practice",
           "title": "First Part 5 questions and office words",
-          "hours": 1,
+          "hours": 1.5,
           "links": [{ "quiz": "part5-sample-1" }, { "deck": "vocab-office" }]
+        }
+      ]
+    },
+    {
+      "id": "s2-grammar-foundations",
+      "title": "Grammar foundations",
+      "goal": "Word forms, sentence structure, tenses and agreement: the base of most Part 5 questions",
+      "topics": [
+        {
+          "id": "word-forms",
+          "title": "Word forms",
+          "hours": 1.5,
+          "links": [{ "chapter": "g1-word-forms" }, { "quiz": "g1-word-forms" }]
+        },
+        {
+          "id": "sentence-structure",
+          "title": "Sentence structure",
+          "hours": 1.5,
+          "links": [{ "chapter": "g2-sentence-structure" }, { "quiz": "g2-sentence-structure" }]
+        },
+        {
+          "id": "tenses",
+          "title": "Tenses and modals",
+          "hours": 3,
+          "notes": "A weak spot in the pretest: do both sets.",
+          "links": [{ "chapter": "g3-tenses" }, { "quiz": "g3-tenses" }, { "quiz": "g3-tenses-2" }]
+        },
+        {
+          "id": "agreement",
+          "title": "Subject–verb agreement",
+          "hours": 1.5,
+          "links": [{ "chapter": "g4-agreement" }, { "quiz": "g4-agreement" }]
+        },
+        {
+          "id": "words-people-money",
+          "title": "Personnel and finance words",
+          "hours": 3,
+          "links": [{ "deck": "vocab-personnel" }, { "deck": "vocab-finance" }]
+        }
+      ]
+    },
+    {
+      "id": "s3-grammar-core",
+      "title": "Grammar core",
+      "goal": "Pronouns, prepositions, conjunctions and relative clauses",
+      "topics": [
+        {
+          "id": "pronouns",
+          "title": "Pronouns and quantifiers",
+          "hours": 1.5,
+          "links": [{ "chapter": "g5-pronouns" }, { "quiz": "g5-pronouns" }]
+        },
+        {
+          "id": "prepositions",
+          "title": "Prepositions",
+          "hours": 2,
+          "links": [{ "chapter": "g6-prepositions" }, { "quiz": "g6-prepositions" }]
+        },
+        {
+          "id": "conjunctions",
+          "title": "Conjunctions and transitions",
+          "hours": 3,
+          "notes": "A weak spot in the pretest (despite / although): do both sets.",
+          "links": [{ "chapter": "g7-conjunctions" }, { "quiz": "g7-conjunctions" }, { "quiz": "g7-connectors-2" }, { "deck": "connectors" }]
+        },
+        {
+          "id": "relative-clauses",
+          "title": "Relative clauses",
+          "hours": 1.5,
+          "links": [{ "chapter": "g8-relative-clauses" }, { "quiz": "g8-relative-clauses" }]
+        },
+        {
+          "id": "words-buying-selling",
+          "title": "Purchasing and marketing words",
+          "hours": 3,
+          "links": [{ "deck": "vocab-purchasing" }, { "deck": "vocab-marketing" }]
+        }
+      ]
+    },
+    {
+      "id": "s4-grammar-advanced",
+      "title": "Grammar advanced",
+      "goal": "Gerunds and infinitives, the passive, comparisons and conditionals",
+      "topics": [
+        {
+          "id": "verb-forms",
+          "title": "Gerunds, infinitives and participles",
+          "hours": 2,
+          "links": [{ "chapter": "g9-verb-forms" }, { "quiz": "g9-verb-forms" }]
+        },
+        {
+          "id": "passive",
+          "title": "Passive voice",
+          "hours": 3,
+          "notes": "A weak spot in the pretest: do both sets.",
+          "links": [{ "chapter": "g10-passive" }, { "quiz": "g10-passive" }, { "quiz": "g10-passive-2" }]
+        },
+        {
+          "id": "comparisons-conditionals",
+          "title": "Comparisons and conditionals",
+          "hours": 2,
+          "links": [{ "chapter": "g11-comparisons-conditionals" }, { "quiz": "g11-comparisons-conditionals" }]
+        },
+        {
+          "id": "words-travel-events",
+          "title": "Travel and events words",
+          "hours": 3,
+          "links": [{ "deck": "vocab-travel" }, { "deck": "vocab-dining-events" }]
+        }
+      ]
+    },
+    {
+      "id": "s5-part5-vocabulary",
+      "title": "Part 5 and vocabulary",
+      "goal": "Answer all 30 Part 5 questions in about 10–12 minutes",
+      "topics": [
+        {
+          "id": "vocabulary",
+          "title": "How vocabulary questions work",
+          "hours": 2,
+          "links": [{ "chapter": "v1-vocabulary" }, { "quiz": "part5-vocab-1" }, { "quiz": "part5-vocab-2" }]
+        },
+        {
+          "id": "word-partners",
+          "title": "Collocations, confusing words and business meanings",
+          "hours": 4,
+          "links": [{ "deck": "collocations" }, { "deck": "confusing-words" }, { "deck": "business-meanings" }]
+        },
+        {
+          "id": "part5-method",
+          "title": "Part 5 method and mixed practice",
+          "hours": 3,
+          "links": [{ "chapter": "r5-incomplete-sentences" }, { "quiz": "part5-mixed-1" }, { "quiz": "part5-mixed-2" }, { "quiz": "part5-mixed-3" }]
+        },
+        {
+          "id": "words-business",
+          "title": "General business words",
+          "hours": 1.5,
+          "links": [{ "deck": "vocab-business" }]
+        }
+      ]
+    },
+    {
+      "id": "s6-part6-part7",
+      "title": "Part 6 and Part 7",
+      "goal": "Complete texts using context, and find answers in single and multiple passages",
+      "topics": [
+        {
+          "id": "part6",
+          "title": "Part 6: Text completion",
+          "hours": 2.5,
+          "links": [{ "chapter": "r6-text-completion" }, { "quiz": "part6-set-1" }, { "quiz": "part6-set-2" }]
+        },
+        {
+          "id": "part7-single",
+          "title": "Part 7: Single passages",
+          "hours": 3,
+          "links": [{ "chapter": "r7-reading-comprehension" }, { "quiz": "part7-single-1" }, { "quiz": "part7-single-2" }]
+        },
+        {
+          "id": "part7-multiple",
+          "title": "Part 7: Multiple passages",
+          "hours": 2.5,
+          "links": [{ "quiz": "part7-multi-1" }, { "quiz": "part7-multi-2" }]
+        },
+        {
+          "id": "words-workplace",
+          "title": "Manufacturing, technology, property and health words",
+          "hours": 6,
+          "links": [{ "deck": "vocab-manufacturing" }, { "deck": "vocab-technology" }, { "deck": "vocab-property" }, { "deck": "vocab-health" }]
+        }
+      ]
+    },
+    {
+      "id": "s7-review",
+      "title": "Review",
+      "goal": "Go over every rule once more and fix the questions you got wrong",
+      "topics": [
+        {
+          "id": "cheat-sheet-review",
+          "title": "Cheat sheet review",
+          "hours": 1,
+          "links": [{ "chapter": "cheat-sheet" }]
+        },
+        {
+          "id": "diagnostic-again",
+          "title": "Diagnostic again: aim for 80%",
+          "hours": 1,
+          "notes": "Compare with your first score. Use Retry wrong on any set below 80%.",
+          "links": [{ "quiz": "diagnostic" }]
         }
       ]
     }

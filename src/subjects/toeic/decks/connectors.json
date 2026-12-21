@@ -1,0 +1,326 @@
+{
+  "id": "connectors",
+  "title": "Connectors",
+  "lang": "en",
+  "newPerDay": 15,
+  "tags": [
+    "grammar",
+    "connector"
+  ],
+  "status": "ready",
+  "cards": [
+    {
+      "id": "although",
+      "front": "although",
+      "back": "despite the fact that (+ clause)",
+      "meaningTh": "แม้ว่า",
+      "pos": "conjunction",
+      "ipa": "/ɔːlˈðəʊ/",
+      "example": "**Although** the price was high, many people bought it.",
+      "exampleTh": "แม้ว่าราคาจะสูง แต่หลายคนก็ซื้อ",
+      "notes": "+ subject + verb · = even though · don't add \"but\""
+    },
+    {
+      "id": "despite",
+      "front": "despite",
+      "back": "without being stopped by (+ noun / V-ing)",
+      "meaningTh": "แม้จะมี, ทั้งที่",
+      "pos": "preposition",
+      "ipa": "/dɪˈspaɪt/",
+      "example": "**Despite** the high price, many people bought it.",
+      "exampleTh": "แม้ราคาจะสูง หลายคนก็ซื้อ",
+      "notes": "+ noun / V-ing · = in spite of · never \"despite of\""
+    },
+    {
+      "id": "because",
+      "front": "because",
+      "back": "for the reason that (+ clause)",
+      "meaningTh": "เพราะว่า",
+      "pos": "conjunction",
+      "ipa": "/bɪˈkɒz/",
+      "example": "The flight was delayed **because** the weather was bad.",
+      "exampleTh": "เที่ยวบินล่าช้าเพราะสภาพอากาศไม่ดี",
+      "notes": "+ subject + verb"
+    },
+    {
+      "id": "because-of",
+      "front": "because of",
+      "back": "as a result of (+ noun)",
+      "meaningTh": "เนื่องจาก, เพราะ",
+      "pos": "preposition",
+      "ipa": "/bɪˈkɒz əv/",
+      "example": "The flight was delayed **because of** bad weather.",
+      "exampleTh": "เที่ยวบินล่าช้าเพราะสภาพอากาศไม่ดี",
+      "notes": "+ noun · = due to, owing to"
+    },
+    {
+      "id": "however",
+      "front": "however",
+      "back": "used to add a fact that is different from the one before",
+      "meaningTh": "อย่างไรก็ตาม",
+      "pos": "adverb",
+      "ipa": "/haʊˈev.ər/",
+      "example": "Sales rose. **However**, profits fell.",
+      "exampleTh": "ยอดขายเพิ่มขึ้น อย่างไรก็ตาม กำไรลดลง",
+      "notes": "joins two sentences: \". However,\" or \"; however,\""
+    },
+    {
+      "id": "therefore",
+      "front": "therefore",
+      "back": "for that reason",
+      "meaningTh": "ดังนั้น",
+      "pos": "adverb",
+      "ipa": "/ˈðeə.fɔːr/",
+      "example": "The road is closed. **Therefore**, buses will use Main Street.",
+      "exampleTh": "ถนนปิด ดังนั้นรถเมล์จะใช้ถนนเมน",
+      "notes": "= as a result, consequently"
+    },
+    {
+      "id": "in-addition",
+      "front": "in addition",
+      "back": "also; as well as this",
+      "meaningTh": "นอกจากนี้",
+      "pos": "adverb",
+      "ipa": "/ɪn əˈdɪʃ.ən/",
+      "example": "The hotel has a pool. **In addition**, guests can use the gym.",
+      "exampleTh": "โรงแรมมีสระว่ายน้ำ นอกจากนี้แขกยังใช้ยิมได้",
+      "notes": "= moreover, furthermore, besides · in addition to + noun"
+    },
+    {
+      "id": "otherwise",
+      "front": "otherwise",
+      "back": "if not; or else",
+      "meaningTh": "มิฉะนั้น",
+      "pos": "adverb",
+      "ipa": "/ˈʌð.ə.waɪz/",
+      "example": "Please reply by Friday. **Otherwise**, your seat will be given away.",
+      "exampleTh": "โปรดตอบภายในวันศุกร์ มิฉะนั้นที่นั่งจะถูกให้ผู้อื่น"
+    },
+    {
+      "id": "unless",
+      "front": "unless",
+      "back": "except if (+ clause)",
+      "meaningTh": "เว้นแต่, ถ้าไม่",
+      "pos": "conjunction",
+      "ipa": "/ənˈles/",
+      "example": "The meeting will start at 9 **unless** the CEO is late.",
+      "exampleTh": "ประชุมจะเริ่มเก้าโมง เว้นแต่ซีอีโอจะมาสาย",
+      "notes": "= if … not · present tense for the future"
+    },
+    {
+      "id": "as-long-as",
+      "front": "as long as",
+      "back": "only if",
+      "meaningTh": "ตราบใดที่, ขอเพียงแค่",
+      "pos": "conjunction",
+      "ipa": "/æz ˈlɒŋ æz/",
+      "example": "You can return the item **as long as** you keep the receipt.",
+      "exampleTh": "คุณคืนสินค้าได้ตราบใดที่เก็บใบเสร็จไว้",
+      "notes": "= provided that, providing that"
+    },
+    {
+      "id": "provided-that",
+      "front": "provided that",
+      "back": "only if",
+      "meaningTh": "โดยมีเงื่อนไขว่า",
+      "pos": "conjunction",
+      "ipa": "/prəˈvaɪ.dɪd ðæt/",
+      "example": "Staff may work from home **provided that** they finish their tasks.",
+      "exampleTh": "พนักงานทำงานจากบ้านได้โดยมีเงื่อนไขว่าต้องทำงานให้เสร็จ"
+    },
+    {
+      "id": "while",
+      "front": "while",
+      "back": "1) during the time that 2) although (contrast)",
+      "meaningTh": "ขณะที่; ในขณะที่ (เปรียบต่าง)",
+      "pos": "conjunction",
+      "ipa": "/waɪl/",
+      "example": "**While** sales fell in Europe, they rose in Asia.",
+      "exampleTh": "ในขณะที่ยอดขายในยุโรปลดลง ยอดขายในเอเชียเพิ่มขึ้น",
+      "notes": "= whereas (for contrast)"
+    },
+    {
+      "id": "during",
+      "front": "during",
+      "back": "throughout or at some point in a period (+ noun)",
+      "meaningTh": "ระหว่าง (ช่วงเวลา)",
+      "pos": "preposition",
+      "ipa": "/ˈdjʊə.rɪŋ/",
+      "example": "Phones must be off **during** the meeting.",
+      "exampleTh": "ต้องปิดโทรศัพท์ระหว่างการประชุม",
+      "notes": "+ noun · while + clause"
+    },
+    {
+      "id": "until",
+      "front": "until",
+      "back": "up to a point in time",
+      "meaningTh": "จนกระทั่ง, จนถึง",
+      "pos": "preposition",
+      "ipa": "/ənˈtɪl/",
+      "example": "The store is open **until** 9 P.M.",
+      "exampleTh": "ร้านเปิดจนถึงสามทุ่ม",
+      "notes": "by = ไม่เกิน (deadline) · until = ต่อเนื่องจนถึง"
+    },
+    {
+      "id": "by-deadline",
+      "front": "by",
+      "back": "not later than (a time)",
+      "meaningTh": "ภายใน, ไม่เกิน (เวลา)",
+      "pos": "preposition",
+      "ipa": "/baɪ/",
+      "example": "Please submit the form **by** Friday.",
+      "exampleTh": "โปรดส่งแบบฟอร์มภายในวันศุกร์",
+      "notes": "deadline word · until = continuing up to"
+    },
+    {
+      "id": "so-that",
+      "front": "so that",
+      "back": "in order to make something possible (+ clause)",
+      "meaningTh": "เพื่อที่จะ",
+      "pos": "conjunction",
+      "ipa": "/səʊ ðæt/",
+      "example": "Arrive early **so that** you can find a seat.",
+      "exampleTh": "มาถึงก่อนเวลาเพื่อที่จะหาที่นั่งได้",
+      "notes": "+ clause (often can / will) · in order to + V"
+    },
+    {
+      "id": "in-order-to",
+      "front": "in order to",
+      "back": "with the purpose of (+ base verb)",
+      "meaningTh": "เพื่อที่จะ",
+      "pos": "phrase",
+      "ipa": "/ɪn ˈɔː.dər tə/",
+      "example": "We hired more staff **in order to** reduce waiting times.",
+      "exampleTh": "เราจ้างพนักงานเพิ่มเพื่อลดเวลารอ",
+      "notes": "+ base verb · = so as to"
+    },
+    {
+      "id": "whether",
+      "front": "whether",
+      "back": "used to talk about a choice between possibilities",
+      "meaningTh": "ไม่ว่า… หรือไม่; ว่า… หรือไม่",
+      "pos": "conjunction",
+      "ipa": "/ˈweð.ər/",
+      "example": "We have not decided **whether** to move the office.",
+      "exampleTh": "เรายังไม่ได้ตัดสินใจว่าจะย้ายสำนักงานหรือไม่",
+      "notes": "whether or not · whether A or B"
+    },
+    {
+      "id": "both-and",
+      "front": "both … and",
+      "back": "not only one but also the other",
+      "meaningTh": "ทั้ง… และ",
+      "pos": "conjunction",
+      "ipa": "/bəʊθ … ænd/",
+      "example": "The course is open to **both** students **and** staff.",
+      "exampleTh": "คอร์สนี้เปิดรับทั้งนักศึกษาและพนักงาน",
+      "notes": "pairs: both/and · either/or · neither/nor · not only/but also"
+    },
+    {
+      "id": "either-or",
+      "front": "either … or",
+      "back": "one or the other",
+      "meaningTh": "ไม่… ก็…",
+      "pos": "conjunction",
+      "ipa": "/ˈaɪ.ðər … ɔːr/",
+      "example": "You can pay **either** by card **or** in cash.",
+      "exampleTh": "คุณจ่ายได้ทั้งด้วยบัตรหรือเงินสด",
+      "notes": "verb agrees with the nearer noun"
+    },
+    {
+      "id": "neither-nor",
+      "front": "neither … nor",
+      "back": "not one and not the other",
+      "meaningTh": "ไม่ทั้ง… และ…",
+      "pos": "conjunction",
+      "ipa": "/ˈnaɪ.ðər … nɔːr/",
+      "example": "**Neither** the manager **nor** her assistant was available.",
+      "exampleTh": "ทั้งผู้จัดการและผู้ช่วยต่างไม่ว่าง",
+      "notes": "verb agrees with the nearer noun"
+    },
+    {
+      "id": "not-only-but-also",
+      "front": "not only … but also",
+      "back": "used to add a second, often more surprising, point",
+      "meaningTh": "ไม่เพียงแต่… แต่ยัง…",
+      "pos": "conjunction",
+      "ipa": "/nɒt ˈəʊn.li … bət ˈɔːl.səʊ/",
+      "example": "The app is **not only** fast **but also** free.",
+      "exampleTh": "แอปนี้ไม่เพียงเร็วแต่ยังฟรีอีกด้วย"
+    },
+    {
+      "id": "as-soon-as",
+      "front": "as soon as",
+      "back": "immediately after",
+      "meaningTh": "ทันทีที่",
+      "pos": "conjunction",
+      "ipa": "/æz ˈsuːn æz/",
+      "example": "I'll call you **as soon as** the shipment arrives.",
+      "exampleTh": "ฉันจะโทรหาคุณทันทีที่สินค้ามาถึง",
+      "notes": "present tense for the future (not \"will arrive\")"
+    },
+    {
+      "id": "instead-of",
+      "front": "instead of",
+      "back": "in place of (+ noun / V-ing)",
+      "meaningTh": "แทนที่จะ",
+      "pos": "preposition",
+      "ipa": "/ɪnˈsted əv/",
+      "example": "Why not take the train **instead of** driving?",
+      "exampleTh": "ทำไมไม่นั่งรถไฟแทนการขับรถ",
+      "notes": "+ noun / V-ing"
+    },
+    {
+      "id": "regardless-of",
+      "front": "regardless of",
+      "back": "without being affected by (+ noun)",
+      "meaningTh": "ไม่ว่า… อย่างไร",
+      "pos": "preposition",
+      "ipa": "/rɪˈɡɑːd.ləs əv/",
+      "example": "Delivery is free **regardless of** order size.",
+      "exampleTh": "ส่งฟรีไม่ว่าคำสั่งซื้อจะมีขนาดเท่าใด"
+    },
+    {
+      "id": "according-to",
+      "front": "according to",
+      "back": "as said by; following",
+      "meaningTh": "ตามที่ (ใคร/อะไร) ระบุ",
+      "pos": "preposition",
+      "ipa": "/əˈkɔː.dɪŋ tə/",
+      "example": "**According to** the report, sales doubled.",
+      "exampleTh": "ตามรายงาน ยอดขายเพิ่มเป็นสองเท่า"
+    },
+    {
+      "id": "as-a-result",
+      "front": "as a result",
+      "back": "because of this",
+      "meaningTh": "ผลที่ตามมาคือ",
+      "pos": "adverb",
+      "ipa": "/æz ə rɪˈzʌlt/",
+      "example": "The supplier was late. **As a result**, production stopped.",
+      "exampleTh": "ซัพพลายเออร์ส่งของช้า ผลคือการผลิตหยุดชะงัก",
+      "notes": "as a result of + noun"
+    },
+    {
+      "id": "once",
+      "front": "once",
+      "back": "as soon as; after",
+      "meaningTh": "เมื่อ… แล้ว",
+      "pos": "conjunction",
+      "ipa": "/wʌns/",
+      "example": "**Once** you register, you will receive a confirmation email.",
+      "exampleTh": "เมื่อคุณลงทะเบียนแล้วจะได้รับอีเมลยืนยัน"
+    },
+    {
+      "id": "prior-to",
+      "front": "prior to",
+      "back": "before (formal)",
+      "meaningTh": "ก่อน",
+      "pos": "preposition",
+      "ipa": "/ˈpraɪ.ər tə/",
+      "example": "Please arrive 15 minutes **prior to** your appointment.",
+      "exampleTh": "โปรดมาถึงก่อนเวลานัด 15 นาที",
+      "notes": "+ noun / V-ing"
+    }
+  ]
+}

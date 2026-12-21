@@ -1,0 +1,99 @@
+{
+  "id": "g5-pronouns",
+  "title": "g5 · Pronouns and quantifiers",
+  "topic": "pronouns",
+  "toeicPart": 5,
+  "chapter": "g5-pronouns",
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "Employees must submit ___ expense reports by the last Friday of each month.",
+      "choices": ["they", "them", "their", "theirs"],
+      "answer": [2],
+      "explanation": "ช่องว่างอยู่**หน้าคำนาม** *expense reports* → possessive adjective **their**\n\n- *they* เป็นรูปประธาน\n- *them* เป็นรูปกรรม วางหน้าคำนามไม่ได้\n- *theirs* ยืนเดี่ยวเท่านั้น ไม่มีคำนามตามหลัง",
+      "tags": ["possessive"],
+      "difficulty": 1
+    },
+    {
+      "id": "q02",
+      "prompt": "If you have questions about the new policy, please contact Mr. Ahmed or ___ assistant.",
+      "choices": ["him", "his", "he", "himself"],
+      "answer": [1],
+      "explanation": "ช่องว่างอยู่หน้าคำนาม *assistant* → possessive adjective **his** (ผู้ช่วยของเขา)\n\n- *him* เป็นรูปกรรม วางหน้าคำนามไม่ได้\n- *he* เป็นรูปประธาน\n- *himself* ไม่ใช้หน้าคำนาม",
+      "tags": ["possessive"],
+      "difficulty": 1
+    },
+    {
+      "id": "q03",
+      "prompt": "The two companies have agreed to share research data with ___.",
+      "choices": ["themselves", "another", "each other", "the other"],
+      "answer": [2],
+      "explanation": "สองบริษัทแบ่งข้อมูล**ให้กันและกัน** → **each other**\n\n- *themselves* = ตัวเอง (แต่ละบริษัทแบ่งให้ตัวเอง) ไม่มีความหมาย\n- *another* ต้องตามด้วยคำนามเอกพจน์หรือหมายถึง \"อีกอันหนึ่ง\" ไม่ใช่ซึ่งกันและกัน\n- *the other* หมายถึงอีกฝ่ายเดียว ใช้กับประธานพหูพจน์ *The two companies* แบบนี้ไม่ได้",
+      "tags": ["each-other"],
+      "difficulty": 2
+    },
+    {
+      "id": "q04",
+      "prompt": "Free parking is available to ___ who arrive before 9 A.M.",
+      "choices": ["they", "them", "these", "those"],
+      "answer": [3],
+      "explanation": "**those who** = คนที่… (people who) ใช้กับกริยาพหูพจน์ (*arrive*) → **those**\n\n- *they who*, *them who* ไม่ใช้ในภาษาอังกฤษปัจจุบัน\n- *these who* ไม่ใช่สำนวน",
+      "tags": ["those-who"],
+      "difficulty": 2
+    },
+    {
+      "id": "q05",
+      "prompt": "The sales figures for this quarter are higher than ___ for the same period last year.",
+      "choices": ["that", "those", "it", "them"],
+      "answer": [1],
+      "explanation": "ช่องว่างแทน *the sales figures* (พหูพจน์) ในการเปรียบเทียบ → **those**\n\n- *that* ใช้แทนคำนามเอกพจน์/นับไม่ได้\n- *it* เป็นเอกพจน์ และไม่ใช้ในโครงสร้าง *___ for …* แบบนี้\n- *them* เป็นรูปกรรม ไม่ใช้แทนคำนามพร้อมส่วนขยายแบบนี้",
+      "tags": ["those-of"],
+      "difficulty": 2
+    },
+    {
+      "id": "q06",
+      "prompt": "Ms. Novak completed the entire project by ___, without any help from her team.",
+      "choices": ["herself", "she", "her", "hers"],
+      "answer": [0],
+      "explanation": "**by + reflexive** = ทำคนเดียว และมี clue *without any help* → **herself**\n\n- *by she* ผิด: หลังบุพบทต้องใช้รูปกรรมหรือ reflexive\n- *by her* แปลว่า \"โดยเธอ\" (passive) ไม่ใช่ \"ด้วยตัวเอง\" และประโยคนี้เป็น active\n- *by hers* ไม่มีความหมาย",
+      "tags": ["reflexive"],
+      "difficulty": 2
+    },
+    {
+      "id": "q07",
+      "prompt": "___ employee is required to complete the online safety training.",
+      "choices": ["All", "Several", "Every", "Most"],
+      "answer": [2],
+      "explanation": "*employee* เป็นคำนามนับได้**เอกพจน์** และกริยาคือ *is* → **Every**\n\n- *All*, *Several*, *Most* ต้องตามด้วยพหูพจน์ (all employees are …)",
+      "tags": ["quantifiers", "every"],
+      "difficulty": 1
+    },
+    {
+      "id": "q08",
+      "prompt": "We have received very ___ complaints since the new manager was hired.",
+      "choices": ["little", "few", "much", "less"],
+      "answer": [1],
+      "explanation": "*complaints* เป็นคำนามนับได้**พหูพจน์** → **few** (very few = น้อยมาก)\n\n- *little*, *much*, *less* ใช้กับคำนามนับไม่ได้",
+      "tags": ["quantifiers", "few-little"],
+      "difficulty": 1
+    },
+    {
+      "id": "q09",
+      "prompt": "If this meeting room is not large enough, we can reserve ___ one on the third floor.",
+      "choices": ["other", "others", "another", "the others"],
+      "answer": [2],
+      "explanation": "ต้องการ \"อีก**หนึ่ง**ห้อง\" + *one* (เอกพจน์) → **another** one\n\n- *other* ใช้กับพหูพจน์ (other rooms) *other one* ไม่ใช่รูปมาตรฐาน\n- *others*, *the others* เป็นสรรพนามที่ยืนเดี่ยว ไม่มีคำนามหรือ one ตามหลัง",
+      "tags": ["another"],
+      "difficulty": 2
+    },
+    {
+      "id": "q10",
+      "prompt": "___ of the participants said the workshop was useful.",
+      "choices": ["Almost", "Every", "Much", "Most"],
+      "answer": [3],
+      "explanation": "**Most of the** + พหูพจน์ = ส่วนใหญ่ของ… → **Most**\n\n- *Almost* เป็น adverb ใช้ *almost of* ไม่ได้ (ต้องเป็น *almost all of*)\n- *Every* ใช้กับ of ไม่ได้ (ต้องเป็น *each of*)\n- *Much of* ใช้กับนามนับไม่ได้ แต่ participants นับได้",
+      "tags": ["quantifiers", "most-almost"],
+      "difficulty": 2
+    }
+  ]
+}

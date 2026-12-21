@@ -1,0 +1,267 @@
+{
+  "id": "vocab-manufacturing",
+  "title": "Manufacturing & quality",
+  "lang": "en",
+  "newPerDay": 15,
+  "tags": [
+    "vocab",
+    "manufacturing"
+  ],
+  "status": "ready",
+  "cards": [
+    {
+      "id": "manufacture",
+      "front": "manufacture",
+      "back": "to make goods in large numbers in a factory",
+      "meaningTh": "ผลิต",
+      "pos": "verb",
+      "ipa": "/ˌmæn.jəˈfæk.tʃər/",
+      "example": "The company **manufactures** auto parts.",
+      "exampleTh": "บริษัทผลิตชิ้นส่วนรถยนต์",
+      "notes": "n. manufacturer"
+    },
+    {
+      "id": "assembly-line",
+      "front": "assembly line",
+      "back": "a line of workers and machines that build a product step by step",
+      "meaningTh": "สายการประกอบ",
+      "pos": "noun",
+      "ipa": "/əˈsem.bli ˌlaɪn/",
+      "example": "The new **assembly line** doubled production.",
+      "exampleTh": "สายการประกอบใหม่เพิ่มการผลิตเป็นสองเท่า",
+      "notes": "v. assemble = ประกอบ"
+    },
+    {
+      "id": "plant",
+      "front": "plant",
+      "back": "a factory",
+      "meaningTh": "โรงงาน",
+      "pos": "noun",
+      "ipa": "/plɑːnt/",
+      "example": "The **plant** employs 800 workers.",
+      "exampleTh": "โรงงานจ้างคนงาน 800 คน",
+      "notes": "also = ต้นไม้ · power plant = โรงไฟฟ้า"
+    },
+    {
+      "id": "facility",
+      "front": "facility",
+      "back": "a building used for a particular purpose",
+      "meaningTh": "สถานที่, อาคาร (เพื่อการใช้งานเฉพาะ)",
+      "pos": "noun",
+      "ipa": "/fəˈsɪl.ə.ti/",
+      "example": "The company opened a new production **facility** in Vietnam.",
+      "exampleTh": "บริษัทเปิดโรงงานผลิตแห่งใหม่ในเวียดนาม"
+    },
+    {
+      "id": "quality-control",
+      "front": "quality control",
+      "back": "checking products to make sure they are good enough",
+      "meaningTh": "การควบคุมคุณภาพ",
+      "pos": "noun",
+      "ipa": "/ˈkwɒl.ə.ti kənˌtrəʊl/",
+      "example": "Every item passes through **quality control** before shipping.",
+      "exampleTh": "สินค้าทุกชิ้นผ่านการควบคุมคุณภาพก่อนจัดส่ง"
+    },
+    {
+      "id": "inspect",
+      "front": "inspect",
+      "back": "to look at something carefully to check it",
+      "meaningTh": "ตรวจสอบ",
+      "pos": "verb",
+      "ipa": "/ɪnˈspekt/",
+      "example": "Safety officers **inspect** the machines every month.",
+      "exampleTh": "เจ้าหน้าที่ความปลอดภัยตรวจเครื่องจักรทุกเดือน",
+      "notes": "n. inspection, inspector"
+    },
+    {
+      "id": "output",
+      "front": "output",
+      "back": "the amount of goods produced",
+      "meaningTh": "ผลผลิต",
+      "pos": "noun",
+      "ipa": "/ˈaʊt.pʊt/",
+      "example": "Factory **output** rose by 12 percent.",
+      "exampleTh": "ผลผลิตของโรงงานเพิ่มขึ้น 12 เปอร์เซ็นต์"
+    },
+    {
+      "id": "production-capacity",
+      "front": "production capacity",
+      "back": "the largest amount a factory can produce",
+      "meaningTh": "กำลังการผลิต",
+      "pos": "noun",
+      "ipa": "/prəˈdʌk.ʃən kəˌpæs.ə.ti/",
+      "example": "The plant is running at full **production capacity**.",
+      "exampleTh": "โรงงานกำลังผลิตเต็มกำลัง"
+    },
+    {
+      "id": "raw-materials",
+      "front": "raw materials",
+      "back": "basic materials used to make products",
+      "meaningTh": "วัตถุดิบ",
+      "pos": "noun",
+      "ipa": "/ˌrɔː məˈtɪə.ri.əlz/",
+      "example": "The cost of **raw materials** has risen.",
+      "exampleTh": "ต้นทุนวัตถุดิบเพิ่มขึ้น"
+    },
+    {
+      "id": "machinery",
+      "front": "machinery",
+      "back": "machines as a group",
+      "meaningTh": "เครื่องจักร",
+      "pos": "noun",
+      "ipa": "/məˈʃiː.nər.i/",
+      "example": "The factory installed new **machinery**.",
+      "exampleTh": "โรงงานติดตั้งเครื่องจักรใหม่",
+      "notes": "uncountable"
+    },
+    {
+      "id": "equipment",
+      "front": "equipment",
+      "back": "the tools and machines needed for a job",
+      "meaningTh": "อุปกรณ์",
+      "pos": "noun",
+      "ipa": "/ɪˈkwɪp.mənt/",
+      "example": "Protective **equipment** must be worn at all times.",
+      "exampleTh": "ต้องสวมอุปกรณ์ป้องกันตลอดเวลา",
+      "notes": "uncountable: equipment is"
+    },
+    {
+      "id": "maintenance",
+      "front": "maintenance",
+      "back": "work done to keep machines or buildings in good condition",
+      "meaningTh": "การบำรุงรักษา",
+      "pos": "noun",
+      "ipa": "/ˈmeɪn.tən.əns/",
+      "example": "The line will close for routine **maintenance** on Sunday.",
+      "exampleTh": "สายการผลิตจะหยุดเพื่อบำรุงรักษาตามปกติในวันอาทิตย์",
+      "notes": "v. maintain"
+    },
+    {
+      "id": "specifications",
+      "front": "specifications",
+      "back": "exact details of how something must be made",
+      "meaningTh": "ข้อกำหนดทางเทคนิค",
+      "pos": "noun",
+      "ipa": "/ˌspes.ɪ.fɪˈkeɪ.ʃənz/",
+      "example": "The parts must meet our **specifications**.",
+      "exampleTh": "ชิ้นส่วนต้องตรงตามข้อกำหนดของเรา",
+      "notes": "= specs"
+    },
+    {
+      "id": "efficiency",
+      "front": "efficiency",
+      "back": "working well without wasting time or energy",
+      "meaningTh": "ประสิทธิภาพ",
+      "pos": "noun",
+      "ipa": "/ɪˈfɪʃ.ən.si/",
+      "example": "New software improved **efficiency** on the factory floor.",
+      "exampleTh": "ซอฟต์แวร์ใหม่ช่วยเพิ่มประสิทธิภาพในโรงงาน",
+      "notes": "adj. efficient"
+    },
+    {
+      "id": "automate",
+      "front": "automate",
+      "back": "to make a process work by machines instead of people",
+      "meaningTh": "ทำให้เป็นอัตโนมัติ",
+      "pos": "verb",
+      "ipa": "/ˈɔː.tə.meɪt/",
+      "example": "The packing process has been fully **automated**.",
+      "exampleTh": "กระบวนการบรรจุเป็นอัตโนมัติทั้งหมดแล้ว",
+      "notes": "n. automation"
+    },
+    {
+      "id": "shift",
+      "front": "shift",
+      "back": "a period of work time",
+      "meaningTh": "กะ (การทำงาน)",
+      "pos": "noun",
+      "ipa": "/ʃɪft/",
+      "example": "The night **shift** starts at 10 P.M.",
+      "exampleTh": "กะกลางคืนเริ่มสี่ทุ่ม"
+    },
+    {
+      "id": "safety-regulations",
+      "front": "safety regulations",
+      "back": "official rules to protect people from harm",
+      "meaningTh": "กฎระเบียบด้านความปลอดภัย",
+      "pos": "noun",
+      "ipa": "/ˈseɪf.ti ˌreɡ.jəˈleɪ.ʃənz/",
+      "example": "All staff must follow the **safety regulations**.",
+      "exampleTh": "พนักงานทุกคนต้องปฏิบัติตามกฎความปลอดภัย",
+      "notes": "comply with regulations"
+    },
+    {
+      "id": "recall",
+      "front": "recall",
+      "back": "to ask buyers to return a product because it is faulty",
+      "meaningTh": "เรียกคืน (สินค้า)",
+      "pos": "verb",
+      "ipa": "/rɪˈkɔːl/",
+      "example": "The company **recalled** 10,000 heaters.",
+      "exampleTh": "บริษัทเรียกคืนเครื่องทำความร้อน 10,000 เครื่อง",
+      "notes": "also = นึกออก"
+    },
+    {
+      "id": "prototype",
+      "front": "prototype",
+      "back": "the first model of a new product",
+      "meaningTh": "ต้นแบบ",
+      "pos": "noun",
+      "ipa": "/ˈprəʊ.tə.taɪp/",
+      "example": "Engineers are testing the **prototype**.",
+      "exampleTh": "วิศวกรกำลังทดสอบต้นแบบ"
+    },
+    {
+      "id": "streamline",
+      "front": "streamline",
+      "back": "to make a process simpler and more effective",
+      "meaningTh": "ปรับปรุงให้คล่องตัว",
+      "pos": "verb",
+      "ipa": "/ˈstriːm.laɪn/",
+      "example": "We **streamlined** the ordering process.",
+      "exampleTh": "เราปรับขั้นตอนการสั่งซื้อให้คล่องตัวขึ้น"
+    },
+    {
+      "id": "component",
+      "front": "component",
+      "back": "one of the parts of a machine or system",
+      "meaningTh": "ส่วนประกอบ",
+      "pos": "noun",
+      "ipa": "/kəmˈpəʊ.nənt/",
+      "example": "We import most electronic **components**.",
+      "exampleTh": "เรานำเข้าชิ้นส่วนอิเล็กทรอนิกส์ส่วนใหญ่"
+    },
+    {
+      "id": "operate",
+      "front": "operate",
+      "back": "to use and control a machine",
+      "meaningTh": "ควบคุม, เดินเครื่อง",
+      "pos": "verb",
+      "ipa": "/ˈɒp.ər.eɪt/",
+      "example": "Only trained staff may **operate** the forklift.",
+      "exampleTh": "เฉพาะพนักงานที่ผ่านการอบรมเท่านั้นที่ขับรถยกได้",
+      "notes": "n. operator"
+    },
+    {
+      "id": "defect",
+      "front": "defect",
+      "back": "a fault in a product",
+      "meaningTh": "ข้อบกพร่อง",
+      "pos": "noun",
+      "ipa": "/ˈdiː.fekt/",
+      "example": "Inspectors found a **defect** in the batch.",
+      "exampleTh": "ผู้ตรวจพบข้อบกพร่องในล็อตนี้",
+      "notes": "adj. defective"
+    },
+    {
+      "id": "batch",
+      "front": "batch",
+      "back": "a group of things made at the same time",
+      "meaningTh": "ล็อต, ชุด",
+      "pos": "noun",
+      "ipa": "/bætʃ/",
+      "example": "The latest **batch** will be shipped on Monday.",
+      "exampleTh": "ล็อตล่าสุดจะจัดส่งวันจันทร์"
+    }
+  ]
+}

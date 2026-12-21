@@ -1,0 +1,223 @@
+{
+  "id": "part7-single-2",
+  "title": "Part 7 · Single passages 2",
+  "topic": "part7-single",
+  "toeicPart": 7,
+  "chapter": "r7-reading-comprehension",
+  "passages": [
+    {
+      "id": "p1",
+      "title": "Job advertisement",
+      "text": "**Job Opening: Part-Time Receptionist, Bayview Dental Clinic**\n\nBayview Dental Clinic is looking for a friendly, organized receptionist to work Tuesday, Thursday, and Saturday mornings. Duties include greeting patients, answering phone calls, and scheduling appointments.\n\n**Requirements**\n\n- At least one year of experience in a customer service role\n- Basic computer skills\n- The ability to speak both English and Spanish is a plus but is not required\n\nTo apply, send a résumé and a short cover letter to Dr. Helen Ortiz by June 20. Applications may be dropped off at the front desk or sent by e-mail. Only candidates selected for an interview will be contacted."
+    },
+    {
+      "id": "p2",
+      "title": "Invoice",
+      "text": "**Sunrise Printing · Invoice No. 2088**\\\nCustomer: Hartwell Consulting\\\nDate: February 14\n\n| Item | Quantity | Price |\n|---|---|---|\n| Business cards (box of 500) | 4 | \\$120.00 |\n| Brochures, full color | 1,000 | \\$350.00 |\n| Rush service (3-day delivery) | | \\$50.00 |\n| **Total** | | **\\$520.00** |\n\nPayment is due within 30 days. A 2 percent late fee will be added to unpaid balances after March 16. Questions about this invoice? Call our billing office at 555-0142."
+    },
+    {
+      "id": "p3",
+      "title": "Online chat discussion",
+      "text": "**Jae Kim [2:10 P.M.]** The caterer just called. They can't deliver lunch for Friday's workshop until 1 P.M.\n\n**Priya Nair [2:11 P.M.]** That's a problem. The lunch break starts at 12.\n\n**Sam Ortega [2:12 P.M.]** Could we switch the afternoon session with the lunch break?\n\n**Priya Nair [2:13 P.M.]** You read my mind. The speaker for the 1 P.M. session is already in town, so she could probably start earlier.\n\n**Jae Kim [2:14 P.M.]** I'll check with her and update the schedule.\n\n**Sam Ortega [2:15 P.M.]** Great. I'll let the participants know once it's confirmed."
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "passage": "p1",
+      "prompt": "What is one of the receptionist's duties?",
+      "choices": [
+        "Cleaning patients' teeth",
+        "Making appointments for patients",
+        "Training new staff members",
+        "Ordering dental supplies"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "**detail + paraphrase** · *scheduling appointments* = **making appointments**\n\n- การทำความสะอาดฟันเป็นงานของทันตแพทย์ ไม่อยู่ในรายการ\n- ไม่มีการพูดถึงการฝึกพนักงาน\n- ไม่มีการพูดถึงการสั่งอุปกรณ์",
+      "tags": [
+        "detail",
+        "paraphrase"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q02",
+      "passage": "p1",
+      "prompt": "What is NOT required for the position?",
+      "choices": [
+        "Customer service experience",
+        "Basic computer skills",
+        "The ability to speak Spanish",
+        "Availability on Saturday mornings"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "**NOT question** · *is a plus but is not required* → การพูดสเปน**ไม่บังคับ** → คำตอบ\n\n- ประสบการณ์บริการลูกค้าและทักษะคอมพิวเตอร์อยู่ในรายการ Requirements\n- งานนี้ทำเช้าวันเสาร์ด้วย (*Tuesday, Thursday, and Saturday mornings*) จึงต้องว่างวันเสาร์",
+      "tags": [
+        "not-question"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q03",
+      "passage": "p1",
+      "prompt": "What is suggested about the applicants?",
+      "choices": [
+        "All of them will be interviewed.",
+        "Some of them will not hear back from the clinic.",
+        "They must apply in person.",
+        "They must have worked at a dental office before."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "**inference** · *Only candidates selected for an interview will be contacted* → คนที่ไม่ได้รับเลือก**จะไม่ได้รับการติดต่อ**\n\n- ไม่ใช่ทุกคน: มีแค่คนที่ได้รับเลือก\n- ส่งทางอีเมลได้ด้วย ไม่ต้องไปด้วยตัวเอง\n- ต้องการประสบการณ์บริการลูกค้า ไม่จำเป็นต้องเป็นคลินิกทันตกรรม",
+      "tags": [
+        "inference"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q04",
+      "passage": "p2",
+      "prompt": "What is indicated about Hartwell Consulting's order?",
+      "choices": [
+        "It included faster delivery.",
+        "It has already been paid in full.",
+        "It was canceled.",
+        "It contained 500 brochures."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "**detail** · มีรายการ *Rush service (3-day delivery)* → สั่ง**ส่งเร็ว** (*faster delivery* เป็น paraphrase ของ *rush service*)\n\n- ใบแจ้งหนี้บอกว่า *Payment is due within 30 days* → ยังไม่จ่าย\n- ไม่มีข้อมูลการยกเลิก\n- โบรชัวร์มี 1,000 ใบ ส่วน 500 คือจำนวนนามบัตรต่อกล่อง (กับดักตัวเลข)",
+      "tags": [
+        "detail",
+        "number-trap"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q05",
+      "passage": "p2",
+      "prompt": "What will happen if the invoice is not paid by March 16?",
+      "choices": [
+        "The order will be canceled.",
+        "An additional charge will be added.",
+        "The billing office will visit the customer.",
+        "A discount will be removed."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "**detail + paraphrase** · *A 2 percent late fee will be added* → **ค่าใช้จ่ายเพิ่ม** (*additional charge* = *late fee*)\n\n- ไม่ได้บอกว่าจะยกเลิก\n- ฝ่ายบัญชีให้โทรไปถาม ไม่ได้ไปหาลูกค้า\n- ใบแจ้งหนี้ไม่มีส่วนลด",
+      "tags": [
+        "detail",
+        "paraphrase"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q06",
+      "passage": "p2",
+      "prompt": "The word \"balances\" in the last paragraph is closest in meaning to",
+      "choices": [
+        "amounts owed",
+        "equal weights",
+        "bank accounts",
+        "calm states"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "**vocabulary in context** · *unpaid balances* ในใบแจ้งหนี้ = **ยอดที่ยังค้างชำระ** → *amounts owed*\n\n- *equal weights*, *calm states* คือความหมาย \"สมดุล\" ในชีวิตประจำวัน ไม่เข้ากับบริบท\n- *bank accounts* เกี่ยวกับเงินแต่ไม่ใช่ความหมายนี้ (ค่าปรับคิดจากยอดค้าง ไม่ใช่จากบัญชีธนาคาร)",
+      "tags": [
+        "vocab-in-context",
+        "business-meaning"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q07",
+      "passage": "p3",
+      "prompt": "What problem are the writers discussing?",
+      "choices": [
+        "A speaker has canceled.",
+        "Food will arrive later than planned.",
+        "A room is not available.",
+        "Too many people have registered for the workshop."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "**main idea** · *can't deliver lunch … until 1 P.M.* แต่พักกลางวัน 12.00 → **อาหารมาช้ากว่าที่วางแผน**\n\n- วิทยากรอยู่ในเมืองแล้ว ไม่ได้ยกเลิก\n- ไม่มีการพูดถึงห้อง\n- ไม่มีการพูดถึงจำนวนผู้สมัคร",
+      "tags": [
+        "main-idea",
+        "chat"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q08",
+      "passage": "p3",
+      "prompt": "At 2:13 P.M., what does Ms. Nair mean when she writes, \"You read my mind\"?",
+      "choices": [
+        "She did not understand Mr. Ortega's message.",
+        "She was going to suggest the same idea.",
+        "She wants Mr. Ortega to read the schedule.",
+        "She thinks the idea is too risky."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "**writer's intent** · Mr. Ortega เสนอให้สลับช่วงเวลา แล้วเธอให้เหตุผลสนับสนุน (วิทยากรเริ่มเร็วได้) → *You read my mind* = **ฉันก็กำลังจะเสนอแบบนั้น**\n\n- เธอเข้าใจและเห็นด้วย ไม่ใช่ไม่เข้าใจ\n- เป็นการแปลตรงตัว ไม่ได้ขอให้อ่านตาราง\n- เธอไม่ได้คัดค้าน",
+      "tags": [
+        "intent",
+        "chat"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q09",
+      "passage": "p3",
+      "prompt": "What is suggested about the speaker for the afternoon session?",
+      "choices": [
+        "She lives far from the workshop venue.",
+        "She may be able to begin her session earlier than planned.",
+        "She has asked to change the schedule.",
+        "She works for the caterer."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "**inference** · *already in town, so she could probably start earlier* → อาจเริ่ม**เร็วกว่ากำหนด**ได้\n\n- เธออยู่ในเมืองแล้ว ข้อความไม่ได้บอกว่าอยู่ไกล\n- ทีมงานเป็นคนเสนอเปลี่ยน ไม่ใช่เธอ\n- ผู้จัดเลี้ยงเป็นอีกฝ่ายหนึ่ง",
+      "tags": [
+        "inference"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q10",
+      "passage": "p3",
+      "prompt": "What does Mr. Ortega offer to do?",
+      "choices": [
+        "Call the caterer",
+        "Contact the speaker",
+        "Tell the participants about the change",
+        "Cancel the lunch order"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "**detail** · *I'll let the participants know once it's confirmed* → **แจ้งผู้เข้าร่วม**\n\n- ผู้จัดเลี้ยงโทรมาแล้ว ไม่มีใครเสนอจะโทรกลับ\n- **Jae Kim** เป็นคนติดต่อวิทยากร (*I'll check with her*) ไม่ใช่ Mr. Ortega (กับดักสลับคน)\n- ไม่มีใครพูดถึงการยกเลิก",
+      "tags": [
+        "detail",
+        "who-trap"
+      ],
+      "difficulty": 1
+    }
+  ]
+}

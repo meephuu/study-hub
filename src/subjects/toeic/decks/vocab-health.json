@@ -1,0 +1,276 @@
+{
+  "id": "vocab-health",
+  "title": "Health & insurance",
+  "lang": "en",
+  "newPerDay": 15,
+  "tags": [
+    "vocab",
+    "health"
+  ],
+  "status": "ready",
+  "cards": [
+    {
+      "id": "appointment",
+      "front": "appointment",
+      "back": "an arrangement to see someone at a particular time",
+      "meaningTh": "การนัดหมาย",
+      "pos": "noun",
+      "ipa": "/əˈpɔɪnt.mənt/",
+      "example": "I have a dentist **appointment** at 4 P.M.",
+      "exampleTh": "ฉันมีนัดหมอฟันตอนสี่โมงเย็น",
+      "notes": "make / cancel an appointment"
+    },
+    {
+      "id": "clinic",
+      "front": "clinic",
+      "back": "a place where people go for medical advice or treatment",
+      "meaningTh": "คลินิก",
+      "pos": "noun",
+      "ipa": "/ˈklɪn.ɪk/",
+      "example": "The **clinic** is open on Saturday mornings.",
+      "exampleTh": "คลินิกเปิดเช้าวันเสาร์"
+    },
+    {
+      "id": "prescription",
+      "front": "prescription",
+      "back": "a doctor's written order for medicine",
+      "meaningTh": "ใบสั่งยา",
+      "pos": "noun",
+      "ipa": "/prɪˈskrɪp.ʃən/",
+      "example": "You need a **prescription** for this medicine.",
+      "exampleTh": "ยานี้ต้องมีใบสั่งแพทย์",
+      "notes": "v. prescribe"
+    },
+    {
+      "id": "pharmacy",
+      "front": "pharmacy",
+      "back": "a shop that sells medicine",
+      "meaningTh": "ร้านขายยา",
+      "pos": "noun",
+      "ipa": "/ˈfɑː.mə.si/",
+      "example": "The **pharmacy** is next to the hospital entrance.",
+      "exampleTh": "ร้านขายยาอยู่ข้างทางเข้าโรงพยาบาล",
+      "notes": "n. pharmacist"
+    },
+    {
+      "id": "insurance",
+      "front": "insurance",
+      "back": "an agreement in which a company pays costs if something bad happens",
+      "meaningTh": "ประกัน",
+      "pos": "noun",
+      "ipa": "/ɪnˈʃʊə.rəns/",
+      "example": "Health **insurance** is included in the benefits package.",
+      "exampleTh": "ประกันสุขภาพรวมอยู่ในสวัสดิการ",
+      "notes": "v. insure"
+    },
+    {
+      "id": "coverage",
+      "front": "coverage",
+      "back": "the things an insurance plan pays for",
+      "meaningTh": "ความคุ้มครอง",
+      "pos": "noun",
+      "ipa": "/ˈkʌv.ər.ɪdʒ/",
+      "example": "The plan provides **coverage** for dental care.",
+      "exampleTh": "แผนนี้ให้ความคุ้มครองการทำฟัน",
+      "notes": "v. cover"
+    },
+    {
+      "id": "policy",
+      "front": "policy",
+      "back": "1) an insurance contract 2) a set of rules",
+      "meaningTh": "กรมธรรม์; นโยบาย",
+      "pos": "noun",
+      "ipa": "/ˈpɒl.ə.si/",
+      "example": "Please read your **policy** carefully.",
+      "exampleTh": "โปรดอ่านกรมธรรม์ของคุณอย่างละเอียด",
+      "notes": "company policy = นโยบายบริษัท"
+    },
+    {
+      "id": "claim",
+      "front": "claim",
+      "back": "an official request for money from an insurance company",
+      "meaningTh": "การเคลมประกัน",
+      "pos": "noun",
+      "ipa": "/kleɪm/",
+      "example": "You can file a **claim** online.",
+      "exampleTh": "คุณยื่นเคลมทางออนไลน์ได้",
+      "notes": "v. claim"
+    },
+    {
+      "id": "patient",
+      "front": "patient",
+      "back": "a person receiving medical care",
+      "meaningTh": "ผู้ป่วย",
+      "pos": "noun",
+      "ipa": "/ˈpeɪ.ʃənt/",
+      "example": "The doctor sees about 30 **patients** a day.",
+      "exampleTh": "หมอตรวจผู้ป่วยประมาณ 30 คนต่อวัน",
+      "notes": "adj. patient = อดทน · n. patience"
+    },
+    {
+      "id": "physician",
+      "front": "physician",
+      "back": "a doctor",
+      "meaningTh": "แพทย์",
+      "pos": "noun",
+      "ipa": "/fɪˈzɪʃ.ən/",
+      "example": "Consult your **physician** before starting the program.",
+      "exampleTh": "ปรึกษาแพทย์ของคุณก่อนเริ่มโปรแกรม"
+    },
+    {
+      "id": "checkup",
+      "front": "checkup",
+      "back": "a general medical examination",
+      "meaningTh": "การตรวจสุขภาพ",
+      "pos": "noun",
+      "ipa": "/ˈtʃek.ʌp/",
+      "example": "Employees get a free annual **checkup**.",
+      "exampleTh": "พนักงานได้ตรวจสุขภาพประจำปีฟรี"
+    },
+    {
+      "id": "symptom",
+      "front": "symptom",
+      "back": "a sign of an illness",
+      "meaningTh": "อาการ",
+      "pos": "noun",
+      "ipa": "/ˈsɪmp.təm/",
+      "example": "If **symptoms** continue, see a doctor.",
+      "exampleTh": "หากอาการยังไม่หาย ให้ไปพบแพทย์"
+    },
+    {
+      "id": "treatment",
+      "front": "treatment",
+      "back": "medical care for an illness or injury",
+      "meaningTh": "การรักษา",
+      "pos": "noun",
+      "ipa": "/ˈtriːt.mənt/",
+      "example": "The **treatment** takes about six weeks.",
+      "exampleTh": "การรักษาใช้เวลาประมาณหกสัปดาห์",
+      "notes": "v. treat"
+    },
+    {
+      "id": "recover",
+      "front": "recover",
+      "back": "to become healthy again",
+      "meaningTh": "ฟื้นตัว, หายป่วย",
+      "pos": "verb",
+      "ipa": "/rɪˈkʌv.ər/",
+      "example": "Mr. Diaz is **recovering** from surgery.",
+      "exampleTh": "คุณดิอาซกำลังฟื้นตัวจากการผ่าตัด",
+      "notes": "n. recovery"
+    },
+    {
+      "id": "wellness",
+      "front": "wellness",
+      "back": "the state of being healthy",
+      "meaningTh": "สุขภาวะ, สุขภาพดี",
+      "pos": "noun",
+      "ipa": "/ˈwel.nəs/",
+      "example": "The company runs a **wellness** program for staff.",
+      "exampleTh": "บริษัทมีโปรแกรมส่งเสริมสุขภาพสำหรับพนักงาน"
+    },
+    {
+      "id": "dental",
+      "front": "dental",
+      "back": "relating to teeth",
+      "meaningTh": "เกี่ยวกับฟัน",
+      "pos": "adjective",
+      "ipa": "/ˈden.təl/",
+      "example": "**Dental** care is covered up to $500 a year.",
+      "exampleTh": "ค่าทำฟันได้รับความคุ้มครองสูงสุด 500 ดอลลาร์ต่อปี"
+    },
+    {
+      "id": "medical-leave",
+      "front": "medical leave",
+      "back": "time off work because of illness",
+      "meaningTh": "ลาป่วย",
+      "pos": "noun",
+      "ipa": "/ˈmed.ɪ.kəl ˌliːv/",
+      "example": "She is on **medical leave** this week.",
+      "exampleTh": "เธอลาป่วยสัปดาห์นี้"
+    },
+    {
+      "id": "emergency",
+      "front": "emergency",
+      "back": "a dangerous situation that needs action quickly",
+      "meaningTh": "เหตุฉุกเฉิน",
+      "pos": "noun",
+      "ipa": "/ɪˈmɜː.dʒən.si/",
+      "example": "In an **emergency**, use the stairs, not the elevator.",
+      "exampleTh": "ในกรณีฉุกเฉิน ให้ใช้บันได ไม่ใช่ลิฟต์"
+    },
+    {
+      "id": "nutrition",
+      "front": "nutrition",
+      "back": "the food you eat and how it affects health",
+      "meaningTh": "โภชนาการ",
+      "pos": "noun",
+      "ipa": "/njuːˈtrɪʃ.ən/",
+      "example": "The seminar covers **nutrition** and exercise.",
+      "exampleTh": "สัมมนาครอบคลุมเรื่องโภชนาการและการออกกำลังกาย"
+    },
+    {
+      "id": "premium",
+      "front": "premium",
+      "back": "the amount paid regularly for insurance",
+      "meaningTh": "เบี้ยประกัน",
+      "pos": "noun",
+      "ipa": "/ˈpriː.mi.əm/",
+      "example": "Monthly **premiums** will rise next year.",
+      "exampleTh": "เบี้ยประกันรายเดือนจะเพิ่มขึ้นปีหน้า",
+      "notes": "adj. premium = ระดับพรีเมียม"
+    },
+    {
+      "id": "fitness-center",
+      "front": "fitness center",
+      "back": "a room or building with exercise equipment",
+      "meaningTh": "ศูนย์ฟิตเนส",
+      "pos": "noun",
+      "ipa": "/ˈfɪt.nəs ˌsen.tər/",
+      "example": "The **fitness center** is free for members.",
+      "exampleTh": "ศูนย์ฟิตเนสฟรีสำหรับสมาชิก"
+    },
+    {
+      "id": "walk-in",
+      "front": "walk-in",
+      "back": "not needing an appointment",
+      "meaningTh": "ไม่ต้องนัดล่วงหน้า",
+      "pos": "adjective",
+      "ipa": "/ˈwɔːk.ɪn/",
+      "example": "The clinic accepts **walk-in** patients until noon.",
+      "exampleTh": "คลินิกรับผู้ป่วยที่ไม่ได้นัดจนถึงเที่ยง"
+    },
+    {
+      "id": "consult",
+      "front": "consult",
+      "back": "to ask an expert for advice",
+      "meaningTh": "ปรึกษา",
+      "pos": "verb",
+      "ipa": "/kənˈsʌlt/",
+      "example": "**Consult** a specialist about the pain.",
+      "exampleTh": "ปรึกษาผู้เชี่ยวชาญเรื่องอาการปวด",
+      "notes": "n. consultation, consultant"
+    },
+    {
+      "id": "hygiene",
+      "front": "hygiene",
+      "back": "keeping yourself and places clean to stay healthy",
+      "meaningTh": "สุขอนามัย",
+      "pos": "noun",
+      "ipa": "/ˈhaɪ.dʒiːn/",
+      "example": "Kitchen staff must follow strict **hygiene** rules.",
+      "exampleTh": "พนักงานครัวต้องปฏิบัติตามกฎสุขอนามัยอย่างเคร่งครัด"
+    },
+    {
+      "id": "eligible-health",
+      "front": "eligible",
+      "back": "allowed by rules to receive something",
+      "meaningTh": "มีสิทธิ์",
+      "pos": "adjective",
+      "ipa": "/ˈel.ɪ.dʒə.bəl/",
+      "example": "Employees are **eligible** for insurance after three months.",
+      "exampleTh": "พนักงานมีสิทธิ์ทำประกันหลังทำงานครบสามเดือน",
+      "notes": "be eligible for / to V"
+    }
+  ]
+}

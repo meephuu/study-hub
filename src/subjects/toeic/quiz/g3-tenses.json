@@ -1,0 +1,99 @@
+{
+  "id": "g3-tenses",
+  "title": "g3 · Tenses and modals",
+  "topic": "tenses",
+  "toeicPart": 5,
+  "chapter": "g3-tenses",
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "Our sales team ___ with clients in Singapore every quarter.",
+      "choices": ["meets", "is meeting", "met", "has met"],
+      "answer": [0],
+      "explanation": "Clue: **every quarter** = ทำเป็นประจำ → present simple ประธาน *Our sales team* เป็นเอกพจน์ → **meets**\n\n- *is meeting* = กำลังทำตอนนี้/นัดหมายครั้งเดียว ไม่ใช่กิจวัตร\n- *met* = อดีต ไม่เข้ากับ every quarter ที่ยังเป็นอยู่\n- *has met* ไม่ใช้กับคำบอกความถี่แบบนี้",
+      "tags": ["present-simple"],
+      "difficulty": 1
+    },
+    {
+      "id": "q02",
+      "prompt": "The museum ___ its doors to the public three years ago.",
+      "choices": ["has opened", "opens", "opened", "had opened"],
+      "answer": [2],
+      "explanation": "Clue: **three years ago** = เวลาในอดีตที่ระบุชัด → past simple **opened**\n\n- *has opened* ใช้กับ *ago* ไม่ได้ (กฎเหล็กของ present perfect)\n- *opens* เป็นปัจจุบัน\n- *had opened* ต้องมีอีกเหตุการณ์ในอดีตที่เกิดทีหลัง ซึ่งไม่มีในประโยค",
+      "tags": ["past-simple", "past-vs-perfect"],
+      "difficulty": 1
+    },
+    {
+      "id": "q03",
+      "prompt": "Since Ms. Garcia became director, the department ___ its spending by 15 percent.",
+      "choices": ["reduced", "has reduced", "reduces", "will reduce"],
+      "answer": [1],
+      "explanation": "Clue: **Since + clause อดีต** (since Ms. Garcia became director) → clause หลักใช้ present perfect **has reduced**\n\n- *reduced* = จบแล้วในอดีต ไม่เชื่อมถึงปัจจุบันแบบที่ since ต้องการ\n- *reduces* (present simple) ไม่ใช้กับ since\n- *will reduce* เป็นอนาคต ขัดกับ since",
+      "tags": ["present-perfect", "since"],
+      "difficulty": 2
+    },
+    {
+      "id": "q04",
+      "prompt": "The technicians ___ the computer network right now, so internet access may be slow.",
+      "choices": ["upgrade", "upgraded", "have upgraded", "are upgrading"],
+      "answer": [3],
+      "explanation": "Clue: **right now** = กำลังทำอยู่ → present continuous **are upgrading**\n\n- *upgrade* (present simple) = เป็นประจำ ไม่ใช่ตอนนี้\n- *upgraded* = อดีต จบแล้ว ไม่เข้ากับ right now\n- *have upgraded* = ทำเสร็จแล้ว แต่ประโยคบอกว่าอินเทอร์เน็ตอาจช้าเพราะงานยังทำอยู่",
+      "tags": ["present-continuous"],
+      "difficulty": 1
+    },
+    {
+      "id": "q05",
+      "prompt": "By the time the CEO arrived at the conference, the opening speech ___.",
+      "choices": ["already ended", "has already ended", "had already ended", "will already end"],
+      "answer": [2],
+      "explanation": "Clue: **By the time + past simple** (arrived) → เหตุการณ์ที่เกิดก่อน (สุนทรพจน์จบ) ใช้ past perfect **had already ended**\n\n- *already ended* (past simple) ไม่แสดงว่าเกิดก่อนอีกเหตุการณ์ ซึ่ง by the time ต้องการ\n- *has already ended* เชื่อมกับปัจจุบัน แต่ทั้งเรื่องอยู่ในอดีต\n- *will already end* เป็นอนาคต",
+      "tags": ["past-perfect", "by-the-time"],
+      "difficulty": 2
+    },
+    {
+      "id": "q06",
+      "prompt": "When the new software ___ installed, all employees will receive a training session.",
+      "choices": ["will be", "is", "was", "being"],
+      "answer": [1],
+      "explanation": "ช่องว่างอยู่ใน **time clause** (*When …*) ที่พูดถึงอนาคต (ประโยคหลักคือ *will receive*) → ใช้ present simple **is** (*is installed* = passive)\n\n- *will be* ผิดกฎ: ห้ามใช้ will ใน clause ที่ขึ้นต้นด้วย when/as soon as/if ที่พูดถึงอนาคต\n- *was* เป็นอดีต ไม่เข้ากับ will receive\n- *being* ไม่ใช่กริยาแท้",
+      "tags": ["time-clause"],
+      "difficulty": 2
+    },
+    {
+      "id": "q07",
+      "prompt": "By the end of this year, Ms. Tanaka ___ for the company for twenty years.",
+      "choices": ["will have worked", "works", "has worked", "worked"],
+      "answer": [0],
+      "explanation": "Clue: **By the end of this year** (จุดในอนาคต) → จะครบ 20 ปีก่อนหรือ ณ จุดนั้น → future perfect **will have worked**\n\n- *works* ไม่บอกการครบระยะเวลาถึงจุดในอนาคต\n- *has worked* นับถึง**ตอนนี้** ไม่ใช่ถึงสิ้นปี\n- *worked* เป็นอดีต",
+      "tags": ["future-perfect"],
+      "difficulty": 2
+    },
+    {
+      "id": "q08",
+      "prompt": "Over the past six months, the number of online orders ___ steadily.",
+      "choices": ["increases", "increased", "has increased", "is increase"],
+      "answer": [2],
+      "explanation": "Clue: **Over the past six months** = ช่วงเวลาจากอดีตจนถึงตอนนี้ → present perfect **has increased** (ประธานคือ *the number* เอกพจน์)\n\n- *increases* (present simple) ไม่ใช้กับ over the past …\n- *increased* = อดีตที่จบแล้ว แต่ช่วง \"6 เดือนที่ผ่านมา\" ยาวมาถึงปัจจุบัน\n- *is increase* ผิดรูป (be + V1)",
+      "tags": ["present-perfect", "over-the-past"],
+      "difficulty": 2
+    },
+    {
+      "id": "q09",
+      "prompt": "All employees ___ wear their identification badges while they are in the building.",
+      "choices": ["must to", "must be", "must", "musts"],
+      "answer": [2],
+      "explanation": "Modal ตามด้วย **V1** ทันที → **must** wear\n\n- *must to* ผิด: modal ไม่ตามด้วย to\n- *must be wear* ผิด: be + V1 ไม่มีในภาษาอังกฤษ\n- *musts* ผิด: modal ไม่ผันตามประธาน",
+      "tags": ["modals"],
+      "difficulty": 1
+    },
+    {
+      "id": "q10",
+      "prompt": "The package ___ been sent to the wrong address, because it still has not arrived.",
+      "choices": ["should", "must have", "can", "will"],
+      "answer": [1],
+      "explanation": "ผู้พูด**อนุมาน**เรื่องที่เกิดขึ้นแล้วในอดีตจากหลักฐาน (ของยังไม่มา) → **must have + V3**: *must have been sent* (คงถูกส่งไปผิดที่แล้ว)\n\n- *should been* ผิดรูป (ต้องเป็น should have been)\n- *can been*, *will been* ผิดรูป: หลัง modal ต้องเป็น V1 (be) ไม่ใช่ been",
+      "tags": ["modals", "must-have"],
+      "difficulty": 3
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "id": "part5-mixed-3",
+  "title": "Part 5 · Mixed practice 3",
+  "topic": "part5-mixed",
+  "toeicPart": 5,
+  "chapter": "r5-incomplete-sentences",
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "The company thanked all employees for ___ hard work this year.",
+      "choices": ["they", "them", "their", "theirs"],
+      "answer": [2],
+      "explanation": "**pronoun** · หลังช่องว่างคือ *hard work* (คำนาม) → ต้องใช้คำแสดงความเป็นเจ้าของหน้าคำนาม → **their**\n\n- *they* รูปประธาน\n- *them* รูปกรรม ไม่วางหน้าคำนาม\n- *theirs* = ของพวกเขา ใช้แทนคำนาม (ไม่มีคำนามตามหลัง)",
+      "tags": ["pronoun"],
+      "difficulty": 1
+    },
+    {
+      "id": "q02",
+      "prompt": "The new branch ___ its first customers last Monday.",
+      "choices": ["welcomes", "has welcomed", "welcomed", "will welcome"],
+      "answer": [2],
+      "explanation": "**tense** · *last Monday* = อดีตที่จบแล้ว → **past simple** → **welcomed**\n\n- *has welcomed* ใช้กับ *last …* ไม่ได้ (กับดักจาก pretest)\n- *welcomes*, *will welcome* ไม่ใช่อดีต",
+      "tags": ["tense", "weak-spot"],
+      "difficulty": 1
+    },
+    {
+      "id": "q03",
+      "prompt": "___ having little experience, Mr. Gomez was hired for the position.",
+      "choices": ["Although", "Despite", "Even though", "Because"],
+      "answer": [1],
+      "explanation": "**connector** · หลังช่องว่างคือ *having little experience* = V-ing ไม่มีประธาน → preposition · ความหมาย: มีประสบการณ์น้อย **แต่** ได้งาน → **Despite**\n\n- *Although*, *Even though* ความหมายถูก แต่เป็น conjunction ต้องมีประธาน + กริยา (*Although he had …*)\n- *Because* เป็น conjunction และความหมายผิด (ประสบการณ์น้อยไม่ใช่เหตุที่ได้งาน)",
+      "tags": ["connector", "weak-spot"],
+      "difficulty": 2
+    },
+    {
+      "id": "q04",
+      "prompt": "Your application ___, and you will hear from us within two weeks.",
+      "choices": ["has received", "has been received", "is receiving", "receives"],
+      "answer": [1],
+      "explanation": "**passive** · ใบสมัครรับตัวเองไม่ได้ (บริษัทเป็นผู้รับ) และไม่มีกรรมหลังช่องว่าง → passive · ได้รับแล้วและยังเกี่ยวข้องกับตอนนี้ → present perfect passive → **has been received**\n\n- *has received*, *is receiving*, *receives* เป็น active ทั้งหมด = ใบสมัครเป็นผู้รับ ผิดความหมาย และไม่มีกรรม",
+      "tags": ["passive", "weak-spot"],
+      "difficulty": 2
+    },
+    {
+      "id": "q05",
+      "prompt": "Each of the participants ___ a certificate at the end of the course.",
+      "choices": ["receive", "receives", "receiving", "have received"],
+      "answer": [1],
+      "explanation": "**agreement** · ประธานจริงคือ *Each* (เอกพจน์เสมอ) ไม่ใช่ *participants* → กริยาเอกพจน์ → **receives**\n\n- *receive*, *have received* เป็นรูปพหูพจน์\n- *receiving* V-ing อยู่คนเดียวเป็นกริยาหลักไม่ได้",
+      "tags": ["agreement"],
+      "difficulty": 2
+    },
+    {
+      "id": "q06",
+      "prompt": "The museum will ___ a special exhibition of modern art next month.",
+      "choices": ["host", "attend", "visit", "participate"],
+      "answer": [0],
+      "explanation": "**vocabulary** · พิพิธภัณฑ์เป็นผู้**จัด**นิทรรศการ → **host** an exhibition = เป็นเจ้าภาพจัด\n\n- *attend*, *visit* = ไปร่วม ไปชม (เป็นสิ่งที่ผู้ชมทำ ไม่ใช่พิพิธภัณฑ์)\n- *participate* ต้องมี *in* และความหมายคือเข้าร่วม",
+      "tags": ["vocabulary", "events"],
+      "difficulty": 1
+    },
+    {
+      "id": "q07",
+      "prompt": "We plan ___ two new stores in the city center next year.",
+      "choices": ["open", "opening", "to open", "opened"],
+      "answer": [2],
+      "explanation": "**verb form** · *plan* ตามด้วย **to V** → **to open**\n\n- *opening* ใช้กับกริยาอื่น เช่น *consider opening* แต่ไม่ใช้กับ *plan*\n- *open*, *opened* วางต่อกริยาหลัก *plan* โดยตรงไม่ได้",
+      "tags": ["verb-form"],
+      "difficulty": 1
+    },
+    {
+      "id": "q08",
+      "prompt": "The new laptop model is ___ than the old one.",
+      "choices": ["light", "lighter", "lightest", "more light"],
+      "answer": [1],
+      "explanation": "**comparison** · มี *than* → comparative · *light* เป็นคำพยางค์เดียว → เติม *-er* → **lighter**\n\n- *light* รูปปกติ ใช้กับ *than* ไม่ได้\n- *lightest* เป็น superlative (ใช้กับ *the*)\n- *more light* ผิด: คำพยางค์เดียวไม่ใช้ *more*",
+      "tags": ["comparison"],
+      "difficulty": 1
+    },
+    {
+      "id": "q09",
+      "prompt": "Tickets cannot be refunded ___ the event is canceled.",
+      "choices": ["unless", "despite", "although", "during"],
+      "answer": [0],
+      "explanation": "**connector** · หลังช่องว่างเป็นประโยค (*the event is canceled*) → conjunction · ความหมาย: คืนเงินไม่ได้ **เว้นแต่** งานถูกยกเลิก → **unless**\n\n- *despite*, *during* เป็น preposition ต้องตามด้วยคำนาม\n- *although* = แม้ว่า ความหมายไม่เข้า (\"คืนไม่ได้ แม้ว่างานถูกยกเลิก\" ไม่สมเหตุสมผล)",
+      "tags": ["connector"],
+      "difficulty": 2
+    },
+    {
+      "id": "q10",
+      "prompt": "The two companies finally ___ an agreement after months of discussion.",
+      "choices": ["reached", "arrived", "succeeded", "joined"],
+      "answer": [0],
+      "explanation": "**collocation** · **reach an agreement** = บรรลุข้อตกลง\n\n- *arrived* ต้องมี *at* (arrive at an agreement)\n- *succeeded* ต้องมี *in* และไม่ใช้กับ *agreement* แบบนี้\n- *joined* = เข้าร่วม ความหมายไม่ตรง",
+      "tags": ["vocabulary", "collocation"],
+      "difficulty": 2
+    }
+  ]
+}

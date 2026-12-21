@@ -1,0 +1,280 @@
+{
+  "id": "vocab-marketing",
+  "title": "Marketing & sales",
+  "lang": "en",
+  "newPerDay": 15,
+  "tags": [
+    "vocab",
+    "business",
+    "marketing"
+  ],
+  "status": "ready",
+  "cards": [
+    {
+      "id": "campaign",
+      "front": "campaign",
+      "back": "a planned series of activities to sell a product",
+      "meaningTh": "แคมเปญ",
+      "pos": "noun",
+      "ipa": "/kæmˈpeɪn/",
+      "example": "The new advertising **campaign** starts in May.",
+      "exampleTh": "แคมเปญโฆษณาใหม่จะเริ่มในเดือนพฤษภาคม"
+    },
+    {
+      "id": "advertise",
+      "front": "advertise",
+      "back": "to tell the public about a product to make people buy it",
+      "meaningTh": "โฆษณา",
+      "pos": "verb",
+      "ipa": "/ˈæd.və.taɪz/",
+      "example": "We **advertise** mainly on social media.",
+      "exampleTh": "เราโฆษณาบนโซเชียลมีเดียเป็นหลัก",
+      "notes": "n. advertisement (ad), advertising"
+    },
+    {
+      "id": "launch",
+      "front": "launch",
+      "back": "to make a new product available for the first time",
+      "meaningTh": "เปิดตัว",
+      "pos": "verb",
+      "ipa": "/lɔːntʃ/",
+      "example": "The company will **launch** its new phone next month.",
+      "exampleTh": "บริษัทจะเปิดตัวโทรศัพท์รุ่นใหม่เดือนหน้า",
+      "notes": "n. product launch"
+    },
+    {
+      "id": "discount-offer",
+      "front": "special offer",
+      "back": "a lower price or extra item for a short time",
+      "meaningTh": "ข้อเสนอพิเศษ",
+      "pos": "noun",
+      "ipa": "/ˌspeʃ.əl ˈɒf.ər/",
+      "example": "This **special offer** ends on Sunday.",
+      "exampleTh": "ข้อเสนอพิเศษนี้สิ้นสุดวันอาทิตย์",
+      "notes": "= promotion, deal"
+    },
+    {
+      "id": "target",
+      "front": "target",
+      "back": "1) a goal 2) the group of people a product is for",
+      "meaningTh": "เป้าหมาย",
+      "pos": "noun",
+      "ipa": "/ˈtɑː.ɡɪt/",
+      "example": "We exceeded our sales **target** this quarter.",
+      "exampleTh": "เราทำยอดขายเกินเป้าหมายในไตรมาสนี้",
+      "notes": "target market = ตลาดเป้าหมาย"
+    },
+    {
+      "id": "customer-base",
+      "front": "customer base",
+      "back": "all the regular customers of a business",
+      "meaningTh": "ฐานลูกค้า",
+      "pos": "noun",
+      "ipa": "/ˈkʌs.tə.mə ˌbeɪs/",
+      "example": "The firm wants to expand its **customer base** in Asia.",
+      "exampleTh": "บริษัทต้องการขยายฐานลูกค้าในเอเชีย"
+    },
+    {
+      "id": "competitor",
+      "front": "competitor",
+      "back": "a company that sells similar products",
+      "meaningTh": "คู่แข่ง",
+      "pos": "noun",
+      "ipa": "/kəmˈpet.ɪ.tər/",
+      "example": "Our prices are lower than our **competitors'**.",
+      "exampleTh": "ราคาของเราต่ำกว่าคู่แข่ง",
+      "notes": "adj. competitive"
+    },
+    {
+      "id": "market-share",
+      "front": "market share",
+      "back": "the percentage of all sales in a market that a company has",
+      "meaningTh": "ส่วนแบ่งตลาด",
+      "pos": "noun",
+      "ipa": "/ˌmɑː.kɪt ˈʃeər/",
+      "example": "The brand increased its **market share** to 15 percent.",
+      "exampleTh": "แบรนด์เพิ่มส่วนแบ่งตลาดเป็น 15 เปอร์เซ็นต์"
+    },
+    {
+      "id": "survey",
+      "front": "survey",
+      "back": "a set of questions to find out people's opinions",
+      "meaningTh": "แบบสำรวจ",
+      "pos": "noun",
+      "ipa": "/ˈsɜː.veɪ/",
+      "example": "Please take a few minutes to complete our **survey**.",
+      "exampleTh": "โปรดสละเวลาสักครู่ทำแบบสำรวจของเรา",
+      "notes": "conduct a survey = ทำการสำรวจ"
+    },
+    {
+      "id": "feedback",
+      "front": "feedback",
+      "back": "opinions about how good something is",
+      "meaningTh": "ความคิดเห็น, ข้อเสนอแนะ",
+      "pos": "noun",
+      "ipa": "/ˈfiːd.bæk/",
+      "example": "Customer **feedback** helped us improve the app.",
+      "exampleTh": "ความคิดเห็นของลูกค้าช่วยให้เราปรับปรุงแอป",
+      "notes": "uncountable: no \"a\", no \"-s\""
+    },
+    {
+      "id": "brand",
+      "front": "brand",
+      "back": "a product name made by a particular company",
+      "meaningTh": "แบรนด์, ตราสินค้า",
+      "pos": "noun",
+      "ipa": "/brænd/",
+      "example": "The **brand** is popular with young people.",
+      "exampleTh": "แบรนด์นี้ได้รับความนิยมในหมู่คนหนุ่มสาว",
+      "notes": "brand awareness = การรู้จักแบรนด์"
+    },
+    {
+      "id": "demand",
+      "front": "demand",
+      "back": "the need or wish of customers to buy something",
+      "meaningTh": "ความต้องการ (ของตลาด)",
+      "pos": "noun",
+      "ipa": "/dɪˈmɑːnd/",
+      "example": "**Demand** for electric cars is growing.",
+      "exampleTh": "ความต้องการรถยนต์ไฟฟ้ากำลังเพิ่มขึ้น",
+      "notes": "in demand = เป็นที่ต้องการ"
+    },
+    {
+      "id": "promotional",
+      "front": "promotional",
+      "back": "used to advertise something",
+      "meaningTh": "เพื่อการส่งเสริมการขาย",
+      "pos": "adjective",
+      "ipa": "/prəˈməʊ.ʃən.əl/",
+      "example": "Free samples were given out as a **promotional** event.",
+      "exampleTh": "มีการแจกตัวอย่างฟรีเป็นกิจกรรมส่งเสริมการขาย"
+    },
+    {
+      "id": "sales-representative",
+      "front": "sales representative",
+      "back": "a person who sells a company's products",
+      "meaningTh": "พนักงานขาย",
+      "pos": "noun",
+      "ipa": "/seɪlz ˌrep.rɪˈzen.tə.tɪv/",
+      "example": "A **sales representative** will contact you shortly.",
+      "exampleTh": "พนักงานขายจะติดต่อคุณในไม่ช้า",
+      "notes": "= sales rep"
+    },
+    {
+      "id": "client",
+      "front": "client",
+      "back": "a person or company that pays for a service",
+      "meaningTh": "ลูกค้า (บริการ)",
+      "pos": "noun",
+      "ipa": "/ˈklaɪ.ənt/",
+      "example": "We meet with each **client** once a month.",
+      "exampleTh": "เราพบลูกค้าแต่ละรายเดือนละครั้ง"
+    },
+    {
+      "id": "loyal",
+      "front": "loyal",
+      "back": "continuing to buy from the same company",
+      "meaningTh": "ภักดี",
+      "pos": "adjective",
+      "ipa": "/ˈlɔɪ.əl/",
+      "example": "We thank our **loyal** customers with special offers.",
+      "exampleTh": "เราขอบคุณลูกค้าประจำด้วยข้อเสนอพิเศษ",
+      "notes": "n. loyalty: loyalty program"
+    },
+    {
+      "id": "exceed",
+      "front": "exceed",
+      "back": "to be greater than a number or amount",
+      "meaningTh": "เกิน, สูงกว่า",
+      "pos": "verb",
+      "ipa": "/ɪkˈsiːd/",
+      "example": "Sales **exceeded** expectations.",
+      "exampleTh": "ยอดขายสูงกว่าที่คาดไว้"
+    },
+    {
+      "id": "strategy",
+      "front": "strategy",
+      "back": "a plan to achieve a goal",
+      "meaningTh": "กลยุทธ์",
+      "pos": "noun",
+      "ipa": "/ˈstræt.ə.dʒi/",
+      "example": "Our marketing **strategy** focuses on young buyers.",
+      "exampleTh": "กลยุทธ์การตลาดของเราเน้นผู้ซื้อวัยหนุ่มสาว",
+      "notes": "adj. strategic"
+    },
+    {
+      "id": "endorse",
+      "front": "endorse",
+      "back": "to say publicly that you support a product",
+      "meaningTh": "รับรอง, สนับสนุน (สินค้า)",
+      "pos": "verb",
+      "ipa": "/ɪnˈdɔːs/",
+      "example": "The shoes are **endorsed** by a famous athlete.",
+      "exampleTh": "รองเท้าได้รับการรับรองจากนักกีฬาชื่อดัง",
+      "notes": "n. endorsement"
+    },
+    {
+      "id": "feature",
+      "front": "feature",
+      "back": "an important part or quality of a product",
+      "meaningTh": "คุณสมบัติเด่น",
+      "pos": "noun",
+      "ipa": "/ˈfiː.tʃər/",
+      "example": "The camera's best **feature** is its long battery life.",
+      "exampleTh": "คุณสมบัติเด่นของกล้องคือแบตเตอรี่ที่ใช้งานได้นาน",
+      "notes": "v. feature = มี…เป็นจุดเด่น"
+    },
+    {
+      "id": "trend",
+      "front": "trend",
+      "back": "a general change in a particular direction",
+      "meaningTh": "แนวโน้ม",
+      "pos": "noun",
+      "ipa": "/trend/",
+      "example": "Online shopping is a growing **trend**.",
+      "exampleTh": "การซื้อของออนไลน์เป็นแนวโน้มที่กำลังเติบโต"
+    },
+    {
+      "id": "consumer",
+      "front": "consumer",
+      "back": "a person who buys goods for their own use",
+      "meaningTh": "ผู้บริโภค",
+      "pos": "noun",
+      "ipa": "/kənˈsjuː.mər/",
+      "example": "**Consumers** are paying more attention to prices.",
+      "exampleTh": "ผู้บริโภคใส่ใจราคามากขึ้น"
+    },
+    {
+      "id": "sample",
+      "front": "sample",
+      "back": "a small amount of a product to try",
+      "meaningTh": "ตัวอย่างสินค้า",
+      "pos": "noun",
+      "ipa": "/ˈsɑːm.pəl/",
+      "example": "Free **samples** are available at the counter.",
+      "exampleTh": "มีตัวอย่างสินค้าฟรีที่เคาน์เตอร์"
+    },
+    {
+      "id": "retail",
+      "front": "retail",
+      "back": "selling goods to the public in stores",
+      "meaningTh": "ค้าปลีก",
+      "pos": "adjective",
+      "ipa": "/ˈriː.teɪl/",
+      "example": "The **retail** price is $49.",
+      "exampleTh": "ราคาขายปลีกคือ 49 ดอลลาร์",
+      "notes": "wholesale = ค้าส่ง · n. retailer"
+    },
+    {
+      "id": "outlet",
+      "front": "outlet",
+      "back": "a shop that sells a company's products",
+      "meaningTh": "ร้านค้า, จุดจำหน่าย",
+      "pos": "noun",
+      "ipa": "/ˈaʊt.let/",
+      "example": "The brand has 50 **outlets** across the country.",
+      "exampleTh": "แบรนด์มีจุดจำหน่าย 50 แห่งทั่วประเทศ",
+      "notes": "also = ปลั๊กไฟ"
+    }
+  ]
+}

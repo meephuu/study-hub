@@ -1,0 +1,99 @@
+{
+  "id": "part5-vocab-1",
+  "title": "Part 5 · Vocabulary 1",
+  "topic": "vocabulary",
+  "toeicPart": 5,
+  "chapter": "v1-vocabulary",
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "Please ___ your seat at least 24 hours in advance.",
+      "choices": ["reserve", "preserve", "deserve", "observe"],
+      "answer": [0],
+      "explanation": "**reserve a seat** = จองที่นั่ง และ *in advance* (ล่วงหน้า) ยืนยันความหมาย\n\n- *preserve* = รักษาไว้ อนุรักษ์ (preserve food)\n- *deserve* = สมควรได้รับ\n- *observe* = สังเกต ปฏิบัติตาม (กฎ)",
+      "tags": ["lookalike", "travel"],
+      "difficulty": 1
+    },
+    {
+      "id": "q02",
+      "prompt": "The manager asked all staff to ___ the new safety procedures.",
+      "choices": ["comply", "follow", "attend", "respond"],
+      "answer": [1],
+      "explanation": "**follow procedures** = ปฏิบัติตามขั้นตอน และ *follow* มีกรรมตามได้ทันที\n\n- *comply* ความหมายถูก แต่ต้องมี **with** (comply with the procedures)\n- *respond* ต้องมี **to** และหมายถึงตอบสนอง\n- *attend* = เข้าร่วม (attend a meeting) ใช้กับขั้นตอนไม่ได้",
+      "tags": ["collocation"],
+      "difficulty": 2
+    },
+    {
+      "id": "q03",
+      "prompt": "Our customer service team will ___ your inquiry within 24 hours.",
+      "choices": ["respond", "reply", "answer", "talk"],
+      "answer": [2],
+      "explanation": "หลังช่องว่างมีกรรม *your inquiry* ทันที → ต้องเป็นกริยาที่มีกรรมได้ → **answer** your inquiry\n\n- *respond*, *reply* ความหมายถูก แต่ต้องมี **to** (respond to your inquiry)\n- *talk* ต้องมีบุพบท (talk about) และความหมายไม่ตรง",
+      "tags": ["transitive"],
+      "difficulty": 2
+    },
+    {
+      "id": "q04",
+      "prompt": "The hotel is ___ located, just a five-minute walk from the train station.",
+      "choices": ["conveniently", "generously", "punctually", "urgently"],
+      "answer": [0],
+      "explanation": "**conveniently located** = ตั้งอยู่ในที่ที่สะดวก เป็นคำคู่ที่พบบ่อยมากในโฆษณาโรงแรม/อสังหาฯ และส่วนหลังจุลภาคยืนยัน (เดินไปสถานีแค่ 5 นาที)\n\n- *generously* = อย่างใจกว้าง\n- *punctually* = อย่างตรงเวลา\n- *urgently* = อย่างเร่งด่วน",
+      "tags": ["collocation", "adverb-adjective"],
+      "difficulty": 1
+    },
+    {
+      "id": "q05",
+      "prompt": "The company will ___ a new line of kitchen appliances next spring.",
+      "choices": ["raise", "assign", "launch", "attend"],
+      "answer": [2],
+      "explanation": "**launch a product (line)** = เปิดตัวสินค้า\n\n- *raise* = ยกขึ้น เพิ่ม (raise prices, raise funds)\n- *assign* = มอบหมาย (assign a task)\n- *attend* = เข้าร่วม",
+      "tags": ["collocation", "marketing"],
+      "difficulty": 1
+    },
+    {
+      "id": "q06",
+      "prompt": "Ms. Chen has ___ experience in international marketing.",
+      "choices": ["expensive", "extensive", "expansive", "extended"],
+      "answer": [1],
+      "explanation": "**extensive experience** = ประสบการณ์มาก กว้างขวาง เป็นคำคู่ที่ใช้ในประกาศรับสมัครงานและประวัติ\n\n- *expensive* = แพง (คำหน้าตาคล้าย)\n- *expansive* = กว้างใหญ่ (พื้นที่) หรือเปิดเผย (คน)\n- *extended* = ยืดออก ขยายเวลา (an extended deadline) ไม่ใช้กับประสบการณ์",
+      "tags": ["lookalike", "personnel"],
+      "difficulty": 2
+    },
+    {
+      "id": "q07",
+      "prompt": "All employees must ___ their timesheets by 5 P.M. on Friday.",
+      "choices": ["submit", "admit", "commit", "permit"],
+      "answer": [0],
+      "explanation": "**submit** = ส่ง (เอกสาร งาน) · *submit a timesheet / report / application*\n\n- *admit* = ยอมรับ อนุญาตให้เข้า\n- *commit* = ทำ (ความผิด) ผูกมัด\n- *permit* = อนุญาต",
+      "tags": ["lookalike", "office"],
+      "difficulty": 1
+    },
+    {
+      "id": "q08",
+      "prompt": "Due to a scheduling ___, the meeting has been moved to Thursday.",
+      "choices": ["contest", "contract", "conflict", "content"],
+      "answer": [2],
+      "explanation": "**scheduling conflict** = ตารางเวลาชนกัน จึงต้องย้ายการประชุม\n\n- *contest* = การแข่งขัน\n- *contract* = สัญญา\n- *content* = เนื้อหา",
+      "tags": ["collocation", "office"],
+      "difficulty": 2
+    },
+    {
+      "id": "q09",
+      "prompt": "The new policy will ___ all employees, including part-time staff.",
+      "choices": ["effect", "affect", "infect", "perfect"],
+      "answer": [1],
+      "explanation": "ช่องว่างอยู่หลัง *will* → ต้องเป็นกริยา และความหมาย \"ส่งผลต่อ\" → **affect**\n\n- *effect* ส่วนใหญ่ใช้เป็น**คำนาม** (ผล) คู่ที่สับสนที่สุดคู่หนึ่ง\n- *infect* = ติดเชื้อ\n- *perfect* = สมบูรณ์แบบ",
+      "tags": ["confusing", "affect-effect"],
+      "difficulty": 2
+    },
+    {
+      "id": "q10",
+      "prompt": "The warranty ___ all repairs for two years from the date of purchase.",
+      "choices": ["recovers", "discovers", "uncovers", "covers"],
+      "answer": [3],
+      "explanation": "**cover** = ครอบคลุม (ประกัน การรับประกัน ค่าใช้จ่าย) · *The warranty covers repairs.*\n\n- *recover* = ฟื้นตัว ได้คืน\n- *discover* = ค้นพบ\n- *uncover* = เปิดเผย",
+      "tags": ["purchasing"],
+      "difficulty": 1
+    }
+  ]
+}

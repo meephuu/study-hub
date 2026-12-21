@@ -1,0 +1,99 @@
+{
+  "id": "part5-mixed-1",
+  "title": "Part 5 · Mixed practice 1",
+  "topic": "part5-mixed",
+  "toeicPart": 5,
+  "chapter": "r5-incomplete-sentences",
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "The marketing team prepared a ___ analysis of last year's sales.",
+      "choices": ["detail", "detailed", "detailing", "details"],
+      "answer": [1],
+      "explanation": "**word form** · ช่องว่างอยู่ระหว่าง *a* กับคำนาม *analysis* → ต้องเป็น **adjective** → **detailed** (ละเอียด)\n\n- *detail* / *details* เป็นคำนาม (หรือกริยา) ขยายคำนามแบบนี้ไม่ได้\n- *detailing* เป็น V-ing ไม่ใช้เป็น adjective ในความหมาย \"ละเอียด\"",
+      "tags": ["word-form"],
+      "difficulty": 1
+    },
+    {
+      "id": "q02",
+      "prompt": "The company ___ its new headquarters in Singapore two years ago.",
+      "choices": ["opens", "has opened", "opened", "will open"],
+      "answer": [2],
+      "explanation": "**tense** · คำบอกเวลา *two years ago* = อดีตที่จบแล้ว → **past simple** → **opened**\n\n- *has opened* (present perfect) ใช้กับ *ago* ไม่ได้ (กับดักเดียวกับ pretest ข้อ 4)\n- *opens* ปัจจุบัน, *will open* อนาคต ขัดกับ *ago*",
+      "tags": ["tense", "weak-spot"],
+      "difficulty": 1
+    },
+    {
+      "id": "q03",
+      "prompt": "___ the train was delayed, most of the participants arrived on time.",
+      "choices": ["Despite", "Although", "Because of", "However"],
+      "answer": [1],
+      "explanation": "**connector** · หลังช่องว่างคือ *the train was delayed* = ประโยค (มีกริยา *was*) → ต้องเป็น **conjunction** · ความหมาย: รถไฟช้า **แต่** คนมาทัน → ขัดแย้ง → **Although**\n\n- *Despite*, *Because of* เป็น preposition ต้องตามด้วยคำนาม (*despite the delay*)\n- *However* เป็น transition เชื่อมสองประโยคที่แยกกัน ไม่ใช้นำหน้า clause แบบนี้",
+      "tags": ["connector", "weak-spot"],
+      "difficulty": 2
+    },
+    {
+      "id": "q04",
+      "prompt": "The office windows ___ once a month by an outside company.",
+      "choices": ["clean", "are cleaned", "are cleaning", "have cleaned"],
+      "answer": [1],
+      "explanation": "**passive** · หน้าต่างทำความสะอาดตัวเองไม่ได้ + ไม่มีกรรมหลังช่องว่าง + มี *by an outside company* → passive · *once a month* = เป็นประจำ → present simple passive → **are cleaned**\n\n- *clean*, *have cleaned* เป็น active ต้องมีกรรมตามหลัง\n- *are cleaning* = หน้าต่างกำลังทำความสะอาด (ผิดความหมาย)",
+      "tags": ["passive", "weak-spot"],
+      "difficulty": 2
+    },
+    {
+      "id": "q05",
+      "prompt": "Ms. Tanaka prefers to review the contracts ___ before they are sent to clients.",
+      "choices": ["her", "hers", "herself", "she"],
+      "answer": [2],
+      "explanation": "**pronoun** · ประโยคครบแล้ว (*Ms. Tanaka prefers to review the contracts*) ช่องว่างใช้เน้นว่า \"ด้วยตัวเอง\" → **herself**\n\n- *her* เป็นกรรมหรือหน้าคำนาม แต่ *the contracts* เป็นกรรมไปแล้ว\n- *hers* = ของเธอ (ใช้แทนคำนาม)\n- *she* เป็นรูปประธาน วางหลังกรรมไม่ได้",
+      "tags": ["pronoun"],
+      "difficulty": 2
+    },
+    {
+      "id": "q06",
+      "prompt": "The list of approved suppliers ___ updated every quarter.",
+      "choices": ["is", "are", "were", "have"],
+      "answer": [0],
+      "explanation": "**agreement** · ประธานจริงคือ *The list* (เอกพจน์) ไม่ใช่ *suppliers* (อยู่ใน *of …*) และ *every quarter* = เป็นประจำ → **is** updated\n\n- *are*, *were* เป็นพหูพจน์ (จับผิดประธานเป็น *suppliers*) และ *were* เป็นอดีต\n- *have updated* เป็น active (รายชื่ออัปเดตเองไม่ได้ และไม่มีกรรมตามหลัง) อีกทั้งประธานเอกพจน์ต้องใช้ *has*",
+      "tags": ["agreement"],
+      "difficulty": 2
+    },
+    {
+      "id": "q07",
+      "prompt": "Visitors ___ cars are parked in the loading area will be asked to move them.",
+      "choices": ["who", "whose", "which", "whom"],
+      "answer": [1],
+      "explanation": "**relative clause** · *Visitors ___ cars* = รถ**ของ**ผู้มาเยือน → ความเป็นเจ้าของ → **whose** (ตามด้วยคำนามทันที)\n\n- *who* ต้องตามด้วยกริยา (who park …)\n- *which* ใช้กับสิ่งของ ไม่ใช่คน\n- *whom* เป็นกรรม ไม่ตามด้วยคำนามแบบนี้",
+      "tags": ["relative"],
+      "difficulty": 2
+    },
+    {
+      "id": "q08",
+      "prompt": "The hotel offers a ___ shuttle service to and from the airport.",
+      "choices": ["complimentary", "complementary", "compliment", "complimenting"],
+      "answer": [0],
+      "explanation": "**vocabulary (คำหน้าตาคล้ายกัน)** · ช่องว่างหน้าคำนาม → adjective · ความหมาย \"ฟรี\" → **complimentary** shuttle = รถรับส่งฟรี\n\n- *complementary* = ที่เสริมกัน (complementary colors)\n- *compliment* คำนาม/กริยา = คำชม\n- *complimenting* V-ing ไม่ใช่ adjective ความหมายนี้",
+      "tags": ["vocabulary", "confusing"],
+      "difficulty": 2
+    },
+    {
+      "id": "q09",
+      "prompt": "The manager suggested ___ the meeting until Monday.",
+      "choices": ["postpone", "to postpone", "postponing", "postponed"],
+      "answer": [2],
+      "explanation": "**verb form** · *suggest* ตามด้วย **V-ing** → **postponing**\n\n- *to postpone* ผิด: ไม่พูด *suggest to do*\n- *postpone* (V1) ต้องมีประธาน (*suggested that we postpone*)\n- *postponed* เป็นอดีต/V3 วางต่อกริยาหลักแบบนี้ไม่ได้",
+      "tags": ["verb-form"],
+      "difficulty": 2
+    },
+    {
+      "id": "q10",
+      "prompt": "This year's conference attracted ___ visitors than last year's.",
+      "choices": ["many", "more", "most", "much"],
+      "answer": [1],
+      "explanation": "**comparison** · มี *than* → ต้องใช้รูป **comparative** → **more** visitors than\n\n- *many* รูปปกติ ใช้กับ *than* ไม่ได้\n- *most* เป็น superlative ใช้กับ *the* ไม่ใช่ *than*\n- *much* ใช้กับนามนับไม่ได้ แต่ *visitors* นับได้",
+      "tags": ["comparison"],
+      "difficulty": 1
+    }
+  ]
+}

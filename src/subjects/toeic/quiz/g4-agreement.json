@@ -1,0 +1,99 @@
+{
+  "id": "g4-agreement",
+  "title": "g4 · Subject–verb agreement",
+  "topic": "agreement",
+  "toeicPart": 5,
+  "chapter": "g4-agreement",
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "The price of the new laptops ___ higher than we expected.",
+      "choices": ["are", "were", "is", "have been"],
+      "answer": [2],
+      "explanation": "ตัด *of the new laptops* → ประธานจริงคือ **The price** (เอกพจน์) → **is**\n\n- *are*, *were*, *have been* ผันตาม *laptops* ซึ่งเป็นส่วนขยาย ไม่ใช่ประธาน",
+      "tags": ["of-phrase"],
+      "difficulty": 1
+    },
+    {
+      "id": "q02",
+      "prompt": "Each of the conference rooms ___ a projector and a whiteboard.",
+      "choices": ["have", "has", "are having", "were having"],
+      "answer": [1],
+      "explanation": "**Each of** + พหูพจน์ → ประธานคือ *each* (แต่ละห้อง) เป็น**เอกพจน์** → **has**\n\n- *have* ผันตาม rooms ซึ่งเป็นกับดัก\n- *are having*, *were having* เป็นพหูพจน์ และ have ในความหมาย \"มี\" ไม่ใช้รูป continuous",
+      "tags": ["each"],
+      "difficulty": 1
+    },
+    {
+      "id": "q03",
+      "prompt": "The number of visitors to the museum ___ doubled since the new wing opened.",
+      "choices": ["have", "are", "were", "has"],
+      "answer": [3],
+      "explanation": "**The number of** = จำนวน (เอกพจน์) และ *since* + clause อดีต ต้องใช้ present perfect → **has** doubled\n\n- *have* ผันตาม visitors (กับดัก the number of / a number of)\n- *are*, *were* ทำให้เป็น passive (are doubled) และผันพหูพจน์ ผิดทั้งสองอย่าง",
+      "tags": ["the-number-of"],
+      "difficulty": 2
+    },
+    {
+      "id": "q04",
+      "prompt": "The new office equipment ___ easy to use and much quieter than the old machines.",
+      "choices": ["are", "is", "were", "have"],
+      "answer": [1],
+      "explanation": "*equipment* เป็น**คำนามนับไม่ได้** → กริยาเอกพจน์ **is**\n\n- *are*, *were* ใช้กับพหูพจน์ (คนชอบคิดว่าอุปกรณ์มีหลายชิ้นจึงเป็นพหูพจน์)\n- *have easy to use* ผิดโครงสร้าง และเป็นพหูพจน์",
+      "tags": ["uncountable"],
+      "difficulty": 2
+    },
+    {
+      "id": "q05",
+      "prompt": "A number of customers ___ asked for a printed copy of the catalog.",
+      "choices": ["has", "is", "have", "was"],
+      "answer": [2],
+      "explanation": "**A number of** = หลาย ๆ (พหูพจน์) → **have** asked\n\n- *has* ใช้กับ *the number of* ไม่ใช่ *a number of*\n- *is*, *was* เป็นเอกพจน์ และ *is asked for* จะเป็น passive ซึ่งผิดความหมาย (ลูกค้าเป็นผู้ขอ)",
+      "tags": ["a-number-of"],
+      "difficulty": 2
+    },
+    {
+      "id": "q06",
+      "prompt": "The manager, along with three members of her team, ___ traveling to Seoul next week.",
+      "choices": ["are", "were", "have", "is"],
+      "answer": [3],
+      "explanation": "*A along with B* → ผันตาม **A** = *The manager* (เอกพจน์) → **is** traveling\n\n- *are* ผันตาม three members ซึ่งเป็นส่วนเสริมในจุลภาค\n- *were* เป็นอดีตและพหูพจน์ ขัดกับ next week\n- *have traveling* ผิดโครงสร้าง",
+      "tags": ["along-with"],
+      "difficulty": 2
+    },
+    {
+      "id": "q07",
+      "prompt": "Neither the director nor the board members ___ available for comment yesterday.",
+      "choices": ["was", "were", "is", "has been"],
+      "answer": [1],
+      "explanation": "*neither … nor* → ผันตามคำที่**ใกล้กริยาที่สุด** = *the board members* (พหูพจน์) และ *yesterday* = อดีต → **were**\n\n- *was* ผันตาม director ซึ่งอยู่ไกลกว่า\n- *is* เป็นปัจจุบัน\n- *has been* เป็นเอกพจน์ และ present perfect ใช้กับ yesterday ไม่ได้",
+      "tags": ["neither-nor"],
+      "difficulty": 2
+    },
+    {
+      "id": "q08",
+      "prompt": "Most of the furniture in the lobby ___ replaced last month.",
+      "choices": ["was", "were", "have been", "are"],
+      "answer": [0],
+      "explanation": "*Most of* + **furniture** (นับไม่ได้) → เอกพจน์ และ *last month* = อดีต → **was** replaced\n\n- *were* ผันพหูพจน์\n- *have been* เป็นพหูพจน์ และใช้กับ last month ไม่ได้\n- *are* เป็นปัจจุบันพหูพจน์",
+      "tags": ["most-of", "uncountable"],
+      "difficulty": 2
+    },
+    {
+      "id": "q09",
+      "prompt": "Reducing energy costs ___ one of the company's main goals this year.",
+      "choices": ["are", "were", "is", "have"],
+      "answer": [2],
+      "explanation": "ประธานคือ **gerund** *Reducing energy costs* (การลดค่าพลังงาน = เรื่องเดียว) → เอกพจน์ **is**\n\n- *are*, *were* ผันตาม costs หรือ goals ซึ่งไม่ใช่ประธาน\n- *have one of the goals* ผิดความหมายและเป็นพหูพจน์",
+      "tags": ["gerund-subject"],
+      "difficulty": 2
+    },
+    {
+      "id": "q10",
+      "prompt": "The employees who ___ in the downtown office will receive parking passes.",
+      "choices": ["work", "works", "is working", "has worked"],
+      "answer": [0],
+      "explanation": "กริยาใน relative clause ผันตามคำนามที่ *who* ขยาย = **The employees** (พหูพจน์) → **work**\n\n- *works*, *is working*, *has worked* เป็นเอกพจน์ทั้งหมด",
+      "tags": ["relative-clause"],
+      "difficulty": 1
+    }
+  ]
+}

@@ -1,0 +1,276 @@
+{
+  "id": "vocab-property",
+  "title": "Property & construction",
+  "lang": "en",
+  "newPerDay": 15,
+  "tags": [
+    "vocab",
+    "property"
+  ],
+  "status": "ready",
+  "cards": [
+    {
+      "id": "lease",
+      "front": "lease",
+      "back": "a legal agreement to rent a building or land",
+      "meaningTh": "สัญญาเช่า",
+      "pos": "noun",
+      "ipa": "/liːs/",
+      "example": "We signed a five-year **lease** for the office.",
+      "exampleTh": "เราเซ็นสัญญาเช่าสำนักงานห้าปี",
+      "notes": "v. lease"
+    },
+    {
+      "id": "tenant",
+      "front": "tenant",
+      "back": "a person or company that rents a building",
+      "meaningTh": "ผู้เช่า",
+      "pos": "noun",
+      "ipa": "/ˈten.ənt/",
+      "example": "**Tenants** must give 30 days' notice before moving out.",
+      "exampleTh": "ผู้เช่าต้องแจ้งล่วงหน้า 30 วันก่อนย้ายออก",
+      "notes": "landlord = เจ้าของที่ให้เช่า"
+    },
+    {
+      "id": "landlord",
+      "front": "landlord",
+      "back": "a person who rents a building to others",
+      "meaningTh": "เจ้าของบ้าน/อาคารที่ให้เช่า",
+      "pos": "noun",
+      "ipa": "/ˈlænd.lɔːd/",
+      "example": "Contact the **landlord** about the broken heater.",
+      "exampleTh": "ติดต่อเจ้าของห้องเรื่องเครื่องทำความร้อนที่เสีย"
+    },
+    {
+      "id": "property",
+      "front": "property",
+      "back": "a building or land",
+      "meaningTh": "อสังหาริมทรัพย์",
+      "pos": "noun",
+      "ipa": "/ˈprɒp.ə.ti/",
+      "example": "The **property** includes a large parking area.",
+      "exampleTh": "อสังหาฯ แห่งนี้มีที่จอดรถขนาดใหญ่"
+    },
+    {
+      "id": "renovate",
+      "front": "renovate",
+      "back": "to repair and improve a building",
+      "meaningTh": "ปรับปรุง (อาคาร)",
+      "pos": "verb",
+      "ipa": "/ˈren.ə.veɪt/",
+      "example": "The lobby is being **renovated**.",
+      "exampleTh": "ล็อบบี้กำลังได้รับการปรับปรุง",
+      "notes": "n. renovation"
+    },
+    {
+      "id": "construction",
+      "front": "construction",
+      "back": "the work of building something",
+      "meaningTh": "การก่อสร้าง",
+      "pos": "noun",
+      "ipa": "/kənˈstrʌk.ʃən/",
+      "example": "**Construction** of the new wing will begin in June.",
+      "exampleTh": "การก่อสร้างอาคารส่วนใหม่จะเริ่มในเดือนมิถุนายน",
+      "notes": "under construction = กำลังก่อสร้าง"
+    },
+    {
+      "id": "contractor",
+      "front": "contractor",
+      "back": "a company paid to do building work",
+      "meaningTh": "ผู้รับเหมา",
+      "pos": "noun",
+      "ipa": "/kənˈtræk.tər/",
+      "example": "We hired a **contractor** to repair the roof.",
+      "exampleTh": "เราจ้างผู้รับเหมามาซ่อมหลังคา"
+    },
+    {
+      "id": "utilities",
+      "front": "utilities",
+      "back": "services such as electricity, gas and water",
+      "meaningTh": "ค่าน้ำค่าไฟ, สาธารณูปโภค",
+      "pos": "noun",
+      "ipa": "/juːˈtɪl.ə.tiz/",
+      "example": "Rent includes **utilities**.",
+      "exampleTh": "ค่าเช่ารวมค่าน้ำค่าไฟแล้ว"
+    },
+    {
+      "id": "spacious",
+      "front": "spacious",
+      "back": "having a lot of space",
+      "meaningTh": "กว้างขวาง",
+      "pos": "adjective",
+      "ipa": "/ˈspeɪ.ʃəs/",
+      "example": "The apartment has a **spacious** living room.",
+      "exampleTh": "อพาร์ตเมนต์มีห้องนั่งเล่นที่กว้างขวาง"
+    },
+    {
+      "id": "vacant",
+      "front": "vacant",
+      "back": "empty; not being used",
+      "meaningTh": "ว่าง (ไม่มีคนใช้)",
+      "pos": "adjective",
+      "ipa": "/ˈveɪ.kənt/",
+      "example": "The third floor has been **vacant** for months.",
+      "exampleTh": "ชั้นสามว่างมาหลายเดือนแล้ว",
+      "notes": "n. vacancy"
+    },
+    {
+      "id": "real-estate",
+      "front": "real estate",
+      "back": "property such as buildings and land; the business of selling it",
+      "meaningTh": "อสังหาริมทรัพย์",
+      "pos": "noun",
+      "ipa": "/ˈrɪəl ɪˌsteɪt/",
+      "example": "She works as a **real estate** agent.",
+      "exampleTh": "เธอทำงานเป็นนายหน้าอสังหาริมทรัพย์"
+    },
+    {
+      "id": "blueprint",
+      "front": "blueprint",
+      "back": "a detailed plan of a building",
+      "meaningTh": "พิมพ์เขียว",
+      "pos": "noun",
+      "ipa": "/ˈbluː.prɪnt/",
+      "example": "The architect showed us the **blueprints**.",
+      "exampleTh": "สถาปนิกให้เราดูพิมพ์เขียว"
+    },
+    {
+      "id": "architect",
+      "front": "architect",
+      "back": "a person who designs buildings",
+      "meaningTh": "สถาปนิก",
+      "pos": "noun",
+      "ipa": "/ˈɑː.kɪ.tekt/",
+      "example": "The **architect** won an award for the library design.",
+      "exampleTh": "สถาปนิกได้รับรางวัลจากการออกแบบห้องสมุด"
+    },
+    {
+      "id": "permit",
+      "front": "permit",
+      "back": "an official document that allows you to do something",
+      "meaningTh": "ใบอนุญาต",
+      "pos": "noun",
+      "ipa": "/ˈpɜː.mɪt/",
+      "example": "You need a building **permit** for the extension.",
+      "exampleTh": "คุณต้องมีใบอนุญาตก่อสร้างสำหรับส่วนต่อเติม",
+      "notes": "v. permit /pəˈmɪt/ = อนุญาต"
+    },
+    {
+      "id": "relocate",
+      "front": "relocate",
+      "back": "to move to a new place",
+      "meaningTh": "ย้าย (ที่ตั้ง)",
+      "pos": "verb",
+      "ipa": "/ˌriː.ləʊˈkeɪt/",
+      "example": "The company **relocated** its headquarters to Bangkok.",
+      "exampleTh": "บริษัทย้ายสำนักงานใหญ่ไปกรุงเทพฯ",
+      "notes": "n. relocation"
+    },
+    {
+      "id": "premises",
+      "front": "premises",
+      "back": "the buildings and land a business uses",
+      "meaningTh": "สถานที่ (ของกิจการ)",
+      "pos": "noun",
+      "ipa": "/ˈprem.ɪ.sɪz/",
+      "example": "Smoking is not allowed on the **premises**.",
+      "exampleTh": "ห้ามสูบบุหรี่ในบริเวณสถานที่",
+      "notes": "always plural"
+    },
+    {
+      "id": "residential",
+      "front": "residential",
+      "back": "used for homes rather than businesses",
+      "meaningTh": "สำหรับอยู่อาศัย",
+      "pos": "adjective",
+      "ipa": "/ˌrez.ɪˈden.ʃəl/",
+      "example": "The store is in a quiet **residential** area.",
+      "exampleTh": "ร้านอยู่ในย่านที่พักอาศัยที่เงียบสงบ",
+      "notes": "commercial = เชิงพาณิชย์"
+    },
+    {
+      "id": "repair",
+      "front": "repair",
+      "back": "work done to fix something",
+      "meaningTh": "การซ่อม",
+      "pos": "noun",
+      "ipa": "/rɪˈpeər/",
+      "example": "The elevator is closed for **repairs**.",
+      "exampleTh": "ลิฟต์ปิดเพื่อซ่อม",
+      "notes": "under repair"
+    },
+    {
+      "id": "inspection",
+      "front": "inspection",
+      "back": "an official careful check",
+      "meaningTh": "การตรวจสอบ",
+      "pos": "noun",
+      "ipa": "/ɪnˈspek.ʃən/",
+      "example": "The building passed its safety **inspection**.",
+      "exampleTh": "อาคารผ่านการตรวจความปลอดภัย"
+    },
+    {
+      "id": "floor-plan",
+      "front": "floor plan",
+      "back": "a drawing of the rooms on one level of a building",
+      "meaningTh": "ผังห้อง",
+      "pos": "noun",
+      "ipa": "/ˈflɔː ˌplæn/",
+      "example": "The **floor plan** shows three meeting rooms.",
+      "exampleTh": "ผังห้องแสดงห้องประชุมสามห้อง"
+    },
+    {
+      "id": "furnished",
+      "front": "furnished",
+      "back": "having furniture",
+      "meaningTh": "มีเฟอร์นิเจอร์",
+      "pos": "adjective",
+      "ipa": "/ˈfɜː.nɪʃt/",
+      "example": "The apartment is fully **furnished**.",
+      "exampleTh": "อพาร์ตเมนต์มีเฟอร์นิเจอร์ครบ",
+      "notes": "unfurnished = ไม่มีเฟอร์นิเจอร์"
+    },
+    {
+      "id": "security-deposit",
+      "front": "security deposit",
+      "back": "money paid when renting, returned at the end if nothing is damaged",
+      "meaningTh": "เงินประกัน",
+      "pos": "noun",
+      "ipa": "/sɪˈkjʊə.rə.ti dɪˌpɒz.ɪt/",
+      "example": "The **security deposit** equals two months' rent.",
+      "exampleTh": "เงินประกันเท่ากับค่าเช่าสองเดือน"
+    },
+    {
+      "id": "plumber",
+      "front": "plumber",
+      "back": "a person who repairs water pipes",
+      "meaningTh": "ช่างประปา",
+      "pos": "noun",
+      "ipa": "/ˈplʌm.ər/",
+      "example": "We called a **plumber** about the leak.",
+      "exampleTh": "เราเรียกช่างประปามาดูเรื่องน้ำรั่ว",
+      "notes": "the \"b\" is silent"
+    },
+    {
+      "id": "electrician",
+      "front": "electrician",
+      "back": "a person who installs and repairs electrical systems",
+      "meaningTh": "ช่างไฟฟ้า",
+      "pos": "noun",
+      "ipa": "/ɪˌlekˈtrɪʃ.ən/",
+      "example": "An **electrician** will check the wiring.",
+      "exampleTh": "ช่างไฟจะมาตรวจสายไฟ"
+    },
+    {
+      "id": "neighborhood",
+      "front": "neighborhood",
+      "back": "an area of a town",
+      "meaningTh": "ย่าน, ละแวก",
+      "pos": "noun",
+      "ipa": "/ˈneɪ.bə.hʊd/",
+      "example": "The **neighborhood** has many cafés and shops.",
+      "exampleTh": "ย่านนี้มีคาเฟ่และร้านค้ามากมาย",
+      "notes": "British: neighbourhood"
+    }
+  ]
+}

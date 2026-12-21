@@ -1,0 +1,278 @@
+{
+  "id": "vocab-purchasing",
+  "title": "Purchasing & shipping",
+  "lang": "en",
+  "newPerDay": 15,
+  "tags": [
+    "vocab",
+    "business",
+    "purchasing"
+  ],
+  "status": "ready",
+  "cards": [
+    {
+      "id": "purchase",
+      "front": "purchase",
+      "back": "to buy",
+      "meaningTh": "ซื้อ",
+      "pos": "verb",
+      "ipa": "/ˈpɜː.tʃəs/",
+      "example": "Tickets can be **purchased** online.",
+      "exampleTh": "สามารถซื้อตั๋วทางออนไลน์ได้",
+      "notes": "n. purchase · proof of purchase = หลักฐานการซื้อ"
+    },
+    {
+      "id": "order",
+      "front": "place an order",
+      "back": "to ask a company to supply goods",
+      "meaningTh": "สั่งซื้อ",
+      "pos": "collocation",
+      "ipa": "/pleɪs ən ˈɔː.dər/",
+      "example": "We **placed an order** for 200 chairs.",
+      "exampleTh": "เราสั่งซื้อเก้าอี้ 200 ตัว"
+    },
+    {
+      "id": "supplier",
+      "front": "supplier",
+      "back": "a company that provides goods to another company",
+      "meaningTh": "ผู้จัดหาสินค้า, ซัพพลายเออร์",
+      "pos": "noun",
+      "ipa": "/səˈplaɪ.ər/",
+      "example": "We are looking for a new paper **supplier**.",
+      "exampleTh": "เรากำลังหาผู้จัดหากระดาษรายใหม่",
+      "notes": "= vendor"
+    },
+    {
+      "id": "vendor",
+      "front": "vendor",
+      "back": "a company or person that sells something",
+      "meaningTh": "ผู้ขาย",
+      "pos": "noun",
+      "ipa": "/ˈven.dər/",
+      "example": "All **vendors** must register before the fair.",
+      "exampleTh": "ผู้ขายทุกรายต้องลงทะเบียนก่อนงาน"
+    },
+    {
+      "id": "shipment",
+      "front": "shipment",
+      "back": "goods sent together",
+      "meaningTh": "การจัดส่ง, สินค้าที่ส่ง",
+      "pos": "noun",
+      "ipa": "/ˈʃɪp.mənt/",
+      "example": "The **shipment** is expected to arrive on Monday.",
+      "exampleTh": "คาดว่าสินค้าจะมาถึงวันจันทร์",
+      "notes": "v. ship"
+    },
+    {
+      "id": "deliver",
+      "front": "deliver",
+      "back": "to take goods to a place",
+      "meaningTh": "ส่ง (สินค้า)",
+      "pos": "verb",
+      "ipa": "/dɪˈlɪv.ər/",
+      "example": "Orders are **delivered** within three business days.",
+      "exampleTh": "คำสั่งซื้อจะจัดส่งภายในสามวันทำการ",
+      "notes": "n. delivery"
+    },
+    {
+      "id": "in-stock",
+      "front": "in stock",
+      "back": "available in a store to be sold",
+      "meaningTh": "มีสินค้า",
+      "pos": "phrase",
+      "ipa": "/ɪn stɒk/",
+      "example": "The blue model is currently **in stock**.",
+      "exampleTh": "รุ่นสีน้ำเงินมีสินค้าในขณะนี้",
+      "notes": "out of stock = สินค้าหมด"
+    },
+    {
+      "id": "inventory",
+      "front": "inventory",
+      "back": "all the goods a business has; a list of them",
+      "meaningTh": "สินค้าคงคลัง",
+      "pos": "noun",
+      "ipa": "/ˈɪn.vən.tər.i/",
+      "example": "We check our **inventory** every Friday.",
+      "exampleTh": "เราตรวจสินค้าคงคลังทุกวันศุกร์"
+    },
+    {
+      "id": "warehouse",
+      "front": "warehouse",
+      "back": "a large building for storing goods",
+      "meaningTh": "โกดังสินค้า",
+      "pos": "noun",
+      "ipa": "/ˈweə.haʊs/",
+      "example": "The goods are stored in our **warehouse** in Rayong.",
+      "exampleTh": "สินค้าถูกเก็บในโกดังของเราที่ระยอง"
+    },
+    {
+      "id": "refund",
+      "front": "refund",
+      "back": "money given back to a customer",
+      "meaningTh": "การคืนเงิน",
+      "pos": "noun",
+      "ipa": "/ˈriː.fʌnd/",
+      "example": "You can get a full **refund** within 30 days.",
+      "exampleTh": "คุณได้รับเงินคืนเต็มจำนวนภายใน 30 วัน",
+      "notes": "v. refund /rɪˈfʌnd/ · adj. refundable"
+    },
+    {
+      "id": "exchange",
+      "front": "exchange",
+      "back": "to give something back and get a different one",
+      "meaningTh": "เปลี่ยน (สินค้า)",
+      "pos": "verb",
+      "ipa": "/ɪksˈtʃeɪndʒ/",
+      "example": "You may **exchange** the shirt for a larger size.",
+      "exampleTh": "คุณเปลี่ยนเสื้อเป็นไซซ์ใหญ่ขึ้นได้"
+    },
+    {
+      "id": "warranty",
+      "front": "warranty",
+      "back": "a promise to repair or replace a product if it breaks",
+      "meaningTh": "การรับประกัน",
+      "pos": "noun",
+      "ipa": "/ˈwɒr.ən.ti/",
+      "example": "The printer comes with a two-year **warranty**.",
+      "exampleTh": "เครื่องพิมพ์มีการรับประกันสองปี",
+      "notes": "= guarantee"
+    },
+    {
+      "id": "defective",
+      "front": "defective",
+      "back": "not working correctly because of a fault",
+      "meaningTh": "ชำรุด, มีตำหนิ",
+      "pos": "adjective",
+      "ipa": "/dɪˈfek.tɪv/",
+      "example": "We will replace any **defective** items free of charge.",
+      "exampleTh": "เราจะเปลี่ยนสินค้าที่ชำรุดให้ฟรี",
+      "notes": "n. defect"
+    },
+    {
+      "id": "damaged",
+      "front": "damaged",
+      "back": "harmed or broken",
+      "meaningTh": "เสียหาย",
+      "pos": "adjective",
+      "ipa": "/ˈdæm.ɪdʒd/",
+      "example": "Two boxes arrived **damaged**.",
+      "exampleTh": "กล่องสองใบมาถึงในสภาพเสียหาย"
+    },
+    {
+      "id": "quote",
+      "front": "quote",
+      "back": "a statement of how much a job or goods will cost",
+      "meaningTh": "ใบเสนอราคา",
+      "pos": "noun",
+      "ipa": "/kwəʊt/",
+      "example": "Can you send us a **quote** for 500 units?",
+      "exampleTh": "ส่งใบเสนอราคาสำหรับ 500 ชิ้นให้เราได้ไหม",
+      "notes": "= quotation"
+    },
+    {
+      "id": "bulk",
+      "front": "in bulk",
+      "back": "in large amounts",
+      "meaningTh": "จำนวนมาก (ซื้อยกล็อต)",
+      "pos": "phrase",
+      "ipa": "/ɪn bʌlk/",
+      "example": "Buying paper **in bulk** saves money.",
+      "exampleTh": "การซื้อกระดาษจำนวนมากช่วยประหยัดเงิน",
+      "notes": "bulk order"
+    },
+    {
+      "id": "discount",
+      "front": "discount",
+      "back": "a reduction in price",
+      "meaningTh": "ส่วนลด",
+      "pos": "noun",
+      "ipa": "/ˈdɪs.kaʊnt/",
+      "example": "Members receive a 10 percent **discount**.",
+      "exampleTh": "สมาชิกได้รับส่วนลด 10 เปอร์เซ็นต์"
+    },
+    {
+      "id": "track",
+      "front": "track",
+      "back": "to follow the progress of something",
+      "meaningTh": "ติดตาม",
+      "pos": "verb",
+      "ipa": "/træk/",
+      "example": "You can **track** your order online.",
+      "exampleTh": "คุณติดตามคำสั่งซื้อทางออนไลน์ได้",
+      "notes": "tracking number = หมายเลขพัสดุ"
+    },
+    {
+      "id": "expedite",
+      "front": "expedite",
+      "back": "to make something happen faster",
+      "meaningTh": "เร่ง (ให้เร็วขึ้น)",
+      "pos": "verb",
+      "ipa": "/ˈek.spə.daɪt/",
+      "example": "For an extra fee, we can **expedite** your delivery.",
+      "exampleTh": "หากจ่ายเพิ่ม เราสามารถเร่งการจัดส่งให้คุณได้",
+      "notes": "expedited shipping = ส่งด่วน"
+    },
+    {
+      "id": "courier",
+      "front": "courier",
+      "back": "a company or person that delivers packages",
+      "meaningTh": "ผู้ส่งเอกสาร/พัสดุ",
+      "pos": "noun",
+      "ipa": "/ˈkʊr.i.ər/",
+      "example": "The contract was sent by **courier**.",
+      "exampleTh": "สัญญาถูกส่งทางบริการส่งด่วน"
+    },
+    {
+      "id": "checkout",
+      "front": "checkout",
+      "back": "the place or step where you pay",
+      "meaningTh": "จุดชำระเงิน",
+      "pos": "noun",
+      "ipa": "/ˈtʃek.aʊt/",
+      "example": "Enter the discount code at **checkout**.",
+      "exampleTh": "กรอกรหัสส่วนลดตอนชำระเงิน"
+    },
+    {
+      "id": "merchandise",
+      "front": "merchandise",
+      "back": "goods that are sold",
+      "meaningTh": "สินค้า",
+      "pos": "noun",
+      "ipa": "/ˈmɜː.tʃən.daɪz/",
+      "example": "All **merchandise** is 20 percent off this week.",
+      "exampleTh": "สินค้าทั้งหมดลด 20 เปอร์เซ็นต์สัปดาห์นี้",
+      "notes": "uncountable: merchandise is"
+    },
+    {
+      "id": "backorder",
+      "front": "on backorder",
+      "back": "ordered but not yet available from the supplier",
+      "meaningTh": "รอสินค้าเข้า",
+      "pos": "phrase",
+      "ipa": "/ɒn ˈbæk.ɔː.dər/",
+      "example": "The item you ordered is **on backorder**.",
+      "exampleTh": "สินค้าที่คุณสั่งอยู่ระหว่างรอสินค้าเข้า"
+    },
+    {
+      "id": "packaging",
+      "front": "packaging",
+      "back": "the boxes and materials used to wrap products",
+      "meaningTh": "บรรจุภัณฑ์",
+      "pos": "noun",
+      "ipa": "/ˈpæk.ɪ.dʒɪŋ/",
+      "example": "Please return the item in its original **packaging**.",
+      "exampleTh": "โปรดคืนสินค้าในบรรจุภัณฑ์เดิม"
+    },
+    {
+      "id": "catalog",
+      "front": "catalog",
+      "back": "a book or list of products for sale",
+      "meaningTh": "แคตตาล็อก",
+      "pos": "noun",
+      "ipa": "/ˈkæt.əl.ɒɡ/",
+      "example": "Our new **catalog** is available online.",
+      "exampleTh": "แคตตาล็อกใหม่ของเราดูได้ทางออนไลน์",
+      "notes": "British: catalogue"
+    }
+  ]
+}

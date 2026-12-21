@@ -71,13 +71,86 @@ New milestones and tasks can leave out the {#id}; Horizon adds one.
 - [ ] Preview deploy keeps its own storage
   Not tried yet: needs a branch push, and pushes wait for Phu's OK.
 
-## TOEIC sample content {status:planned}
+## TOEIC sample content {status:done}
 
-- [ ] Format chapter with ETS citations
+- [x] Format chapter with ETS citations
   Per-part question counts and score ranges are not on the ETS overview page: find an ETS source (Examinee Handbook) first.
-- [ ] Deck of ~30 words
-- [ ] Quiz set of 10 original questions
-- [ ] Roadmap + study plan
+  Found: ETS Examinee Handbook (paper-delivered, 2025) p.1 counts, p.5 and p.28–30 scoring, p.6 test-day advice.
+- [x] Deck of ~30 words
+  vocab-office grew to 30 cards (the 3 original ids kept).
+- [x] Quiz set of 10 original questions
+  Done by the chapter sets; part5-sample-1 stays at 2 questions (ids in use).
+- [x] Roadmap + study plan
+
+## TOEIC · Getting started {status:done}
+
+Phu: never tested, target 600+, no date, 60 min Mon–Sat. Content in Thai with English terms; Listening comes later.
+
+- [x] Study method chapter (how to use the site, daily routine) {tags:guide}
+- [x] Diagnostic Part 5 set (baseline, 24 questions) {tags:quiz}
+- [x] Subject config: handbook source, sample flag off {tags:config}
+- [x] NOTES.md: handbook facts and content map {tags:docs}
+
+## TOEIC · Grammar for Part 5–6 {status:done}
+
+One chapter per topic, Thai explanations, worked examples, traps, and a 12-question set at the end.
+
+- [x] g1 Parts of speech and word forms {tags:grammar}
+- [x] g2 Sentence structure and finite verbs {tags:grammar}
+- [x] g3 Tenses and modals {tags:grammar}
+- [x] g4 Subject–verb agreement {tags:grammar}
+- [x] g5 Pronouns and quantifiers {tags:grammar}
+- [x] g6 Prepositions {tags:grammar}
+- [x] g7 Conjunctions and transitions {tags:grammar}
+- [x] Extra practice sets for weak spots: g3 tenses 2, g7 connectors 2, g10 passive 2 {tags:quiz}
+  From the chat pretest (9/12): missed past simple vs present perfect, despite vs although, passive.
+- [x] g8 Relative clauses {tags:grammar}
+- [x] g9 Gerunds, infinitives and participles {tags:grammar}
+- [x] g10 Passive voice and causatives {tags:grammar}
+- [x] g11 Comparisons and conditionals {tags:grammar}
+
+## TOEIC · Vocabulary {status:done}
+
+Decks follow the contexts in the ETS handbook (p.3–4). Every card: meaning, Thai, part of speech, IPA, example + Thai.
+
+- [x] Vocabulary chapter (word families, collocations, confusing words) {tags:vocab}
+- [x] Theme decks: office, personnel, finance, purchasing, marketing, travel, dining and events, manufacturing, technology, property, health, business {tags:vocab}
+- [x] Skill decks: word families, collocations, confusing words, transitions {tags:vocab}
+  Built as collocations, confusing-words, business-meanings and connectors; word families live in each card's notes.
+- [x] Part 5 vocabulary quiz sets {tags:quiz}
+
+## TOEIC · Reading parts 5–7 {status:done}
+
+- [x] r5 Part 5 strategy chapter {tags:reading}
+- [x] Part 5 mixed sets {tags:quiz}
+- [x] r6 Part 6 strategy chapter {tags:reading}
+- [x] Part 6 text sets (passages, sentence insertion) {tags:quiz}
+- [x] r7 Part 7 strategy chapter {tags:reading}
+- [x] Part 7 single-passage sets {tags:quiz}
+- [x] Part 7 multiple-passage sets {tags:quiz}
+
+## TOEIC · Review and roadmap {status:done}
+
+- [x] Cheat sheet (extra chapter) {tags:guide}
+- [x] Roadmap: stages from format to Part 7, linked to chapters, sets and decks {tags:roadmap}
+- [x] Validate, build, check pages at 1280 and 390 {tags:check}
+- [x] HANDOFF + commit locally {tags:docs}
+
+## TOEIC · Listening (later) {status:planned}
+
+Phu: Listening is for later. No audio in v1: strategy chapters + checked YouTube links.
+
+- [ ] l1 Part 1 Photographs chapter {tags:listening}
+- [ ] l2 Part 2 Question–Response chapter {tags:listening}
+- [ ] l3 Part 3 Conversations chapter {tags:listening}
+- [ ] l4 Part 4 Talks chapter {tags:listening}
+- [ ] Listening videos page (checked YouTube links per part) {tags:listening}
+- [ ] Listening roadmap stage {tags:roadmap}
+
+## TOEIC · Practice tests (later) {status:planned}
+
+- [ ] Timed mock exam module (75-min Reading timer, per-part results) {tags:feature}
+- [ ] Full original Reading practice test (100 questions) {tags:quiz}
 
 ## Docs {status:planned}
 

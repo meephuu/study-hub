@@ -3,7 +3,12 @@
   "title": "Office & meetings",
   "lang": "en",
   "newPerDay": 15,
-  "tags": ["vocab", "business"],
+  "tags": [
+    "vocab",
+    "business",
+    "office"
+  ],
+  "status": "ready",
   "cards": [
     {
       "id": "agenda",
@@ -14,7 +19,9 @@
       "ipa": "/əˈdʒen.də/",
       "example": "The first item on the **agenda** is next year's budget.",
       "exampleTh": "หัวข้อแรกในวาระการประชุมคืองบประมาณของปีหน้า",
-      "tags": ["meetings"]
+      "tags": [
+        "meetings"
+      ]
     },
     {
       "id": "deadline",
@@ -25,7 +32,10 @@
       "ipa": "/ˈded.laɪn/",
       "example": "The **deadline** for the sales report is Friday at noon.",
       "exampleTh": "กำหนดส่งรายงานยอดขายคือวันศุกร์เที่ยงวัน",
-      "tags": ["projects"]
+      "notes": "meet a deadline = ทำเสร็จทันกำหนด",
+      "tags": [
+        "projects"
+      ]
     },
     {
       "id": "colleague",
@@ -36,7 +46,299 @@
       "ipa": "/ˈkɒl.iːɡ/",
       "example": "I asked a **colleague** to cover my calls while I was away.",
       "exampleTh": "ฉันขอให้เพื่อนร่วมงานรับสายแทนตอนที่ฉันไม่อยู่",
-      "tags": ["people"]
+      "tags": [
+        "people"
+      ]
+    },
+    {
+      "id": "memo",
+      "front": "memo",
+      "back": "a short written message sent to people in the same organization",
+      "meaningTh": "บันทึกภายใน",
+      "pos": "noun",
+      "ipa": "/ˈmem.əʊ/",
+      "example": "The CEO sent a **memo** about the new parking rules.",
+      "exampleTh": "ซีอีโอส่งบันทึกภายในเรื่องกฎการจอดรถใหม่",
+      "notes": "short for memorandum"
+    },
+    {
+      "id": "minutes",
+      "front": "minutes",
+      "back": "the written record of what was said and decided at a meeting",
+      "meaningTh": "บันทึกการประชุม",
+      "pos": "noun",
+      "ipa": "/ˈmɪn.ɪts/",
+      "example": "Ms. Park will take the **minutes** at today's meeting.",
+      "exampleTh": "คุณพาร์คจะจดบันทึกการประชุมวันนี้",
+      "notes": "take the minutes = จดบันทึกการประชุม"
+    },
+    {
+      "id": "postpone",
+      "front": "postpone",
+      "back": "to move an event to a later time",
+      "meaningTh": "เลื่อนออกไป",
+      "pos": "verb",
+      "ipa": "/pəʊstˈpəʊn/",
+      "example": "The board meeting has been **postponed** until next Tuesday.",
+      "exampleTh": "การประชุมคณะกรรมการถูกเลื่อนไปเป็นวันอังคารหน้า",
+      "notes": "= put off · postpone + V-ing"
+    },
+    {
+      "id": "reschedule",
+      "front": "reschedule",
+      "back": "to change the time or date of a planned event",
+      "meaningTh": "เปลี่ยนกำหนดการ",
+      "pos": "verb",
+      "ipa": "/ˌriːˈʃed.juːl/",
+      "example": "Could we **reschedule** our call for Thursday morning?",
+      "exampleTh": "เราขอเปลี่ยนเวลาโทรคุยเป็นเช้าวันพฤหัสได้ไหม"
+    },
+    {
+      "id": "attend",
+      "front": "attend",
+      "back": "to be present at an event",
+      "meaningTh": "เข้าร่วม",
+      "pos": "verb",
+      "ipa": "/əˈtend/",
+      "example": "All managers are required to **attend** the training session.",
+      "exampleTh": "ผู้จัดการทุกคนต้องเข้าร่วมการอบรม",
+      "notes": "no \"to\": attend a meeting · n. attendance, attendee"
+    },
+    {
+      "id": "supervisor",
+      "front": "supervisor",
+      "back": "a person in charge of a group of workers",
+      "meaningTh": "หัวหน้างาน",
+      "pos": "noun",
+      "ipa": "/ˈsuː.pə.vaɪ.zər/",
+      "example": "Please ask your **supervisor** to sign the form.",
+      "exampleTh": "โปรดให้หัวหน้างานของคุณเซ็นแบบฟอร์ม",
+      "notes": "v. supervise"
+    },
+    {
+      "id": "department",
+      "front": "department",
+      "back": "one of the sections of a company",
+      "meaningTh": "แผนก, ฝ่าย",
+      "pos": "noun",
+      "ipa": "/dɪˈpɑːt.mənt/",
+      "example": "She transferred to the accounting **department** last year.",
+      "exampleTh": "เธอย้ายไปฝ่ายบัญชีเมื่อปีที่แล้ว"
+    },
+    {
+      "id": "assign",
+      "front": "assign",
+      "back": "to give someone a job or task",
+      "meaningTh": "มอบหมาย",
+      "pos": "verb",
+      "ipa": "/əˈsaɪn/",
+      "example": "The manager **assigned** the new project to Mr. Lopez.",
+      "exampleTh": "ผู้จัดการมอบหมายโครงการใหม่ให้คุณโลเปซ",
+      "notes": "n. assignment"
+    },
+    {
+      "id": "extension",
+      "front": "extension",
+      "back": "1) one of many phone lines in a building 2) extra time",
+      "meaningTh": "เบอร์ต่อภายใน; การขยายเวลา",
+      "pos": "noun",
+      "ipa": "/ɪkˈsten.ʃən/",
+      "example": "You can reach me at **extension** 214.",
+      "exampleTh": "คุณติดต่อฉันได้ที่เบอร์ต่อ 214",
+      "notes": "ask for an extension = ขอขยายเวลา"
+    },
+    {
+      "id": "photocopier",
+      "front": "photocopier",
+      "back": "a machine that makes paper copies of documents",
+      "meaningTh": "เครื่องถ่ายเอกสาร",
+      "pos": "noun",
+      "ipa": "/ˈfəʊ.təʊˌkɒp.i.ər/",
+      "example": "The **photocopier** on the third floor is out of order.",
+      "exampleTh": "เครื่องถ่ายเอกสารชั้นสามเสีย",
+      "notes": "out of order = เสีย ใช้การไม่ได้"
+    },
+    {
+      "id": "supplies",
+      "front": "supplies",
+      "back": "things such as paper and pens needed for work",
+      "meaningTh": "วัสดุสิ้นเปลือง, อุปกรณ์",
+      "pos": "noun",
+      "ipa": "/səˈplaɪz/",
+      "example": "Please order more office **supplies** before we run out.",
+      "exampleTh": "โปรดสั่งอุปกรณ์สำนักงานเพิ่มก่อนที่จะหมด",
+      "notes": "office supplies = เครื่องใช้สำนักงาน"
+    },
+    {
+      "id": "cabinet",
+      "front": "filing cabinet",
+      "back": "a piece of office furniture with drawers for storing documents",
+      "meaningTh": "ตู้เก็บเอกสาร",
+      "pos": "noun",
+      "ipa": "/ˈfaɪ.lɪŋ ˌkæb.ɪ.nət/",
+      "example": "The contracts are kept in the locked **filing cabinet**.",
+      "exampleTh": "สัญญาถูกเก็บไว้ในตู้เอกสารที่ล็อกไว้"
+    },
+    {
+      "id": "reminder",
+      "front": "reminder",
+      "back": "a message that helps someone remember something",
+      "meaningTh": "การแจ้งเตือน",
+      "pos": "noun",
+      "ipa": "/rɪˈmaɪn.dər/",
+      "example": "This is a friendly **reminder** that the report is due tomorrow.",
+      "exampleTh": "ขอเตือนว่ารายงานครบกำหนดส่งพรุ่งนี้",
+      "notes": "v. remind someone to do"
+    },
+    {
+      "id": "attachment",
+      "front": "attachment",
+      "back": "a file sent with an email",
+      "meaningTh": "ไฟล์แนบ",
+      "pos": "noun",
+      "ipa": "/əˈtætʃ.mənt/",
+      "example": "Please see the **attachment** for the full schedule.",
+      "exampleTh": "โปรดดูไฟล์แนบสำหรับตารางเวลาทั้งหมด",
+      "notes": "v. attach · adj. attached"
+    },
+    {
+      "id": "forward",
+      "front": "forward",
+      "back": "to send an email or letter you received on to another person",
+      "meaningTh": "ส่งต่อ",
+      "pos": "verb",
+      "ipa": "/ˈfɔː.wəd/",
+      "example": "I'll **forward** the client's email to you.",
+      "exampleTh": "ฉันจะส่งต่ออีเมลของลูกค้าให้คุณ"
+    },
+    {
+      "id": "inquiry",
+      "front": "inquiry",
+      "back": "a question asking for information",
+      "meaningTh": "การสอบถาม",
+      "pos": "noun",
+      "ipa": "/ɪnˈkwaɪə.ri/",
+      "example": "Thank you for your **inquiry** about our services.",
+      "exampleTh": "ขอบคุณที่สอบถามเกี่ยวกับบริการของเรา",
+      "notes": "v. inquire about"
+    },
+    {
+      "id": "confidential",
+      "front": "confidential",
+      "back": "secret; not to be shared with others",
+      "meaningTh": "เป็นความลับ",
+      "pos": "adjective",
+      "ipa": "/ˌkɒn.fɪˈden.ʃəl/",
+      "example": "Salary information is strictly **confidential**.",
+      "exampleTh": "ข้อมูลเงินเดือนเป็นความลับอย่างเคร่งครัด",
+      "notes": "≠ confident (มั่นใจ)"
+    },
+    {
+      "id": "brief",
+      "front": "brief",
+      "back": "short; lasting only a little time",
+      "meaningTh": "สั้น, กระชับ",
+      "pos": "adjective",
+      "ipa": "/briːf/",
+      "example": "We'll have a **brief** meeting at 9 to review the plan.",
+      "exampleTh": "เราจะประชุมสั้น ๆ ตอน 9 โมงเพื่อทบทวนแผน",
+      "notes": "v. brief someone = สรุปข้อมูลให้ฟัง"
+    },
+    {
+      "id": "oversee",
+      "front": "oversee",
+      "back": "to watch and direct work to make sure it is done correctly",
+      "meaningTh": "ดูแล, ควบคุม",
+      "pos": "verb",
+      "ipa": "/ˌəʊ.vəˈsiː/",
+      "example": "Mr. Kim will **oversee** the office move.",
+      "exampleTh": "คุณคิมจะดูแลการย้ายสำนักงาน",
+      "notes": "oversee – oversaw – overseen"
+    },
+    {
+      "id": "coordinate",
+      "front": "coordinate",
+      "back": "to organize people or activities so they work well together",
+      "meaningTh": "ประสานงาน",
+      "pos": "verb",
+      "ipa": "/kəʊˈɔː.dɪ.neɪt/",
+      "example": "Ms. Ito **coordinates** travel for the sales team.",
+      "exampleTh": "คุณอิโตะประสานงานการเดินทางให้ทีมขาย",
+      "notes": "n. coordinator, coordination"
+    },
+    {
+      "id": "workload",
+      "front": "workload",
+      "back": "the amount of work a person has to do",
+      "meaningTh": "ปริมาณงาน",
+      "pos": "noun",
+      "ipa": "/ˈwɜːk.ləʊd/",
+      "example": "We hired an assistant to reduce the manager's **workload**.",
+      "exampleTh": "เราจ้างผู้ช่วยเพื่อลดปริมาณงานของผู้จัดการ"
+    },
+    {
+      "id": "handout",
+      "front": "handout",
+      "back": "a document given to people at a meeting or class",
+      "meaningTh": "เอกสารแจก",
+      "pos": "noun",
+      "ipa": "/ˈhænd.aʊt/",
+      "example": "Please pick up a **handout** at the door.",
+      "exampleTh": "โปรดรับเอกสารแจกที่ประตู"
+    },
+    {
+      "id": "on-leave",
+      "front": "on leave",
+      "back": "officially away from work for a period",
+      "meaningTh": "ลาหยุด",
+      "pos": "phrase",
+      "ipa": "/ɒn liːv/",
+      "example": "Ms. Grant is **on leave** until the end of the month.",
+      "exampleTh": "คุณแกรนต์ลาหยุดจนถึงสิ้นเดือน",
+      "notes": "sick leave = ลาป่วย · annual leave = ลาพักร้อน"
+    },
+    {
+      "id": "in-charge-of",
+      "front": "in charge of",
+      "back": "responsible for",
+      "meaningTh": "รับผิดชอบ, ดูแล",
+      "pos": "phrase",
+      "ipa": "/ɪn tʃɑːdʒ əv/",
+      "example": "Who is **in charge of** ordering supplies?",
+      "exampleTh": "ใครเป็นคนรับผิดชอบการสั่งอุปกรณ์"
+    },
+    {
+      "id": "draft",
+      "front": "draft",
+      "back": "an early version of a document that will be changed",
+      "meaningTh": "ฉบับร่าง",
+      "pos": "noun",
+      "ipa": "/drɑːft/",
+      "example": "Please send me a **draft** of the proposal by Monday.",
+      "exampleTh": "โปรดส่งร่างข้อเสนอให้ฉันภายในวันจันทร์",
+      "notes": "v. draft a letter = ร่างจดหมาย"
+    },
+    {
+      "id": "approve",
+      "front": "approve",
+      "back": "to officially agree to a plan or request",
+      "meaningTh": "อนุมัติ",
+      "pos": "verb",
+      "ipa": "/əˈpruːv/",
+      "example": "The director **approved** our request for new laptops.",
+      "exampleTh": "ผู้อำนวยการอนุมัติคำขอแล็ปท็อปใหม่ของเรา",
+      "notes": "n. approval · approve of = เห็นด้วยกับ"
+    },
+    {
+      "id": "remote",
+      "front": "remote",
+      "back": "done from a distance, not in the office",
+      "meaningTh": "ทางไกล",
+      "pos": "adjective",
+      "ipa": "/rɪˈməʊt/",
+      "example": "The company allows **remote** work two days a week.",
+      "exampleTh": "บริษัทอนุญาตให้ทำงานทางไกลสัปดาห์ละสองวัน",
+      "notes": "adv. remotely: work remotely"
     }
   ]
 }

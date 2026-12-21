@@ -1,0 +1,203 @@
+{
+  "id": "part7-single-1",
+  "title": "Part 7 · Single passages 1",
+  "topic": "part7-single",
+  "toeicPart": 7,
+  "chapter": "r7-reading-comprehension",
+  "passages": [
+    {
+      "id": "p1",
+      "title": "Text-message chain",
+      "text": "**Lena Park [9:02 A.M.]** Hi Tom, the projector in Meeting Room 3 isn't working. My client presentation starts at 10.\n\n**Tom Bryant [9:04 A.M.]** Have you tried the remote? The batteries were changed yesterday.\n\n**Lena Park [9:05 A.M.]** Yes, nothing happens.\n\n**Tom Bryant [9:06 A.M.]** I'm on it. I'll bring a spare one from the storage room.\n\n**Lena Park [9:07 A.M.]** Thanks! You're a lifesaver."
+    },
+    {
+      "id": "p2",
+      "title": "E-mail",
+      "text": "**From:** Orchard Books Online\\\n**To:** Mina Choi\\\n**Date:** October 8\\\n**Subject:** Your order #4471\n\nDear Ms. Choi,\n\nThank you for your order of three books. Unfortunately, one of the titles, *The Quiet Garden*, is temporarily out of stock. The other two books were shipped today and should arrive within three business days.\n\nWe expect to receive *The Quiet Garden* from the publisher by October 20. We will send it to you as soon as it arrives, at no extra cost. If you would prefer to cancel this item and receive a refund, simply reply to this e-mail.\n\nAs a thank-you for your patience, we have added a 10 percent discount code to your account, which you can use on your next purchase.\n\nOrchard Books Customer Service"
+    },
+    {
+      "id": "p3",
+      "title": "Article",
+      "text": "**Riverside Community Center to Reopen**\n\n(March 12) The Riverside Community Center will reopen on April 2 after a six-month renovation. — [1] — The project, which cost \\$1.2 million, was paid for mainly by the city, with additional support from local businesses. — [2] —\n\nThe renovated building features a larger gym, a new computer lab, and an updated kitchen. Center director Alan Moss said the computer lab was added because many residents had asked for free Internet access. \"We listened to the community,\" he said. — [3] —\n\nTo celebrate the reopening, the center will hold an open house on April 2 from 10 A.M. to 4 P.M. Visitors can tour the building and sign up for spring classes. — [4] — Light refreshments will be served."
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "passage": "p1",
+      "prompt": "Why did Ms. Park contact Mr. Bryant?",
+      "choices": [
+        "To report a problem with some equipment",
+        "To cancel a client presentation",
+        "To reserve a meeting room",
+        "To ask him to buy new batteries"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "**purpose** · ข้อความแรก: *the projector … isn't working* → แจ้งปัญหาอุปกรณ์ (*equipment* เป็น paraphrase ของ *projector*)\n\n- เธอไม่ได้ยกเลิก การนำเสนอยังเริ่ม 10 โมง\n- ห้องประชุมมีอยู่แล้ว ไม่ได้ขอจอง\n- แบตเตอรี่เปลี่ยนไปแล้วเมื่อวาน (Mr. Bryant พูด) ไม่ใช่สิ่งที่เธอขอ",
+      "tags": [
+        "purpose",
+        "chat"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q02",
+      "passage": "p1",
+      "prompt": "At 9:06 A.M., what does Mr. Bryant most likely mean when he writes, \"I'm on it\"?",
+      "choices": [
+        "He is in Meeting Room 3 now.",
+        "He will take care of the problem.",
+        "He is using the projector.",
+        "He is busy with another task."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "**writer's intent** · ประโยคถัดไป *I'll bring a spare one* แสดงว่าเขา**กำลังจะจัดการ** → *I'm on it* = กำลังจัดการให้\n\n- ไม่ได้หมายถึงตำแหน่ง (อยู่บนห้อง) ซึ่งเป็นการแปลตรงตัว\n- เขาไม่ได้ใช้เครื่องฉาย\n- ตรงข้าม: เขาไม่ได้ปฏิเสธเพราะยุ่ง",
+      "tags": [
+        "intent",
+        "chat"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q03",
+      "passage": "p2",
+      "prompt": "What is the main purpose of the e-mail?",
+      "choices": [
+        "To confirm that an order has been canceled",
+        "To give a customer an update on an order",
+        "To advertise newly published books",
+        "To ask a customer for a late payment"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "**purpose** · อีเมลแจ้งว่าเล่มหนึ่งหมด อีกสองเล่มส่งแล้ว และเล่มที่หมดจะส่งตามมา → **อัปเดตสถานะคำสั่งซื้อ**\n\n- ยังไม่ได้ยกเลิก: ลูกค้ายกเลิกได้ถ้าต้องการ (แค่ทางเลือก)\n- ไม่ได้โฆษณาหนังสือใหม่\n- ไม่มีการพูดถึงการค้างชำระ",
+      "tags": [
+        "purpose"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q04",
+      "passage": "p2",
+      "prompt": "What is indicated about *The Quiet Garden*?",
+      "choices": [
+        "It will be shipped separately from the other books.",
+        "It is no longer being published.",
+        "It arrived at Ms. Choi's home damaged.",
+        "Ms. Choi must pay extra to have it shipped."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "**detail / inference** · อีกสองเล่ม *were shipped today* ส่วนเล่มนี้จะส่ง *as soon as it arrives* → ส่ง**แยก**กัน\n\n- สำนักพิมพ์ยังส่งให้ร้านภายใน 20 ต.ค. → ยังพิมพ์อยู่\n- ยังไม่ได้ส่งเลย จึงชำรุดไม่ได้\n- *at no extra cost* = ไม่มีค่าใช้จ่ายเพิ่ม",
+      "tags": [
+        "detail",
+        "paraphrase"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q05",
+      "passage": "p2",
+      "prompt": "What has been given to Ms. Choi?",
+      "choices": [
+        "A free book",
+        "A discount on a future purchase",
+        "Faster delivery",
+        "A gift card from the publisher"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "**detail + paraphrase** · *a 10 percent discount code … on your next purchase* → ส่วนลดสำหรับการซื้อ**ครั้งหน้า** (*future purchase* = *next purchase*)\n\n- หนังสือไม่ได้ฟรี แค่ส่งฟรี\n- ไม่ได้พูดถึงการส่งเร็วขึ้น\n- ไม่มีบัตรของขวัญ และสำนักพิมพ์ไม่ได้ให้อะไร",
+      "tags": [
+        "detail",
+        "paraphrase"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q06",
+      "passage": "p3",
+      "prompt": "What is the article mainly about?",
+      "choices": [
+        "The opening of a new business",
+        "The reopening of a renovated building",
+        "A plan to build a gym",
+        "A change of director at a community center"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "**main idea** · หัวข้อและประโยคแรก: *will reopen … after a six-month renovation* → **การเปิดอีกครั้ง**ของอาคารที่ปรับปรุง\n\n- ไม่ใช่ธุรกิจใหม่ เป็นศูนย์ชุมชนที่มีอยู่แล้ว\n- ยิมขยายแล้ว (*larger gym*) ไม่ใช่แผนจะสร้าง และเป็นแค่รายละเอียด\n- Alan Moss เป็นผู้อำนวยการ ไม่ได้มีการเปลี่ยนตัว",
+      "tags": [
+        "main-idea"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q07",
+      "passage": "p3",
+      "prompt": "According to the article, why was a computer lab added?",
+      "choices": [
+        "Local businesses asked for it.",
+        "Many residents wanted free Internet access.",
+        "The city required it.",
+        "The old computers had stopped working."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "**detail** · *added because many residents had asked for free Internet access* → ตรงกับตัวเลือกที่สอง\n\n- ธุรกิจท้องถิ่น**ช่วยออกเงิน** แต่ไม่ได้ขอห้องคอม (กับดักคำซ้ำ)\n- เมืองออกเงิน ไม่ได้บังคับ\n- ไม่ได้พูดถึงคอมพิวเตอร์เก่า",
+      "tags": [
+        "detail",
+        "word-trap"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q08",
+      "passage": "p3",
+      "prompt": "What will visitors be able to do at the open house?",
+      "choices": [
+        "Register for classes",
+        "Meet the city's mayor",
+        "Buy kitchen equipment",
+        "Use the gym for free all spring"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "**detail + paraphrase** · *sign up for spring classes* = **register for classes**\n\n- ไม่มีการพูดถึงนายกเทศมนตรี\n- ครัวถูกปรับปรุง แต่ไม่มีการขายอุปกรณ์\n- ไม่มีข้อมูลว่าใช้ยิมฟรีทั้งฤดู",
+      "tags": [
+        "detail",
+        "paraphrase"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q09",
+      "passage": "p3",
+      "prompt": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong?\n\n\"Many classes are expected to fill up quickly, so early registration is recommended.\"",
+      "choices": [
+        "[1]",
+        "[2]",
+        "[3]",
+        "[4]"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "**sentence position** · ประโยคพูดถึง *classes* และ *registration* → ต้องอยู่หลังประโยคที่พูดถึงการสมัครเรียน: *sign up for spring classes* → **[4]**\n\n- [1] และ [2] อยู่ในย่อหน้าที่พูดเรื่องวันเปิดและค่าใช้จ่าย ยังไม่มีการพูดถึงคลาส\n- [3] ต่อจากคำพูดเรื่องห้องคอมพิวเตอร์ ไม่เกี่ยวกับการลงทะเบียน",
+      "tags": [
+        "sentence-position"
+      ],
+      "difficulty": 2
+    }
+  ]
+}

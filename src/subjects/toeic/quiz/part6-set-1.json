@@ -1,0 +1,174 @@
+{
+  "id": "part6-set-1",
+  "title": "Part 6 · Text completion 1",
+  "topic": "part6",
+  "toeicPart": 6,
+  "chapter": "r6-text-completion",
+  "passages": [
+    {
+      "id": "p1",
+      "title": "E-mail",
+      "text": "**To:** Kevin Ross\\\n**From:** Maria Lopez, Human Resources\\\n**Date:** April 10\\\n**Subject:** Your first day\n\nDear Mr. Ross,\n\nWe are pleased to welcome you to Northline Logistics. Your first day of work **(1)** \\_\\_\\_\\_\\_\\_ Monday, April 15. Please come to the reception desk on the ground floor at 8:45 A.M., and someone from our team will meet you there.\n\nOn your first morning, you will attend an orientation session. **(2)** \\_\\_\\_\\_\\_\\_ the session, you will receive your employee ID card and a laptop. **(3)** \\_\\_\\_\\_\\_\\_\n\nIf you have any questions before then, please do not hesitate to contact me. We look forward to **(4)** \\_\\_\\_\\_\\_\\_ with you.\n\nSincerely,\\\nMaria Lopez"
+    },
+    {
+      "id": "p2",
+      "title": "Notice",
+      "text": "**Notice to All Residents: Maple Court Apartments**\n\nThe water supply to Building B will be turned off on Thursday from 9 A.M. to 1 P.M. while workers replace an old pipe in the basement. **(5)** \\_\\_\\_\\_\\_\\_, residents may notice that the water looks slightly brown when it is first turned back on. This is **(6)** \\_\\_\\_\\_\\_\\_ and should clear after a few minutes. **(7)** \\_\\_\\_\\_\\_\\_\n\nWe **(8)** \\_\\_\\_\\_\\_\\_ your patience while this important work is completed.\n\nMaple Court Management Office"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "passage": "p1",
+      "prompt": "Blank (1)",
+      "choices": [
+        "will be",
+        "was",
+        "has been",
+        "being"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "**tense จากบริบท** · อีเมลส่งวันที่ **April 10** และวันแรกคือ **April 15** → ยังไม่เกิด → อนาคต → **will be**\n\n- *was*, *has been* เป็นอดีต/ปัจจุบันสมบูรณ์ ขัดกับวันที่\n- *being* ไม่ใช่กริยาแท้ ประโยคจะไม่มีกริยาหลัก",
+      "tags": [
+        "tense",
+        "context"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q02",
+      "passage": "p1",
+      "prompt": "Blank (2)",
+      "choices": [
+        "During",
+        "While",
+        "Although",
+        "Unless"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "**connector** · หลังช่องว่างคือ *the session* = คำนาม → preposition → **During** the session = ระหว่างการปฐมนิเทศ\n\n- *While* ความหมายใกล้ แต่เป็น conjunction ต้องตามด้วยประโยค (*While you are there*)\n- *Although*, *Unless* เป็น conjunction และความหมายไม่เข้า",
+      "tags": [
+        "connector"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q03",
+      "passage": "p1",
+      "prompt": "Blank (3): choose the sentence that best fits.",
+      "choices": [
+        "Please bring a form of photo identification so that we can prepare these items.",
+        "Northline Logistics was founded twenty years ago.",
+        "Your orientation session was very helpful.",
+        "We have received your payment for the order."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "**sentence insertion** · ประโยคก่อนหน้าพูดถึง *ID card and a laptop* → ตัวเลือกแรกมี **these items** ชี้กลับไปที่สองสิ่งนี้ และเป็นเรื่องวันแรกต่อเนื่อง\n\n- ประวัติบริษัท ไม่เกี่ยวกับการเตรียมวันแรก\n- *was very helpful* ขัดกับข้อความ (การปฐมนิเทศยังไม่เกิด)\n- การชำระเงินค่าสินค้า ไม่เกี่ยวกับพนักงานใหม่",
+      "tags": [
+        "sentence-insertion"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q04",
+      "passage": "p1",
+      "prompt": "Blank (4)",
+      "choices": [
+        "work",
+        "working",
+        "worked",
+        "works"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "**verb form** · *look forward to* — *to* ตรงนี้เป็น**บุพบท** → ตามด้วย **V-ing** → **working**\n\n- *work* (V1) ผิด: เป็นกับดักที่คนคิดว่า *to* = to V\n- *worked*, *works* วางหลังบุพบทไม่ได้",
+      "tags": [
+        "verb-form"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q05",
+      "passage": "p2",
+      "prompt": "Blank (5)",
+      "choices": [
+        "In addition",
+        "Instead",
+        "For example",
+        "Otherwise"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "**transition** · ประโยคแรกบอกว่าจะปิดน้ำ ประโยคนี้บอก**อีกเรื่อง**ที่ผู้อยู่อาศัยควรรู้ (น้ำอาจเป็นสีน้ำตาล) → เพิ่มข้อมูล → **In addition**\n\n- *Instead* = แทนที่ ไม่มีอะไรถูกแทน\n- *For example* น้ำสีน้ำตาลไม่ใช่ตัวอย่างของการเปลี่ยนท่อ\n- *Otherwise* = มิฉะนั้น ต้องมีเงื่อนไขก่อนหน้า",
+      "tags": [
+        "transition"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q06",
+      "passage": "p2",
+      "prompt": "Blank (6)",
+      "choices": [
+        "normal",
+        "normally",
+        "normality",
+        "normalize"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "**word form** · *This is ___* → หลัง *be* ใช้ **adjective** → **normal** (เป็นเรื่องปกติ)\n\n- *normally* adverb ไม่ใช้เป็นส่วนเติมเต็มหลัง *be* แบบนี้\n- *normality* คำนาม ความหมาย \"ความเป็นปกติ\" ไม่เข้ากับประโยค\n- *normalize* กริยา",
+      "tags": [
+        "word-form"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q07",
+      "passage": "p2",
+      "prompt": "Blank (7): choose the sentence that best fits.",
+      "choices": [
+        "Simply run the tap until the water becomes clear.",
+        "The pipe was replaced last month.",
+        "Building B has forty apartments.",
+        "Please turn off all lights before you leave."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "**sentence insertion** · ประโยคก่อนหน้าบอกว่าน้ำจะใสหลังไม่กี่นาที → ตัวเลือกแรกบอก**วิธีทำ** (เปิดน้ำทิ้งจนใส) ต่อเรื่องเดียวกัน\n\n- *was replaced last month* ขัดกับข้อความ (งานจะทำวันพฤหัส)\n- จำนวนห้อง ไม่เกี่ยวกับเรื่องน้ำ\n- การปิดไฟ ไม่เกี่ยวกับประกาศนี้",
+      "tags": [
+        "sentence-insertion"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q08",
+      "passage": "p2",
+      "prompt": "Blank (8)",
+      "choices": [
+        "appreciate",
+        "appreciation",
+        "appreciative",
+        "appreciating"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "**word form** · ประธาน *We* ต้องตามด้วย**กริยาแท้** และมีกรรม *your patience* → **appreciate** (ขอบคุณ)\n\n- *appreciation* คำนาม · *appreciative* adjective\n- *appreciating* V-ing อยู่คนเดียวเป็นกริยาหลักไม่ได้",
+      "tags": [
+        "word-form"
+      ],
+      "difficulty": 1
+    }
+  ]
+}

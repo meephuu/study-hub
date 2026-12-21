@@ -1,0 +1,279 @@
+{
+  "id": "vocab-travel",
+  "title": "Travel & transport",
+  "lang": "en",
+  "newPerDay": 15,
+  "tags": [
+    "vocab",
+    "travel"
+  ],
+  "status": "ready",
+  "cards": [
+    {
+      "id": "itinerary",
+      "front": "itinerary",
+      "back": "a detailed plan of a trip",
+      "meaningTh": "กำหนดการเดินทาง",
+      "pos": "noun",
+      "ipa": "/aɪˈtɪn.ər.ər.i/",
+      "example": "Your **itinerary** is attached to this email.",
+      "exampleTh": "กำหนดการเดินทางของคุณแนบมากับอีเมลนี้"
+    },
+    {
+      "id": "reservation",
+      "front": "reservation",
+      "back": "an arrangement to keep a room, seat or table for you",
+      "meaningTh": "การจอง",
+      "pos": "noun",
+      "ipa": "/ˌrez.əˈveɪ.ʃən/",
+      "example": "I'd like to make a **reservation** for two nights.",
+      "exampleTh": "ฉันต้องการจองห้องสองคืน",
+      "notes": "v. reserve = book"
+    },
+    {
+      "id": "book",
+      "front": "book",
+      "back": "to arrange to have a seat, room or ticket",
+      "meaningTh": "จอง",
+      "pos": "verb",
+      "ipa": "/bʊk/",
+      "example": "We **booked** a hotel near the conference center.",
+      "exampleTh": "เราจองโรงแรมใกล้ศูนย์ประชุม",
+      "notes": "fully booked = เต็ม"
+    },
+    {
+      "id": "depart",
+      "front": "depart",
+      "back": "to leave, especially on a trip",
+      "meaningTh": "ออกเดินทาง",
+      "pos": "verb",
+      "ipa": "/dɪˈpɑːt/",
+      "example": "The train **departs** at 7:15 A.M.",
+      "exampleTh": "รถไฟออกเวลา 7:15 น.",
+      "notes": "n. departure"
+    },
+    {
+      "id": "board",
+      "front": "board",
+      "back": "to get on a plane, train, bus or ship",
+      "meaningTh": "ขึ้น (เครื่องบิน/รถ)",
+      "pos": "verb",
+      "ipa": "/bɔːd/",
+      "example": "Passengers may now **board** the aircraft.",
+      "exampleTh": "ผู้โดยสารขึ้นเครื่องได้แล้ว",
+      "notes": "boarding pass = บัตรขึ้นเครื่อง"
+    },
+    {
+      "id": "delay",
+      "front": "delay",
+      "back": "a situation in which something happens later than planned",
+      "meaningTh": "ความล่าช้า",
+      "pos": "noun",
+      "ipa": "/dɪˈleɪ/",
+      "example": "We apologize for the **delay**.",
+      "exampleTh": "เราขออภัยในความล่าช้า",
+      "notes": "v. be delayed"
+    },
+    {
+      "id": "cancel",
+      "front": "cancel",
+      "back": "to say that a planned event will not happen",
+      "meaningTh": "ยกเลิก",
+      "pos": "verb",
+      "ipa": "/ˈkæn.səl/",
+      "example": "The flight was **canceled** due to bad weather.",
+      "exampleTh": "เที่ยวบินถูกยกเลิกเพราะสภาพอากาศไม่ดี",
+      "notes": "n. cancellation · US canceled / UK cancelled"
+    },
+    {
+      "id": "fare",
+      "front": "fare",
+      "back": "the money you pay to travel by bus, train, plane or taxi",
+      "meaningTh": "ค่าโดยสาร",
+      "pos": "noun",
+      "ipa": "/feər/",
+      "example": "The bus **fare** has gone up to 30 baht.",
+      "exampleTh": "ค่าโดยสารรถเมล์ขึ้นเป็น 30 บาท",
+      "notes": "≠ fair"
+    },
+    {
+      "id": "destination",
+      "front": "destination",
+      "back": "the place you are going to",
+      "meaningTh": "จุดหมายปลายทาง",
+      "pos": "noun",
+      "ipa": "/ˌdes.tɪˈneɪ.ʃən/",
+      "example": "Bali is a popular **destination** for tourists.",
+      "exampleTh": "บาหลีเป็นจุดหมายยอดนิยมของนักท่องเที่ยว"
+    },
+    {
+      "id": "accommodation",
+      "front": "accommodation",
+      "back": "a place to stay, such as a hotel room",
+      "meaningTh": "ที่พัก",
+      "pos": "noun",
+      "ipa": "/əˌkɒm.əˈdeɪ.ʃən/",
+      "example": "The price includes **accommodation** and meals.",
+      "exampleTh": "ราคารวมที่พักและอาหาร"
+    },
+    {
+      "id": "luggage",
+      "front": "luggage",
+      "back": "the bags you take on a trip",
+      "meaningTh": "กระเป๋าเดินทาง, สัมภาระ",
+      "pos": "noun",
+      "ipa": "/ˈlʌɡ.ɪdʒ/",
+      "example": "Each passenger may bring one piece of **luggage**.",
+      "exampleTh": "ผู้โดยสารแต่ละคนนำกระเป๋าได้หนึ่งใบ",
+      "notes": "uncountable = baggage"
+    },
+    {
+      "id": "check-in",
+      "front": "check in",
+      "back": "to arrive and register at a hotel or airport",
+      "meaningTh": "เช็กอิน",
+      "pos": "phrasal-verb",
+      "ipa": "/tʃek ˈɪn/",
+      "example": "Guests can **check in** after 2 P.M.",
+      "exampleTh": "แขกเช็กอินได้หลังบ่ายสองโมง",
+      "notes": "check out = เช็กเอาต์"
+    },
+    {
+      "id": "shuttle",
+      "front": "shuttle",
+      "back": "a bus or plane that travels often between two places",
+      "meaningTh": "รถรับส่ง",
+      "pos": "noun",
+      "ipa": "/ˈʃʌt.əl/",
+      "example": "The hotel runs a free airport **shuttle**.",
+      "exampleTh": "โรงแรมมีรถรับส่งสนามบินฟรี",
+      "notes": "shuttle service"
+    },
+    {
+      "id": "round-trip",
+      "front": "round-trip",
+      "back": "for a journey to a place and back again",
+      "meaningTh": "ไป-กลับ",
+      "pos": "adjective",
+      "ipa": "/ˌraʊndˈtrɪp/",
+      "example": "A **round-trip** ticket costs $300.",
+      "exampleTh": "ตั๋วไป-กลับราคา 300 ดอลลาร์",
+      "notes": "one-way = เที่ยวเดียว"
+    },
+    {
+      "id": "aisle",
+      "front": "aisle",
+      "back": "a passage between rows of seats",
+      "meaningTh": "ทางเดิน (ระหว่างแถวที่นั่ง)",
+      "pos": "noun",
+      "ipa": "/aɪl/",
+      "example": "Would you prefer a window or an **aisle** seat?",
+      "exampleTh": "คุณต้องการที่นั่งริมหน้าต่างหรือริมทางเดิน",
+      "notes": "the \"s\" is silent"
+    },
+    {
+      "id": "customs",
+      "front": "customs",
+      "back": "the place at a border where bags are checked",
+      "meaningTh": "ศุลกากร",
+      "pos": "noun",
+      "ipa": "/ˈkʌs.təmz/",
+      "example": "It took an hour to go through **customs**.",
+      "exampleTh": "ใช้เวลาหนึ่งชั่วโมงในการผ่านศุลกากร"
+    },
+    {
+      "id": "rental",
+      "front": "rental",
+      "back": "an arrangement to pay to use something for a time",
+      "meaningTh": "การเช่า",
+      "pos": "noun",
+      "ipa": "/ˈren.təl/",
+      "example": "Car **rental** is included in the package.",
+      "exampleTh": "รวมค่าเช่ารถในแพ็กเกจแล้ว",
+      "notes": "v. rent"
+    },
+    {
+      "id": "commute",
+      "front": "commute",
+      "back": "to travel regularly between home and work",
+      "meaningTh": "เดินทางไปทำงาน",
+      "pos": "verb",
+      "ipa": "/kəˈmjuːt/",
+      "example": "Many employees **commute** by train.",
+      "exampleTh": "พนักงานหลายคนเดินทางไปทำงานด้วยรถไฟ",
+      "notes": "n. commuter"
+    },
+    {
+      "id": "platform",
+      "front": "platform",
+      "back": "the area beside the track where you get on a train",
+      "meaningTh": "ชานชาลา",
+      "pos": "noun",
+      "ipa": "/ˈplæt.fɔːm/",
+      "example": "The express train leaves from **platform** 3.",
+      "exampleTh": "รถไฟด่วนออกจากชานชาลา 3"
+    },
+    {
+      "id": "layover",
+      "front": "layover",
+      "back": "a short stop between flights",
+      "meaningTh": "การแวะพักต่อเครื่อง",
+      "pos": "noun",
+      "ipa": "/ˈleɪˌəʊ.vər/",
+      "example": "There is a two-hour **layover** in Singapore.",
+      "exampleTh": "มีการแวะต่อเครื่องสองชั่วโมงที่สิงคโปร์",
+      "notes": "= stopover"
+    },
+    {
+      "id": "upgrade",
+      "front": "upgrade",
+      "back": "to move to a better seat, room or service",
+      "meaningTh": "อัปเกรด",
+      "pos": "verb",
+      "ipa": "/ʌpˈɡreɪd/",
+      "example": "We were **upgraded** to business class.",
+      "exampleTh": "เราได้รับการอัปเกรดเป็นชั้นธุรกิจ"
+    },
+    {
+      "id": "amenities",
+      "front": "amenities",
+      "back": "useful or pleasant features such as a pool or gym",
+      "meaningTh": "สิ่งอำนวยความสะดวก",
+      "pos": "noun",
+      "ipa": "/əˈmiː.nə.tiz/",
+      "example": "Hotel **amenities** include a pool and a fitness center.",
+      "exampleTh": "สิ่งอำนวยความสะดวกของโรงแรมมีสระว่ายน้ำและฟิตเนส"
+    },
+    {
+      "id": "conveniently-located",
+      "front": "conveniently located",
+      "back": "in a place that is easy to get to",
+      "meaningTh": "ตั้งอยู่ในทำเลที่สะดวก",
+      "pos": "collocation",
+      "ipa": "/kənˈviː.ni.ənt.li ləʊˈkeɪ.tɪd/",
+      "example": "The hotel is **conveniently located** near the station.",
+      "exampleTh": "โรงแรมตั้งอยู่ในทำเลสะดวกใกล้สถานี"
+    },
+    {
+      "id": "on-schedule",
+      "front": "on schedule",
+      "back": "happening at the planned time",
+      "meaningTh": "ตรงตามกำหนด",
+      "pos": "phrase",
+      "ipa": "/ɒn ˈʃed.juːl/",
+      "example": "Flight 207 is **on schedule**.",
+      "exampleTh": "เที่ยวบิน 207 เป็นไปตามกำหนดเวลา",
+      "notes": "behind schedule = ล่าช้า"
+    },
+    {
+      "id": "passenger",
+      "front": "passenger",
+      "back": "a person traveling in a vehicle who is not driving",
+      "meaningTh": "ผู้โดยสาร",
+      "pos": "noun",
+      "ipa": "/ˈpæs.ən.dʒər/",
+      "example": "All **passengers** must show a valid ticket.",
+      "exampleTh": "ผู้โดยสารทุกคนต้องแสดงตั๋วที่ใช้ได้"
+    }
+  ]
+}

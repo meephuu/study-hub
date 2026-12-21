@@ -1,0 +1,321 @@
+{
+  "id": "collocations",
+  "title": "Collocations",
+  "lang": "en",
+  "newPerDay": 15,
+  "tags": [
+    "vocab",
+    "collocation"
+  ],
+  "status": "ready",
+  "cards": [
+    {
+      "id": "make-a-decision",
+      "front": "make a decision",
+      "back": "to decide",
+      "meaningTh": "ตัดสินใจ",
+      "pos": "collocation",
+      "ipa": "/meɪk ə dɪˈsɪʒ.ən/",
+      "example": "We need to **make a decision** by Friday.",
+      "exampleTh": "เราต้องตัดสินใจภายในวันศุกร์",
+      "notes": "not \"do a decision\""
+    },
+    {
+      "id": "meet-a-deadline",
+      "front": "meet a deadline",
+      "back": "to finish something by the time it is due",
+      "meaningTh": "ทำเสร็จทันกำหนด",
+      "pos": "collocation",
+      "ipa": "/miːt ə ˈded.laɪn/",
+      "example": "The team worked late to **meet the deadline**.",
+      "exampleTh": "ทีมทำงานดึกเพื่อให้เสร็จทันกำหนด",
+      "notes": "miss a deadline = ไม่ทันกำหนด"
+    },
+    {
+      "id": "submit-a-proposal",
+      "front": "submit a proposal",
+      "back": "to formally give a plan for others to consider",
+      "meaningTh": "ยื่นข้อเสนอ",
+      "pos": "collocation",
+      "ipa": "/səbˈmɪt ə prəˈpəʊ.zəl/",
+      "example": "Three firms **submitted proposals** for the project.",
+      "exampleTh": "สามบริษัทยื่นข้อเสนอสำหรับโครงการนี้"
+    },
+    {
+      "id": "reach-an-agreement",
+      "front": "reach an agreement",
+      "back": "to agree after discussion",
+      "meaningTh": "บรรลุข้อตกลง",
+      "pos": "collocation",
+      "ipa": "/riːtʃ ən əˈɡriː.mənt/",
+      "example": "The two sides **reached an agreement** late last night.",
+      "exampleTh": "ทั้งสองฝ่ายบรรลุข้อตกลงเมื่อดึกคืนที่ผ่านมา"
+    },
+    {
+      "id": "conduct-a-survey",
+      "front": "conduct a survey",
+      "back": "to do a survey",
+      "meaningTh": "ทำการสำรวจ",
+      "pos": "collocation",
+      "ipa": "/kənˈdʌkt ə ˈsɜː.veɪ/",
+      "example": "We **conducted a survey** of 500 customers.",
+      "exampleTh": "เราสำรวจลูกค้า 500 ราย",
+      "notes": "also: conduct research / an interview"
+    },
+    {
+      "id": "file-a-complaint",
+      "front": "file a complaint",
+      "back": "to make an official complaint",
+      "meaningTh": "ยื่นเรื่องร้องเรียน",
+      "pos": "collocation",
+      "ipa": "/faɪl ə kəmˈpleɪnt/",
+      "example": "She **filed a complaint** about the late delivery.",
+      "exampleTh": "เธอยื่นเรื่องร้องเรียนเรื่องส่งของล่าช้า"
+    },
+    {
+      "id": "hold-a-meeting",
+      "front": "hold a meeting",
+      "back": "to have a meeting",
+      "meaningTh": "จัดประชุม",
+      "pos": "collocation",
+      "ipa": "/həʊld ə ˈmiː.tɪŋ/",
+      "example": "We **hold a meeting** every Monday morning.",
+      "exampleTh": "เราประชุมทุกเช้าวันจันทร์"
+    },
+    {
+      "id": "raise-funds",
+      "front": "raise funds",
+      "back": "to collect money for a purpose",
+      "meaningTh": "ระดมทุน",
+      "pos": "collocation",
+      "ipa": "/reɪz fʌndz/",
+      "example": "The event **raised funds** for the local hospital.",
+      "exampleTh": "งานนี้ระดมทุนให้โรงพยาบาลท้องถิ่น"
+    },
+    {
+      "id": "take-advantage-of",
+      "front": "take advantage of",
+      "back": "to use an opportunity",
+      "meaningTh": "ใช้ประโยชน์จาก, ฉวยโอกาส",
+      "pos": "collocation",
+      "ipa": "/teɪk ədˈvɑːn.tɪdʒ əv/",
+      "example": "**Take advantage of** our holiday sale!",
+      "exampleTh": "ใช้โอกาสจากการลดราคาช่วงเทศกาลของเรา"
+    },
+    {
+      "id": "pay-attention-to",
+      "front": "pay attention to",
+      "back": "to watch or listen carefully",
+      "meaningTh": "ให้ความสนใจ",
+      "pos": "collocation",
+      "ipa": "/peɪ əˈten.ʃən tə/",
+      "example": "Please **pay attention to** the safety instructions.",
+      "exampleTh": "โปรดใส่ใจคำแนะนำด้านความปลอดภัย"
+    },
+    {
+      "id": "competitive-price",
+      "front": "competitive price",
+      "back": "a price that is as low as or lower than others",
+      "meaningTh": "ราคาที่แข่งขันได้",
+      "pos": "collocation",
+      "ipa": "/kəmˈpet.ɪ.tɪv praɪs/",
+      "example": "We offer quality products at **competitive prices**.",
+      "exampleTh": "เรามีสินค้าคุณภาพในราคาที่แข่งขันได้"
+    },
+    {
+      "id": "prompt-reply",
+      "front": "prompt reply",
+      "back": "a quick answer",
+      "meaningTh": "การตอบกลับอย่างรวดเร็ว",
+      "pos": "collocation",
+      "ipa": "/prɒmpt rɪˈplaɪ/",
+      "example": "Thank you for your **prompt reply**.",
+      "exampleTh": "ขอบคุณสำหรับการตอบกลับอย่างรวดเร็ว",
+      "notes": "adv. promptly"
+    },
+    {
+      "id": "extensive-experience",
+      "front": "extensive experience",
+      "back": "a lot of experience",
+      "meaningTh": "ประสบการณ์มาก",
+      "pos": "collocation",
+      "ipa": "/ɪkˈsten.sɪv ɪkˈspɪə.ri.əns/",
+      "example": "Candidates should have **extensive experience** in sales.",
+      "exampleTh": "ผู้สมัครควรมีประสบการณ์ด้านการขายมาก"
+    },
+    {
+      "id": "highly-recommended",
+      "front": "highly recommended",
+      "back": "strongly suggested as good",
+      "meaningTh": "แนะนำอย่างยิ่ง",
+      "pos": "collocation",
+      "ipa": "/ˈhaɪ.li ˌrek.əˈmen.dɪd/",
+      "example": "Early booking is **highly recommended**.",
+      "exampleTh": "แนะนำอย่างยิ่งให้จองล่วงหน้า"
+    },
+    {
+      "id": "readily-available",
+      "front": "readily available",
+      "back": "easy to get",
+      "meaningTh": "หาได้ง่าย",
+      "pos": "collocation",
+      "ipa": "/ˈred.əl.i əˈveɪ.lə.bəl/",
+      "example": "Spare parts are **readily available**.",
+      "exampleTh": "อะไหล่หาได้ง่าย"
+    },
+    {
+      "id": "fully-booked",
+      "front": "fully booked",
+      "back": "with no places left",
+      "meaningTh": "เต็มแล้ว (ไม่มีที่ว่าง)",
+      "pos": "collocation",
+      "ipa": "/ˈfʊl.i bʊkt/",
+      "example": "The hotel is **fully booked** for the holiday weekend.",
+      "exampleTh": "โรงแรมเต็มแล้วสำหรับวันหยุดยาว"
+    },
+    {
+      "id": "valid-id",
+      "front": "valid ID",
+      "back": "an identity document that can still be used",
+      "meaningTh": "บัตรประจำตัวที่ยังไม่หมดอายุ",
+      "pos": "collocation",
+      "ipa": "/ˈvæl.ɪd ˌaɪˈdiː/",
+      "example": "Please bring a **valid ID** to the exam.",
+      "exampleTh": "โปรดนำบัตรประจำตัวที่ยังไม่หมดอายุมาวันสอบ"
+    },
+    {
+      "id": "sales-figures",
+      "front": "sales figures",
+      "back": "numbers showing how much was sold",
+      "meaningTh": "ตัวเลขยอดขาย",
+      "pos": "collocation",
+      "ipa": "/seɪlz ˈfɪɡ.əz/",
+      "example": "The latest **sales figures** are very encouraging.",
+      "exampleTh": "ตัวเลขยอดขายล่าสุดน่าพอใจมาก"
+    },
+    {
+      "id": "customer-satisfaction",
+      "front": "customer satisfaction",
+      "back": "how happy customers are with a product or service",
+      "meaningTh": "ความพึงพอใจของลูกค้า",
+      "pos": "collocation",
+      "ipa": "/ˈkʌs.tə.mər ˌsæt.ɪsˈfæk.ʃən/",
+      "example": "Our goal is 100 percent **customer satisfaction**.",
+      "exampleTh": "เป้าหมายของเราคือความพึงพอใจของลูกค้า 100 เปอร์เซ็นต์"
+    },
+    {
+      "id": "take-effect",
+      "front": "take effect",
+      "back": "to start to be used (a rule or law)",
+      "meaningTh": "มีผลบังคับใช้",
+      "pos": "collocation",
+      "ipa": "/teɪk ɪˈfekt/",
+      "example": "The new prices **take effect** on July 1.",
+      "exampleTh": "ราคาใหม่มีผลวันที่ 1 กรกฎาคม"
+    },
+    {
+      "id": "in-advance",
+      "front": "in advance",
+      "back": "before a particular time",
+      "meaningTh": "ล่วงหน้า",
+      "pos": "collocation",
+      "ipa": "/ɪn ədˈvɑːns/",
+      "example": "Please book at least two weeks **in advance**.",
+      "exampleTh": "โปรดจองล่วงหน้าอย่างน้อยสองสัปดาห์"
+    },
+    {
+      "id": "on-behalf-of",
+      "front": "on behalf of",
+      "back": "for someone or instead of them",
+      "meaningTh": "ในนามของ",
+      "pos": "collocation",
+      "ipa": "/ɒn bɪˈhɑːf əv/",
+      "example": "I'm writing **on behalf of** the sales team.",
+      "exampleTh": "ฉันเขียนมาในนามของทีมขาย"
+    },
+    {
+      "id": "at-no-extra-cost",
+      "front": "at no extra cost",
+      "back": "without having to pay more",
+      "meaningTh": "โดยไม่มีค่าใช้จ่ายเพิ่ม",
+      "pos": "collocation",
+      "ipa": "/æt nəʊ ˈek.strə kɒst/",
+      "example": "Delivery is included **at no extra cost**.",
+      "exampleTh": "รวมค่าจัดส่งโดยไม่มีค่าใช้จ่ายเพิ่ม",
+      "notes": "= free of charge"
+    },
+    {
+      "id": "free-of-charge",
+      "front": "free of charge",
+      "back": "without payment",
+      "meaningTh": "ฟรี ไม่เสียค่าใช้จ่าย",
+      "pos": "collocation",
+      "ipa": "/friː əv tʃɑːdʒ/",
+      "example": "Parking is **free of charge** for guests.",
+      "exampleTh": "ที่จอดรถฟรีสำหรับแขก"
+    },
+    {
+      "id": "due-to",
+      "front": "due to",
+      "back": "because of",
+      "meaningTh": "เนื่องจาก",
+      "pos": "collocation",
+      "ipa": "/ˈdjuː tə/",
+      "example": "The flight was delayed **due to** fog.",
+      "exampleTh": "เที่ยวบินล่าช้าเนื่องจากหมอก",
+      "notes": "+ noun (not clause)"
+    },
+    {
+      "id": "look-forward-to",
+      "front": "look forward to",
+      "back": "to feel happy about something that will happen",
+      "meaningTh": "ตั้งตารอ",
+      "pos": "collocation",
+      "ipa": "/lʊk ˈfɔː.wəd tə/",
+      "example": "We **look forward to** hearing from you.",
+      "exampleTh": "เราตั้งตารอการตอบกลับจากคุณ",
+      "notes": "+ V-ing (to = preposition)"
+    },
+    {
+      "id": "be-eligible-for",
+      "front": "be eligible for",
+      "back": "to have the right to receive something",
+      "meaningTh": "มีสิทธิ์ได้รับ",
+      "pos": "collocation",
+      "ipa": "/bi ˈel.ɪ.dʒə.bəl fər/",
+      "example": "Members **are eligible for** free shipping.",
+      "exampleTh": "สมาชิกมีสิทธิ์ส่งฟรี"
+    },
+    {
+      "id": "be-responsible-for",
+      "front": "be responsible for",
+      "back": "to have the job of dealing with something",
+      "meaningTh": "รับผิดชอบ",
+      "pos": "collocation",
+      "ipa": "/bi rɪˈspɒn.sə.bəl fər/",
+      "example": "Ms. Ng **is responsible for** hiring.",
+      "exampleTh": "คุณเอ็นจีรับผิดชอบการจ้างงาน"
+    },
+    {
+      "id": "place-an-emphasis-on",
+      "front": "place an emphasis on",
+      "back": "to give special importance to something",
+      "meaningTh": "ให้ความสำคัญกับ",
+      "pos": "collocation",
+      "ipa": "/pleɪs ən ˈem.fə.sɪs ɒn/",
+      "example": "The school **places an emphasis on** practical skills.",
+      "exampleTh": "โรงเรียนให้ความสำคัญกับทักษะภาคปฏิบัติ",
+      "notes": "= emphasize"
+    },
+    {
+      "id": "keep-track-of",
+      "front": "keep track of",
+      "back": "to continue to know about something",
+      "meaningTh": "ติดตาม, จดบันทึก",
+      "pos": "collocation",
+      "ipa": "/kiːp træk əv/",
+      "example": "Use this app to **keep track of** your expenses.",
+      "exampleTh": "ใช้แอปนี้ติดตามค่าใช้จ่ายของคุณ"
+    }
+  ]
+}

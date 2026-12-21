@@ -1,0 +1,319 @@
+{
+  "id": "confusing-words",
+  "title": "Confusing words",
+  "lang": "en",
+  "newPerDay": 15,
+  "tags": [
+    "vocab",
+    "confusing"
+  ],
+  "status": "ready",
+  "cards": [
+    {
+      "id": "affect",
+      "front": "affect",
+      "back": "to have an influence on something",
+      "meaningTh": "ส่งผลกระทบต่อ",
+      "pos": "verb",
+      "ipa": "/əˈfekt/",
+      "example": "The strike will **affect** deliveries.",
+      "exampleTh": "การนัดหยุดงานจะส่งผลต่อการจัดส่ง",
+      "notes": "vs effect (n.) = ผล: have an effect on"
+    },
+    {
+      "id": "effect",
+      "front": "effect",
+      "back": "a result or change caused by something",
+      "meaningTh": "ผล, ผลกระทบ",
+      "pos": "noun",
+      "ipa": "/ɪˈfekt/",
+      "example": "The new policy had a positive **effect** on sales.",
+      "exampleTh": "นโยบายใหม่ส่งผลดีต่อยอดขาย",
+      "notes": "vs affect (v.) · adj. effective"
+    },
+    {
+      "id": "rise",
+      "front": "rise",
+      "back": "to go up (no object)",
+      "meaningTh": "เพิ่มขึ้น, ขึ้น (เอง)",
+      "pos": "verb",
+      "ipa": "/raɪz/",
+      "example": "Prices **rose** by 5 percent.",
+      "exampleTh": "ราคาเพิ่มขึ้น 5 เปอร์เซ็นต์",
+      "notes": "rise – rose – risen · no object, no passive"
+    },
+    {
+      "id": "raise",
+      "front": "raise",
+      "back": "to lift or increase something (needs an object)",
+      "meaningTh": "ยก, เพิ่ม (ทำให้ขึ้น)",
+      "pos": "verb",
+      "ipa": "/reɪz/",
+      "example": "The company **raised** its prices.",
+      "exampleTh": "บริษัทขึ้นราคาสินค้า",
+      "notes": "raise – raised – raised · needs an object"
+    },
+    {
+      "id": "lend",
+      "front": "lend",
+      "back": "to give something to someone for a short time",
+      "meaningTh": "ให้ยืม",
+      "pos": "verb",
+      "ipa": "/lend/",
+      "example": "Could you **lend** me your charger?",
+      "exampleTh": "ให้ฉันยืมที่ชาร์จหน่อยได้ไหม",
+      "notes": "lend – lent – lent"
+    },
+    {
+      "id": "borrow",
+      "front": "borrow",
+      "back": "to take something from someone for a short time",
+      "meaningTh": "ขอยืม",
+      "pos": "verb",
+      "ipa": "/ˈbɒr.əʊ/",
+      "example": "Can I **borrow** your charger?",
+      "exampleTh": "ฉันขอยืมที่ชาร์จของคุณได้ไหม",
+      "notes": "borrow something from someone"
+    },
+    {
+      "id": "advice",
+      "front": "advice",
+      "back": "an opinion about what someone should do",
+      "meaningTh": "คำแนะนำ",
+      "pos": "noun",
+      "ipa": "/ədˈvaɪs/",
+      "example": "Thank you for your **advice**.",
+      "exampleTh": "ขอบคุณสำหรับคำแนะนำ",
+      "notes": "uncountable noun · /s/ sound"
+    },
+    {
+      "id": "advise",
+      "front": "advise",
+      "back": "to tell someone what you think they should do",
+      "meaningTh": "แนะนำ",
+      "pos": "verb",
+      "ipa": "/ədˈvaɪz/",
+      "example": "We **advise** passengers to arrive early.",
+      "exampleTh": "เราแนะนำให้ผู้โดยสารมาถึงก่อนเวลา",
+      "notes": "verb · /z/ sound · advise someone to V"
+    },
+    {
+      "id": "personal",
+      "front": "personal",
+      "back": "relating to one person",
+      "meaningTh": "ส่วนตัว",
+      "pos": "adjective",
+      "ipa": "/ˈpɜː.sən.əl/",
+      "example": "Please do not use company phones for **personal** calls.",
+      "exampleTh": "โปรดอย่าใช้โทรศัพท์บริษัทโทรเรื่องส่วนตัว",
+      "notes": "vs personnel = บุคลากร"
+    },
+    {
+      "id": "ensure",
+      "front": "ensure",
+      "back": "to make certain that something happens",
+      "meaningTh": "ทำให้มั่นใจว่า",
+      "pos": "verb",
+      "ipa": "/ɪnˈʃɔːr/",
+      "example": "Please **ensure** that all doors are locked.",
+      "exampleTh": "โปรดตรวจให้แน่ใจว่าประตูทุกบานล็อกแล้ว",
+      "notes": "insure = ทำประกัน · assure someone = ทำให้ (คน) มั่นใจ"
+    },
+    {
+      "id": "assure",
+      "front": "assure",
+      "back": "to tell someone something is true so they don't worry",
+      "meaningTh": "รับรองกับ (ใคร), ทำให้มั่นใจ",
+      "pos": "verb",
+      "ipa": "/əˈʃɔːr/",
+      "example": "I **assure** you that the order will arrive on time.",
+      "exampleTh": "ฉันรับรองกับคุณว่าสินค้าจะมาถึงตรงเวลา",
+      "notes": "assure + person"
+    },
+    {
+      "id": "expand-confusing",
+      "front": "expand",
+      "back": "to get bigger in size or number",
+      "meaningTh": "ขยาย (ขนาด)",
+      "pos": "verb",
+      "ipa": "/ɪkˈspænd/",
+      "example": "We plan to **expand** our product range.",
+      "exampleTh": "เราวางแผนจะขยายกลุ่มสินค้า",
+      "notes": "vs extend = ขยายเวลา/ยืดออก"
+    },
+    {
+      "id": "extend",
+      "front": "extend",
+      "back": "to make something last longer or reach farther",
+      "meaningTh": "ขยาย (เวลา), ยืดออก",
+      "pos": "verb",
+      "ipa": "/ɪkˈstend/",
+      "example": "The deadline has been **extended** to Monday.",
+      "exampleTh": "กำหนดส่งถูกขยายไปเป็นวันจันทร์",
+      "notes": "n. extension"
+    },
+    {
+      "id": "prevent",
+      "front": "prevent",
+      "back": "to stop something from happening",
+      "meaningTh": "ป้องกัน",
+      "pos": "verb",
+      "ipa": "/prɪˈvent/",
+      "example": "Regular checks **prevent** accidents.",
+      "exampleTh": "การตรวจสอบเป็นประจำช่วยป้องกันอุบัติเหตุ",
+      "notes": "prevent someone from V-ing"
+    },
+    {
+      "id": "avoid",
+      "front": "avoid",
+      "back": "to stay away from something; not do something",
+      "meaningTh": "หลีกเลี่ยง",
+      "pos": "verb",
+      "ipa": "/əˈvɔɪd/",
+      "example": "**Avoid** using the elevator during the drill.",
+      "exampleTh": "หลีกเลี่ยงการใช้ลิฟต์ระหว่างการซ้อม",
+      "notes": "avoid + V-ing"
+    },
+    {
+      "id": "remind",
+      "front": "remind",
+      "back": "to make someone remember something",
+      "meaningTh": "เตือนให้ (ใคร) นึกถึง",
+      "pos": "verb",
+      "ipa": "/rɪˈmaɪnd/",
+      "example": "Please **remind** me to call the client.",
+      "exampleTh": "โปรดเตือนฉันให้โทรหาลูกค้า",
+      "notes": "remind someone to V / of something"
+    },
+    {
+      "id": "stationery",
+      "front": "stationery",
+      "back": "paper, pens and other things for writing",
+      "meaningTh": "เครื่องเขียน",
+      "pos": "noun",
+      "ipa": "/ˈsteɪ.ʃən.ər.i/",
+      "example": "Order more **stationery** for the office.",
+      "exampleTh": "สั่งเครื่องเขียนสำหรับสำนักงานเพิ่ม",
+      "notes": "stationary (adj.) = อยู่กับที่"
+    },
+    {
+      "id": "proceed",
+      "front": "proceed",
+      "back": "to continue; to go to a place",
+      "meaningTh": "ดำเนินต่อไป, ไปยัง",
+      "pos": "verb",
+      "ipa": "/prəʊˈsiːd/",
+      "example": "Passengers should **proceed** to gate 12.",
+      "exampleTh": "ผู้โดยสารโปรดไปยังประตู 12",
+      "notes": "precede = มาก่อน"
+    },
+    {
+      "id": "precede",
+      "front": "precede",
+      "back": "to happen or come before something",
+      "meaningTh": "มาก่อน, นำหน้า",
+      "pos": "verb",
+      "ipa": "/priːˈsiːd/",
+      "example": "A short film will **precede** the speech.",
+      "exampleTh": "จะมีภาพยนตร์สั้นฉายก่อนการกล่าวสุนทรพจน์",
+      "notes": "adj. previous · preceding"
+    },
+    {
+      "id": "compliment",
+      "front": "compliment",
+      "back": "something nice said about someone",
+      "meaningTh": "คำชม",
+      "pos": "noun",
+      "ipa": "/ˈkɒm.plɪ.mənt/",
+      "example": "The chef received many **compliments** on the dessert.",
+      "exampleTh": "เชฟได้รับคำชมมากมายเรื่องของหวาน",
+      "notes": "complement = สิ่งที่เสริมกัน · complimentary = ฟรี"
+    },
+    {
+      "id": "complement",
+      "front": "complement",
+      "back": "to go well with something and make it better",
+      "meaningTh": "เสริม (ให้สมบูรณ์)",
+      "pos": "verb",
+      "ipa": "/ˈkɒm.plɪ.ment/",
+      "example": "The wine **complements** the meal perfectly.",
+      "exampleTh": "ไวน์เข้ากับอาหารได้อย่างลงตัว"
+    },
+    {
+      "id": "adopt",
+      "front": "adopt",
+      "back": "to start to use a plan or method",
+      "meaningTh": "นำมาใช้",
+      "pos": "verb",
+      "ipa": "/əˈdɒpt/",
+      "example": "The company **adopted** a new recycling policy.",
+      "exampleTh": "บริษัทนำนโยบายรีไซเคิลใหม่มาใช้",
+      "notes": "adapt = ปรับให้เหมาะ"
+    },
+    {
+      "id": "adapt",
+      "front": "adapt",
+      "back": "to change something to suit a new situation",
+      "meaningTh": "ปรับ (ให้เข้ากับ)",
+      "pos": "verb",
+      "ipa": "/əˈdæpt/",
+      "example": "We **adapted** the menu for international guests.",
+      "exampleTh": "เราปรับเมนูให้เหมาะกับแขกต่างชาติ",
+      "notes": "adapt to = ปรับตัวเข้ากับ"
+    },
+    {
+      "id": "economical",
+      "front": "economical",
+      "back": "not using a lot of money or fuel",
+      "meaningTh": "ประหยัด",
+      "pos": "adjective",
+      "ipa": "/ˌiː.kəˈnɒm.ɪ.kəl/",
+      "example": "This car is very **economical** to run.",
+      "exampleTh": "รถคันนี้ประหยัดมาก",
+      "notes": "economic = เกี่ยวกับเศรษฐกิจ"
+    },
+    {
+      "id": "economic",
+      "front": "economic",
+      "back": "relating to the economy",
+      "meaningTh": "เกี่ยวกับเศรษฐกิจ",
+      "pos": "adjective",
+      "ipa": "/ˌiː.kəˈnɒm.ɪk/",
+      "example": "The report predicts strong **economic** growth.",
+      "exampleTh": "รายงานคาดการณ์การเติบโตทางเศรษฐกิจที่แข็งแกร่ง"
+    },
+    {
+      "id": "lose",
+      "front": "lose",
+      "back": "to no longer have something",
+      "meaningTh": "ทำหาย, สูญเสีย",
+      "pos": "verb",
+      "ipa": "/luːz/",
+      "example": "Don't **lose** your boarding pass.",
+      "exampleTh": "อย่าทำบัตรขึ้นเครื่องหาย",
+      "notes": "loose (adj.) = หลวม"
+    },
+    {
+      "id": "considerable",
+      "front": "considerable",
+      "back": "large in amount or size",
+      "meaningTh": "มาก, จำนวนมาก",
+      "pos": "adjective",
+      "ipa": "/kənˈsɪd.ər.ə.bəl/",
+      "example": "The project took a **considerable** amount of time.",
+      "exampleTh": "โครงการใช้เวลามาก",
+      "notes": "considerate = ใส่ใจผู้อื่น"
+    },
+    {
+      "id": "successive",
+      "front": "successive",
+      "back": "happening one after another",
+      "meaningTh": "ติดต่อกัน",
+      "pos": "adjective",
+      "ipa": "/səkˈses.ɪv/",
+      "example": "Sales rose for the third **successive** year.",
+      "exampleTh": "ยอดขายเพิ่มขึ้นเป็นปีที่สามติดต่อกัน",
+      "notes": "successful = ประสบความสำเร็จ"
+    }
+  ]
+}

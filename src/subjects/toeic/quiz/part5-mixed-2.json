@@ -1,0 +1,99 @@
+{
+  "id": "part5-mixed-2",
+  "title": "Part 5 · Mixed practice 2",
+  "topic": "part5-mixed",
+  "toeicPart": 5,
+  "chapter": "r5-incomplete-sentences",
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "Please read the instructions ___ before using the machine.",
+      "choices": ["careful", "carefully", "care", "caring"],
+      "answer": [1],
+      "explanation": "**word form** · ประโยคครบแล้ว (*read the instructions*) ช่องว่างขยายกริยา *read* → **adverb** → **carefully**\n\n- *careful* adjective ขยายกริยาไม่ได้\n- *care* คำนาม/กริยา\n- *caring* = ใส่ใจผู้อื่น ความหมายไม่ตรง และไม่ใช่ adverb",
+      "tags": ["word-form"],
+      "difficulty": 1
+    },
+    {
+      "id": "q02",
+      "prompt": "Mr. Patel ___ in the accounting department since 2019.",
+      "choices": ["works", "worked", "has worked", "is working"],
+      "answer": [2],
+      "explanation": "**tense** · *since 2019* = ตั้งแต่อดีตจนถึงตอนนี้ → **present perfect** → **has worked**\n\n- *worked* (past simple) ใช้กับเวลาที่จบแล้ว ไม่ใช้กับ *since*\n- *works*, *is working* เป็นปัจจุบัน ไม่บอกว่าเริ่มเมื่อไรจนถึงตอนนี้",
+      "tags": ["tense", "weak-spot"],
+      "difficulty": 1
+    },
+    {
+      "id": "q03",
+      "prompt": "All expense reports must be submitted ___ the end of the month.",
+      "choices": ["until", "by", "since", "during"],
+      "answer": [1],
+      "explanation": "**preposition** · การส่งรายงานเป็นการกระทำครั้งเดียวที่มี**กำหนดส่ง** → **by** = ไม่เกิน\n\n- *until* = ต่อเนื่องจนถึง ใช้กับการกระทำที่ทำต่อเนื่อง (stay until)\n- *since* = ตั้งแต่ (อดีต) ไม่เข้ากับ *must be submitted*\n- *during* = ระหว่างช่วงเวลา ไม่ใช้กับ \"the end\" ซึ่งเป็นจุดเวลา",
+      "tags": ["preposition"],
+      "difficulty": 2
+    },
+    {
+      "id": "q04",
+      "prompt": "The results of the survey ___ at next week's meeting.",
+      "choices": ["will announce", "will be announced", "announced", "are announcing"],
+      "answer": [1],
+      "explanation": "**passive + tense** · ผลสำรวจประกาศเองไม่ได้ และไม่มีกรรม → passive · *next week's meeting* = อนาคต → **will be announced**\n\n- *will announce*, *are announcing* เป็น active (ผลสำรวจเป็นคนประกาศ ผิดความหมาย)\n- *announced* เป็นอดีต ขัดกับ *next week*",
+      "tags": ["passive", "weak-spot"],
+      "difficulty": 2
+    },
+    {
+      "id": "q05",
+      "prompt": "The outdoor concert was canceled ___ the heavy rain.",
+      "choices": ["because", "because of", "although", "so"],
+      "answer": [1],
+      "explanation": "**connector** · หลังช่องว่างคือ *the heavy rain* = คำนาม ไม่มีกริยา → preposition · ความหมาย: ฝนตกเป็นสาเหตุ → **because of**\n\n- *because*, *although*, *so* เป็น conjunction ต้องตามด้วยประโยค และ *although* ความหมายขัดแย้ง, *so* บอกผล",
+      "tags": ["connector", "weak-spot"],
+      "difficulty": 1
+    },
+    {
+      "id": "q06",
+      "prompt": "If we ___ the order today, it will arrive by Thursday.",
+      "choices": ["place", "placed", "will place", "had placed"],
+      "answer": [0],
+      "explanation": "**conditional (type 1)** · ประโยคหลัก *it will arrive* → ประโยค *If* ใช้ **present simple** → **place**\n\n- *will place* ห้ามใช้ *will* ในประโยค *If* แบบนี้\n- *placed* ใช้กับ type 2 (*would arrive*)\n- *had placed* ใช้กับ type 3 (*would have arrived*)",
+      "tags": ["conditional"],
+      "difficulty": 2
+    },
+    {
+      "id": "q07",
+      "prompt": "Ms. Lee was ___ to regional manager after five years with the company.",
+      "choices": ["promoted", "raised", "increased", "grown"],
+      "answer": [0],
+      "explanation": "**vocabulary** · ได้ตำแหน่งที่สูงขึ้น → **be promoted to** + ตำแหน่ง = ได้เลื่อนตำแหน่งเป็น\n\n- *raised* ใช้กับเงินเดือนหรือราคา (*raise prices*) ไม่ใช้กับคน\n- *increased* ใช้กับจำนวน\n- *grown* = เติบโต ไม่ใช้ในความหมายนี้",
+      "tags": ["vocabulary", "personnel"],
+      "difficulty": 1
+    },
+    {
+      "id": "q08",
+      "prompt": "The restaurant ___ we had lunch yesterday has closed for renovations.",
+      "choices": ["which", "where", "who", "what"],
+      "answer": [1],
+      "explanation": "**relative clause** · หลังช่องว่าง *we had lunch* ครบประโยคแล้ว (ไม่ขาดประธานหรือกรรม) และ *restaurant* คือสถานที่ → **where** (= at which)\n\n- *which* ต้องตามด้วยประโยคที่ขาดอะไรสักอย่าง (*which we visited*)\n- *who* ใช้กับคน\n- *what* ไม่ใช้ต่อหลังคำนาม",
+      "tags": ["relative"],
+      "difficulty": 2
+    },
+    {
+      "id": "q09",
+      "prompt": "The ___ of the new software took longer than expected.",
+      "choices": ["install", "installed", "installation", "installs"],
+      "answer": [2],
+      "explanation": "**word form** · *The ___ of* → ต้องเป็น**คำนาม** และเป็นประธานของ *took* → **installation**\n\n- *install*, *installs* เป็นกริยา\n- *installed* เป็นกริยาอดีต/V3 วางหลัง *The* แบบนี้ไม่ได้",
+      "tags": ["word-form"],
+      "difficulty": 1
+    },
+    {
+      "id": "q10",
+      "prompt": "Sales in Europe rose by 10 percent. ___, sales in Asia fell slightly.",
+      "choices": ["Therefore", "However", "For example", "In addition"],
+      "answer": [1],
+      "explanation": "**transition** · ยุโรป**เพิ่ม** เอเชีย**ลด** → ขัดแย้ง → **However**\n\n- *Therefore* = ดังนั้น (ยอดเอเชียไม่ได้ลดเพราะยุโรปเพิ่ม)\n- *For example* ประโยคหลังไม่ใช่ตัวอย่างของประโยคแรก\n- *In addition* ใช้เพิ่มข้อมูลไปทางเดียวกัน",
+      "tags": ["transition"],
+      "difficulty": 1
+    }
+  ]
+}

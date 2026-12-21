@@ -1,0 +1,278 @@
+{
+  "id": "vocab-finance",
+  "title": "Finance & budgeting",
+  "lang": "en",
+  "newPerDay": 15,
+  "tags": [
+    "vocab",
+    "business",
+    "finance"
+  ],
+  "status": "ready",
+  "cards": [
+    {
+      "id": "budget",
+      "front": "budget",
+      "back": "a plan of how much money can be spent",
+      "meaningTh": "งบประมาณ",
+      "pos": "noun",
+      "ipa": "/ˈbʌdʒ.ɪt/",
+      "example": "The project was completed under **budget**.",
+      "exampleTh": "โครงการเสร็จโดยใช้เงินน้อยกว่างบประมาณ",
+      "notes": "over budget = เกินงบ"
+    },
+    {
+      "id": "invoice",
+      "front": "invoice",
+      "back": "a document asking for payment for goods or services",
+      "meaningTh": "ใบแจ้งหนี้",
+      "pos": "noun",
+      "ipa": "/ˈɪn.vɔɪs/",
+      "example": "Please pay the **invoice** within 30 days.",
+      "exampleTh": "โปรดชำระใบแจ้งหนี้ภายใน 30 วัน"
+    },
+    {
+      "id": "receipt",
+      "front": "receipt",
+      "back": "a paper showing that you have paid for something",
+      "meaningTh": "ใบเสร็จ",
+      "pos": "noun",
+      "ipa": "/rɪˈsiːt/",
+      "example": "Keep your **receipt** in case you need to return the item.",
+      "exampleTh": "เก็บใบเสร็จไว้เผื่อต้องคืนสินค้า",
+      "notes": "the \"p\" is silent"
+    },
+    {
+      "id": "expense",
+      "front": "expense",
+      "back": "money spent on something",
+      "meaningTh": "ค่าใช้จ่าย",
+      "pos": "noun",
+      "ipa": "/ɪkˈspens/",
+      "example": "Travel **expenses** will be reimbursed.",
+      "exampleTh": "ค่าใช้จ่ายในการเดินทางจะได้รับการชดเชย",
+      "notes": "expense report = รายงานค่าใช้จ่าย"
+    },
+    {
+      "id": "reimburse",
+      "front": "reimburse",
+      "back": "to pay back money that someone has spent",
+      "meaningTh": "คืนเงิน, ชดเชย",
+      "pos": "verb",
+      "ipa": "/ˌriː.ɪmˈbɜːs/",
+      "example": "The company will **reimburse** you for the hotel.",
+      "exampleTh": "บริษัทจะคืนเงินค่าโรงแรมให้คุณ",
+      "notes": "n. reimbursement"
+    },
+    {
+      "id": "revenue",
+      "front": "revenue",
+      "back": "the money a company receives from sales",
+      "meaningTh": "รายได้",
+      "pos": "noun",
+      "ipa": "/ˈrev.ən.juː/",
+      "example": "Annual **revenue** rose by 8 percent.",
+      "exampleTh": "รายได้ประจำปีเพิ่มขึ้น 8 เปอร์เซ็นต์"
+    },
+    {
+      "id": "profit",
+      "front": "profit",
+      "back": "money earned after costs are paid",
+      "meaningTh": "กำไร",
+      "pos": "noun",
+      "ipa": "/ˈprɒf.ɪt/",
+      "example": "The store made a small **profit** in its first year.",
+      "exampleTh": "ร้านทำกำไรได้เล็กน้อยในปีแรก",
+      "notes": "adj. profitable"
+    },
+    {
+      "id": "loss",
+      "front": "loss",
+      "back": "money lost when costs are higher than income",
+      "meaningTh": "การขาดทุน",
+      "pos": "noun",
+      "ipa": "/lɒs/",
+      "example": "The company reported a **loss** for the third quarter.",
+      "exampleTh": "บริษัทรายงานผลขาดทุนในไตรมาสที่สาม"
+    },
+    {
+      "id": "quarter",
+      "front": "quarter",
+      "back": "a period of three months in a business year",
+      "meaningTh": "ไตรมาส",
+      "pos": "noun",
+      "ipa": "/ˈkwɔː.tər/",
+      "example": "Sales were strong in the first **quarter**.",
+      "exampleTh": "ยอดขายดีในไตรมาสแรก",
+      "notes": "adj. quarterly"
+    },
+    {
+      "id": "account",
+      "front": "account",
+      "back": "an arrangement with a bank to keep money",
+      "meaningTh": "บัญชี (ธนาคาร)",
+      "pos": "noun",
+      "ipa": "/əˈkaʊnt/",
+      "example": "You can open an **account** online in ten minutes.",
+      "exampleTh": "คุณเปิดบัญชีออนไลน์ได้ภายในสิบนาที",
+      "notes": "account for = คิดเป็น (สัดส่วน)"
+    },
+    {
+      "id": "balance",
+      "front": "balance",
+      "back": "the amount of money in an account or still owed",
+      "meaningTh": "ยอดคงเหลือ, ยอดค้างชำระ",
+      "pos": "noun",
+      "ipa": "/ˈbæl.əns/",
+      "example": "Please pay the remaining **balance** by Friday.",
+      "exampleTh": "โปรดชำระยอดคงเหลือภายในวันศุกร์"
+    },
+    {
+      "id": "deposit",
+      "front": "deposit",
+      "back": "money paid first to hold something, or put into a bank",
+      "meaningTh": "เงินมัดจำ; การฝากเงิน",
+      "pos": "noun",
+      "ipa": "/dɪˈpɒz.ɪt/",
+      "example": "A 20 percent **deposit** is required to book the venue.",
+      "exampleTh": "ต้องจ่ายมัดจำ 20 เปอร์เซ็นต์เพื่อจองสถานที่"
+    },
+    {
+      "id": "withdraw",
+      "front": "withdraw",
+      "back": "to take money out of a bank account",
+      "meaningTh": "ถอนเงิน",
+      "pos": "verb",
+      "ipa": "/wɪðˈdrɔː/",
+      "example": "You can **withdraw** cash at any of our branches.",
+      "exampleTh": "คุณถอนเงินสดได้ที่สาขาใดก็ได้ของเรา",
+      "notes": "n. withdrawal"
+    },
+    {
+      "id": "transaction",
+      "front": "transaction",
+      "back": "one act of buying, selling or moving money",
+      "meaningTh": "ธุรกรรม",
+      "pos": "noun",
+      "ipa": "/trænˈzæk.ʃən/",
+      "example": "Each online **transaction** is protected.",
+      "exampleTh": "ธุรกรรมออนไลน์ทุกรายการได้รับการคุ้มครอง"
+    },
+    {
+      "id": "fee",
+      "front": "fee",
+      "back": "money paid for a service",
+      "meaningTh": "ค่าธรรมเนียม",
+      "pos": "noun",
+      "ipa": "/fiː/",
+      "example": "There is no **fee** for using our app.",
+      "exampleTh": "ไม่มีค่าธรรมเนียมในการใช้แอปของเรา"
+    },
+    {
+      "id": "tax",
+      "front": "tax",
+      "back": "money paid to the government",
+      "meaningTh": "ภาษี",
+      "pos": "noun",
+      "ipa": "/tæks/",
+      "example": "Prices include sales **tax**.",
+      "exampleTh": "ราคารวมภาษีการขายแล้ว"
+    },
+    {
+      "id": "accountant",
+      "front": "accountant",
+      "back": "a person who keeps financial records",
+      "meaningTh": "นักบัญชี",
+      "pos": "noun",
+      "ipa": "/əˈkaʊn.tənt/",
+      "example": "Our **accountant** is reviewing last year's figures.",
+      "exampleTh": "นักบัญชีของเรากำลังตรวจสอบตัวเลขของปีที่แล้ว",
+      "notes": "n. accounting (การบัญชี)"
+    },
+    {
+      "id": "audit",
+      "front": "audit",
+      "back": "an official check of financial records",
+      "meaningTh": "การตรวจสอบบัญชี",
+      "pos": "noun",
+      "ipa": "/ˈɔː.dɪt/",
+      "example": "The annual **audit** will take place next month.",
+      "exampleTh": "การตรวจสอบบัญชีประจำปีจะมีขึ้นเดือนหน้า",
+      "notes": "n. auditor"
+    },
+    {
+      "id": "investment",
+      "front": "investment",
+      "back": "money put into something to earn more money",
+      "meaningTh": "การลงทุน",
+      "pos": "noun",
+      "ipa": "/ɪnˈvest.mənt/",
+      "example": "The new factory is a major **investment**.",
+      "exampleTh": "โรงงานใหม่เป็นการลงทุนครั้งใหญ่",
+      "notes": "v. invest in · n. investor"
+    },
+    {
+      "id": "estimate",
+      "front": "estimate",
+      "back": "a guess of a cost or amount",
+      "meaningTh": "การประมาณการ, ใบเสนอราคาคร่าว ๆ",
+      "pos": "noun",
+      "ipa": "/ˈes.tɪ.mət/",
+      "example": "The contractor gave us an **estimate** of $5,000.",
+      "exampleTh": "ผู้รับเหมาให้ราคาประเมินเรา 5,000 ดอลลาร์",
+      "notes": "v. estimate /ˈes.tɪ.meɪt/"
+    },
+    {
+      "id": "cost-effective",
+      "front": "cost-effective",
+      "back": "giving good results for the money spent",
+      "meaningTh": "คุ้มค่า",
+      "pos": "adjective",
+      "ipa": "/ˌkɒst.ɪˈfek.tɪv/",
+      "example": "Online ads are a **cost-effective** way to reach customers.",
+      "exampleTh": "โฆษณาออนไลน์เป็นวิธีเข้าถึงลูกค้าที่คุ้มค่า"
+    },
+    {
+      "id": "overdue",
+      "front": "overdue",
+      "back": "not paid or done by the time expected",
+      "meaningTh": "เกินกำหนด, ค้างชำระ",
+      "pos": "adjective",
+      "ipa": "/ˌəʊ.vəˈdjuː/",
+      "example": "This invoice is two weeks **overdue**.",
+      "exampleTh": "ใบแจ้งหนี้นี้ค้างชำระมาสองสัปดาห์"
+    },
+    {
+      "id": "loan",
+      "front": "loan",
+      "back": "money borrowed that must be paid back",
+      "meaningTh": "เงินกู้",
+      "pos": "noun",
+      "ipa": "/ləʊn/",
+      "example": "The bank approved a **loan** for the new equipment.",
+      "exampleTh": "ธนาคารอนุมัติเงินกู้สำหรับอุปกรณ์ใหม่"
+    },
+    {
+      "id": "statement",
+      "front": "statement",
+      "back": "a document showing money paid into and out of an account",
+      "meaningTh": "ใบแจ้งยอด",
+      "pos": "noun",
+      "ipa": "/ˈsteɪt.mənt/",
+      "example": "Your monthly **statement** is available online.",
+      "exampleTh": "ใบแจ้งยอดรายเดือนของคุณดูได้ทางออนไลน์",
+      "notes": "financial statement = งบการเงิน"
+    },
+    {
+      "id": "fund",
+      "front": "fund",
+      "back": "to provide money for something",
+      "meaningTh": "ให้ทุน, สนับสนุนเงิน",
+      "pos": "verb",
+      "ipa": "/fʌnd/",
+      "example": "The research is **funded** by a government grant.",
+      "exampleTh": "งานวิจัยนี้ได้รับทุนจากรัฐบาล",
+      "notes": "n. funds (เงินทุน) · raise funds = ระดมทุน"
+    }
+  ]
+}

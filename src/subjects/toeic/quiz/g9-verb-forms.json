@@ -1,0 +1,99 @@
+{
+  "id": "g9-verb-forms",
+  "title": "g9 · Gerunds, infinitives and participles",
+  "topic": "verb-forms",
+  "toeicPart": 5,
+  "chapter": "g9-verb-forms",
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "We look forward to ___ you at the annual conference.",
+      "choices": ["see", "seeing", "be seen", "saw"],
+      "answer": [1],
+      "explanation": "ใน **look forward to**, *to* เป็น**บุพบท** จึงตามด้วย V-ing → **seeing**\n\n- *see* เป็นกับดัก: คนชอบคิดว่า to + V1 แต่ to ตรงนี้ไม่ใช่ infinitive\n- *be seen* เป็น passive และยังเป็นรูป V1\n- *saw* เป็นกริยาช่อง 2",
+      "tags": ["to-preposition", "gerund"],
+      "difficulty": 2
+    },
+    {
+      "id": "q02",
+      "prompt": "The company has decided ___ a new office in Hanoi.",
+      "choices": ["opening", "open", "to open", "opened"],
+      "answer": [2],
+      "explanation": "**decide + to V** → **to open**\n\n- *opening*: decide ไม่ตามด้วย V-ing\n- *open*: ต้องมี to\n- *opened*: กริยาแท้สองตัวติดกันไม่ได้ (has decided opened)",
+      "tags": ["infinitive"],
+      "difficulty": 1
+    },
+    {
+      "id": "q03",
+      "prompt": "Management is considering ___ the store hours during the holiday season.",
+      "choices": ["extending", "extend", "to extend", "extended"],
+      "answer": [0],
+      "explanation": "**consider + V-ing** → **extending**\n\n- *extend*, *to extend*: consider ไม่ตามด้วย V1 หรือ to V\n- *extended*: กริยาแท้ซ้อนไม่ได้",
+      "tags": ["gerund"],
+      "difficulty": 1
+    },
+    {
+      "id": "q04",
+      "prompt": "The new software enables employees ___ their schedules online.",
+      "choices": ["manage", "managing", "to manage", "managed"],
+      "answer": [2],
+      "explanation": "**enable + กรรม + to V** → *enables employees **to manage***\n\n- *manage*: enable ไม่ใช้รูป obj + V1 (ต่างจาก let/make)\n- *managing*: enable ไม่ใช้กับ V-ing\n- *managed*: ไม่ใช่รูปที่ถูกในโครงสร้างนี้",
+      "tags": ["verb-obj-to"],
+      "difficulty": 2
+    },
+    {
+      "id": "q05",
+      "prompt": "Please let us ___ if you will be unable to attend the meeting.",
+      "choices": ["to know", "know", "knowing", "known"],
+      "answer": [1],
+      "explanation": "**let + กรรม + V1** → *let us **know***\n\n- *to know*: let ไม่ใช้ to (allow ใช้ to)\n- *knowing*, *known*: ไม่ใช้กับ let ในความหมายนี้",
+      "tags": ["let-make"],
+      "difficulty": 1
+    },
+    {
+      "id": "q06",
+      "prompt": "Many customers were ___ with the speed of the new delivery service.",
+      "choices": ["satisfying", "satisfy", "satisfaction", "satisfied"],
+      "answer": [3],
+      "explanation": "ลูกค้าเป็นคนที่**รู้สึก**พอใจ และมี *with* ตามมา → **satisfied** (be satisfied with)\n\n- *satisfying* = น่าพอใจ ใช้บรรยายสิ่งที่ทำให้พอใจ (the service was satisfying)\n- *satisfy* เป็นกริยา V1 ใช้หลัง were ไม่ได้\n- *satisfaction* เป็นคำนาม",
+      "tags": ["ing-ed"],
+      "difficulty": 1
+    },
+    {
+      "id": "q07",
+      "prompt": "The CEO's speech contained some very ___ news about next year's profits.",
+      "choices": ["encouraging", "encouraged", "encourage", "encouragement"],
+      "answer": [0],
+      "explanation": "ข่าว (*news*) เป็นสิ่งที่**ทำให้**รู้สึกมีกำลังใจ → **encouraging**\n\n- *encouraged* ใช้กับคนที่รู้สึก (staff were encouraged)\n- *encourage* เป็นกริยา\n- *encouragement* เป็นคำนาม วางหลัง very และหน้าคำนาม news ไม่ได้",
+      "tags": ["ing-ed"],
+      "difficulty": 2
+    },
+    {
+      "id": "q08",
+      "prompt": "Only ___ candidates with at least five years of experience will be considered.",
+      "choices": ["qualify", "qualifying", "qualified", "qualification"],
+      "answer": [2],
+      "explanation": "หน้าคำนาม *candidates* ต้องเป็น adjective และ **qualified candidates** (ผู้สมัครที่มีคุณสมบัติ) เป็นคำคู่ที่ใช้เสมอ → **qualified**\n\n- *qualifying* ใช้ในความหมายอื่น เช่น *a qualifying round* (รอบคัดเลือก) ไม่ใช่คนที่มีคุณสมบัติ\n- *qualify* เป็นกริยา\n- *qualification* เป็นคำนาม",
+      "tags": ["participle-adjective"],
+      "difficulty": 2
+    },
+    {
+      "id": "q09",
+      "prompt": "All new employees are required ___ a confidentiality agreement.",
+      "choices": ["to sign", "sign", "signing", "signed"],
+      "answer": [0],
+      "explanation": "**be required + to V** (passive ของ require someone to do) → **to sign**\n\n- *sign*, *signing*, *signed* ไม่ใช่รูปที่ตามหลัง be required",
+      "tags": ["verb-obj-to", "passive"],
+      "difficulty": 1
+    },
+    {
+      "id": "q10",
+      "prompt": "___ the report, Mr. Silva sent it to the board for approval.",
+      "choices": ["Finish", "To finish", "Finished", "Having finished"],
+      "answer": [3],
+      "explanation": "เขา**ทำรายงานเสร็จก่อน** แล้วจึงส่ง → **Having + V3** แสดงว่าทำเสร็จก่อนเหตุการณ์ใน clause หลัก และ Mr. Silva เป็นผู้ทำ (active) → **Having finished**\n\n- *Finish* (V1) ต้นประโยคจะกลายเป็นประโยคคำสั่ง แล้วมี clause หลักต่อด้วยจุลภาคไม่ได้\n- *To finish* = เพื่อจะทำให้เสร็จ ขัดกับความหมาย (ส่งไปเพื่อให้รายงานเสร็จ?)\n- *Finished* (V3) มีความหมาย passive คือ Mr. Silva ถูกทำให้เสร็จ ซึ่งผิด",
+      "tags": ["participle-phrase"],
+      "difficulty": 3
+    }
+  ]
+}

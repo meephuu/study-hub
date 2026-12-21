@@ -1,0 +1,296 @@
+{
+  "id": "business-meanings",
+  "title": "Business meanings",
+  "lang": "en",
+  "newPerDay": 15,
+  "tags": [
+    "vocab",
+    "meaning"
+  ],
+  "status": "ready",
+  "cards": [
+    {
+      "id": "address",
+      "front": "address",
+      "back": "to deal with a problem; to speak to a group",
+      "meaningTh": "จัดการ (ปัญหา); กล่าวต่อ (ที่ประชุม)",
+      "pos": "verb",
+      "ipa": "/əˈdres/",
+      "example": "The manager promised to **address** the staff's concerns.",
+      "exampleTh": "ผู้จัดการสัญญาว่าจะจัดการกับข้อกังวลของพนักงาน",
+      "notes": "everyday meaning: ที่อยู่"
+    },
+    {
+      "id": "appreciate",
+      "front": "appreciate",
+      "back": "1) to be grateful for 2) to increase in value",
+      "meaningTh": "ขอบคุณ, ซาบซึ้ง; (มูลค่า) เพิ่มขึ้น",
+      "pos": "verb",
+      "ipa": "/əˈpriː.ʃi.eɪt/",
+      "example": "We would **appreciate** a reply by Friday.",
+      "exampleTh": "เราจะขอบคุณมากหากได้รับคำตอบภายในวันศุกร์",
+      "notes": "appreciate + noun / V-ing (not \"appreciate to\")"
+    },
+    {
+      "id": "assume",
+      "front": "assume",
+      "back": "to take on a job or responsibility",
+      "meaningTh": "รับ (ตำแหน่ง/หน้าที่)",
+      "pos": "verb",
+      "ipa": "/əˈsjuːm/",
+      "example": "Ms. Cho will **assume** the role of director in May.",
+      "exampleTh": "คุณโชจะรับตำแหน่งผู้อำนวยการในเดือนพฤษภาคม",
+      "notes": "everyday meaning: สันนิษฐาน"
+    },
+    {
+      "id": "settle",
+      "front": "settle",
+      "back": "to pay money that is owed; to end a disagreement",
+      "meaningTh": "ชำระ (บิล); ยุติ (ข้อพิพาท)",
+      "pos": "verb",
+      "ipa": "/ˈset.əl/",
+      "example": "Please **settle** your bill at the front desk.",
+      "exampleTh": "โปรดชำระค่าใช้จ่ายที่แผนกต้อนรับ",
+      "notes": "everyday meaning: ตั้งรกราก"
+    },
+    {
+      "id": "carry",
+      "front": "carry",
+      "back": "(of a store) to have goods for sale",
+      "meaningTh": "มีขาย",
+      "pos": "verb",
+      "ipa": "/ˈkær.i/",
+      "example": "Do you **carry** this jacket in a larger size?",
+      "exampleTh": "ร้านมีเสื้อแจ็กเก็ตตัวนี้ไซซ์ใหญ่กว่าไหม",
+      "notes": "everyday meaning: ถือ"
+    },
+    {
+      "id": "charge",
+      "front": "charge",
+      "back": "1) a price for a service 2) responsibility",
+      "meaningTh": "ค่าบริการ; การรับผิดชอบ",
+      "pos": "noun",
+      "ipa": "/tʃɑːdʒ/",
+      "example": "There is no **charge** for delivery. / Mr. Lee is in **charge** of training.",
+      "exampleTh": "ไม่มีค่าจัดส่ง / คุณลีเป็นผู้ดูแลการฝึกอบรม",
+      "notes": "in charge of = รับผิดชอบ"
+    },
+    {
+      "id": "cover",
+      "front": "cover",
+      "back": "1) to pay for 2) to do someone's work while they are away 3) to report on",
+      "meaningTh": "ครอบคลุม (ค่าใช้จ่าย); ทำงานแทน; รายงานข่าว",
+      "pos": "verb",
+      "ipa": "/ˈkʌv.ər/",
+      "example": "The company will **cover** your travel expenses.",
+      "exampleTh": "บริษัทจะออกค่าเดินทางให้คุณ",
+      "notes": "cover for someone = ทำงานแทน"
+    },
+    {
+      "id": "sound",
+      "front": "sound",
+      "back": "sensible and likely to produce good results",
+      "meaningTh": "ดี, น่าเชื่อถือ, มีเหตุผล",
+      "pos": "adjective",
+      "ipa": "/saʊnd/",
+      "example": "It was a **sound** investment.",
+      "exampleTh": "นั่นเป็นการลงทุนที่ดี",
+      "notes": "everyday meaning: เสียง"
+    },
+    {
+      "id": "figure",
+      "front": "figure",
+      "back": "a number, especially an official one",
+      "meaningTh": "ตัวเลข",
+      "pos": "noun",
+      "ipa": "/ˈfɪɡ.ər/",
+      "example": "The sales **figures** for June are encouraging.",
+      "exampleTh": "ตัวเลขยอดขายเดือนมิถุนายนน่าพอใจ",
+      "notes": "also: บุคคล (a public figure)"
+    },
+    {
+      "id": "fill",
+      "front": "fill",
+      "back": "to give someone a job that is empty",
+      "meaningTh": "บรรจุ (คน) ในตำแหน่ง",
+      "pos": "verb",
+      "ipa": "/fɪl/",
+      "example": "The position has already been **filled**.",
+      "exampleTh": "ตำแหน่งนี้มีคนได้ไปแล้ว",
+      "notes": "fill a vacancy · fill an order = จัดส่งตามคำสั่งซื้อ"
+    },
+    {
+      "id": "firm",
+      "front": "firm",
+      "back": "a company",
+      "meaningTh": "บริษัท",
+      "pos": "noun",
+      "ipa": "/fɜːm/",
+      "example": "She works for a law **firm**.",
+      "exampleTh": "เธอทำงานที่สำนักงานกฎหมาย",
+      "notes": "adj. firm = มั่นคง แน่นหนา"
+    },
+    {
+      "id": "honor",
+      "front": "honor",
+      "back": "to accept or keep an agreement, offer or coupon",
+      "meaningTh": "ยอมรับ, ปฏิบัติตาม (ข้อตกลง/คูปอง)",
+      "pos": "verb",
+      "ipa": "/ˈɒn.ər/",
+      "example": "We cannot **honor** coupons after the expiration date.",
+      "exampleTh": "เราไม่สามารถรับคูปองหลังวันหมดอายุ",
+      "notes": "everyday meaning: ให้เกียรติ"
+    },
+    {
+      "id": "issue",
+      "front": "issue",
+      "back": "1) a problem 2) one edition of a magazine",
+      "meaningTh": "ปัญหา; ฉบับ (นิตยสาร)",
+      "pos": "noun",
+      "ipa": "/ˈɪʃ.uː/",
+      "example": "The article appears in the March **issue**.",
+      "exampleTh": "บทความอยู่ในฉบับเดือนมีนาคม",
+      "notes": "v. issue = ออก (เอกสาร): issue a refund"
+    },
+    {
+      "id": "line",
+      "front": "line",
+      "back": "a group of products of one type",
+      "meaningTh": "กลุ่มผลิตภัณฑ์",
+      "pos": "noun",
+      "ipa": "/laɪn/",
+      "example": "The company introduced a new **line** of skin care products.",
+      "exampleTh": "บริษัทเปิดตัวผลิตภัณฑ์บำรุงผิวกลุ่มใหม่",
+      "notes": "also: สายโทรศัพท์ (hold the line)"
+    },
+    {
+      "id": "note",
+      "front": "note",
+      "back": "to notice; to mention",
+      "meaningTh": "สังเกต; ระบุ",
+      "pos": "verb",
+      "ipa": "/nəʊt/",
+      "example": "Please **note** that the office will be closed on Monday.",
+      "exampleTh": "โปรดทราบว่าสำนักงานจะปิดวันจันทร์",
+      "notes": "\"Please note that…\" is very common in notices"
+    },
+    {
+      "id": "observe",
+      "front": "observe",
+      "back": "to obey a rule or law; to celebrate a holiday",
+      "meaningTh": "ปฏิบัติตาม (กฎ); (วันหยุด) ถือปฏิบัติ",
+      "pos": "verb",
+      "ipa": "/əbˈzɜːv/",
+      "example": "All visitors must **observe** the safety rules.",
+      "exampleTh": "ผู้มาเยือนทุกคนต้องปฏิบัติตามกฎความปลอดภัย",
+      "notes": "everyday meaning: สังเกต"
+    },
+    {
+      "id": "outstanding",
+      "front": "outstanding",
+      "back": "1) excellent 2) not yet paid or done",
+      "meaningTh": "ดีเด่น; ค้างอยู่ (ยังไม่จ่าย)",
+      "pos": "adjective",
+      "ipa": "/ˌaʊtˈstæn.dɪŋ/",
+      "example": "Please pay the **outstanding** amount within 14 days.",
+      "exampleTh": "โปรดชำระยอดค้างภายใน 14 วัน",
+      "notes": "context tells you which meaning"
+    },
+    {
+      "id": "party",
+      "front": "party",
+      "back": "a person or group in an agreement",
+      "meaningTh": "คู่สัญญา, ฝ่าย",
+      "pos": "noun",
+      "ipa": "/ˈpɑː.ti/",
+      "example": "Both **parties** must sign the agreement.",
+      "exampleTh": "ทั้งสองฝ่ายต้องลงนามในข้อตกลง",
+      "notes": "third party = บุคคลที่สาม"
+    },
+    {
+      "id": "place",
+      "front": "place",
+      "back": "to make an order or a phone call",
+      "meaningTh": "ทำ (การสั่งซื้อ)",
+      "pos": "verb",
+      "ipa": "/pleɪs/",
+      "example": "Orders **placed** before noon ship the same day.",
+      "exampleTh": "คำสั่งซื้อที่ทำก่อนเที่ยงจะจัดส่งวันเดียวกัน",
+      "notes": "place an order / a call / an ad"
+    },
+    {
+      "id": "post",
+      "front": "post",
+      "back": "to put a notice or job advertisement where people can see it",
+      "meaningTh": "ประกาศ, ติดประกาศ",
+      "pos": "verb",
+      "ipa": "/pəʊst/",
+      "example": "The job was **posted** on our website last week.",
+      "exampleTh": "ประกาศรับสมัครงานลงในเว็บไซต์ของเราเมื่อสัปดาห์ที่แล้ว",
+      "notes": "n. job posting"
+    },
+    {
+      "id": "reflect",
+      "front": "reflect",
+      "back": "to show something",
+      "meaningTh": "สะท้อน, แสดงให้เห็น",
+      "pos": "verb",
+      "ipa": "/rɪˈflekt/",
+      "example": "The new prices **reflect** higher fuel costs.",
+      "exampleTh": "ราคาใหม่สะท้อนต้นทุนน้ำมันที่สูงขึ้น"
+    },
+    {
+      "id": "run",
+      "front": "run",
+      "back": "1) to manage a business 2) to continue for a time",
+      "meaningTh": "บริหาร; ดำเนินไป (เป็นเวลา)",
+      "pos": "verb",
+      "ipa": "/rʌn/",
+      "example": "She **runs** a small bakery. / The exhibit **runs** until June 30.",
+      "exampleTh": "เธอบริหารร้านเบเกอรี่เล็ก ๆ / นิทรรศการจัดถึง 30 มิถุนายน"
+    },
+    {
+      "id": "matter",
+      "front": "matter",
+      "back": "a subject or situation that you must deal with",
+      "meaningTh": "เรื่อง, ประเด็น",
+      "pos": "noun",
+      "ipa": "/ˈmæt.ər/",
+      "example": "I will look into the **matter** and call you back.",
+      "exampleTh": "ฉันจะตรวจสอบเรื่องนี้แล้วโทรกลับ",
+      "notes": "v. matter = สำคัญ (It doesn't matter)"
+    },
+    {
+      "id": "term",
+      "front": "term",
+      "back": "a fixed period of time",
+      "meaningTh": "ระยะเวลา, วาระ",
+      "pos": "noun",
+      "ipa": "/tɜːm/",
+      "example": "The contract has a **term** of two years.",
+      "exampleTh": "สัญญามีระยะเวลาสองปี",
+      "notes": "terms (plural) = เงื่อนไข"
+    },
+    {
+      "id": "turn-down",
+      "front": "turn down",
+      "back": "to refuse an offer or request",
+      "meaningTh": "ปฏิเสธ",
+      "pos": "phrasal-verb",
+      "ipa": "/tɜːn ˈdaʊn/",
+      "example": "He **turned down** the job offer.",
+      "exampleTh": "เขาปฏิเสธข้อเสนองาน",
+      "notes": "everyday: ลดเสียง"
+    },
+    {
+      "id": "yield",
+      "front": "yield",
+      "back": "to produce a result or profit",
+      "meaningTh": "ให้ (ผล/กำไร)",
+      "pos": "verb",
+      "ipa": "/jiːld/",
+      "example": "The investment **yielded** a 6 percent return.",
+      "exampleTh": "การลงทุนให้ผลตอบแทน 6 เปอร์เซ็นต์"
+    }
+  ]
+}

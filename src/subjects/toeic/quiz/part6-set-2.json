@@ -1,0 +1,174 @@
+{
+  "id": "part6-set-2",
+  "title": "Part 6 · Text completion 2",
+  "topic": "part6",
+  "toeicPart": 6,
+  "chapter": "r6-text-completion",
+  "passages": [
+    {
+      "id": "p1",
+      "title": "Advertisement",
+      "text": "**Fresh Start Office Furniture: Our Biggest Sale of the Year!**\n\nFrom May 1 to May 15, all desks and chairs **(1)** \\_\\_\\_\\_\\_\\_ 30 percent off. Our ergonomic chairs are designed to support your back during long working hours. **(2)** \\_\\_\\_\\_\\_\\_, they are available in five colors to match any office.\n\n**(3)** \\_\\_\\_\\_\\_\\_ Orders over \\$500 also qualify for free delivery anywhere in the city.\n\nVisit our showroom on Park Avenue or shop online. This offer is valid only **(4)** \\_\\_\\_\\_\\_\\_ May 15."
+    },
+    {
+      "id": "p2",
+      "title": "Memo",
+      "text": "**To:** All Sales Staff\\\n**From:** Daniel Kim, Sales Director\\\n**Date:** September 3\\\n**Re:** New reporting system\n\nStarting this month, all sales reports must be submitted through the new online system **(5)** \\_\\_\\_\\_\\_\\_ by e-mail. The system will make it easier for managers to track results.\n\n**(6)** \\_\\_\\_\\_\\_\\_ training sessions will be held next week. Each session lasts one hour, and you only need to attend one. **(7)** \\_\\_\\_\\_\\_\\_ Please sign up on the sheet outside my office.\n\nIf you are unable to attend any of the sessions, please let me know so that I can arrange **(8)** \\_\\_\\_\\_\\_\\_ time for you."
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "passage": "p1",
+      "prompt": "Blank (1)",
+      "choices": [
+        "are",
+        "were",
+        "has been",
+        "be"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "**tense + agreement** · โฆษณาพูดถึงการลดราคา**ช่วงนี้** และประธาน *desks and chairs* เป็นพหูพจน์ → **are**\n\n- *were* เป็นอดีต แต่โฆษณาชวนให้มาซื้อตอนนี้\n- *has been* เป็นรูปเอกพจน์\n- *be* ไม่ใช่กริยาแท้ที่ใช้กับประธานแบบนี้",
+      "tags": [
+        "agreement"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q02",
+      "passage": "p1",
+      "prompt": "Blank (2)",
+      "choices": [
+        "Moreover",
+        "However",
+        "Therefore",
+        "Instead"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "**transition** · ประโยคก่อนพูดข้อดีหนึ่ง (รองรับหลัง) ประโยคนี้พูด**ข้อดีอีกข้อ** (มี 5 สี) → เพิ่มเติม → **Moreover**\n\n- *However* ใช้กับความขัดแย้ง\n- *Therefore* การมีหลายสีไม่ใช่ผลของการรองรับหลัง\n- *Instead* ไม่มีอะไรถูกแทน",
+      "tags": [
+        "transition"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q03",
+      "passage": "p1",
+      "prompt": "Blank (3): choose the sentence that best fits.",
+      "choices": [
+        "Business customers who buy ten or more items will receive an extra 5 percent discount.",
+        "Our showroom will be closed during the sale.",
+        "The chairs were first designed in 1990.",
+        "We are sorry that the sale has already ended."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "**sentence insertion** · ประโยคถัดไปขึ้นต้นด้วย *Orders over \\$500 **also** qualify* → ต้องมี**ข้อเสนออีกอย่าง**อยู่ก่อนหน้า → ตัวเลือกแรก (ส่วนลดเพิ่มสำหรับลูกค้าธุรกิจ)\n\n- โชว์รูมปิด ขัดกับ *Visit our showroom*\n- ปีที่ออกแบบ ไม่เกี่ยวกับข้อเสนอ และไม่เข้ากับ *also*\n- ลดราคาจบแล้ว ขัดกับทั้งโฆษณา",
+      "tags": [
+        "sentence-insertion"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q04",
+      "passage": "p1",
+      "prompt": "Blank (4)",
+      "choices": [
+        "until",
+        "by",
+        "since",
+        "for"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "**preposition** · ข้อเสนอใช้ได้**ต่อเนื่องจนถึง** 15 พ.ค. → **until**\n\n- *by* = ไม่เกิน ใช้กับกำหนดส่งของการกระทำครั้งเดียว (*order by May 15*) ไม่ใช้กับ *valid*\n- *since* = ตั้งแต่ (อดีต)\n- *for* ใช้กับระยะเวลา (*for two weeks*) ไม่ใช่วันที่",
+      "tags": [
+        "preposition"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q05",
+      "passage": "p2",
+      "prompt": "Blank (5)",
+      "choices": [
+        "instead of",
+        "rather",
+        "because of",
+        "in addition"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "**connector** · ส่งผ่านระบบใหม่ **แทนที่**จะส่งทางอีเมล → **instead of** (by e-mail)\n\n- *rather* อยู่คนเดียวไม่ได้ ต้องเป็น *rather than*\n- *because of* = เพราะ ความหมายผิด\n- *in addition* เป็น transition (ใช้ต้นประโยค ตามด้วยจุลภาค) วางกลางประโยคแบบนี้ไม่ได้ และความหมาย \"นอกจากนี้\" ขัดกับ *must be submitted through the new system*",
+      "tags": [
+        "connector"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q06",
+      "passage": "p2",
+      "prompt": "Blank (6)",
+      "choices": [
+        "Several",
+        "Each",
+        "Every",
+        "Much"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "**quantifier** · *___ training **sessions** will be held* → คำนามพหูพจน์ → **Several**\n\n- *Each*, *Every* ต้องตามด้วยนามเอกพจน์ (*each session*)\n- *Much* ใช้กับนามนับไม่ได้",
+      "tags": [
+        "quantifier",
+        "agreement"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q07",
+      "passage": "p2",
+      "prompt": "Blank (7): choose the sentence that best fits.",
+      "choices": [
+        "The sessions will take place on Tuesday, Wednesday, and Thursday at 3 P.M.",
+        "The old system will continue to be used for all reports.",
+        "Sales increased by 5 percent last year.",
+        "Training is not necessary for this system."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "**sentence insertion** · ก่อนหน้าบอกว่ามีหลายรอบ เข้ารอบเดียวพอ หลังจากนั้นให้ลงชื่อ → ต้องบอก**วันเวลาของรอบ**ก่อนให้เลือก → ตัวเลือกแรก\n\n- ใช้ระบบเก่าต่อ ขัดกับ *must be submitted through the new online system*\n- ยอดขายปีที่แล้ว ไม่เกี่ยวกับการอบรม\n- ไม่ต้องอบรม ขัดกับย่อหน้าที่พูดถึงการอบรม",
+      "tags": [
+        "sentence-insertion"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q08",
+      "passage": "p2",
+      "prompt": "Blank (8)",
+      "choices": [
+        "another",
+        "other",
+        "others",
+        "the others"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "**pronoun / determiner** · *arrange ___ time* → เวลา**อีกเวลาหนึ่ง** (เอกพจน์) → **another** time\n\n- *other* ใช้กับนามพหูพจน์หรือนับไม่ได้ (*other sessions*) ไม่ใช้กับ *time* ที่แปลว่า \"เวลาหนึ่ง\" แบบนี้\n- *others*, *the others* เป็น pronoun ใช้แทนคำนาม ไม่มีคำนามตามหลัง",
+      "tags": [
+        "pronoun"
+      ],
+      "difficulty": 2
+    }
+  ]
+}

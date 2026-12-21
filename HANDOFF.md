@@ -28,7 +28,7 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done. The same list is in Hor
 
 | id | type | target / exam | modules | status |
 |---|---|---|---|---|
-| `toeic` | skill | TOEIC L&R 600+ (no date for now) | Overview, Flashcards, Quiz, Plan, Guide, Roadmap, Listening videos | 🟨 skeleton: draft `00-format` chapter, `part5-sample-1` (2 questions), `vocab-office` (3 cards), roadmap stage 1. Sample target: 1 chapter, ~30 cards, 10 questions, roadmap, plan |
+| `toeic` | skill | TOEIC L&R 600+ (no date for now) | Overview, Flashcards, Quiz, Plan, Guide, Roadmap, Listening videos | ✅ Reading content (Parts 5–7), committed locally, not pushed: 17 lesson chapters (format, study method, g1–g11 grammar, vocabulary, Part 5 / 6 / 7) + cheat sheet, 28 quiz sets (279 questions), 16 decks (421 cards), 7-stage roadmap. Listening and a timed mock exam later |
 | `network` | course | (final done) | Summary, Quiz | Later: migrate from `meephuu/network-summary` |
 | `dis-sys` | course | (final done) | Summary, Quiz | Later: migrate from `meephuu/dis-sys-summary` |
 
@@ -36,7 +36,7 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done. The same list is in Hor
 
 The site is live: **https://meephu-study-hub.vercel.app/** (Vercel, linked to `meephuu/study-hub`; push to `main` = production). **Commit locally and push only when Phu says OK** (each push needs its own OK).
 
-Next, Phu to choose: **TOEIC sample content** (format chapter with ETS citations, ~30-word deck, 10 original questions, roadmap; the TOEIC pages are mostly drafts, so the live site shows "Coming soon") or the **Docs** milestone (`docs/ADD-SUBJECT.md`, `docs/components.md`, `FEATURES.md`). Still open from M7: a preview deploy keeping its own storage has not been tried (needs a branch push).
+TOEIC Reading content is written and committed locally (not pushed): Phu to study it (start with chapter 01 and the diagnostic), and say OK to push when ready. After that: **TOEIC Listening** (l1–l4 chapters + checked YouTube links), the **Docs** milestone (`docs/ADD-SUBJECT.md`, `docs/components.md`, `FEATURES.md`), or a timed mock exam. Re-run `npm run shots` once the local `demo` subject is deleted, so Collection previews show TOEIC. Still open from M7: a preview deploy keeping its own storage has not been tried (needs a branch push).
 
 ## What's done
 
@@ -57,7 +57,8 @@ Next, Phu to choose: **TOEIC sample content** (format chapter with ETS citations
 - 4 low-severity `npm audit` findings in dev dependencies; left alone.
 - `.horizon/project.json` and `.horizon/.gitignore` were made by Horizon and are not committed by Claude; only `.horizon/roadmap.md` is.
 
-- TOEIC facts: the ETS overview page has no per-part question counts or score ranges. Find an ETS source (e.g. the Examinee Handbook) before the Format chapter and the Overview table use them (`src/subjects/toeic/NOTES.md`).
+- TOEIC sources: per-part counts and score ranges now come from the ETS Examinee Handbook (`ets-handbook`). Cambridge Grammar pages block automated checks, so only one page was opened (said in the source note); grammar rules in g1–g11 are standard and checked twice, not quoted.
+- Quiz text is Markdown with math: write a dollar sign as `\\$` in quiz JSON, and a Part 6 blank as `**(1)** \\_\\_\\_…` (`__(1)__` renders as bold). See `src/subjects/toeic/NOTES.md`.
 - The main JS chunk is ~435 kB (136 kB gzip): React, router, zod and the store. Fine for now; split later if Home feels slow on the phone.
 - Headless screenshots: the built-in browser pane is narrow in this window, and the Playwright MCP profile was busy in another session, so M1 screenshots came from headless Chrome driven over CDP (a small script in the session scratchpad, not in the repo).
 
@@ -107,3 +108,4 @@ Next, Phu to choose: **TOEIC sample content** (format chapter with ETS citations
 - 2026-12-21 · Pushed dafc8a3 (Y3T1 Final, hover). Live bug found: the browser held `index.html` under the new Links CSS URL (deploy race + catch-all rewrite + year-long `immutable`), so the Summary sites page had no styles. Fix: rewrite skips `/assets/`, no custom cache header, build files renamed `name.hash.ext` so every URL is new. TOEIC short name now "TOEIC" (Phu). Committed locally, not pushed.
 - 2026-12-21 · Collection App UI: live **Subject card** (Home `SubjectCard` with real progress) and **Link card** (`LinkCard`, extracted from the Links page so both share it); `external` icon in the grid. Y3T1 full name now "Year-3 Term-1 Final Exam" (Phu). Committed locally, not pushed.
 - 2026-12-21 · Pushed 273b3b3 with Phu's OK: live Summary sites page styled again (new file names), missing /assets/ files now 404, "TOEIC" and "Year-3 Term-1 Final Exam" live.
+- 2026-12-21 · TOEIC content (Phu: "create all the content … make it as good and understandable as possible"; Listening later). Asked first: level unknown, keep 600+ with no date, Thai prose + English terms, extra page = cheat sheet. Mini pretest in chat: 9/12 (missed past simple with *last week*, *although* vs *despite*, passive); so the chapters lean on basics and go deep on clue words and traps, with second sets for g3, g7, g10. Read the ETS Examinee Handbook PDF (pages as images) for counts and scoring. Wrote 18 chapters, 28 sets, 16 decks (pipe format → script), roadmap with 7 stages (kept `s1-format-baseline`, `test-format`, `first-practice`), NOTES, removed `sample: true`. Plan written in Horizon. validate, typecheck, lint, 81 tests, build pass; new chapters and Part 6/7 sets checked at 1280 and 390 (no horizontal scroll, 0 `.katex-error`); fixed Part 6 blanks rendering as bold. Committed locally, not pushed.

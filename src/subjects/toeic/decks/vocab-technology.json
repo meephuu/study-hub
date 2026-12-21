@@ -1,0 +1,275 @@
+{
+  "id": "vocab-technology",
+  "title": "Technology & technical",
+  "lang": "en",
+  "newPerDay": 15,
+  "tags": [
+    "vocab",
+    "technology"
+  ],
+  "status": "ready",
+  "cards": [
+    {
+      "id": "install",
+      "front": "install",
+      "back": "to put software or equipment in place so it can be used",
+      "meaningTh": "ติดตั้ง",
+      "pos": "verb",
+      "ipa": "/ɪnˈstɔːl/",
+      "example": "A technician will **install** the new printer.",
+      "exampleTh": "ช่างจะติดตั้งเครื่องพิมพ์ใหม่",
+      "notes": "n. installation"
+    },
+    {
+      "id": "software-update",
+      "front": "update",
+      "back": "a change that makes software newer or adds information",
+      "meaningTh": "การอัปเดต; ข้อมูลล่าสุด",
+      "pos": "noun",
+      "ipa": "/ˈʌp.deɪt/",
+      "example": "Install the latest security **update** tonight.",
+      "exampleTh": "ติดตั้งอัปเดตความปลอดภัยล่าสุดคืนนี้",
+      "notes": "v. update · give someone an update = แจ้งความคืบหน้า"
+    },
+    {
+      "id": "malfunction",
+      "front": "malfunction",
+      "back": "to stop working correctly",
+      "meaningTh": "ทำงานผิดปกติ",
+      "pos": "verb",
+      "ipa": "/ˌmælˈfʌŋk.ʃən/",
+      "example": "The security system **malfunctioned** overnight.",
+      "exampleTh": "ระบบรักษาความปลอดภัยทำงานผิดปกติเมื่อคืน"
+    },
+    {
+      "id": "troubleshoot",
+      "front": "troubleshoot",
+      "back": "to find and fix problems in a system",
+      "meaningTh": "แก้ไขปัญหา",
+      "pos": "verb",
+      "ipa": "/ˈtrʌb.əl.ʃuːt/",
+      "example": "The IT team is **troubleshooting** the network.",
+      "exampleTh": "ทีมไอทีกำลังแก้ปัญหาเครือข่าย"
+    },
+    {
+      "id": "technician",
+      "front": "technician",
+      "back": "a person whose job is to repair equipment",
+      "meaningTh": "ช่างเทคนิค",
+      "pos": "noun",
+      "ipa": "/tekˈnɪʃ.ən/",
+      "example": "A **technician** will arrive at 3 P.M.",
+      "exampleTh": "ช่างเทคนิคจะมาถึงบ่ายสามโมง"
+    },
+    {
+      "id": "compatible",
+      "front": "compatible",
+      "back": "able to work with another device or system",
+      "meaningTh": "ใช้งานร่วมกันได้",
+      "pos": "adjective",
+      "ipa": "/kəmˈpæt.ə.bəl/",
+      "example": "The app is **compatible** with most smartphones.",
+      "exampleTh": "แอปใช้ได้กับสมาร์ทโฟนส่วนใหญ่",
+      "notes": "be compatible with"
+    },
+    {
+      "id": "device",
+      "front": "device",
+      "back": "a machine or tool made for a purpose",
+      "meaningTh": "อุปกรณ์",
+      "pos": "noun",
+      "ipa": "/dɪˈvaɪs/",
+      "example": "Please turn off all electronic **devices**.",
+      "exampleTh": "โปรดปิดอุปกรณ์อิเล็กทรอนิกส์ทั้งหมด"
+    },
+    {
+      "id": "user-friendly",
+      "front": "user-friendly",
+      "back": "easy to use",
+      "meaningTh": "ใช้งานง่าย",
+      "pos": "adjective",
+      "ipa": "/ˌjuː.zəˈfrend.li/",
+      "example": "The new website is much more **user-friendly**.",
+      "exampleTh": "เว็บไซต์ใหม่ใช้งานง่ายขึ้นมาก"
+    },
+    {
+      "id": "password",
+      "front": "password",
+      "back": "a secret word used to get into a system",
+      "meaningTh": "รหัสผ่าน",
+      "pos": "noun",
+      "ipa": "/ˈpɑːs.wɜːd/",
+      "example": "Change your **password** every 90 days.",
+      "exampleTh": "เปลี่ยนรหัสผ่านทุก 90 วัน"
+    },
+    {
+      "id": "access",
+      "front": "access",
+      "back": "the right or way to use something",
+      "meaningTh": "การเข้าถึง",
+      "pos": "noun",
+      "ipa": "/ˈæk.ses/",
+      "example": "Staff have **access** to the database.",
+      "exampleTh": "พนักงานเข้าถึงฐานข้อมูลได้",
+      "notes": "have access to · v. access the file (no \"to\")"
+    },
+    {
+      "id": "database",
+      "front": "database",
+      "back": "a large set of data stored in a computer",
+      "meaningTh": "ฐานข้อมูล",
+      "pos": "noun",
+      "ipa": "/ˈdeɪ.tə.beɪs/",
+      "example": "Customer details are stored in a secure **database**.",
+      "exampleTh": "ข้อมูลลูกค้าเก็บไว้ในฐานข้อมูลที่ปลอดภัย"
+    },
+    {
+      "id": "backup",
+      "front": "backup",
+      "back": "a copy of computer files kept in case the original is lost",
+      "meaningTh": "ข้อมูลสำรอง",
+      "pos": "noun",
+      "ipa": "/ˈbæk.ʌp/",
+      "example": "We make a **backup** of all files every night.",
+      "exampleTh": "เราสำรองไฟล์ทั้งหมดทุกคืน",
+      "notes": "v. back up"
+    },
+    {
+      "id": "download",
+      "front": "download",
+      "back": "to copy a file from the internet to your device",
+      "meaningTh": "ดาวน์โหลด",
+      "pos": "verb",
+      "ipa": "/ˌdaʊnˈləʊd/",
+      "example": "You can **download** the manual from our website.",
+      "exampleTh": "คุณดาวน์โหลดคู่มือได้จากเว็บไซต์ของเรา"
+    },
+    {
+      "id": "manual",
+      "front": "manual",
+      "back": "a book of instructions",
+      "meaningTh": "คู่มือ",
+      "pos": "noun",
+      "ipa": "/ˈmæn.ju.əl/",
+      "example": "Read the user **manual** before using the machine.",
+      "exampleTh": "อ่านคู่มือก่อนใช้เครื่อง",
+      "notes": "adj. manual = ด้วยมือ"
+    },
+    {
+      "id": "laboratory",
+      "front": "laboratory",
+      "back": "a room for scientific tests",
+      "meaningTh": "ห้องปฏิบัติการ",
+      "pos": "noun",
+      "ipa": "/ləˈbɒr.ə.tər.i/",
+      "example": "The samples were sent to the **laboratory**.",
+      "exampleTh": "ตัวอย่างถูกส่งไปห้องปฏิบัติการ",
+      "notes": "= lab"
+    },
+    {
+      "id": "innovative",
+      "front": "innovative",
+      "back": "using new ideas or methods",
+      "meaningTh": "มีนวัตกรรม, แปลกใหม่",
+      "pos": "adjective",
+      "ipa": "/ˈɪn.ə.və.tɪv/",
+      "example": "The company is known for its **innovative** designs.",
+      "exampleTh": "บริษัทมีชื่อเสียงด้านการออกแบบที่แปลกใหม่",
+      "notes": "n. innovation"
+    },
+    {
+      "id": "outdated",
+      "front": "outdated",
+      "back": "old and no longer useful",
+      "meaningTh": "ล้าสมัย",
+      "pos": "adjective",
+      "ipa": "/ˌaʊtˈdeɪ.tɪd/",
+      "example": "We replaced the **outdated** computers.",
+      "exampleTh": "เราเปลี่ยนคอมพิวเตอร์ที่ล้าสมัย",
+      "notes": "= obsolete"
+    },
+    {
+      "id": "technical-support",
+      "front": "technical support",
+      "back": "help given to users of computers or equipment",
+      "meaningTh": "ฝ่ายสนับสนุนทางเทคนิค",
+      "pos": "noun",
+      "ipa": "/ˈtek.nɪ.kəl səˌpɔːt/",
+      "example": "Call **technical support** if the problem continues.",
+      "exampleTh": "โทรหาฝ่ายสนับสนุนทางเทคนิคถ้ายังมีปัญหา",
+      "notes": "= tech support"
+    },
+    {
+      "id": "network",
+      "front": "network",
+      "back": "a system of connected computers",
+      "meaningTh": "เครือข่าย",
+      "pos": "noun",
+      "ipa": "/ˈnet.wɜːk/",
+      "example": "The office **network** will be down for an hour.",
+      "exampleTh": "เครือข่ายสำนักงานจะใช้ไม่ได้หนึ่งชั่วโมง",
+      "notes": "be down = ใช้งานไม่ได้"
+    },
+    {
+      "id": "wireless",
+      "front": "wireless",
+      "back": "working without wires",
+      "meaningTh": "ไร้สาย",
+      "pos": "adjective",
+      "ipa": "/ˈwaɪə.ləs/",
+      "example": "Free **wireless** internet is available in the lobby.",
+      "exampleTh": "มีอินเทอร์เน็ตไร้สายฟรีในล็อบบี้"
+    },
+    {
+      "id": "interface",
+      "front": "interface",
+      "back": "the way a user sees and controls a program",
+      "meaningTh": "หน้าจอใช้งาน, ส่วนติดต่อ",
+      "pos": "noun",
+      "ipa": "/ˈɪn.tə.feɪs/",
+      "example": "The new **interface** is cleaner and simpler.",
+      "exampleTh": "หน้าจอใช้งานใหม่สะอาดตาและเรียบง่ายขึ้น"
+    },
+    {
+      "id": "log-in",
+      "front": "log in",
+      "back": "to enter your name and password to use a system",
+      "meaningTh": "เข้าสู่ระบบ",
+      "pos": "phrasal-verb",
+      "ipa": "/lɒɡ ˈɪn/",
+      "example": "**Log in** with your employee ID.",
+      "exampleTh": "เข้าสู่ระบบด้วยรหัสพนักงานของคุณ",
+      "notes": "log out = ออกจากระบบ"
+    },
+    {
+      "id": "functionality",
+      "front": "functionality",
+      "back": "the things a program or device can do",
+      "meaningTh": "ฟังก์ชันการทำงาน",
+      "pos": "noun",
+      "ipa": "/ˌfʌŋk.ʃənˈæl.ə.ti/",
+      "example": "The update adds new **functionality**.",
+      "exampleTh": "การอัปเดตเพิ่มฟังก์ชันใหม่"
+    },
+    {
+      "id": "breakthrough",
+      "front": "breakthrough",
+      "back": "an important new discovery",
+      "meaningTh": "การค้นพบครั้งสำคัญ",
+      "pos": "noun",
+      "ipa": "/ˈbreɪk.θruː/",
+      "example": "Researchers made a **breakthrough** in battery design.",
+      "exampleTh": "นักวิจัยค้นพบความก้าวหน้าครั้งสำคัญด้านแบตเตอรี่"
+    },
+    {
+      "id": "patent",
+      "front": "patent",
+      "back": "the official right to be the only one to make a new invention",
+      "meaningTh": "สิทธิบัตร",
+      "pos": "noun",
+      "ipa": "/ˈpeɪ.tənt/",
+      "example": "The company holds a **patent** on the design.",
+      "exampleTh": "บริษัทถือสิทธิบัตรการออกแบบนี้"
+    }
+  ]
+}

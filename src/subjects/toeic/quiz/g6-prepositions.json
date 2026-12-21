@@ -1,0 +1,99 @@
+{
+  "id": "g6-prepositions",
+  "title": "g6 · Prepositions",
+  "topic": "prepositions",
+  "toeicPart": 5,
+  "chapter": "g6-prepositions",
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "___ the bad weather, the delivery arrived on time.",
+      "choices": ["Although", "Despite", "Because", "Even though"],
+      "answer": [1],
+      "explanation": "หลังช่องว่างคือ *the bad weather* = **คำนามวลี** ไม่มีกริยาแท้ → ต้องใช้**บุพบท** และความหมายขัดแย้ง (อากาศแย่แต่มาตรงเวลา) → **Despite**\n\n- *Although*, *Even though* เป็นคำเชื่อม ต้องตามด้วย clause (although the weather was bad)\n- *Because* เป็นคำเชื่อม และความหมายเป็นเหตุผล ไม่ใช่ขัดแย้ง",
+      "tags": ["prep-vs-conj", "despite"],
+      "difficulty": 1
+    },
+    {
+      "id": "q02",
+      "prompt": "Please return the signed contract ___ Friday, May 10.",
+      "choices": ["until", "within", "by", "during"],
+      "answer": [2],
+      "explanation": "การส่งคืนสัญญาเกิด**ครั้งเดียว** และมีกำหนดเส้นตาย → **by** (ไม่เกินวันศุกร์)\n\n- *until* ใช้กับการกระทำที่ต่อเนื่อง (keep it until Friday)\n- *within* ตามด้วยระยะเวลา (within five days) ไม่ใช่วันที่\n- *during* ตามด้วยช่วงเหตุการณ์ (during the meeting)",
+      "tags": ["by-until"],
+      "difficulty": 1
+    },
+    {
+      "id": "q03",
+      "prompt": "The library will remain closed ___ the end of the month.",
+      "choices": ["by", "until", "within", "at"],
+      "answer": [1],
+      "explanation": "*remain closed* = สภาพที่**ต่อเนื่อง** ไปจนถึงสิ้นเดือน → **until**\n\n- *by* ใช้กับการกระทำครั้งเดียวที่ต้องเสร็จก่อน deadline\n- *within* ตามด้วยระยะเวลา\n- *at the end of the month* = ณ สิ้นเดือน (จุดเดียว) แต่ remain closed ต้องการช่วงเวลาที่ต่อเนื่อง",
+      "tags": ["by-until"],
+      "difficulty": 2
+    },
+    {
+      "id": "q04",
+      "prompt": "Customers can return any item ___ 30 days of purchase for a full refund.",
+      "choices": ["within", "during", "for", "by"],
+      "answer": [0],
+      "explanation": "**within + ระยะเวลา (+ of …)** = ภายใน ไม่เกิน → *within 30 days of purchase* เป็นวลีที่พบบ่อยมากในนโยบายคืนสินค้า\n\n- *during* ไม่ตามด้วยจำนวนเวลา\n- *for 30 days* = นาน 30 วัน (การคืนของเกิดครั้งเดียว ไม่ได้ทำต่อเนื่อง 30 วัน)\n- *by* ตามด้วยจุดเวลา (by May 30) ไม่ใช่ระยะเวลา",
+      "tags": ["within"],
+      "difficulty": 2
+    },
+    {
+      "id": "q05",
+      "prompt": "No phone calls are allowed ___ the exam.",
+      "choices": ["while", "for", "meanwhile", "during"],
+      "answer": [3],
+      "explanation": "*the exam* เป็นคำนาม (เหตุการณ์) → บุพบท **during** (ระหว่าง)\n\n- *while* เป็นคำเชื่อม ต้องตามด้วย clause (while the exam is in progress)\n- *for* ตามด้วยระยะเวลา (for two hours)\n- *meanwhile* เป็น adverb ไม่ตามด้วยคำนาม",
+      "tags": ["prep-vs-conj", "during"],
+      "difficulty": 1
+    },
+    {
+      "id": "q06",
+      "prompt": "The flight was delayed ___ a mechanical problem.",
+      "choices": ["because", "although", "due to", "since"],
+      "answer": [2],
+      "explanation": "*a mechanical problem* = คำนามวลี และความหมายคือสาเหตุ → **due to** (เพราะ)\n\n- *because*, *since* (ในความหมาย \"เพราะ\") เป็นคำเชื่อม ต้องตามด้วย clause\n- *although* เป็นคำเชื่อมและความหมายขัดแย้ง",
+      "tags": ["prep-vs-conj", "due-to"],
+      "difficulty": 1
+    },
+    {
+      "id": "q07",
+      "prompt": "Ms. Tran is responsible ___ training new staff members.",
+      "choices": ["for", "to", "with", "on"],
+      "answer": [0],
+      "explanation": "**responsible for** + คำนาม/V-ing = รับผิดชอบ… เป็นคู่ตายตัว\n\n- *responsible to* = ต้องรายงานต่อ (ใคร) เช่น responsible to the director ไม่ใช่ความหมายนี้\n- *with*, *on* ไม่ใช้กับ responsible",
+      "tags": ["fixed-preposition"],
+      "difficulty": 1
+    },
+    {
+      "id": "q08",
+      "prompt": "All laboratory staff must comply ___ the new safety regulations.",
+      "choices": ["to", "with", "for", "by"],
+      "answer": [1],
+      "explanation": "**comply with** = ปฏิบัติตาม (กฎ ข้อบังคับ) เป็นคู่ตายตัว\n\n- *comply to* เป็นข้อผิดพลาดที่พบบ่อย (อาจสับสนกับ *conform to* / *adhere to*)\n- *for*, *by* ไม่ใช้กับ comply",
+      "tags": ["fixed-preposition"],
+      "difficulty": 2
+    },
+    {
+      "id": "q09",
+      "prompt": "The new branch will open ___ two weeks, on June 15.",
+      "choices": ["for", "since", "in", "during"],
+      "answer": [2],
+      "explanation": "**in + ระยะเวลา** กับอนาคต = อีก…ข้างหน้า → *in two weeks* (อีกสองสัปดาห์)\n\n- *for two weeks* = เปิดนานสองสัปดาห์ (แล้วปิด) ไม่ใช่ความหมายนี้\n- *since* ใช้กับ perfect tense และจุดเวลาในอดีต\n- *during* ไม่ตามด้วยจำนวนเวลา",
+      "tags": ["in-time"],
+      "difficulty": 2
+    },
+    {
+      "id": "q10",
+      "prompt": "___ you have a reservation, we cannot guarantee you a table on Saturday night.",
+      "choices": ["Without", "Except", "Despite", "Unless"],
+      "answer": [3],
+      "explanation": "หลังช่องว่างคือ *you have a reservation* = clause (มีกริยาแท้ have) → คำเชื่อม และความหมายคือ \"ถ้าไม่…\" → **Unless**\n\n- *Without* ความหมายใกล้กัน แต่เป็นบุพบท ต้องตามด้วยคำนาม (without a reservation)\n- *Except* เป็นบุพบท (ยกเว้น) ความหมายไม่ตรง\n- *Despite* เป็นบุพบทและความหมายขัดแย้ง",
+      "tags": ["prep-vs-conj", "unless"],
+      "difficulty": 2
+    }
+  ]
+}

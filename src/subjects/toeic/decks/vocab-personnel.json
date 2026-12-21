@@ -1,0 +1,315 @@
+{
+  "id": "vocab-personnel",
+  "title": "Personnel & HR",
+  "lang": "en",
+  "newPerDay": 15,
+  "tags": [
+    "vocab",
+    "business",
+    "personnel"
+  ],
+  "status": "ready",
+  "cards": [
+    {
+      "id": "applicant",
+      "front": "applicant",
+      "back": "a person who applies for a job",
+      "meaningTh": "ผู้สมัคร",
+      "pos": "noun",
+      "ipa": "/ˈæp.lɪ.kənt/",
+      "example": "We received over 100 **applicants** for the position.",
+      "exampleTh": "เราได้รับผู้สมัครมากกว่า 100 คนสำหรับตำแหน่งนี้",
+      "notes": "v. apply for · n. application (ใบสมัคร)"
+    },
+    {
+      "id": "candidate",
+      "front": "candidate",
+      "back": "a person being considered for a job",
+      "meaningTh": "ผู้สมัคร, ผู้เข้ารับการคัดเลือก",
+      "pos": "noun",
+      "ipa": "/ˈkæn.dɪ.dət/",
+      "example": "The final three **candidates** will be interviewed on Monday.",
+      "exampleTh": "ผู้สมัครสามคนสุดท้ายจะได้รับการสัมภาษณ์วันจันทร์"
+    },
+    {
+      "id": "resume",
+      "front": "résumé",
+      "back": "a document listing your education and work experience",
+      "meaningTh": "ประวัติย่อ, เรซูเม่",
+      "pos": "noun",
+      "ipa": "/ˈrez.juː.meɪ/",
+      "example": "Please send your **résumé** and a cover letter.",
+      "exampleTh": "โปรดส่งเรซูเม่และจดหมายสมัครงาน",
+      "notes": "also: CV"
+    },
+    {
+      "id": "qualified",
+      "front": "qualified",
+      "back": "having the skills or training needed for a job",
+      "meaningTh": "มีคุณสมบัติ",
+      "pos": "adjective",
+      "ipa": "/ˈkwɒl.ɪ.faɪd/",
+      "example": "We are looking for a **qualified** accountant.",
+      "exampleTh": "เรากำลังมองหานักบัญชีที่มีคุณสมบัติ",
+      "notes": "n. qualification(s)"
+    },
+    {
+      "id": "recruit",
+      "front": "recruit",
+      "back": "to find new people to work for a company",
+      "meaningTh": "สรรหา, รับสมัคร",
+      "pos": "verb",
+      "ipa": "/rɪˈkruːt/",
+      "example": "The firm plans to **recruit** 20 engineers this year.",
+      "exampleTh": "บริษัทวางแผนจะรับวิศวกร 20 คนในปีนี้",
+      "notes": "n. recruitment, recruiter"
+    },
+    {
+      "id": "hire",
+      "front": "hire",
+      "back": "to give someone a job",
+      "meaningTh": "จ้าง",
+      "pos": "verb",
+      "ipa": "/haɪər/",
+      "example": "We **hired** two new designers last month.",
+      "exampleTh": "เราจ้างนักออกแบบใหม่สองคนเมื่อเดือนที่แล้ว",
+      "notes": "new hire = พนักงานใหม่"
+    },
+    {
+      "id": "position",
+      "front": "position",
+      "back": "a job in an organization",
+      "meaningTh": "ตำแหน่งงาน",
+      "pos": "noun",
+      "ipa": "/pəˈzɪʃ.ən/",
+      "example": "The **position** requires three years of experience.",
+      "exampleTh": "ตำแหน่งนี้ต้องมีประสบการณ์สามปี",
+      "notes": "job opening / vacancy = ตำแหน่งว่าง"
+    },
+    {
+      "id": "promote",
+      "front": "promote",
+      "back": "to give someone a higher position",
+      "meaningTh": "เลื่อนตำแหน่ง",
+      "pos": "verb",
+      "ipa": "/prəˈməʊt/",
+      "example": "Ms. Ali was **promoted** to sales director.",
+      "exampleTh": "คุณอาลีได้รับการเลื่อนตำแหน่งเป็นผู้อำนวยการฝ่ายขาย",
+      "notes": "be promoted to + ตำแหน่ง · n. promotion (ยังแปลว่าโปรโมชั่นได้)"
+    },
+    {
+      "id": "salary",
+      "front": "salary",
+      "back": "money paid to an employee every month or year",
+      "meaningTh": "เงินเดือน",
+      "pos": "noun",
+      "ipa": "/ˈsæl.ər.i/",
+      "example": "The **salary** for this position is competitive.",
+      "exampleTh": "เงินเดือนของตำแหน่งนี้แข่งขันได้",
+      "notes": "wage = ค่าแรงรายชั่วโมง/วัน"
+    },
+    {
+      "id": "benefits",
+      "front": "benefits",
+      "back": "extra things an employer gives, such as health insurance",
+      "meaningTh": "สวัสดิการ",
+      "pos": "noun",
+      "ipa": "/ˈben.ɪ.fɪts/",
+      "example": "The job offers excellent **benefits**, including dental care.",
+      "exampleTh": "งานนี้มีสวัสดิการดีมาก รวมถึงทำฟัน",
+      "notes": "benefit package = ชุดสวัสดิการ"
+    },
+    {
+      "id": "retire",
+      "front": "retire",
+      "back": "to stop working because of age",
+      "meaningTh": "เกษียณ",
+      "pos": "verb",
+      "ipa": "/rɪˈtaɪər/",
+      "example": "Mr. Brown will **retire** after 30 years with the company.",
+      "exampleTh": "คุณบราวน์จะเกษียณหลังทำงานกับบริษัทมา 30 ปี",
+      "notes": "n. retirement, retiree"
+    },
+    {
+      "id": "resign",
+      "front": "resign",
+      "back": "to officially leave your job",
+      "meaningTh": "ลาออก",
+      "pos": "verb",
+      "ipa": "/rɪˈzaɪn/",
+      "example": "She **resigned** to start her own business.",
+      "exampleTh": "เธอลาออกเพื่อเริ่มธุรกิจของตัวเอง",
+      "notes": "n. resignation"
+    },
+    {
+      "id": "personnel",
+      "front": "personnel",
+      "back": "the people who work for an organization; the HR department",
+      "meaningTh": "บุคลากร; ฝ่ายบุคคล",
+      "pos": "noun",
+      "ipa": "/ˌpɜː.sənˈel/",
+      "example": "Only authorized **personnel** may enter the laboratory.",
+      "exampleTh": "เฉพาะบุคลากรที่ได้รับอนุญาตเท่านั้นที่เข้าห้องปฏิบัติการได้",
+      "notes": "≠ personal (ส่วนตัว)"
+    },
+    {
+      "id": "performance-review",
+      "front": "performance review",
+      "back": "a meeting where a manager judges an employee's work",
+      "meaningTh": "การประเมินผลงาน",
+      "pos": "noun",
+      "ipa": "/pəˈfɔː.məns rɪˌvjuː/",
+      "example": "Annual **performance reviews** take place in December.",
+      "exampleTh": "การประเมินผลงานประจำปีมีขึ้นในเดือนธันวาคม",
+      "notes": "= appraisal, evaluation"
+    },
+    {
+      "id": "orientation",
+      "front": "orientation",
+      "back": "training that introduces new employees to the company",
+      "meaningTh": "การปฐมนิเทศ",
+      "pos": "noun",
+      "ipa": "/ˌɔː.ri.enˈteɪ.ʃən/",
+      "example": "New staff must attend a two-day **orientation**.",
+      "exampleTh": "พนักงานใหม่ต้องเข้าปฐมนิเทศสองวัน"
+    },
+    {
+      "id": "trainee",
+      "front": "trainee",
+      "back": "a person being trained for a job",
+      "meaningTh": "ผู้ฝึกงาน, ผู้รับการอบรม",
+      "pos": "noun",
+      "ipa": "/ˌtreɪˈniː/",
+      "example": "Each **trainee** is paired with an experienced mentor.",
+      "exampleTh": "ผู้รับการอบรมแต่ละคนจะจับคู่กับพี่เลี้ยงที่มีประสบการณ์",
+      "notes": "trainer = ผู้ฝึกสอน"
+    },
+    {
+      "id": "experienced",
+      "front": "experienced",
+      "back": "having skill from doing something for a long time",
+      "meaningTh": "มีประสบการณ์",
+      "pos": "adjective",
+      "ipa": "/ɪkˈspɪə.ri.ənst/",
+      "example": "We need an **experienced** project manager.",
+      "exampleTh": "เราต้องการผู้จัดการโครงการที่มีประสบการณ์",
+      "notes": "not \"experiencing\""
+    },
+    {
+      "id": "reference",
+      "front": "reference",
+      "back": "a letter or person that describes your character and work",
+      "meaningTh": "ผู้รับรอง, จดหมายรับรอง",
+      "pos": "noun",
+      "ipa": "/ˈref.ər.əns/",
+      "example": "Please provide two professional **references**.",
+      "exampleTh": "โปรดระบุผู้รับรองด้านการทำงานสองท่าน"
+    },
+    {
+      "id": "full-time",
+      "front": "full-time",
+      "back": "working the whole of the normal working week",
+      "meaningTh": "เต็มเวลา",
+      "pos": "adjective",
+      "ipa": "/ˌfʊlˈtaɪm/",
+      "example": "This is a **full-time** position with benefits.",
+      "exampleTh": "นี่คือตำแหน่งเต็มเวลาพร้อมสวัสดิการ",
+      "notes": "part-time = พาร์ทไทม์"
+    },
+    {
+      "id": "temporary",
+      "front": "temporary",
+      "back": "lasting only a limited time",
+      "meaningTh": "ชั่วคราว",
+      "pos": "adjective",
+      "ipa": "/ˈtem.pər.ər.i/",
+      "example": "We are hiring **temporary** staff for the holiday season.",
+      "exampleTh": "เรากำลังจ้างพนักงานชั่วคราวสำหรับช่วงเทศกาล",
+      "notes": "≠ permanent (ถาวร)"
+    },
+    {
+      "id": "payroll",
+      "front": "payroll",
+      "back": "the list of employees and the money paid to them",
+      "meaningTh": "บัญชีเงินเดือน",
+      "pos": "noun",
+      "ipa": "/ˈpeɪ.rəʊl/",
+      "example": "Questions about your paycheck should go to the **payroll** office.",
+      "exampleTh": "คำถามเกี่ยวกับเงินเดือนให้ติดต่อฝ่ายเงินเดือน"
+    },
+    {
+      "id": "workforce",
+      "front": "workforce",
+      "back": "all the people who work for a company",
+      "meaningTh": "แรงงาน, พนักงานทั้งหมด",
+      "pos": "noun",
+      "ipa": "/ˈwɜːk.fɔːs/",
+      "example": "The company plans to expand its **workforce** by 10 percent.",
+      "exampleTh": "บริษัทวางแผนจะเพิ่มพนักงานอีก 10 เปอร์เซ็นต์"
+    },
+    {
+      "id": "transfer",
+      "front": "transfer",
+      "back": "to move someone to a different job or place",
+      "meaningTh": "ย้าย (งาน/สาขา)",
+      "pos": "verb",
+      "ipa": "/trænsˈfɜːr/",
+      "example": "He was **transferred** to the Tokyo branch.",
+      "exampleTh": "เขาถูกย้ายไปสาขาโตเกียว",
+      "notes": "also: transfer money = โอนเงิน"
+    },
+    {
+      "id": "job-opening",
+      "front": "job opening",
+      "back": "a job that is available",
+      "meaningTh": "ตำแหน่งงานว่าง",
+      "pos": "noun",
+      "ipa": "/ˈdʒɒb ˌəʊ.pən.ɪŋ/",
+      "example": "We have several **job openings** in customer service.",
+      "exampleTh": "เรามีตำแหน่งงานว่างหลายตำแหน่งในฝ่ายบริการลูกค้า",
+      "notes": "= vacancy"
+    },
+    {
+      "id": "mentor",
+      "front": "mentor",
+      "back": "an experienced person who advises someone less experienced",
+      "meaningTh": "พี่เลี้ยง, ที่ปรึกษา",
+      "pos": "noun",
+      "ipa": "/ˈmen.tɔːr/",
+      "example": "Every new employee is assigned a **mentor**.",
+      "exampleTh": "พนักงานใหม่ทุกคนจะได้รับพี่เลี้ยง"
+    },
+    {
+      "id": "dedicated",
+      "front": "dedicated",
+      "back": "working hard because you care about something",
+      "meaningTh": "ทุ่มเท",
+      "pos": "adjective",
+      "ipa": "/ˈded.ɪ.keɪ.tɪd/",
+      "example": "Our **dedicated** staff are here to help you.",
+      "exampleTh": "พนักงานที่ทุ่มเทของเราพร้อมช่วยเหลือคุณ",
+      "notes": "be dedicated to + V-ing"
+    },
+    {
+      "id": "award",
+      "front": "award",
+      "back": "a prize given for an achievement",
+      "meaningTh": "รางวัล",
+      "pos": "noun",
+      "ipa": "/əˈwɔːd/",
+      "example": "Mr. Sato received an **award** for outstanding service.",
+      "exampleTh": "คุณซาโตะได้รับรางวัลการบริการดีเด่น",
+      "notes": "v. award someone something"
+    },
+    {
+      "id": "pension",
+      "front": "pension",
+      "back": "money paid regularly to someone after they retire",
+      "meaningTh": "เงินบำนาญ",
+      "pos": "noun",
+      "ipa": "/ˈpen.ʃən/",
+      "example": "Employees can join the company **pension** plan.",
+      "exampleTh": "พนักงานเข้าร่วมแผนบำนาญของบริษัทได้"
+    }
+  ]
+}

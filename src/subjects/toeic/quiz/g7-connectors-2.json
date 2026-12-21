@@ -1,0 +1,99 @@
+{
+  "id": "g7-connectors-2",
+  "title": "g7 · Connectors practice 2 (preposition, conjunction or transition?)",
+  "topic": "connectors",
+  "toeicPart": 5,
+  "chapter": "g7-conjunctions",
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "___ the high cost, the company decided to replace all of its computers.",
+      "choices": ["Although", "Despite", "However", "Because"],
+      "answer": [1],
+      "explanation": "ขั้นที่ 1 ดูชนิด: หลังช่องว่างถึงจุลภาคคือ *the high cost* = คำนามวลี ไม่มีกริยาแท้ → **บุพบท** ขั้นที่ 2 ดูความหมาย: แพงแต่ยังเปลี่ยน = ขัดแย้ง → **Despite**\n\n- *Although*, *Because* เป็นคำเชื่อม ต้องตามด้วย clause\n- *However* เป็น transition ไม่ตามด้วยคำนามแบบนี้",
+      "tags": ["prep-vs-conj"],
+      "difficulty": 1
+    },
+    {
+      "id": "q02",
+      "prompt": "___ the train was late, we missed the opening speech.",
+      "choices": ["Because of", "Due to", "Because", "Despite"],
+      "answer": [2],
+      "explanation": "หลังช่องว่างคือ *the train **was** late* = clause (มี was) → **คำเชื่อม** และความหมายคือเหตุผล → **Because**\n\n- *Because of*, *Due to* ความหมายถูก แต่เป็นบุพบท ต้องตามด้วยคำนาม (because of the late train)\n- *Despite* เป็นบุพบทและความหมายขัดแย้ง",
+      "tags": ["prep-vs-conj"],
+      "difficulty": 1
+    },
+    {
+      "id": "q03",
+      "prompt": "Visitors must wear a badge ___ they are in the building.",
+      "choices": ["during", "while", "meanwhile", "throughout"],
+      "answer": [1],
+      "explanation": "หลังช่องว่างคือ *they are in the building* = clause → คำเชื่อมบอกเวลา → **while**\n\n- *during*, *throughout* เป็นบุพบท ต้องตามด้วยคำนาม (during their visit, throughout the building)\n- *meanwhile* เป็น transition (ระหว่างนั้น) ไม่เชื่อม clause แบบนี้",
+      "tags": ["prep-vs-conj"],
+      "difficulty": 1
+    },
+    {
+      "id": "q04",
+      "prompt": "The quarterly meeting was postponed ___ the manager's illness.",
+      "choices": ["because of", "because", "since", "although"],
+      "answer": [0],
+      "explanation": "*the manager's illness* = คำนามวลี → บุพบท และความหมายคือสาเหตุ → **because of**\n\n- *because*, *since* (= เพราะ) เป็นคำเชื่อม ต้องตามด้วย clause (because the manager was ill)\n- *although* เป็นคำเชื่อมและความหมายขัดแย้ง",
+      "tags": ["prep-vs-conj"],
+      "difficulty": 1
+    },
+    {
+      "id": "q05",
+      "prompt": "The package will not be left at the door ___ someone signs for it.",
+      "choices": ["without", "except", "despite", "unless"],
+      "answer": [3],
+      "explanation": "หลังช่องว่างคือ *someone signs for it* = clause → คำเชื่อม ความหมาย \"ถ้าไม่มีใครเซ็นรับ\" → **unless**\n\n- *without* ความหมายใกล้ แต่เป็นบุพบท (without a signature)\n- *except* เป็นบุพบท (ยกเว้น)\n- *despite* เป็นบุพบทและความหมายขัดแย้ง",
+      "tags": ["prep-vs-conj"],
+      "difficulty": 2
+    },
+    {
+      "id": "q06",
+      "prompt": "Our revenue rose last year. ___, our operating costs also increased significantly.",
+      "choices": ["However", "Although", "Despite", "Because"],
+      "answer": [0],
+      "explanation": "ช่องว่างอยู่**ต้นประโยคใหม่และตามด้วยจุลภาค** → transition ข่าวดี (รายได้เพิ่ม) แล้วตามด้วยข่าวร้าย (ต้นทุนเพิ่ม) → ขัดแย้ง → **However**\n\n- *Although*, *Because* เป็นคำเชื่อม ใช้ต้นประโยคแล้วตามด้วยจุลภาคทันทีไม่ได้ (ต้องตามด้วย clause ก่อนจุลภาค)\n- *Despite* เป็นบุพบท ต้องตามด้วยคำนาม",
+      "tags": ["transition"],
+      "difficulty": 2
+    },
+    {
+      "id": "q07",
+      "prompt": "The elevator repairs are expected to take two hours. ___, staff should use the elevator in the east wing.",
+      "choices": ["While", "During", "Meanwhile", "Unless"],
+      "answer": [2],
+      "explanation": "ต้นประโยคใหม่ + จุลภาค → transition ความหมาย \"ระหว่างนั้น (ระหว่างที่ซ่อม)\" → **Meanwhile**\n\n- *While* เป็นคำเชื่อม ต้องตามด้วย clause ก่อนจุลภาค\n- *During* เป็นบุพบท ต้องตามด้วยคำนาม\n- *Unless* เป็นคำเชื่อมและความหมายไม่เข้า",
+      "tags": ["transition"],
+      "difficulty": 2
+    },
+    {
+      "id": "q08",
+      "prompt": "___ being the newest member of the team, Ms. Wong was chosen to lead the project.",
+      "choices": ["Although", "Despite", "Even though", "However"],
+      "answer": [1],
+      "explanation": "หลังช่องว่างคือ *being the newest member* = **V-ing** (ไม่มีประธานและกริยาแท้) → บุพบท ความหมายขัดแย้ง (ใหม่ที่สุดแต่ได้เป็นหัวหน้า) → **Despite**\n\n- *Although*, *Even though* ต้องตามด้วย clause (although she was the newest member)\n- *However* ไม่ตามด้วย V-ing",
+      "tags": ["prep-vs-conj", "v-ing"],
+      "difficulty": 2
+    },
+    {
+      "id": "q09",
+      "prompt": "The company's profits fell this year ___ an increase in sales.",
+      "choices": ["although", "however", "even though", "despite"],
+      "answer": [3],
+      "explanation": "*an increase in sales* = คำนามวลี → บุพบท ความหมายขัดแย้ง (ขายได้มากขึ้นแต่กำไรลดลง) → **despite**\n\n- *although*, *even though* ต้องตามด้วย clause (although sales increased)\n- *however* เป็น transition ใช้กลางประโยคแบบนี้ไม่ได้",
+      "tags": ["prep-vs-conj"],
+      "difficulty": 2
+    },
+    {
+      "id": "q10",
+      "prompt": "All employees, ___ their position, must attend the annual safety training.",
+      "choices": ["regardless of", "no matter", "whether", "even if"],
+      "answer": [0],
+      "explanation": "*their position* = คำนามวลี → บุพบท **regardless of** (ไม่ว่า…จะเป็นอะไร)\n\n- *no matter* ต้องตามด้วย what/how/who + clause (no matter what their position is)\n- *whether* ต้องตามด้วย clause และมักมี or\n- *even if* เป็นคำเชื่อม ต้องตามด้วย clause",
+      "tags": ["prep-vs-conj"],
+      "difficulty": 3
+    }
+  ]
+}

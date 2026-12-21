@@ -1,0 +1,99 @@
+{
+  "id": "g2-sentence-structure",
+  "title": "g2 · Sentence structure",
+  "topic": "sentence-structure",
+  "toeicPart": 5,
+  "chapter": "g2-sentence-structure",
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "The marketing department ___ a new advertising campaign every spring.",
+      "choices": ["launching", "to launch", "launches", "launch"],
+      "answer": [2],
+      "explanation": "ประโยคยังไม่มี**กริยาแท้** และ *every spring* บอกว่าเป็นเรื่องที่ทำเป็นประจำ (present simple) ประธาน *The marketing department* เป็นเอกพจน์ → **launches**\n\n- *launching*, *to launch* เป็นกริยาไม่แท้ ใช้เป็นกริยาหลักไม่ได้\n- *launch* ไม่ได้ผันตามประธานเอกพจน์ (ต้องเติม -es)",
+      "tags": ["finite-verb", "agreement"],
+      "difficulty": 1
+    },
+    {
+      "id": "q02",
+      "prompt": "The parts ___ from our supplier in Korea arrived damaged.",
+      "choices": ["order", "ordered", "were ordered", "are ordering"],
+      "answer": [1],
+      "explanation": "ประโยคมีกริยาแท้แล้วคือ **arrived** (The parts … arrived damaged) ช่องว่างจึงเป็น**ส่วนขยาย** *parts* → V3 ลำพัง **ordered** (= which were ordered ที่ถูกสั่งมา)\n\n- *were ordered*, *are ordering* เป็นกริยาแท้ จะมีกริยาแท้ 2 ตัวโดยไม่มีคำเชื่อม\n- *order* (V1) ใช้ขยายคำนามแบบนี้ไม่ได้",
+      "tags": ["finite-verb", "reduced-clause"],
+      "difficulty": 2
+    },
+    {
+      "id": "q03",
+      "prompt": "Please ___ the reception desk if you need extra towels.",
+      "choices": ["contact", "contacting", "to contact", "contacts"],
+      "answer": [0],
+      "explanation": "ประโยคคำสั่ง (imperative) ขึ้นต้นด้วย *Please* + **V1** → **contact** และ *contact* มีกรรมตามทันที (ไม่ต้องมี to)\n\n- *contacting*, *to contact* ไม่ใช่กริยาแท้\n- *contacts* ผันแบบมีประธานเอกพจน์ แต่ประโยคคำสั่งไม่มีประธาน",
+      "tags": ["imperative"],
+      "difficulty": 1
+    },
+    {
+      "id": "q04",
+      "prompt": "Online sales ___ sharply after the company redesigned its website.",
+      "choices": ["raised", "rose", "were risen", "raising"],
+      "answer": [1],
+      "explanation": "หลังช่องว่างไม่มีกรรม (sharply เป็น adverb) จึงต้องใช้กริยา **intransitive** *rise* → อดีตคือ **rose**\n\n- *raised* (raise) เป็น transitive ต้องมีกรรม (raise prices)\n- *were risen* ผิด เพราะ rise เป็น intransitive ทำ passive ไม่ได้\n- *raising* ไม่ใช่กริยาแท้",
+      "tags": ["intransitive", "rise-raise"],
+      "difficulty": 2
+    },
+    {
+      "id": "q05",
+      "prompt": "The board of directors ___ Ms. Wu the new head of operations.",
+      "choices": ["was appointed", "to appoint", "appointing", "appointed"],
+      "answer": [3],
+      "explanation": "รูปประโยค **S + V + O + C**: *appoint + คน + ตำแหน่ง* (แต่งตั้งใครเป็นอะไร) ประโยคยังไม่มีกริยาแท้ → **appointed**\n\n- *was appointed* เป็น passive แต่หลังช่องว่างมีกรรม (Ms. Wu) อยู่แล้ว และคณะกรรมการเป็นผู้แต่งตั้ง ไม่ใช่ผู้ถูกแต่งตั้ง\n- *to appoint*, *appointing* ไม่ใช่กริยาแท้",
+      "tags": ["svoc", "finite-verb"],
+      "difficulty": 2
+    },
+    {
+      "id": "q06",
+      "prompt": "The conference room is already booked, ___ we will hold the meeting in the cafeteria.",
+      "choices": ["however", "so", "therefore", "because"],
+      "answer": [1],
+      "explanation": "มีสอง clause (*the room is booked* / *we will hold the meeting*) คั่นด้วยจุลภาค ต้องใช้ **conjunction** และความสัมพันธ์คือ เหตุ → ผล → **so**\n\n- *however*, *therefore* เป็น adverb ไม่ใช่ conjunction เชื่อมสอง clause ด้วยจุลภาคอย่างเดียวไม่ได้ (ต้องใช้ ; หรือ .)\n- *because* เป็น conjunction แต่ความหมายกลับด้าน: การย้ายไปห้องอาหารไม่ใช่สาเหตุที่ห้องถูกจอง",
+      "tags": ["connectors", "comma-splice"],
+      "difficulty": 2
+    },
+    {
+      "id": "q07",
+      "prompt": "The committee will ___ the proposal at its next meeting.",
+      "choices": ["discuss", "discuss about", "discussion", "discussing"],
+      "answer": [0],
+      "explanation": "หลัง modal *will* ต้องเป็น **V1** และ *discuss* เป็น transitive มีกรรมตามทันที → **discuss**\n\n- *discuss about* ผิด: discuss ไม่ใช้ about (กับดักที่คนไทยเจอบ่อย เพราะแปลว่า \"พูดคุยเกี่ยวกับ\")\n- *discussion* เป็นคำนาม\n- *discussing* หลัง will ไม่ได้",
+      "tags": ["transitive", "modal"],
+      "difficulty": 1
+    },
+    {
+      "id": "q08",
+      "prompt": "There ___ several reasons for the delay in production.",
+      "choices": ["is", "be", "has", "are"],
+      "answer": [3],
+      "explanation": "ประโยค *There + be* ผันตาม**คำนามที่ตามมา** ซึ่งคือ *several reasons* (พหูพจน์) → **are**\n\n- *is* ใช้กับเอกพจน์\n- *be* ไม่ผันตามประธาน\n- *has*: There ไม่ใช้กับ have ในความหมาย \"มี\"",
+      "tags": ["there-be", "agreement"],
+      "difficulty": 1
+    },
+    {
+      "id": "q09",
+      "prompt": "___ in 1985, the company now has offices in twelve countries.",
+      "choices": ["Founding", "Founded", "It was founded", "Found"],
+      "answer": [1],
+      "explanation": "Clause หลักคือ *the company now has offices* (กริยาแท้ = has) ส่วนหน้าจุลภาคต้องเป็น**วลี**ที่ไม่มีกริยาแท้ และบริษัท**ถูก**ก่อตั้ง → V3 **Founded** (= The company was founded in 1985)\n\n- *It was founded* มีกริยาแท้ จะเกิด comma splice (สอง clause ไม่มีคำเชื่อม)\n- *Founding* เป็นความหมาย active (บริษัทเป็นผู้ก่อตั้ง) ซึ่งผิด\n- *Found* เป็น V1 ของ found หรือ V2 ของ find ใช้ตรงนี้ไม่ได้",
+      "tags": ["participle-phrase"],
+      "difficulty": 3
+    },
+    {
+      "id": "q10",
+      "prompt": "The problem ___ because the software had not been updated.",
+      "choices": ["to occur", "occurring", "was occurred", "occurred"],
+      "answer": [3],
+      "explanation": "ประโยคหลักยังไม่มีกริยาแท้ และ *occur* เป็น **intransitive** → active อดีต **occurred**\n\n- *was occurred* ผิด: occur ทำเป็น passive ไม่ได้\n- *to occur*, *occurring* ไม่ใช่กริยาแท้",
+      "tags": ["intransitive", "finite-verb"],
+      "difficulty": 2
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "id": "g1-word-forms",
+  "title": "g1 · Word forms",
+  "topic": "word-forms",
+  "toeicPart": 5,
+  "chapter": "g1-word-forms",
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "The hotel's new booking system is very ___ for international guests.",
+      "choices": ["convenience", "convenient", "conveniently", "convene"],
+      "answer": [1],
+      "explanation": "หลัง **be + very** ต้องเป็น **adjective** บรรยายประธาน (the booking system) → **convenient** (สะดวก)\n\n- *convenience* เป็นคำนาม (-ence) ใช้หลัง very ไม่ได้\n- *conveniently* เป็น adverb หลัง be ไม่ใช้ adverb แทน adjective\n- *convene* เป็นกริยา (เรียกประชุม)",
+      "tags": ["linking-verb", "adjective"],
+      "difficulty": 1
+    },
+    {
+      "id": "q02",
+      "prompt": "The technician explained the problem ___ so that everyone could understand it.",
+      "choices": ["clearly", "clear", "clarity", "clarify"],
+      "answer": [0],
+      "explanation": "*explained the problem* มีกริยาและกรรมครบแล้ว ช่องว่างบอกว่าอธิบาย**อย่างไร** → adverb **clearly**\n\n- *clear* เป็น adjective ขยายกริยาไม่ได้\n- *clarity* เป็นคำนาม (-ity)\n- *clarify* เป็นกริยา (-ify) กริยาสองตัวติดกันไม่ได้",
+      "tags": ["adverb"],
+      "difficulty": 1
+    },
+    {
+      "id": "q03",
+      "prompt": "We appreciate your ___ while our website is being updated.",
+      "choices": ["patient", "patiently", "patience", "patients"],
+      "answer": [2],
+      "explanation": "หลัง possessive *your* ต้องเป็น**คำนาม** และความหมายคือ \"ความอดทน\" → **patience**\n\n- *patients* เป็นคำนามเหมือนกัน แต่แปลว่า \"ผู้ป่วย\" ความหมายไม่เข้า (กับดัก: เลือกแค่ชนิดคำโดยไม่ดูความหมาย)\n- *patient* ที่เป็น adjective (อดทน) วางหลัง your โดยไม่มีคำนามตามไม่ได้\n- *patiently* เป็น adverb",
+      "tags": ["noun", "meaning"],
+      "difficulty": 2
+    },
+    {
+      "id": "q04",
+      "prompt": "Ms. Romero is ___ for training all new members of the sales staff.",
+      "choices": ["respond", "responsive", "responsibility", "responsible"],
+      "answer": [3],
+      "explanation": "**be responsible for** = รับผิดชอบ… หลัง is ต้องเป็น adjective และ *responsible* ใช้คู่กับ *for*\n\n- *responsive* เป็น adjective เหมือนกัน แต่แปลว่า \"ตอบสนองเร็ว\" และใช้กับ *to* (responsive to customers)\n- *responsibility* เป็นคำนาม: *Ms. Romero is responsibility* ไม่มีความหมาย (ต้องเป็น *has responsibility for*)\n- *respond* เป็นกริยา ตามหลัง is ไม่ได้",
+      "tags": ["adjective", "lookalike"],
+      "difficulty": 2
+    },
+    {
+      "id": "q05",
+      "prompt": "The company has ___ improved its customer service over the past year.",
+      "choices": ["significant", "significantly", "significance", "signify"],
+      "answer": [1],
+      "explanation": "ช่องว่างอยู่ระหว่าง *has* กับ *improved* (present perfect) ตำแหน่งนี้เป็น **adverb** → **significantly** (อย่างมาก)\n\nทดสอบ: ตัดออกแล้ว *The company has improved its customer service* ยังครบ ✔\n\n- *significant* เป็น adjective ขยายกริยาไม่ได้\n- *significance* เป็นคำนาม\n- *signify* เป็นกริยา",
+      "tags": ["adverb", "inside-verb"],
+      "difficulty": 1
+    },
+    {
+      "id": "q06",
+      "prompt": "The ___ for the marketing position will be interviewed on Tuesday.",
+      "choices": ["apply", "applicable", "applications", "applicants"],
+      "answer": [3],
+      "explanation": "หลัง *The* ต้องเป็นคำนาม (C) และ (D) เป็นคำนามทั้งคู่ แต่สิ่งที่ **will be interviewed** (ถูกสัมภาษณ์) ต้องเป็น**คน** → **applicants** (ผู้สมัคร)\n\n- *applications* = ใบสมัคร สัมภาษณ์ใบสมัครไม่ได้\n- *apply* เป็นกริยา\n- *applicable* เป็น adjective (ใช้ได้, เกี่ยวข้อง)",
+      "tags": ["noun", "person-thing"],
+      "difficulty": 2
+    },
+    {
+      "id": "q07",
+      "prompt": "Please keep all customer information strictly ___.",
+      "choices": ["confidence", "confident", "confidential", "confidentially"],
+      "answer": [2],
+      "explanation": "โครงสร้าง **keep + กรรม + adjective** (keep the information ___) และ *strictly* เป็น adverb ที่ขยาย adjective ตัวนั้น → **confidential** (เป็นความลับ)\n\n- *confident* เป็น adjective แต่แปลว่า \"มั่นใจ\" ใช้กับคน ไม่ใช่ข้อมูล (คู่ที่หน้าตาคล้ายกัน)\n- *confidence* เป็นคำนาม\n- *confidentially* เป็น adverb: ตำแหน่งนี้ต้องบรรยายกรรม (information) ไม่ใช่การกระทำ",
+      "tags": ["adjective", "lookalike"],
+      "difficulty": 2
+    },
+    {
+      "id": "q08",
+      "prompt": "The new photocopier is more ___ than the old one, so we expect lower electricity bills.",
+      "choices": ["economical", "economic", "economy", "economically"],
+      "answer": [0],
+      "explanation": "*more ___ than* ต้องเป็น adjective และบริบทคือ \"ค่าไฟลดลง\" = ประหยัด → **economical**\n\n- *economic* เป็น adjective เหมือนกัน แต่แปลว่า \"เกี่ยวกับเศรษฐกิจ\" (economic growth) ไม่ใช่ประหยัด\n- *economy* เป็นคำนาม\n- *economically* เป็น adverb ใช้หลัง is more … than ไม่ได้",
+      "tags": ["adjective", "lookalike"],
+      "difficulty": 3
+    },
+    {
+      "id": "q09",
+      "prompt": "According to the survey, many customers want more ___ delivery options.",
+      "choices": ["flexibility", "flexibly", "flexible", "flex"],
+      "answer": [2],
+      "explanation": "*more ___ delivery options*: ช่องว่างอยู่หน้าคำนาม *delivery options* และหลัง *more* → adjective **flexible** (ยืดหยุ่น)\n\n- *flexibility* เป็นคำนาม: *flexibility delivery options* ไม่ใช่ compound noun ที่ใช้กัน\n- *flexibly* เป็น adverb ขยายคำนามไม่ได้\n- *flex* เป็นกริยา",
+      "tags": ["adjective"],
+      "difficulty": 1
+    },
+    {
+      "id": "q10",
+      "prompt": "Due to a ___ error, some customers received two copies of the same invoice.",
+      "choices": ["technique", "technically", "technician", "technical"],
+      "answer": [3],
+      "explanation": "*a ___ error*: ระหว่าง article กับคำนาม → adjective **technical** (ทางเทคนิค) · *a technical error* = ข้อผิดพลาดทางเทคนิค\n\n- *technique* เป็นคำนาม (เทคนิค วิธีการ)\n- *technician* เป็นคำนามคน (ช่างเทคนิค)\n- *technically* เป็น adverb ขยายคำนามไม่ได้",
+      "tags": ["adjective"],
+      "difficulty": 1
+    }
+  ]
+}
