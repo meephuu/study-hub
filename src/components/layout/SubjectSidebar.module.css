@@ -228,14 +228,12 @@
   .rail .nav {
     width: 100%;
   }
-  /* a hairline between Home, the subjects and the footer, like the label used to */
+  /* space (no line) between Home, the subjects and the footer (Phu, 2026-12-21) */
   .rail > div {
     padding-top: 12px;
-    border-top: 1px solid var(--line);
   }
   .rail .foot {
     padding-top: 12px;
-    border-top: 1px solid var(--line);
   }
   .rail .nav a,
   .rail .nav button {
