@@ -2,7 +2,8 @@
  * and in the subject's highlighter colour (`colors.band`) on that subject's pages (Phu 2026-12-21).
  * A thin dark outline and a dark tassel keep it readable on light and dark tab bars and on any colour. */
 
-export const DEFAULT_ICON = '/favicon.svg'
+/** the white cap; drawn inline like the subject ones, because browsers keep a stale favicon file for a long time */
+export const DEFAULT_COLOR = '#ffffff'
 
 export function capSvg(fill: string): string {
   return (
@@ -16,11 +17,11 @@ export function capSvg(fill: string): string {
   )
 }
 
-/** Point the tab icon at the cap in `color`, or back at the white default when there's no colour. */
+/** Point the tab icon at the cap in `color`, or the white cap when there's no colour. */
 export function setFavicon(color?: string) {
   const link = document.querySelector<HTMLLinkElement>('link[rel="icon"]') ?? document.head.appendChild(document.createElement('link'))
   link.rel = 'icon'
   link.type = 'image/svg+xml'
-  const href = color ? 'data:image/svg+xml,' + encodeURIComponent(capSvg(color)) : DEFAULT_ICON
+  const href = 'data:image/svg+xml,' + encodeURIComponent(capSvg(color ?? DEFAULT_COLOR))
   if (link.getAttribute('href') !== href) link.setAttribute('href', href)
 }
