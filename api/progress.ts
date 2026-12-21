@@ -1,7 +1,7 @@
 /**
  * Vercel function: cloud save of the progress file (DESIGN §6.3). Logic in ./_lib/progressHandler.ts.
- * Needs two env vars in the Vercel project: SYNC_PASSCODE (Phu's passcode) and BLOB_READ_WRITE_TOKEN
- * (added by connecting a Vercel Blob store). The file is a private blob; only this function can read it.
+ * Needs SYNC_PASSCODE (Phu's passcode) and a connected Vercel Blob store, which adds BLOB_READ_WRITE_TOKEN
+ * (token) or BLOB_STORE_ID (newer stores, signed in with Vercel's OIDC token); @vercel/blob reads either. The file is a private blob; only this function can read it.
  */
 import { BlobPreconditionFailedError, get, put } from '@vercel/blob'
 import { createLimiter, handleProgress, PASSCODE_HEADER, type ProgressStorage } from './_lib/progressHandler.js'
@@ -40,6 +40,8 @@ const blobStorage = (pathname: string): ProgressStorage => ({
 const progressBlob = blobStorage(PATHNAME)
 const lockBlob = blobStorage(LOCK_PATHNAME)
 
+const hasBlob = () => !!(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID)
+
 async function handle(request: Request): Promise<Response> {
   try {
     return await respond(request)
@@ -61,8 +63,8 @@ async function respond(request: Request): Promise<Response> {
     },
     {
       passcode: process.env.SYNC_PASSCODE,
-      storage: process.env.BLOB_READ_WRITE_TOKEN ? progressBlob : null,
-      lock: process.env.BLOB_READ_WRITE_TOKEN ? lockBlob : null,
+      storage: hasBlob() ? progressBlob : null,
+      lock: hasBlob() ? lockBlob : null,
       limiter,
     },
   )

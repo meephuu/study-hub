@@ -146,8 +146,10 @@ export async function handleProgress(
   const now = (deps.now ?? Date.now)()
   if (req.method !== 'GET' && req.method !== 'PUT') return err(405, 'method', 'Use GET or PUT.', { allow: 'GET, PUT' })
   if (!req.secure) return err(403, 'https', 'Cloud save only works over HTTPS.')
-  if (!deps.passcode || !deps.storage || !deps.lock)
-    return err(503, 'not-configured', 'Cloud save is not set up on the server (SYNC_PASSCODE or the Blob store is missing).')
+  if (!deps.passcode || !deps.storage || !deps.lock) {
+    const missing = [!deps.passcode && 'SYNC_PASSCODE', (!deps.storage || !deps.lock) && 'Blob store'].filter(Boolean).join(' and ')
+    return err(503, 'not-configured', `Cloud save is not set up on the server (missing: ${missing}).`)
+  }
 
   const wait = deps.limiter.blockedFor(req.ip)
   if (wait > 0) return err(429, 'rate-limited', `Too many wrong passcodes. Try again in ${Math.ceil(wait / 60)} min.`, { 'retry-after': String(wait) })
