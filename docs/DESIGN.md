@@ -416,7 +416,7 @@ FSRS is the simplest choice that is not a compromise: we don't implement the mat
 ### 5.6 Overview and Links
 
 - **Overview:** goal/target or exam, countdown, the test format block for skills (TOEIC parts table with sources), progress line per module (`stats()`), today's items, "Continue" button.
-- **Links:** grouped external resources (`links.json`), opened in a new tab; "opened" recorded for roadmap completion.
+- **Links:** grouped external resources (`links.json`), opened in a new tab; "opened" recorded for roadmap completion. Built 2026-12-21 (`src/modules/links/LinksPage.tsx`) as **preview cards**: picture (`image`, taken by `npm run shots:links`), the link's own tab colour (`color`), title + `subtitle` (course code) + `note`, and an optional date (`date` + `dateLabel`, date only) with "Done / Today / in N days"; header tallies how many dated links are done. Link `kind` `site` = a whole site (e.g. an old summary site). A subject whose only sections are links shows its `site` links as chips on its Home card. A subject with one section has no section tabs or bottom bar.
 
 ### 5.7 Extension points (later)
 

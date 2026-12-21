@@ -270,13 +270,22 @@ export const LinksSchema = z
           id: Id,
           title: z.string().min(1),
           url: z.string().url().startsWith('https://'),
-          kind: z.enum(['youtube', 'article', 'official', 'tool', 'other']),
+          kind: z.enum(['youtube', 'article', 'official', 'tool', 'site', 'other']),
           section: z.string().optional(),
           minutes: z.number().int().min(1).optional(),
           /** required: every link is opened and checked before it is added */
           checkedAt: IsoDay,
           channel: z.string().optional(),
           note: z.string().optional(),
+          /** a second line under the title, e.g. a course code */
+          subtitle: z.string().optional(),
+          /** the card's tab colour */
+          color: Hex.optional(),
+          /** a day that belongs to the link (an exam), shown as a date only, with `dateLabel` before it */
+          date: IsoDay.optional(),
+          dateLabel: z.string().optional(),
+          /** preview picture under public/, e.g. /links/<subject>/<id>.webp (taken by `npm run shots:links`) */
+          image: z.string().regex(/^\/[a-z0-9/_.-]+\.(webp|png|jpg)$/).optional(),
         })
         .strict(),
     ),

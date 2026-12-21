@@ -1,0 +1,69 @@
+{
+  "links": [
+    {
+      "id": "cem2",
+      "title": "CEM II · Statistics",
+      "subtitle": "2110203 · Comp Eng Math II",
+      "note": "สรุปสถิติ · CEM II",
+      "url": "https://meephuu.github.io/cem2-summary/",
+      "kind": "site",
+      "color": "#8ab8ff",
+      "date": "2026-11-24",
+      "dateLabel": "Final",
+      "image": "/links/y3t1-final/cem2.webp",
+      "checkedAt": "2026-12-21"
+    },
+    {
+      "id": "network",
+      "title": "Computer Networks",
+      "subtitle": "Chapters 4–6 · Kurose & Ross",
+      "note": "สรุป Network · ไฟนอล",
+      "url": "https://meephuu.github.io/network-summary/",
+      "kind": "site",
+      "color": "#ffb866",
+      "date": "2026-11-25",
+      "dateLabel": "Final",
+      "image": "/links/y3t1-final/network.webp",
+      "checkedAt": "2026-12-21"
+    },
+    {
+      "id": "se",
+      "title": "Software Engineering",
+      "subtitle": "2110423",
+      "note": "SE Final · สรุป + โจทย์",
+      "url": "https://meephuu.github.io/se-summary/",
+      "kind": "site",
+      "color": "#7fd8ae",
+      "date": "2026-11-27",
+      "dateLabel": "Final",
+      "image": "/links/y3t1-final/se.webp",
+      "checkedAt": "2026-12-21"
+    },
+    {
+      "id": "dis-sys",
+      "title": "Distributed Systems Essentials",
+      "subtitle": "2110318",
+      "note": "สรุป Distributed Systems Essentials",
+      "url": "https://meephuu.github.io/dis-sys-summary/",
+      "kind": "site",
+      "color": "#c6a2ff",
+      "date": "2026-11-30",
+      "dateLabel": "Final",
+      "image": "/links/y3t1-final/dis-sys.webp",
+      "checkedAt": "2026-12-21"
+    },
+    {
+      "id": "fin-plan-life",
+      "title": "FIN PLAN LIFE",
+      "subtitle": "2604365",
+      "note": "สรุป FIN PLAN LIFE",
+      "url": "https://meephuu.github.io/fin-plan-life-summary/",
+      "kind": "site",
+      "color": "#ff9db0",
+      "date": "2026-12-04",
+      "dateLabel": "Final",
+      "image": "/links/y3t1-final/fin-plan-life.webp",
+      "checkedAt": "2026-12-21"
+    }
+  ]
+}

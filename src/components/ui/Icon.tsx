@@ -38,10 +38,11 @@ const PATHS = {
       <path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6" />
     </>
   ),
+  // a chain link: generic for every kind of link (videos, sites, articles)
   links: (
     <>
-      <rect x="3" y="6" width="18" height="12" rx="3" />
-      <path d="m10 9.5 5 2.5-5 2.5z" />
+      <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" />
+      <path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" />
     </>
   ),
   more: (
@@ -68,6 +69,7 @@ const PATHS = {
   ),
   x: <path d="M6 6l12 12M18 6 6 18" />,
   check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
+  external: <path d="M14 5h5v5M19 5l-8 8M17 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4" />,
   retry: <path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" />,
   left: <path d="M15 5l-7 7 7 7" />,
   right: <path d="M9 5l7 7-7 7" />,

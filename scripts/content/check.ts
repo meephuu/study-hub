@@ -69,7 +69,20 @@ export interface SubjectIndex {
   quiz: { id: string; title: string; questions: number; questionIds: string[]; questionHashes: string[]; tags: string[]; topic?: string; toeicPart?: number; chapter?: string; status: 'draft' | 'ready' }[]
   decks: { id: string; title: string; newPerDay?: number; cardIds: string[]; status: 'draft' | 'ready' }[]
   roadmap: Roadmap | null
-  links: { id: string; title: string; section?: string; minutes?: number; kind: string; url: string }[]
+  links: {
+    id: string
+    title: string
+    section?: string
+    minutes?: number
+    kind: string
+    url: string
+    subtitle?: string
+    note?: string
+    color?: string
+    date?: string
+    dateLabel?: string
+    image?: string
+  }[]
 }
 export type ContentIndex = { format: 1; subjects: Record<string, SubjectIndex> }
 
@@ -393,7 +406,20 @@ export function checkSubject(s: SubjectFiles, sharedMdxNames: readonly string[])
     })),
     decks: decks.map((d) => ({ id: d.id, title: d.title, newPerDay: d.newPerDay, cardIds: d.cards.map((c) => c.id), status: status(d.status) })),
     roadmap,
-    links: (links?.links ?? []).map(({ id, title, section, minutes, kind, url }) => ({ id, title, section, minutes, kind, url })),
+    links: (links?.links ?? []).map(({ id, title, section, minutes, kind, url, subtitle, note, color, date, dateLabel, image }) => ({
+      id,
+      title,
+      section,
+      minutes,
+      kind,
+      url,
+      subtitle,
+      note,
+      color,
+      date,
+      dateLabel,
+      image,
+    })),
   }
   return { errors, warnings, index, ids }
 }

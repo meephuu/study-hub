@@ -15,7 +15,8 @@
     "test": "vitest run",
     "lint": "eslint .",
     "preview": "vite preview",
-    "shots": "tsx scripts/screenshots.ts"
+    "shots": "tsx scripts/screenshots.ts",
+    "shots:links": "tsx scripts/link-shots.ts"
   },
   "dependencies": {
     "@fontsource/google-sans": "^5.3.5",

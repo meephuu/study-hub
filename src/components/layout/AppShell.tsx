@@ -109,7 +109,9 @@ export function AppShell({ children }: { children: ReactNode }) {
   const slots = { column: subnavEl, drawer: drawerSlot, closeDrawer: () => setDrawer(false) }
 
   const title = subject ? (section && section.path ? section.title : subject.shortTitle) : (PAGE_TITLES[pathname] ?? 'Study Hub')
-  const hasBottom = Boolean(subject)
+  // section tabs / bottom tabs only when there is more than one section to switch between
+  const multi = subject ? sectionsOf(subject).length > 1 : false
+  const hasBottom = multi
 
   return (
     <SubNavContext.Provider value={slots}>
@@ -155,7 +157,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             )}
           </span>
         </header>
-        {subject && (
+        {subject && multi && (
           <div className={styles.sectionTabs} data-topbar>
             <SectionTabs subject={subject} />
           </div>
@@ -165,7 +167,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </main>
       </div>
 
-      {subject && (
+      {subject && multi && (
         <div className={styles.bottomTabs}>
           <BottomTabs subject={subject} />
         </div>

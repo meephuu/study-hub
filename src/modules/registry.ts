@@ -28,7 +28,7 @@ export const MODULES: Record<ModuleIdT, ModuleMeta> = {
   flashcards: { id: 'flashcards', label: 'Flashcards', short: 'Cards', icon: 'cards', path: 'flashcards', namespace: 'flashcards', schema: 1 },
   roadmap: { id: 'roadmap', label: 'Roadmap', short: 'Roadmap', icon: 'roadmap', path: 'roadmap', namespace: 'roadmap', schema: 1 },
   plan: { id: 'plan', label: 'Study plan', short: 'Plan', icon: 'plan', path: 'plan', namespace: 'plan', schema: 1 },
-  links: { id: 'links', label: 'Resources', short: 'Videos', icon: 'links', path: 'links', namespace: 'links', schema: 1 },
+  links: { id: 'links', label: 'Resources', short: 'Links', icon: 'links', path: 'links', namespace: 'links', schema: 1 },
 }
 
 export interface Section extends ModuleMeta {

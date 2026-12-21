@@ -1,8 +1,12 @@
+import type { CSSProperties } from 'react'
 import { Link } from 'react-router'
+import { indexOf } from '@/lib/content/contentIndex'
 import { rankedSubjects, subjectKind } from '@/lib/content/registry'
 import type { SubjectConfig } from '@/lib/content/subject'
 import { formatLong, today } from '@/lib/dates'
 import { Countdown, EmptyState, IndexTab, SubjectName } from '@/components/ui/SubjectBits'
+import { markLinkOpened } from '@/modules/linkStats'
+import { sectionsOf } from '@/modules/registry'
 import { progressParts, TodayItems } from '@/modules/today'
 import { useSubjectsProgress, type SubjectProgress } from '@/modules/stats'
 import { usePageTitle } from '../title'
@@ -61,6 +65,7 @@ export function Home() {
 
 export function SubjectCard({ subject: s, progress }: { subject: SubjectConfig; progress: SubjectProgress }) {
   const parts = progressParts(s, progress)
+  const sites = indexOf(s.id).links.filter((l) => l.kind === 'site')
   return (
     <article className={styles.card} data-subject={s.id}>
       <IndexTab />
@@ -74,7 +79,21 @@ export function SubjectCard({ subject: s, progress }: { subject: SubjectConfig; 
         <Countdown subject={s} />
       </div>
       <div className={styles.due}>
-        <TodayItems subject={s} p={progress} compact />
+        {sites.length > 0 && !sectionsOf(s).some((x) => x.id === 'flashcards' || x.id === 'plan') ? (
+          // a subject that is a set of sites (Y3T1 Final): the sites themselves, one tap away
+          <ul className={styles.sites}>
+            {sites.map((l) => (
+              <li key={l.id} style={{ '--tab': l.color ?? 'var(--hl)' } as CSSProperties}>
+                <a href={l.url} target="_blank" rel="noopener noreferrer" onClick={() => markLinkOpened(s.id, l.id)}>
+                  <span className={styles.siteDot} aria-hidden />
+                  {l.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <TodayItems subject={s} p={progress} compact />
+        )}
       </div>
       {parts.length > 0 && <div className={styles.progress}>{parts.join(' · ')}</div>}
     </article>
