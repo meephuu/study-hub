@@ -510,7 +510,7 @@ Fixed (brief + PRODUCT.md):
 - **Google Sans** for all UI and body text (Thai, Latin, Greek), self-hosted. Phu's confirmed font; no second display face in the hub (a subject's content style may add one for its chapters).
 - Theme presets kept: accent presets, `warm | cool | neutral` base, `auto | light | dark` mode. **Light (white) is the default**; dark mode uses a **black** background.
 - **Each subject has its own highlighter pair** (`colors` in `subject.config.ts`), chapters can override it (`applyChapterAccent`, incl. the Dis-Sys `<Def>` follows accent fix).
-- No icon next to the name "Study Hub"; the favicon carries the icon.
+- No icon next to the name "Study Hub"; the favicon carries the icon: a graduation cap (`public/favicon.svg`, Phu 2026-12-21).
 - No gamification: no streaks, badges, points or confetti.
 
 ### 7.2 Design tokens

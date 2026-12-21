@@ -3,7 +3,7 @@
  * component and canvas widget reads, so changing them here recolours the whole hub.
  *
  * Ported from exam-summary-template `src/styles/themes.ts` (see docs/TEMPLATE-NOTES.md, "Port log").
- * Kept: accent presets, bases, overrides, hex-only colours, mixHex, generated favicon, applyChapterAccent.
+ * Kept: accent presets, bases, overrides, hex-only colours, mixHex, applyChapterAccent. (The generated favicon became public/favicon.svg.)
  * Changed: Highlighted Sheet neutrals (desk / sheet / line) as the default base; light + dark are both
  * emitted and picked at runtime by `<html data-theme>`; per-subject colour sets (--hl, --name, --ink).
  * The template's names (--bg, --surface, --surface-2, --border) are still emitted with the same values,
@@ -195,16 +195,7 @@ export function applyTheme(cfg: ThemeConfig, subjects: { id: string; colors: Sub
   const el = document.getElementById('site-theme') ?? document.head.appendChild(document.createElement('style'))
   el.id = 'site-theme'
   el.textContent = themeCss(cfg) + subjectCss(subjects)
-
-  // favicon: a white sheet with a yellow highlighter index tab (the name in the sidebar has no icon)
-  const svg =
-    `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='9' y='2' width='10' height='6' rx='1.5' fill='#ffd22e'/>` +
-    `<rect x='4' y='6' width='24' height='24' rx='4' fill='#1a1a1a'/><rect x='9' y='13' width='14' height='2.6' rx='1.3' fill='#ffd22e'/>` +
-    `<rect x='9' y='18.7' width='14' height='2.6' rx='1.3' fill='white' opacity='.85'/><rect x='9' y='24' width='9' height='2.4' rx='1.2' fill='white' opacity='.6'/></svg>`
-  const link = document.querySelector<HTMLLinkElement>('link[rel="icon"]') ?? document.head.appendChild(document.createElement('link'))
-  link.rel = 'icon'
-  link.type = 'image/svg+xml'
-  link.href = 'data:image/svg+xml,' + encodeURIComponent(svg)
+  // the app icon (a graduation cap) is the static file public/favicon.svg, linked in index.html
 }
 
 /* ---------------- light / dark at runtime ---------------- */
