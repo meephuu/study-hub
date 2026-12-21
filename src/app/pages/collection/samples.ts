@@ -224,6 +224,23 @@ Next chapter: ...
 }`,
   },
   {
+    id: 'widgets',
+    title: 'Subject widgets',
+    path: 'src/subjects/<id>/widgets/index.ts',
+    note: 'Build a widget from the Widget kit, export it here, and add widgets: () => import(\'./widgets\') to the subject config. Entries in collection appear under Subject widgets on this page.',
+    lang: 'ts',
+    code: `import type { SubjectWidgets } from '@/lib/content/subject'
+import { MyWidget } from './MyWidget'
+
+/** usable in this subject's chapters as <MyWidget /> */
+export const mdxComponents = { MyWidget }
+
+/** shown on /collection */
+export const collection: SubjectWidgets['collection'] = [
+  { name: 'MyWidget', title: 'My widget', note: 'What it shows', code: '<MyWidget />' },
+]`,
+  },
+  {
     id: 'retired',
     title: 'Retired ids',
     path: 'src/subjects/<id>/retired.json',

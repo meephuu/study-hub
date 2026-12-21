@@ -1,0 +1,282 @@
+/* TOEIC widgets: shared look for sentences, word chips, choices and feedback. Colours from the theme only. */
+
+.sentence {
+  font-size: 17px;
+  line-height: 2.2;
+  margin: 10px 0 6px;
+}
+.tok {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 1px 3px;
+  margin: 0 -1px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.tok:hover {
+  background: var(--surface-2);
+}
+.tok:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.tok:disabled {
+  cursor: default;
+}
+.tok:disabled:hover {
+  background: none;
+}
+.word {
+  padding: 1px 3px;
+}
+.blank {
+  display: inline-block;
+  min-width: 3.2em;
+  border-bottom: 2px solid var(--text);
+  line-height: 1.2;
+  text-align: center;
+  font-weight: 600;
+}
+.filled {
+  color: var(--ok);
+  border-bottom-color: var(--ok);
+}
+/* same highlighter band as bold text in chapters (readable in light and dark) */
+.hl {
+  color: inherit;
+  font-weight: 600;
+  background: linear-gradient(
+    transparent 45%,
+    color-mix(in srgb, var(--hl) calc(var(--band-alpha, 1) * 85%), transparent) 45%,
+    color-mix(in srgb, var(--hl) calc(var(--band-alpha, 1) * 85%), transparent) 85%,
+    transparent 85%
+  );
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 1px 2px;
+}
+.miss {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--bad);
+}
+
+/* sentence splitter roles */
+.subj {
+  box-shadow: inset 0 -3px 0 var(--def);
+  font-weight: 600;
+}
+.verb {
+  box-shadow: inset 0 -3px 0 var(--ok);
+  font-weight: 600;
+}
+.extra {
+  color: var(--muted);
+  background: var(--surface-2);
+  border-radius: 6px;
+  padding: 2px 4px;
+  margin: 0 2px;
+  white-space: normal;
+}
+.extraLabel {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0 7px;
+  margin-right: 4px;
+  line-height: 1.6;
+  vertical-align: 2px;
+}
+
+/* choices */
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0;
+}
+.choice {
+  font: inherit;
+  font-size: 15px;
+  min-height: 36px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+}
+.choice:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+.choice:disabled {
+  cursor: default;
+}
+.choiceRight {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+  color: var(--ok);
+  font-weight: 600;
+}
+.choiceWrong {
+  border-color: var(--bad);
+  background: var(--bad-soft);
+  color: var(--bad);
+  text-decoration: line-through;
+}
+
+/* steps and feedback */
+.step {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 4px 0 0;
+}
+.stepNo {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--text);
+  color: var(--surface);
+  font-size: 12px;
+  margin-right: 6px;
+}
+.stepDone {
+  background: var(--ok);
+}
+.say {
+  font-size: 15px;
+  margin: 6px 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+.ok {
+  background: var(--ok-soft);
+}
+.bad {
+  background: var(--bad-soft);
+}
+.say b {
+  color: inherit;
+}
+
+/* navigation row */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.count {
+  font-size: 13.5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* preset chips (tense timeline) */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 4px;
+}
+.chip {
+  font: inherit;
+  font-size: 13.5px;
+  padding: 3px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+}
+.chip:hover {
+  border-color: var(--accent);
+}
+.chipOn {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--surface);
+}
+
+/* timeline */
+.timeline {
+  display: block;
+  width: 100%;
+  max-width: 620px;
+  height: auto;
+  margin: 6px auto 2px;
+}
+.axis {
+  stroke: var(--line-strong, var(--text));
+  stroke-width: 1.6;
+  fill: none;
+}
+.axisHead {
+  fill: var(--line-strong, var(--text));
+}
+.now {
+  stroke: var(--bad);
+  stroke-width: 1.6;
+  stroke-dasharray: 4 3;
+}
+.nowText {
+  fill: var(--bad);
+  font-size: 12px;
+  font-weight: 700;
+}
+.axisText {
+  fill: var(--muted);
+  font-size: 11.5px;
+}
+.mark {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+.markSoft {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+.markHollow {
+  fill: var(--surface);
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.markLine {
+  stroke: var(--accent);
+  stroke-width: 2;
+  fill: none;
+}
+.markText {
+  fill: var(--text);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 2px 12px;
+  font-size: 15px;
+  margin: 6px 0 0;
+}
+.facts dt {
+  color: var(--muted);
+}
+.facts dd {
+  margin: 0;
+}
+.chip:disabled {
+  opacity: 0.45;
+  cursor: default;
+}

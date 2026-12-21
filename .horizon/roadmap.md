@@ -136,6 +136,14 @@ Decks follow the contexts in the ETS handbook (p.3–4). Every card: meaning, Th
 - [x] Validate, build, check pages at 1280 and 390 {tags:check}
 - [x] HANDOFF + commit locally {tags:docs}
 
+## TOEIC · Widgets {status:done}
+
+- [x] Tense timeline widget (g3) {tags:widget}
+- [x] Clue finder widget (g7, g10, r5) {tags:widget}
+- [x] Sentence splitter widget (g2, g4) {tags:widget}
+- [x] Subject widgets part on /collection {tags:widget}
+- [ ] Paraphrase matcher widget for Part 7 (idea, not asked for yet) {tags:widget}
+
 ## TOEIC · Listening (later) {status:planned}
 
 Phu: Listening is for later. No audio in v1: strategy chapters + checked YouTube links.

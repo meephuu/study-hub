@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ComponentType } from 'react'
 import { CalloutLegend } from '@/components/content/Callout'
 import { mdxComponents } from '@/components/content/mdxComponents'
 import { FloatingPanel } from '@/components/panel/FloatingPanel'
@@ -9,7 +9,7 @@ import { Sheet } from '@/components/ui/Sheet'
 import { Countdown, EmptyState, IndexTab, Mark, ProgressMeter, SubjectName } from '@/components/ui/SubjectBits'
 import { indexOf } from '@/lib/content/contentIndex'
 import { SUBJECTS } from '@/lib/content/registry'
-import type { SubjectConfig } from '@/lib/content/subject'
+import type { SubjectConfig, SubjectWidgets } from '@/lib/content/subject'
 import { addDays, today } from '@/lib/dates'
 import { CardBack, CardFront } from '@/modules/flashcards/CardFace'
 import { LinkCard, type LinkItem } from '@/modules/links/LinkCard'
@@ -31,6 +31,7 @@ const PARTS = [
   { id: 'tools', title: 'Study tools' },
   { id: 'ui', title: 'App UI' },
   { id: 'content', title: 'Chapter components' },
+  { id: 'widgets', title: 'Subject widgets' },
   { id: 'files', title: 'Content files' },
 ] as const
 
@@ -76,6 +77,15 @@ export function Collection() {
         <div className={s.grid} style={{ marginTop: 16 }}>
           <Content components={{ ...mdxComponents, pre: CopyPre, Item }} />
         </div>
+      </section>
+
+      <section id="widgets" className={s.part}>
+        <h2 className={s.h2}>Subject widgets</h2>
+        <p className={s.note}>
+          Widgets that only one subject uses, from its <code>widgets/</code> folder. Write them in that subject's chapters with the MDX under each one; other subjects
+          can't use them.
+        </p>
+        <SubjectWidgetsPart />
       </section>
 
       <section id="files" className={s.part}>
@@ -442,5 +452,34 @@ function PageTemplates() {
         </div>
       )}
     </>
+  )
+}
+
+/** Every subject's own widgets (listed in its widgets/index.ts `collection`), loaded lazily, live with their MDX. */
+function SubjectWidgetsPart() {
+  const [loaded, setLoaded] = useState<{ subject: SubjectConfig; w: SubjectWidgets }[] | null>(null)
+  useEffect(() => {
+    let alive = true
+    const withWidgets = SUBJECTS.filter((x) => x.widgets)
+    void Promise.all(withWidgets.map(async (subject) => ({ subject, w: await subject.widgets!().catch(() => ({}) as SubjectWidgets) }))).then((r) => {
+      if (alive) setLoaded(r)
+    })
+    return () => {
+      alive = false
+    }
+  }, [])
+  if (!loaded) return <p className={s.note}>Loading…</p>
+  const items = loaded.flatMap(({ subject, w }) =>
+    (w.collection ?? []).map((c) => ({ subject, c, C: (w.mdxComponents as Record<string, ComponentType> | undefined)?.[c.name] })),
+  )
+  if (!items.length) return <EmptyState>No subject widgets yet.</EmptyState>
+  return (
+    <div className={s.grid}>
+      {items.map(({ subject, c, C }) => (
+        <Demo key={`${subject.id}/${c.name}`} title={`${c.title} · ${subject.shortTitle ?? subject.title}`} where={`src/subjects/${subject.id}/widgets/`} note={c.note} code={c.code}>
+          {C ? <C /> : <p className={s.note}>“{c.name}” is not in mdxComponents.</p>}
+        </Demo>
+      ))}
+    </div>
   )
 }

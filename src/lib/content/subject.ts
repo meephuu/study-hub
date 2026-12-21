@@ -12,6 +12,8 @@ export interface SubjectWidgets {
   mdxComponents?: MDXComponents | Record<string, ComponentType<never>>
   panelTabs?: PanelTab[]
   panel?: { title: string; buttonLabel: string }
+  /** optional: widgets to show on /collection, each by its key in mdxComponents, with what it does and how to write it */
+  collection?: { name: string; title: string; note?: string; code?: string }[]
 }
 
 export type SubjectConfig = SubjectConfigData & {

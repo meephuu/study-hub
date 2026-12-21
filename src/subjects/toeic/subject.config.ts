@@ -46,4 +46,5 @@ export default defineSubject({
   ],
   summary: { lessonsHeading: 'Guide', extrasHeading: 'Review' },
   style: { prose: 'highlighter' },
+  widgets: () => import('./widgets'),
 })

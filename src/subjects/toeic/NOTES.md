@@ -32,6 +32,7 @@ Decision: chapters lean on basics and go deep on clue words and traps; g3, g7 an
 | Quiz sets (28) | `format-check` (8), `diagnostic` (24), one set per grammar chapter + `g3-tenses-2`, `g7-connectors-2`, `g10-passive-2`, `part5-vocab-1/2`, `part5-mixed-1/2/3`, `part6-set-1/2` (2 texts × 4 each), `part7-single-1` (9), `part7-single-2`, `part7-multi-1/2` (2 sets × 5 each), `part5-sample-1` (2, the original sample) |
 | Decks (16, 421 cards) | 12 theme decks `vocab-*`, plus `collocations`, `confusing-words`, `business-meanings`, `connectors` |
 | Roadmap | 7 stages, matching the course order in chapter 01 |
+| Widgets (`widgets/`) | `TenseTimeline` (g3; `only="past,since"` to pick presets), `ClueFinder` (g7 `topic="connector"`, g10 `topic="passive"`, r5 all; topics: tense, connector, passive, agreement, form), `SentenceSplitter` (g2, g4). Sentences use `___` for the blank and `[word]` for a clue (`tokens.ts`); the splitter uses `S:` / `V:` / `{label: words}`. Items are original and live in each component file |
 
 Quiz passages are Markdown: a dollar sign must be written `\\$` in JSON (remark-math runs on quiz text), and single line breaks in e-mail headers end with `\` (hard break).
 Decks were written in a compact pipe format and converted with a script (session scratchpad, not kept); edit the JSON directly from now on.
