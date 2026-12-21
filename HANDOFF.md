@@ -28,7 +28,7 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done. The same list is in Hor
 
 | id | type | target / exam | modules | status |
 |---|---|---|---|---|
-| `toeic` | skill | TOEIC L&R 600+ (no date for now) | Overview, Flashcards, Quiz, Plan, Guide, Roadmap, Listening videos | ✅ Reading content (Parts 5–7), committed locally, not pushed: 17 lesson chapters (format, study method, g1–g11 grammar, vocabulary, Part 5 / 6 / 7) + cheat sheet, 28 quiz sets (279 questions), 16 decks (421 cards), 7-stage roadmap. Listening and a timed mock exam later |
+| `toeic` | skill | TOEIC L&R 600+ (no date for now) | Overview, Guide (→ Reading), Flashcards, Quiz, Roadmap, Listening videos (→ Listening); Study plan turned off for now | ✅ Reading content (Parts 5–7), live: 17 lesson chapters (format, study method, g1–g11 grammar, vocabulary, Part 5 / 6 / 7) + cheat sheet, 28 quiz sets (279 questions), 16 decks (421 cards), 7-stage roadmap, 3 widgets. 🟨 **Listening: design approved, not built** (spec `docs/TOEIC-LISTENING.md`). Timed mock exam later |
 | `network` | course | (final done) | Summary, Quiz | Later: migrate from `meephuu/network-summary` |
 | `dis-sys` | course | (final done) | Summary, Quiz | Later: migrate from `meephuu/dis-sys-summary` |
 
@@ -36,7 +36,7 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done. The same list is in Hor
 
 The site is live: **https://meephu-study-hub.vercel.app/** (Vercel, linked to `meephuu/study-hub`; push to `main` = production). **Commit locally and push only when Phu says OK** (each push needs its own OK).
 
-TOEIC Reading content is written and committed locally (not pushed): Phu to study it (start with chapter 01 and the diagnostic), and say OK to push when ready. After that: **TOEIC Listening** (l1–l4 chapters + checked YouTube links), the **Docs** milestone (`docs/ADD-SUBJECT.md`, `docs/components.md`, `FEATURES.md`), or a timed mock exam. Re-run `npm run shots` once the local `demo` subject is deleted, so Collection previews show TOEIC. Still open from M7: a preview deploy keeping its own storage has not been tried (needs a branch push).
+**Next: build TOEIC Listening.** The design is approved (Phu, 2026-12-21); everything a new session needs is in **`docs/TOEIC-LISTENING.md`** (decisions, page layouts, data changes, content rules, build order with done criteria), and the tasks are in Horizon under "TOEIC · Listening". In short: rename the sections (Guide → Reading, Listening videos → Listening; labels only), add an in-site `VideoPlayer` and a video page `/:subject/links/:id` with the quiz beside the video, an `AnswerSheet` for practice-test videos, original questions written from captions, folded strategy blocks per Part on the Listening page (no Listening chapters), ~20 checked items, and a Listening roadmap stage (Phu didn't answer that one: build it and mention it). No TTS. Other open work: the **Docs** milestone (`docs/ADD-SUBJECT.md`, `docs/components.md`, `FEATURES.md`) and a timed mock exam. Re-run `npm run shots` once the local `demo` subject is deleted, so Collection previews show TOEIC. Still open from M7: a preview deploy keeping its own storage has not been tried (needs a branch push).
 
 ## What's done
 
@@ -69,7 +69,7 @@ TOEIC Reading content is written and committed locally (not pushed): Phu to stud
 | TOEIC date | no date pressure for now; target 600+, target date optional in config |
 | Build order | not driven by a test date; build v1 properly |
 | Language | UI in English; content language per subject (Thai or English) |
-| Listening | YouTube links for practice (checked before adding); no audio/TTS in v1 |
+| Listening | YouTube links for practice (checked before adding); no audio/TTS in v1. 2026-12-21: played inside the site with quizzes beside them, see `docs/TOEIC-LISTENING.md` |
 | Study time | set per subject |
 | Offline | not needed (no PWA) |
 | Cross-device | export / import progress file is enough until cloud sync |
@@ -113,3 +113,4 @@ TOEIC Reading content is written and committed locally (not pushed): Phu to stud
 - 2026-12-21 · Narrow pages (summary list, chapter, quiz list, flashcards, roadmap, plan, settings, coming soon / not found) are centred in the content area (`margin-inline: auto`) instead of sitting on the left; full-width pages (home, overview, collection, links) unchanged. Committed locally, not pushed.
 - 2026-12-21 · TOEIC: Study plan page turned off for now (Phu); removed from `modules` and from chapter 01's page table. The plan module itself is untouched; add `{ module: 'plan' }` back to bring it back.
 - 2026-12-21 · Collapsed sidebar rail: removed the hairlines between the groups (space only). Pushed to main with the TOEIC content, widgets, centring and plan-off commits.
+- 2026-12-21 · TOEIC Listening designed with Phu (mockup in chat): spec written to `docs/TOEIC-LISTENING.md`, Horizon milestone "TOEIC · Listening" rewritten (old l1–l4 chapter tasks cancelled), DESIGN §11 and TOEIC NOTES point to it. Nothing built yet. Committed locally.

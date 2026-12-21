@@ -42,3 +42,7 @@ Decks were written in a compact pipe format and converted with a script (session
 - Reading content (Parts 5–7) complete and `ready`.
 - `part5-sample-1` stays at 2 questions (its ids are in use); the mixed sets replace it as practice.
 - Later: Listening chapters (l1–l4) with curated YouTube links (open and check every link first), a timed mock exam, a full original Reading test.
+
+## Listening (planned, 2026-12-21)
+
+Design approved, not built: see `docs/TOEIC-LISTENING.md`. Sections will be renamed Guide → Reading and Listening videos → Listening (labels only). Listening strategy goes in folded blocks on the Listening page, not in chapters. Quiz sets for videos will be `quiz/listening-<link id>.json`. The Study plan section is turned off for now (Phu, 2026-12-21).

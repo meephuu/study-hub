@@ -144,16 +144,29 @@ Decks follow the contexts in the ETS handbook (p.3–4). Every card: meaning, Th
 - [x] Subject widgets part on /collection {tags:widget}
 - [ ] Paraphrase matcher widget for Part 7 (idea, not asked for yet) {tags:widget}
 
-## TOEIC · Listening (later) {status:planned}
+## TOEIC · Listening {status:planned}
 
-Phu: Listening is for later. No audio in v1: strategy chapters + checked YouTube links.
+Design approved by Phu 2026-12-21, not built. Full spec: docs/TOEIC-LISTENING.md (read it first). Videos play inside the site; two quiz types (answer sheet for practice-test videos, original questions from captions); strategy lives on the Listening page, no Listening chapters; ~20 checked items; no TTS.
 
-- [ ] l1 Part 1 Photographs chapter {tags:listening}
-- [ ] l2 Part 2 Question–Response chapter {tags:listening}
-- [ ] l3 Part 3 Conversations chapter {tags:listening}
-- [ ] l4 Part 4 Talks chapter {tags:listening}
-- [ ] Listening videos page (checked YouTube links per part) {tags:listening}
-- [ ] Listening roadmap stage {tags:roadmap}
+- [-] l1–l4 Listening chapters (replaced: strategy blocks on the Listening page) {tags:listening}
+- [ ] Rename sections: Guide → Reading, Listening videos → Listening {tags:listening}
+  Labels only; module ids and URLs stay. Also lessonsHeading and chapter 01's page table.
+- [ ] Links + quiz schemas: sections, tags, youtube, quiz, quiz kind, set media {tags:listening,schema}
+  - [ ] validate checks (quiz exists, youtube id matches url, section ids) + tests
+- [ ] VideoPlayer component (embedded, −5 s, speed, A–B loop, seek) {tags:listening,component}
+- [ ] Video page /:subject/links/:id with the quiz beside the video {tags:listening}
+  - [ ] Done tracking (quiz checked or Mark done)
+  - [ ] Replay buttons from question media.start
+- [ ] AnswerSheet component for practice-test videos {tags:listening,component}
+- [ ] Listening page: sections with folded strategy, chips, Next up, stats, YouTube cards {tags:listening}
+  Y3T1 Final's links page must stay as it is.
+- [ ] Content: ~20 checked videos and sites (legit channels only) {tags:listening,content}
+  - [ ] Answer sheets for practice-test videos
+  - [ ] Original questions from captions (3–6 per video)
+  - [ ] Strategy blocks for Parts 1–4 with ETS citations
+- [ ] Listening roadmap stage (Phu didn't answer; build and mention it) {tags:listening,roadmap}
+- [ ] Collection entries + page shots for the new pieces {tags:listening}
+- [ ] Check 1280/390, light/dark; HANDOFF, DESIGN §11, commit locally {tags:listening}
 
 ## TOEIC · Practice tests (later) {status:planned}
 
