@@ -4,23 +4,11 @@ import { Icon } from '@/components/ui/Icon'
 import { EmptyState } from '@/components/ui/SubjectBits'
 import { indexOf } from '@/lib/content/contentIndex'
 import { useRequiredSubject } from '@/lib/content/SubjectContext'
-import { daysBetween, formatShort, today } from '@/lib/dates'
+import { formatShort, today } from '@/lib/dates'
 import { sectionsOf } from '@/modules/registry'
 import { linksOpened, markLinkOpened } from '../linkStats'
+import { LinkCard, type LinkItem } from './LinkCard'
 import s from './Links.module.css'
-
-type LinkItem = ReturnType<typeof indexOf>['links'][number]
-
-const host = (url: string) => new URL(url).host.replace(/^www\./, '')
-
-/** "Done", "Today", "Tomorrow", "in 5 days" for a link's own date (an exam). */
-function when(date: string, now: string) {
-  const d = daysBetween(now, date)
-  if (d < 0) return { text: 'Done', done: true }
-  if (d === 0) return { text: 'Today', done: false }
-  if (d === 1) return { text: 'Tomorrow', done: false }
-  return { text: `in ${d} days`, done: false }
-}
 
 /** `/:subject/links` – external resources as preview cards (DESIGN §5.6): picture, tab colour, date, open ↗. */
 export default function LinksPage() {
@@ -89,35 +77,9 @@ export default function LinksPage() {
           {name && <h2 className={s.h2}>{name}</h2>}
           <ul className={s.grid}>
             {items.map((l, i) => {
-              const w = l.date ? when(l.date, now) : null
               return (
-                <li key={l.id} className={s.item} style={{ '--tab': l.color ?? 'var(--hl)', '--i': i } as CSSProperties}>
-                  <a className={s.card} href={l.url} target="_blank" rel="noopener noreferrer" onClick={() => open(l)} onAuxClick={() => open(l)}>
-                    <span className={s.tab} aria-hidden />
-                    <span className={s.shot}>
-                      {l.image ? <img src={l.image} alt="" loading="lazy" decoding="async" /> : <span className={s.noShot}>{host(l.url)}</span>}
-                      <span className={s.openPill}>
-                        Open site <Icon name="external" size={14} />
-                      </span>
-                    </span>
-                    <span className={s.body}>
-                      <span className={s.title}>{l.title}</span>
-                      {l.subtitle && <span className={`${s.sub} num`}>{l.subtitle}</span>}
-                      {l.note && <span className={s.note}>{l.note}</span>}
-                    </span>
-                    <span className={s.foot}>
-                      {l.date ? (
-                        <span className={`${s.date} ${w?.done ? s.past : ''}`}>
-                          <span className={s.dot} aria-hidden />
-                          {l.dateLabel ?? 'Date'} · {formatShort(l.date)}
-                          <span className={s.when}>{w?.done ? <Icon name="check" size={13} /> : null}{w?.text}</span>
-                        </span>
-                      ) : (
-                        <span className={s.host}>{host(l.url)}</span>
-                      )}
-                      {opened.has(l.id) && <span className={s.opened}>Opened</span>}
-                    </span>
-                  </a>
+                <li key={l.id} className={s.item} style={{ '--i': i } as CSSProperties}>
+                  <LinkCard link={l} now={now} opened={opened.has(l.id)} onOpen={() => open(l)} />
                 </li>
               )
             })}

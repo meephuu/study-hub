@@ -4,7 +4,7 @@ import { defineSubject } from '@/lib/content/subject'
  * subject whose only section is the list of sites. Exam dates from Phu's task list, date only (no times). */
 export default defineSubject({
   id: 'y3t1-final',
-  title: 'Y3T1 Final',
+  title: 'Year-3 Term-1 Final Exam',
   shortTitle: 'Y3T1 Final',
   type: 'course',
   lang: 'th',

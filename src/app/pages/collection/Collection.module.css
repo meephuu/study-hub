@@ -333,3 +333,8 @@
     top: var(--topbar-h);
   }
 }
+
+/* live cards (subject card, link card): room for the index tab above the card */
+.cardDemo {
+  padding-top: 14px;
+}

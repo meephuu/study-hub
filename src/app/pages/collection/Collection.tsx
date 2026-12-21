@@ -12,10 +12,13 @@ import { SUBJECTS } from '@/lib/content/registry'
 import type { SubjectConfig } from '@/lib/content/subject'
 import { addDays, today } from '@/lib/dates'
 import { CardBack, CardFront } from '@/modules/flashcards/CardFace'
+import { LinkCard, type LinkItem } from '@/modules/links/LinkCard'
 import fc from '@/modules/flashcards/Flashcards.module.css'
 import { QuestionCard } from '@/modules/quiz/QuestionCard'
 import type { Status } from '@/modules/quiz/data'
 import { sectionsOf } from '@/modules/registry'
+import { useSubjectsProgress } from '@/modules/stats'
+import { SubjectCard } from '../Home'
 import { currentScheme } from '@/styles/themes'
 import { usePageTitle } from '../../title'
 import Content from './content.mdx'
@@ -98,7 +101,55 @@ export function Collection() {
   )
 }
 
-const ICONS: IconName[] = ['home', 'overview', 'cards', 'quiz', 'plan', 'guide', 'roadmap', 'links', 'more', 'menu', 'search', 'x', 'check', 'retry', 'left', 'right', 'flag', 'undo', 'sun', 'moon', 'gear', 'keyboard', 'grid']
+const ICONS: IconName[] = ['home', 'overview', 'cards', 'quiz', 'plan', 'guide', 'roadmap', 'links', 'more', 'menu', 'search', 'x', 'check', 'retry', 'left', 'right', 'flag', 'undo', 'sun', 'moon', 'gear', 'keyboard', 'grid', 'external']
+
+/** A sample site link when no subject has one (same shape as links.json). */
+const SAMPLE_LINK: LinkItem = {
+  id: 'sample-site',
+  title: 'Course summary site',
+  subtitle: '2110000 · Sample course',
+  note: 'Any external site, with its own colour',
+  url: 'https://example.com/',
+  kind: 'site',
+  color: '#8ab8ff',
+}
+
+/** The Home card of a real subject (the first one with due cards or a plan), live with its progress. */
+function SubjectCardDemo() {
+  const subj = SUBJECTS.find((x) => !x.archived && sectionsOf(x).some((m) => m.id === 'flashcards')) ?? SUBJECTS[0]
+  const progress = useSubjectsProgress(subj ? [subj] : [])
+  if (!subj) return null
+  return (
+    <Demo
+      title="Subject card"
+      where="app/pages/Home.tsx"
+      note="Home: kind, name, countdown or goal, today's cards and plan, progress line. Hover: lift, a stroke in the subject's colour, longer tab."
+      code={`<SubjectCard subject={subject} progress={progress.get(subject.id)!} />`}
+    >
+      <div className={s.cardDemo}>
+        <SubjectCard subject={subj} progress={progress.get(subj.id)!} />
+      </div>
+    </Demo>
+  )
+}
+
+/** A preview link card: a real site link if a subject has one (Y3T1 Final), else a sample. */
+function LinkCardDemo() {
+  const t = today()
+  const site = SUBJECTS.flatMap((x) => indexOf(x.id).links).find((l) => l.kind === 'site' && l.image)
+  return (
+    <Demo
+      title="Link card"
+      where="modules/links/LinkCard.tsx"
+      note="Links page: screenshot (npm run shots:links), the link's own colour, title, code, note, date (date only) with Done / in N days, Opened. Hover: lift, colour stroke, longer tab, Open site."
+      code={`<LinkCard link={link} now={today()} opened={opened.has(link.id)} onOpen={() => markLinkOpened(subject.id, link.id)} />`}
+    >
+      <div className={s.cardDemo}>
+        <LinkCard link={site ?? SAMPLE_LINK} now={t} opened />
+      </div>
+    </Demo>
+  )
+}
 
 function UiParts() {
   const [sheet, setSheet] = useState(false)
@@ -141,6 +192,9 @@ function UiParts() {
           ))}
         </div>
       </Demo>
+
+      <SubjectCardDemo />
+      <LinkCardDemo />
 
       <Demo title="Countdown" where="components/ui/SubjectBits.tsx" note="Days to the exam or target date, the goal when there is no date." code={`<Countdown subject={subject} label="days to go" />`}>
         <div className={s.row} style={{ justifyContent: 'space-between' }}>
