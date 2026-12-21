@@ -151,7 +151,7 @@ export function PracticeList({ section }: { section: Section }) {
               )}
             </div>
             {sec.introHtml && <SectionIntro section={sec} />}
-            <ul className={s.grid}>
+            <ul className={`${s.grid} ${p.grid}`}>
               {shown.map((l, i) => (
                 <li key={l.id} className={s.item} style={{ '--i': i } as CSSProperties}>
                   <PracticeCard

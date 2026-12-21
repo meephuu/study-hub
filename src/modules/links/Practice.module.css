@@ -7,7 +7,7 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 8px 24px;
-  margin-bottom: 20px;
+  margin-bottom: 28px;
 }
 .stats {
   display: flex;
@@ -31,8 +31,8 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  margin-bottom: 20px;
-  padding: 12px 14px;
+  margin-bottom: 28px;
+  padding: 14px 16px;
   border-radius: var(--radius-lg);
   background: var(--sheet);
   box-shadow:
@@ -87,7 +87,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  margin: 0 0 20px;
+  margin: 0 0 28px;
   color: var(--muted);
 }
 
@@ -96,7 +96,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 8px;
+  margin-bottom: 12px;
 }
 .chips button {
   min-height: 36px;
@@ -124,7 +124,12 @@
 
 /* sections */
 .group {
-  margin-top: 32px;
+  margin-top: 56px;
+}
+/* the card grid under a section heading / strategy block */
+.grid {
+  padding-top: 20px;
+  gap: 32px 24px;
 }
 .groupHead {
   display: flex;
@@ -133,7 +138,7 @@
   gap: 12px;
 }
 .groupHead h2 {
-  margin-bottom: 8px;
+  margin-bottom: 14px;
 }
 .groupDone {
   color: var(--muted);
@@ -144,7 +149,7 @@
 /* folded intro (strategy block) */
 .intro {
   max-width: 78ch;
-  margin: 0 0 4px;
+  margin: 0;
   border-radius: var(--radius-m);
   background: var(--sheet);
   box-shadow: inset 0 0 0 1px var(--line);
@@ -333,6 +338,12 @@
 }
 
 @media (max-width: 560px) {
+  .group {
+    margin-top: 44px;
+  }
+  .grid {
+    gap: 24px;
+  }
   .next {
     flex-wrap: wrap;
     gap: 10px 12px;
