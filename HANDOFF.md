@@ -103,3 +103,4 @@ Next, Phu to choose: **TOEIC sample content** (format chapter with ETS citations
 - 2026-12-21 · Pushed with Phu's OK (9208cc9..e0af4fd: M7 docs, cap icon, icon rail, animations, coloured tab icon); live within ~45 s, checked on the live site (TOEIC page: yellow icon, rail, no console errors).
 - 2026-12-21 · Countdown / goal shrunk to paragraph size (Phu: too big and dominant): `Countdown` in `SubjectBits` shows "70 days" + date, goal at body size; DESIGN docs updated. Committed locally, not pushed.
 - 2026-12-21 · Y3T1 Final subject + Links page (see What's done). Committed locally, not pushed.
+- 2026-12-21 · Card hover (Phu): Links cards and Home subject cards lift, get a 2px stroke in their colour (no coloured glow) and a longer index tab; no image zoom. Home lifts with `top`, not transform, so its fixed sheets stay full-screen. Committed locally, not pushed.

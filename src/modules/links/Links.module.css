@@ -89,9 +89,10 @@
 }
 .card:hover {
   transform: translateY(-4px);
+  /* a stroke in the link's own colour (Phu: a stroke, not a coloured glow) */
   box-shadow:
     var(--shadow),
-    0 14px 30px -12px color-mix(in srgb, var(--tab) 55%, transparent);
+    inset 0 0 0 2px var(--tab);
 }
 .card:focus-visible {
   outline: 2px solid var(--ink);
@@ -128,10 +129,6 @@
   height: 100%;
   object-fit: cover;
   object-position: top left;
-  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.card:hover .shot img {
-  transform: scale(1.04);
 }
 .noShot {
   display: grid;
