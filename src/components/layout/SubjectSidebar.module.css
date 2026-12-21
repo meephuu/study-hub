@@ -257,12 +257,12 @@
   .rail .chip {
     display: grid;
     place-items: center;
-    width: 26px;
-    height: 26px;
-    border-radius: 7px;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
     background: var(--hl);
     color: #1a1a1a;
-    font-size: 13px;
+    font-size: 16px;
     font-weight: 700;
   }
   /* the open subject's sections: icons right under its chip */
