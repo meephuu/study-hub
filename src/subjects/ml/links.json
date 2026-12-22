@@ -1,0 +1,141 @@
+{
+  "sections": [
+    {
+      "id": "math",
+      "title": "Math refresh",
+      "short": "Math"
+    },
+    {
+      "id": "neural",
+      "title": "Neural networks",
+      "short": "Neural nets"
+    },
+    {
+      "id": "code",
+      "title": "Python tools",
+      "short": "Python"
+    },
+    {
+      "id": "read",
+      "title": "Courses and books",
+      "short": "Read more"
+    }
+  ],
+  "links": [
+    {
+      "id": "3b1b-linear-algebra",
+      "title": "Vectors | Essence of linear algebra, chapter 1",
+      "url": "https://www.youtube.com/watch?v=fNk_zzaMoSs",
+      "kind": "youtube",
+      "checkedAt": "2026-12-22",
+      "channel": "3Blue1Brown",
+      "note": "คู่กับบท m1 เป็นตอนแรกของซีรีส์",
+      "youtube": {
+        "id": "fNk_zzaMoSs"
+      },
+      "section": "math"
+    },
+    {
+      "id": "3b1b-calculus",
+      "title": "The essence of calculus",
+      "url": "https://www.youtube.com/watch?v=WUvTyaaNkzM",
+      "kind": "youtube",
+      "checkedAt": "2026-12-22",
+      "channel": "3Blue1Brown",
+      "note": "คู่กับบท m2 เป็นตอนแรกของซีรีส์",
+      "youtube": {
+        "id": "WUvTyaaNkzM"
+      },
+      "section": "math"
+    },
+    {
+      "id": "3b1b-neural-network",
+      "title": "But what is a neural network?",
+      "url": "https://www.youtube.com/watch?v=aircAruvnKk",
+      "kind": "youtube",
+      "checkedAt": "2026-12-22",
+      "channel": "3Blue1Brown",
+      "note": "คู่กับบท n1",
+      "youtube": {
+        "id": "aircAruvnKk"
+      },
+      "section": "neural"
+    },
+    {
+      "id": "3b1b-gradient-descent",
+      "title": "Gradient descent, how neural networks learn",
+      "url": "https://www.youtube.com/watch?v=IHZwWFHWa-w",
+      "kind": "youtube",
+      "checkedAt": "2026-12-22",
+      "channel": "3Blue1Brown",
+      "note": "คู่กับบท c2 และ n2",
+      "youtube": {
+        "id": "IHZwWFHWa-w"
+      },
+      "section": "neural"
+    },
+    {
+      "id": "3b1b-backpropagation",
+      "title": "Backpropagation, intuitively",
+      "url": "https://www.youtube.com/watch?v=Ilg3gGewQ5U",
+      "kind": "youtube",
+      "checkedAt": "2026-12-22",
+      "channel": "3Blue1Brown",
+      "note": "คู่กับบท n2",
+      "youtube": {
+        "id": "Ilg3gGewQ5U"
+      },
+      "section": "neural"
+    },
+    {
+      "id": "google-ml-crash-course",
+      "title": "Machine Learning Crash Course",
+      "url": "https://developers.google.com/machine-learning/crash-course",
+      "kind": "official",
+      "checkedAt": "2026-12-22",
+      "channel": "Google for Developers",
+      "note": "คอร์สฟรี ใช้คู่กับบท c1–c5",
+      "section": "read"
+    },
+    {
+      "id": "numpy-beginners",
+      "title": "NumPy: the absolute basics for beginners",
+      "url": "https://numpy.org/doc/stable/user/absolute_beginners.html",
+      "kind": "official",
+      "checkedAt": "2026-12-22",
+      "channel": "NumPy",
+      "note": "คู่กับบท p1",
+      "section": "code"
+    },
+    {
+      "id": "pandas-10min",
+      "title": "10 minutes to pandas",
+      "url": "https://pandas.pydata.org/docs/user_guide/10min.html",
+      "kind": "official",
+      "checkedAt": "2026-12-22",
+      "channel": "pandas",
+      "note": "คู่กับบท p1",
+      "section": "code"
+    },
+    {
+      "id": "pytorch-basics",
+      "title": "Learn the Basics",
+      "url": "https://docs.pytorch.org/tutorials/beginner/basics/intro.html",
+      "kind": "official",
+      "checkedAt": "2026-12-22",
+      "channel": "PyTorch",
+      "note": "คู่กับบท n3",
+      "section": "code"
+    },
+    {
+      "id": "d2l",
+      "title": "Dive into Deep Learning",
+      "url": "https://d2l.ai/",
+      "kind": "site",
+      "checkedAt": "2026-12-22",
+      "channel": "d2l.ai",
+      "note": "หนังสือออนไลน์ ใช้อ่านต่อหลังบท n2",
+      "section": "read"
+    }
+  ]
+}

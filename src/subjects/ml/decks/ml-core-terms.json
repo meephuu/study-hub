@@ -1,0 +1,116 @@
+{
+  "id": "ml-core-terms",
+  "title": "Core ML terms",
+  "lang": "en",
+  "newPerDay": 8,
+  "tags": [
+    "basics"
+  ],
+  "status": "ready",
+  "sources": [
+    {
+      "ref": "google-intro-ml"
+    },
+    {
+      "ref": "google-mlcc"
+    }
+  ],
+  "cards": [
+    {
+      "id": "model",
+      "front": "model",
+      "back": "a mathematical relationship learned from data and used to make predictions",
+      "meaningTh": "แบบจำลอง: ฟังก์ชันที่เรียนมาจากข้อมูล"
+    },
+    {
+      "id": "feature",
+      "front": "feature",
+      "back": "an input value the model uses to make a prediction",
+      "meaningTh": "ค่าที่ใช้ทำนาย"
+    },
+    {
+      "id": "label",
+      "front": "label",
+      "back": "the answer the model should predict",
+      "meaningTh": "คำตอบที่อยากทำนาย"
+    },
+    {
+      "id": "example",
+      "front": "example (in a dataset)",
+      "back": "one item of data, like one row of a table",
+      "meaningTh": "ข้อมูลหนึ่งรายการ"
+    },
+    {
+      "id": "parameter",
+      "front": "parameter",
+      "back": "a number inside the model that training adjusts, such as a weight or bias",
+      "meaningTh": "ตัวเลขใน model ที่ปรับตอน train"
+    },
+    {
+      "id": "loss",
+      "front": "loss",
+      "back": "a number that measures how far predictions are from the true answers; lower is better",
+      "meaningTh": "ค่าความผิดของคำทำนาย"
+    },
+    {
+      "id": "training",
+      "front": "training",
+      "back": "adjusting the parameters to make the loss smaller",
+      "meaningTh": "การปรับ parameters ให้ loss ลดลง"
+    },
+    {
+      "id": "inference",
+      "front": "inference",
+      "back": "using a trained model to predict on new data",
+      "meaningTh": "การใช้ model ที่ train แล้วไปทำนาย"
+    },
+    {
+      "id": "regression",
+      "front": "regression",
+      "back": "predicting a number",
+      "meaningTh": "ทำนายตัวเลข"
+    },
+    {
+      "id": "classification",
+      "front": "classification",
+      "back": "predicting a category",
+      "meaningTh": "ทำนายหมวด"
+    },
+    {
+      "id": "clustering",
+      "front": "clustering",
+      "back": "grouping similar data without labels",
+      "meaningTh": "จัดกลุ่มข้อมูลที่คล้ายกันโดยไม่มีเฉลย"
+    },
+    {
+      "id": "overfitting",
+      "front": "overfitting",
+      "back": "doing well on training data but badly on new data",
+      "meaningTh": "จำข้อมูล train จนใช้กับข้อมูลใหม่ไม่ได้"
+    },
+    {
+      "id": "underfitting",
+      "front": "underfitting",
+      "back": "doing badly even on the training data",
+      "meaningTh": "แย่ตั้งแต่ข้อมูลที่ train"
+    },
+    {
+      "id": "generalization",
+      "front": "generalization",
+      "back": "making good predictions on new data",
+      "meaningTh": "ใช้กับข้อมูลใหม่ได้ดี"
+    },
+    {
+      "id": "validation-set",
+      "front": "validation set",
+      "back": "data used to compare models and settings while you are still changing them",
+      "meaningTh": "ข้อมูลที่ใช้เลือกว่า model แบบไหนดีกว่า"
+    },
+    {
+      "id": "test-set",
+      "front": "test set",
+      "back": "data kept aside for the final check of a finished model",
+      "meaningTh": "ข้อมูลที่เก็บไว้วัดผลตอนท้าย"
+    }
+  ]
+}

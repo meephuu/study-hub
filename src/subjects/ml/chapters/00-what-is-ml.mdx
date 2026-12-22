@@ -1,0 +1,169 @@
+---
+id: 00-what-is-ml
+no: 0
+group: lesson
+title: "What machine learning is"
+subtitle: Big picture
+blurb: What a model, a feature, a label and a loss are, how training works, and why we always keep a test set
+sources: [{ ref: google-intro-ml, at: "What is Machine Learning?; Supervised Learning" }, { ref: google-mlcc, at: "Dividing the original dataset; Overfitting" }]
+minutes: 20
+status: ready
+---
+
+ปกติเราเขียนโปรแกรมโดย**บอกกฎ**ให้คอมพิวเตอร์ แต่บางปัญหาเขียนกฎเองไม่ไหว เช่น อีเมลแบบไหนคือ spam <mark>Machine learning (ML) คือการให้คอมพิวเตอร์**หากฎเองจากตัวอย่าง**</mark> บทนี้ให้ภาพรวมและคำศัพท์ที่ทุกบทหลังจากนี้ต้องใช้ ยังไม่ต้องใช้แคลคูลัส
+
+## Rules vs learning
+
+<Compare>
+
+<CompareItem title="เขียนโปรแกรมแบบเดิม">
+
+**กฎ + ข้อมูล → คำตอบ**
+
+เราคิดกฎเอง เช่น "ถ้ามีคำว่า *free money* ให้เป็น spam" พอคนส่งเปลี่ยนคำ กฎก็พัง
+
+</CompareItem>
+
+<CompareItem title="Machine learning">
+
+**ข้อมูล + คำตอบ → กฎ**
+
+เราให้อีเมลหลาย ๆ ฉบับพร้อมเฉลยว่าอันไหน spam แล้วให้โปรแกรมหากฎเอง
+
+</CompareItem>
+
+</Compare>
+
+<Def title="Model">
+
+ความสัมพันธ์ทางคณิตศาสตร์ที่ได้มาจากข้อมูล รับ input แล้วให้คำทำนาย (prediction) ออกมา พูดง่าย ๆ คือ**ฟังก์ชันที่มีตัวเลขข้างในปรับได้**
+
+</Def>
+
+## The words you will see everywhere
+
+สมมติเราอยากทำนายคะแนนสอบจากชั่วโมงที่อ่านหนังสือ (ข้อมูลสมมติ แต่งขึ้นเพื่อเป็นตัวอย่าง)
+
+| Hours $x$ | Score $y$ |
+|---|---|
+| 1 | 52 |
+| 2 | 58 |
+| 3 | 71 |
+| 4 | 79 |
+
+| Term | Meaning | In this table |
+|---|---|---|
+| **Example** | ข้อมูลหนึ่งรายการ | หนึ่งแถว |
+| **Feature** $x$ | ค่าที่ใช้ทำนาย | ชั่วโมงที่อ่าน |
+| **Label** $y$ | คำตอบที่อยากทำนาย | คะแนนสอบ |
+| **Prediction** $\hat{y}$ | ค่าที่ model ทาย | (อ่านว่า y-hat) |
+| **Parameters** | ตัวเลขใน model ที่ปรับได้ตอน train | $w$ และ $b$ ใน $\hat{y} = wx + b$ |
+
+## How a model learns
+
+<mark>การ train คือการ**ทาย → วัดว่าผิดแค่ไหน → ปรับตัวเลข** วนไปเรื่อย ๆ</mark>
+
+1. ใช้ parameters ตอนนี้ทายคำตอบ
+2. เทียบกับ label จริง ได้ค่าความผิดที่เรียกว่า **loss**
+3. ปรับ parameters ให้ loss ลดลง
+4. ทำซ้ำ
+
+<Def title="Loss">
+
+ตัวเลขที่บอกว่าคำทำนายห่างจากคำตอบจริงแค่ไหน **ยิ่งน้อยยิ่งดี** ตัวที่ใช้บ่อยกับการทำนายตัวเลขคือ mean squared error (MSE): เอาผลต่างมายกกำลังสอง แล้วหาค่าเฉลี่ย
+
+$$
+\text{MSE} = \frac{1}{n}\sum_{i=1}^{n}(y_i - \hat{y}_i)^2
+$$
+
+</Def>
+
+<Example title="เส้นไหนดีกว่า">
+
+ใช้ตารางด้านบน เทียบสอง model ด้วย MSE
+
+- Model A: $\hat{y} = 7x + 50$
+- Model B: $\hat{y} = 10x + 40$
+
+<Solution>
+
+| $x$ | $y$ | A ทาย | A ผิด$^2$ | B ทาย | B ผิด$^2$ |
+|---|---|---|---|---|---|
+| 1 | 52 | 57 | 25 | 50 | 4 |
+| 2 | 58 | 64 | 36 | 60 | 4 |
+| 3 | 71 | 71 | 0 | 70 | 1 |
+| 4 | 79 | 78 | 1 | 80 | 1 |
+
+- MSE ของ A $= (25+36+0+1)/4 = 15.5$
+- MSE ของ B $= (4+4+1+1)/4 = 2.5$
+
+**B ดีกว่า** เพราะ loss น้อยกว่า ถ้าอ่าน 3.5 ชั่วโมง B ทายว่าได้ $10(3.5)+40 = 75$ คะแนน
+
+สังเกตว่า A ทายถูกเป๊ะที่ $x=3$ แต่รวมแล้วยังแพ้ เพราะ loss ดู**ทุกแถว**
+
+</Solution>
+
+</Example>
+
+วิธีปรับ $w$ กับ $b$ ให้ loss ลดลงเองโดยไม่ต้องลองมั่ว ชื่อว่า **gradient descent** (บท c2) และต้องใช้อนุพันธ์ จึงมีบททบทวนคณิตศาสตร์ก่อน
+
+## Types of learning
+
+| Type | Data has | Example |
+|---|---|---|
+| **Supervised: regression** | label เป็น**ตัวเลข** | ราคาบ้าน ปริมาณฝน |
+| **Supervised: classification** | label เป็น**หมวด** | spam / ไม่ spam |
+| **Unsupervised** | **ไม่มี** label | จัดกลุ่มลูกค้าที่คล้ายกัน (clustering) |
+| **Reinforcement** | รางวัล (reward) จากการลงมือทำ | หุ่นยนต์หัดเดิน |
+| **Generative AI** | ข้อความ ภาพ เสียงจำนวนมาก | เขียนหรือสรุปข้อความ |
+
+สามวิชาเทอมหน้าจะเจอ **supervised learning** บ่อยที่สุด จึงเรียนอันนี้ก่อน
+
+<Warn title="Regression หรือ classification ดูที่ label">
+
+ให้ถามว่า**คำตอบ**เป็นตัวเลขหรือหมวด ไม่ใช่ดูว่า input เป็นอะไร ทายว่าพรุ่งนี้ฝน*ตกหรือไม่ตก*จากอุณหภูมิ คือ classification แม้ input จะเป็นตัวเลข
+
+</Warn>
+
+## Why we keep a test set
+
+นักเรียนที่ท่องเฉลยข้อสอบเก่าได้หมด อาจตกข้อสอบใหม่ model ก็เหมือนกัน
+
+<Def title="Overfitting">
+
+model **จำ**ข้อมูลที่ใช้ train จนทำได้ดีมากกับข้อมูลชุดนั้น แต่ทำได้แย่กับข้อมูลใหม่ ตรงข้ามกับ **generalization** คือใช้กับข้อมูลใหม่ได้ดี ส่วน **underfitting** คือแย่ตั้งแต่ข้อมูลที่ train
+
+</Def>
+
+เราจึงแบ่งข้อมูลเป็นสามส่วน
+
+| Set | Use it to | Like |
+|---|---|---|
+| **Training** | ปรับ parameters | แบบฝึกหัด |
+| **Validation** | เลือกว่า model หรือค่าที่ตั้งแบบไหนดีกว่า | ข้อสอบซ้อม |
+| **Test** | วัดผลตอนท้าย | ข้อสอบจริง |
+
+<Warn title="อย่าใช้ test set ช่วยปรับ model">
+
+<mark>ถ้าดูคะแนน test แล้วกลับไปแก้ model ซ้ำ ๆ model จะค่อย ๆ เข้ากับ test set</mark> คะแนนที่ได้ก็ไม่บอกอีกแล้วว่ามันเก่งกับข้อมูลใหม่จริงไหม
+
+</Warn>
+
+## Summary
+
+| Idea | Remember |
+|---|---|
+| ML | หากฎจากตัวอย่าง แทนการเขียนกฎเอง |
+| Feature / label | สิ่งที่ใช้ทาย / คำตอบ |
+| Training | ทาย → วัด loss → ปรับ parameters → ทำซ้ำ |
+| Regression / classification | label เป็นตัวเลข / หมวด |
+| Overfitting | train ดี แต่ข้อมูลใหม่แย่ |
+| Test set | ใช้ตอนท้าย ไม่ใช้ปรับ model |
+
+<Tip>
+
+บทถัดไป: **m1 Vectors and matrices** ทบทวนเฉพาะส่วนที่ ML ใช้จริง
+
+</Tip>
+
+<QuizSet id="what-is-ml" />

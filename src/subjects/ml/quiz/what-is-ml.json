@@ -1,0 +1,161 @@
+{
+  "id": "what-is-ml",
+  "title": "Big picture check",
+  "topic": "basics",
+  "chapter": "00-what-is-ml",
+  "status": "ready",
+  "sources": [
+    {
+      "ref": "google-intro-ml"
+    },
+    {
+      "ref": "google-mlcc"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "ข้อใดอธิบาย machine learning ได้ตรงที่สุด",
+      "choices": [
+        "เขียนกฎให้ละเอียดจนครอบคลุมทุกกรณี",
+        "ให้โปรแกรมหาความสัมพันธ์จากข้อมูล แล้วใช้ทำนาย",
+        "เก็บข้อมูลไว้ในฐานข้อมูลให้ค้นได้เร็ว",
+        "ใช้คอมพิวเตอร์ที่แรงขึ้นรันโปรแกรมเดิม"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "ML คือการ **train model จากข้อมูล** เพื่อใช้ทำนาย\n\n- เขียนกฎเองทุกกรณี คือการเขียนโปรแกรมแบบเดิม\n- การค้นฐานข้อมูลได้แค่สิ่งที่เก็บไว้ ไม่ได้เรียนรู้ความสัมพันธ์\n- ฮาร์ดแวร์ที่เร็วขึ้นไม่ได้ทำให้โปรแกรมเดิมเรียนรู้",
+      "tags": [
+        "basics"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q02",
+      "prompt": "อยากทำนายราคาคอนโดจากพื้นที่และจำนวนห้องนอน ข้อใดคือ **label**",
+      "choices": [
+        "พื้นที่",
+        "จำนวนห้องนอน",
+        "ราคา",
+        "คอนโดหนึ่งห้องในตาราง"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Label คือ**คำตอบที่อยากทำนาย** ในที่นี้คือราคา\n\n- พื้นที่และจำนวนห้องนอนเป็น **feature**\n- คอนโดหนึ่งห้อง (หนึ่งแถว) คือ **example**",
+      "tags": [
+        "terms"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q03",
+      "prompt": "งานใดเป็น **regression**",
+      "choices": [
+        "ทายว่าอีเมลเป็น spam หรือไม่",
+        "ทายว่าภาพเป็นแมว หมา หรือนก",
+        "ทายเวลาเดินทางเป็นนาที",
+        "จัดกลุ่มลูกค้าโดยไม่มีเฉลย"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Regression ทำนาย**ตัวเลข** เวลาเป็นนาทีคือตัวเลข\n\n- spam หรือไม่ คือ binary classification\n- แมว หมา นก คือ multiclass classification\n- จัดกลุ่มโดยไม่มีเฉลย คือ clustering (unsupervised)",
+      "tags": [
+        "types"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q04",
+      "prompt": "มีอุณหภูมิและความชื้นเป็นตัวเลข อยากทายว่าพรุ่งนี้ \"ฝนตก\" หรือ \"ไม่ตก\" เป็นงานแบบใด",
+      "choices": [
+        "Regression เพราะ input เป็นตัวเลข",
+        "Classification เพราะคำตอบเป็นหมวด",
+        "Clustering เพราะมีสองกลุ่ม",
+        "Reinforcement learning เพราะเป็นเรื่องอนาคต"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "ดูที่**คำตอบ**: \"ตก / ไม่ตก\" เป็นหมวด จึงเป็น **classification**\n\n- ชนิดของ input ไม่ได้กำหนดว่าเป็น regression\n- clustering ใช้เมื่อไม่มี label แต่ที่นี่มีคำตอบให้เรียน\n- reinforcement learning เรียนจาก reward ของการกระทำ ไม่เกี่ยวกับว่าเป็นเรื่องอนาคต",
+      "tags": [
+        "types"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q05",
+      "prompt": "ข้อมูล $(x,y)$ คือ $(1,3)$ และ $(2,5)$ model คือ $\\hat{y}=2x$ ค่า MSE เท่ากับเท่าไร",
+      "choices": [
+        "$0$",
+        "$1$",
+        "$2$",
+        "$4$"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "คำทำนายคือ $2$ และ $4$ ผิดไป $3-2=1$ และ $5-4=1$ ดังนั้น $\\text{MSE}=(1^2+1^2)/2=1$\n\n- $0$ ต้องทายถูกทุกจุด\n- $2$ คือผลรวมที่ยังไม่ได้หารด้วยจำนวนข้อมูล\n- $4$ มาจากการบวกค่าผิดก่อนแล้วค่อยยกกำลังสอง $(1+1)^2$",
+      "tags": [
+        "loss"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q06",
+      "prompt": "ระหว่าง train สิ่งใดถูกปรับเพื่อให้ loss ลดลง",
+      "choices": [
+        "Label ของข้อมูล",
+        "Parameters ของ model",
+        "Test set",
+        "จำนวน example"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "การ train ปรับ **parameters** เช่น $w$ และ $b$\n\n- label คือคำตอบจริง ห้ามแก้ให้เข้ากับ model\n- test set เก็บไว้วัดผลตอนท้าย\n- จำนวน example คือข้อมูลที่มี ไม่ใช่สิ่งที่การ train ปรับ",
+      "tags": [
+        "training"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q07",
+      "prompt": "Model ได้ accuracy 99% บน training set แต่ 62% บนข้อมูลใหม่ เกิดอะไรขึ้น",
+      "choices": [
+        "Underfitting",
+        "Overfitting",
+        "Generalize ได้ดี",
+        "Loss บน training set สูงเกินไป"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "ทำได้ดีกับข้อมูลที่เคยเห็น แต่แย่กับข้อมูลใหม่ คือ **overfitting**\n\n- underfitting จะแย่ตั้งแต่ training set\n- generalize ได้ดี ต้องได้ผลใกล้เคียงกันบนข้อมูลใหม่\n- 99% บน training set ไม่ใช่อาการของ loss ที่สูง",
+      "tags": [
+        "overfitting"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q08",
+      "prompt": "ลอง model 20 แบบ ดูคะแนน **test set** ทุกครั้ง แล้วเลือกแบบที่คะแนนสูงสุด ปัญหาคืออะไร",
+      "choices": [
+        "ไม่มีปัญหา เพราะไม่ได้ train บน test set",
+        "คะแนน test ที่ได้อาจดีเกินจริง ควรเลือกด้วย validation set",
+        "ต้องรวม test set เข้าไปใน training set ด้วย",
+        "ต้องลองอย่างน้อย 100 แบบก่อน"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "การเลือกจากคะแนน test ซ้ำ ๆ ทำให้เรา**เลือกแบบที่บังเอิญเข้ากับ test set** จึงควรเลือกด้วย **validation set** แล้วใช้ test set ตอนท้าย\n\n- แม้ไม่ได้ train บน test set แต่ข้อมูลของมันรั่วผ่านการตัดสินใจของเรา\n- รวมเข้า training set แล้วจะไม่เหลือข้อมูลใหม่ไว้วัดผล\n- ลองมากขึ้นยิ่งทำให้ปัญหานี้หนักขึ้น",
+      "tags": [
+        "evaluation"
+      ],
+      "difficulty": 3
+    }
+  ]
+}

@@ -190,6 +190,18 @@ Progress saved online (one private file in Supabase behind a passcode; moved off
 - [ ] Timed mock exam module (75-min Reading timer, per-part results) {tags:feature}
 - [ ] Full original Reading practice test (100 questions) {tags:quiz}
 
+## ML · Basics before next semester {status:active start:2026-12-22}
+
+Page plan and Phu's level: src/subjects/ml/NOTES.md. Thai content with English terms.
+
+- [x] Subject config, roadmap, links, lesson 0 with quiz and deck {tags:ml}
+- [x] Phu: OK the page list {tags:ml}
+- [/] Math refresh and NumPy/pandas lessons (m1–m3, p1) {tags:ml}
+- [ ] Core ML lessons (c1–c6) with widgets {tags:ml,widget}
+- [ ] Neural network lessons (n1–n3) {tags:ml,widget}
+- [ ] Data and text warm-ups (d1, t1) {tags:ml}
+- [ ] Reference pages: formulas, code, playground, course map {tags:ml}
+
 ## Docs {status:planned}
 
 - [ ] docs/ADD-SUBJECT.md

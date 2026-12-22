@@ -29,6 +29,7 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done. The same list is in Hor
 | id | type | target / exam | modules | status |
 |---|---|---|---|---|
 | `toeic` | skill | TOEIC L&R 600+ (no date for now) | Overview, Reading, Flashcards, Quiz, Roadmap, Listening; Study plan turned off for now | ✅ Reading content (Parts 5–7): 17 lesson chapters + cheat sheet, 28 quiz sets (279 questions), 16 decks (421 cards), 3 widgets. ✅ **Listening built (2026-12-21, local, not pushed)**: 24 checked items (18 videos + 6 official pages), 12 quiz sets (6 answer sheets incl. two 100-question full tests, 6 original-question sets, 290 questions), strategy blocks for Parts 1–4, roadmap now 8 stages. Timed mock exam later |
+| `ml` | skill | Ready for next semester (no date yet) | Overview, Lessons, Quiz, Flashcards, Roadmap, Videos & links | 🟨 Started 2026-12-22 (local, not pushed): lesson 0 + quiz (8) + deck (16) + 10 checked links + 5-stage roadmap; page list approved by Phu 2026-12-22, lessons being written in roadmap order (`src/subjects/ml/NOTES.md`) |
 | `network` | course | (final done) | Summary, Quiz | Later: migrate from `meephuu/network-summary` |
 | `dis-sys` | course | (final done) | Summary, Quiz | Later: migrate from `meephuu/dis-sys-summary` |
 

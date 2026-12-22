@@ -1,0 +1,227 @@
+{
+  "stages": [
+    {
+      "id": "s1-big-picture",
+      "title": "Big picture",
+      "goal": "Know what a model, a loss and a test set are",
+      "topics": [
+        {
+          "id": "big-picture",
+          "title": "What machine learning is",
+          "hours": 1,
+          "links": [
+            {
+              "chapter": "00-what-is-ml"
+            },
+            {
+              "quiz": "what-is-ml"
+            }
+          ]
+        },
+        {
+          "id": "core-words",
+          "title": "The core words",
+          "hours": 0.5,
+          "links": [
+            {
+              "deck": "ml-core-terms"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2-math-python",
+      "title": "Math and Python refresh",
+      "goal": "Read ML formulas without getting stuck, and work with arrays and tables",
+      "topics": [
+        {
+          "id": "vectors-matrices",
+          "title": "Vectors and matrices",
+          "hours": 2,
+          "links": [
+            {
+              "chapter": "m1-vectors-matrices"
+            },
+            {
+              "link": "3b1b-linear-algebra"
+            }
+          ]
+        },
+        {
+          "id": "derivatives",
+          "title": "Derivatives and gradients",
+          "hours": 2.5,
+          "links": [
+            {
+              "chapter": "m2-derivatives-gradients"
+            },
+            {
+              "link": "3b1b-calculus"
+            }
+          ]
+        },
+        {
+          "id": "probability",
+          "title": "Probability",
+          "hours": 1.5,
+          "links": [
+            {
+              "chapter": "m3-probability"
+            }
+          ]
+        },
+        {
+          "id": "numpy-pandas",
+          "title": "NumPy and pandas",
+          "hours": 3,
+          "links": [
+            {
+              "chapter": "p1-numpy-pandas"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3-core-ml",
+      "title": "Core ML",
+      "goal": "Write logistic regression with gradient descent in NumPy and explain its test score",
+      "topics": [
+        {
+          "id": "linear-regression",
+          "title": "Linear regression",
+          "hours": 1.5,
+          "links": [
+            {
+              "chapter": "c1-linear-regression"
+            }
+          ]
+        },
+        {
+          "id": "gradient-descent",
+          "title": "Gradient descent",
+          "hours": 2.5,
+          "links": [
+            {
+              "chapter": "c2-gradient-descent"
+            }
+          ]
+        },
+        {
+          "id": "logistic-regression",
+          "title": "Logistic regression",
+          "hours": 2.5,
+          "links": [
+            {
+              "chapter": "c3-logistic-regression"
+            }
+          ]
+        },
+        {
+          "id": "overfitting",
+          "title": "Overfitting",
+          "hours": 1.5,
+          "links": [
+            {
+              "chapter": "c4-overfitting"
+            }
+          ]
+        },
+        {
+          "id": "evaluation",
+          "title": "Measuring a classifier",
+          "hours": 1.5,
+          "links": [
+            {
+              "chapter": "c5-evaluation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4-neural-networks",
+      "title": "Neural networks",
+      "goal": "Do backpropagation on a tiny network by hand, then train one in PyTorch",
+      "topics": [
+        {
+          "id": "perceptron",
+          "title": "The perceptron",
+          "hours": 1.5,
+          "links": [
+            {
+              "chapter": "n1-perceptron"
+            },
+            {
+              "link": "3b1b-neural-network"
+            }
+          ]
+        },
+        {
+          "id": "backpropagation",
+          "title": "Backpropagation",
+          "hours": 3,
+          "links": [
+            {
+              "chapter": "n2-backpropagation"
+            },
+            {
+              "link": "3b1b-gradient-descent"
+            },
+            {
+              "link": "3b1b-backpropagation"
+            }
+          ]
+        },
+        {
+          "id": "pytorch",
+          "title": "First network in PyTorch",
+          "hours": 3,
+          "links": [
+            {
+              "chapter": "n3-pytorch"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5-course-warmups",
+      "title": "Course warm-ups",
+      "goal": "Meet the first ideas of the NLP and data courses early",
+      "topics": [
+        {
+          "id": "data-pipeline",
+          "title": "From raw data to a model",
+          "hours": 2,
+          "links": [
+            {
+              "chapter": "d1-data-pipeline"
+            }
+          ]
+        },
+        {
+          "id": "text-to-numbers",
+          "title": "Turning text into numbers",
+          "hours": 2,
+          "links": [
+            {
+              "chapter": "t1-text-to-numbers"
+            }
+          ]
+        },
+        {
+          "id": "classic-models",
+          "title": "Classic models",
+          "hours": 2,
+          "links": [
+            {
+              "chapter": "c6-classic-models"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
