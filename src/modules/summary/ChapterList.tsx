@@ -7,6 +7,7 @@ import { EmptyState, ProgressMeter } from '@/components/ui/SubjectBits'
 import { useRequiredSubject } from '@/lib/content/SubjectContext'
 import { useProgressList } from '@/lib/store'
 import type { Section } from '@/modules/registry'
+import { chapterInk } from '@/styles/themes'
 import { chapterLabel, chaptersOf, isOpenable, KEYS, summaryNs, type Chapter, type ReadMark } from './chapters'
 import styles from './ChapterList.module.css'
 
@@ -37,7 +38,7 @@ export function ChapterList({ section }: { section: Section }) {
     const r = readOf(c)
     const body = (
       <>
-        <span className={styles.no} style={c.accent ? ({ '--c': c.accent } as CSSProperties) : undefined}>
+        <span className={styles.no} style={c.accent ? ({ '--c': chapterInk(c.accent) } as CSSProperties) : undefined}>
           {c.no}
         </span>
         <span className={styles.text}>

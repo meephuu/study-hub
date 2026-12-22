@@ -61,7 +61,7 @@ export interface ChapterIndex {
   subtitle: string
   blurb?: string
   lang?: 'th' | 'en'
-  accent?: string
+  accent?: string | { band: string; ink: string }
   sources?: { ref: string; at?: string }[]
   minutes: number
   status: 'draft' | 'ready'

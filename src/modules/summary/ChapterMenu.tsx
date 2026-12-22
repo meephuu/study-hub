@@ -5,6 +5,7 @@ import { TableOfContents } from '@/components/layout/TableOfContents'
 import { useRequiredSubject } from '@/lib/content/SubjectContext'
 import { useProgressList } from '@/lib/store'
 import type { Section } from '@/modules/registry'
+import { chapterInk } from '@/styles/themes'
 import { chaptersOf, isOpenable, KEYS, summaryNs, type Chapter } from './chapters'
 import { useOutline } from './outline'
 import styles from './ChapterMenu.module.css'
@@ -37,7 +38,7 @@ export function ChapterMenu({ section, currentId, place, onPick }: Props) {
         const active = c.id === currentId
         const isRead = read.has(KEYS.read(c.id))
         const badge = (
-          <span className={styles.no} style={c.accent ? ({ '--c': c.accent } as CSSProperties) : undefined} aria-hidden>
+          <span className={styles.no} style={c.accent ? ({ '--c': chapterInk(c.accent) } as CSSProperties) : undefined} aria-hidden>
             {c.no}
           </span>
         )

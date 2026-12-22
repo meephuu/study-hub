@@ -37,6 +37,10 @@ Phu approved this list on 2026-12-22 and asked for many widgets and pictures. **
 | W | `playground` | Playground | All the interactive toys on one page: gradient descent, decision line, overfitting, threshold |
 | M | `course-map` | Course map | Which lesson helps which topic in Neural Network, NLP Systems, and Data Science and Data Engineering |
 
+## Chapter colours
+
+Phu (2026-12-22): each lesson has its own accent, a gradient from the subject's blue-green to a pastel yellow-green (`accent: { band, ink }`, 16 even steps in OKLCH from `#8fe3d4` to `#e6f2a0`; inks `#0b6b60` to `#59610f`, all ≥ 6.4:1 on white). Reference pages keep the subject colour. In widgets draw data with `--def` / `--warn`, not next to `--ex` (close to the green accents).
+
 ## Widgets
 
 `widgets/`: `calc.ts` (pure logic, tested), `kit.tsx` (canvas axes, chips, legend), `MathLabs` (m1–m3), `ArrayLabs` (p1), `RegressionLabs` (c1–c3), `ModelLabs` (c4–c6), `NeuralLabs` (n1–n3), `DataLabs` (d1, t1). The Playground page shows the 12 best together.

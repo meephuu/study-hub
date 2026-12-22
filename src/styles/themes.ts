@@ -205,6 +205,7 @@ const onOsChange = () => setScheme(mq?.matches ? 'dark' : 'light')
 
 function setScheme(s: Scheme) {
   document.documentElement.dataset.theme = s
+  if (currentAccent) reapplyChapterAccent()
   // canvases and per-chapter colours read the new values
   window.dispatchEvent(new Event('themechange'))
 }
@@ -220,32 +221,44 @@ export function applyThemeMode(mode: ThemeMode) {
   } else {
     setScheme(mode)
   }
-  if (currentAccent) reapplyChapterAccent()
 }
 
 export const currentScheme = (): Scheme => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light')
 
 /* ---------------- per-chapter accent ---------------- */
 
-/** Per-chapter accent: overrides --accent / --ink / --hl and --def on <html>. Undefined → back to the subject colours.
- *  <Def> boxes follow the chapter colour too (Dis-Sys fix). */
-let currentAccent: string | undefined
-const ACCENT_VARS = ['--accent', '--accent-soft', '--ink', '--def', '--def-soft']
+/**
+ * A chapter's own colour. Either one hex (used as is, <Def> boxes follow it: Dis-Sys fix), or a pair:
+ * a pastel `band` for the highlighter and dark mode, and a dark `ink` of the same hue for text on white (≥ 4.5:1).
+ * A pair leaves --def alone, because widgets draw data with it next to the accent.
+ */
+export type ChapterAccent = string | { band: string; ink: string }
+
+/** the variables a chapter accent sets, for one scheme */
+export function chapterVars(accent: ChapterAccent, scheme: Scheme, sheet = BASES.sheet[scheme]['--sheet'] as string): Record<string, string> {
+  if (typeof accent === 'string')
+    return { '--accent': accent, '--ink': accent, '--accent-soft': mixHex(sheet, accent, 0.14), '--def': accent, '--def-soft': mixHex(sheet, accent, 0.1) }
+  const ink = scheme === 'dark' ? accent.band : accent.ink
+  return { '--hl': accent.band, '--name': ink, '--accent': ink, '--ink': ink, '--accent-soft': mixHex(sheet, accent.band, scheme === 'dark' ? 0.16 : 0.22) }
+}
+
+/** the chapter's text colour as one CSS value that follows light / dark (chapter lists) */
+export const chapterInk = (accent: ChapterAccent) => (typeof accent === 'string' ? accent : `light-dark(${accent.ink}, ${accent.band})`)
+
+let currentAccent: ChapterAccent | undefined
+const ACCENT_VARS = ['--accent', '--accent-soft', '--ink', '--name', '--hl', '--def', '--def-soft']
 
 function reapplyChapterAccent() {
   const st = document.documentElement.style
   for (const v of ACCENT_VARS) st.removeProperty(v)
   if (!currentAccent) return
   const sheet = getComputedStyle(document.documentElement).getPropertyValue('--sheet').trim() || '#ffffff'
-  st.setProperty('--accent', currentAccent)
-  st.setProperty('--ink', currentAccent)
-  st.setProperty('--accent-soft', mixHex(sheet, currentAccent, 0.14))
-  st.setProperty('--def', currentAccent)
-  st.setProperty('--def-soft', mixHex(sheet, currentAccent, 0.1))
+  for (const [k, v] of Object.entries(chapterVars(currentAccent, currentScheme(), sheet))) st.setProperty(k, v)
 }
 
-export function applyChapterAccent(hex?: string) {
-  if (hex === currentAccent) return
-  currentAccent = hex
+/** Colour the page with a chapter's accent. Undefined → back to the subject colours. */
+export function applyChapterAccent(accent?: ChapterAccent) {
+  if (accent === currentAccent) return
+  currentAccent = accent
   reapplyChapterAccent()
 }

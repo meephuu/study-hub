@@ -126,7 +126,8 @@ export const ChapterFrontmatterSchema = z
     subtitle: z.string().min(1),
     blurb: z.string().optional(),
     lang: Lang.optional(),
-    accent: Hex.optional(),
+    /** one hex, or a pastel highlighter band + a dark ink for text on white (styles/themes.ts ChapterAccent) */
+    accent: z.union([Hex, z.object({ band: Hex, ink: Hex }).strict()]).optional(),
     sources: z.array(SourceRef).optional(),
     /** estimated reading time (plan generator) */
     minutes: z.number().int().min(1).max(240),

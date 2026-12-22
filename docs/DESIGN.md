@@ -230,7 +230,7 @@ title: "Part 2: Question–Response"
 subtitle: Part 2              # short menu name
 blurb: Wh-questions, yes/no, statements, and the distractor patterns
 lang: th                      # optional override
-accent: "#2e9e4f"             # optional per-chapter accent
+accent: "#2e9e4f"             # optional per-chapter accent; or { band: "#a8edc0", ink: "#2a6a46" } = pastel highlighter (also the dark-mode ink) + dark ink for white
 sources: [{ ref: ets-lr, at: "Part 2 description" }]   # refs into subject sources
 minutes: 25                   # estimated reading time (plan generator)
 status: ready                 # draft | ready (draft shows as "coming soon")
