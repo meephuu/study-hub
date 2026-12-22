@@ -5,12 +5,219 @@ group: lesson
 title: "NumPy and pandas"
 subtitle: "p1 · NumPy, pandas"
 blurb: "Array shapes, broadcasting, vectorised code, and loading and cleaning a table"
-minutes: 40
-status: draft
+sources: [{ ref: numpy-docs, at: "NumPy: the absolute basics for beginners; Broadcasting" }, { ref: pandas-docs, at: "10 minutes to pandas; Working with missing data" }]
+minutes: 45
+status: ready
 ---
 
-Not written yet. Planned:
+สองเครื่องมือที่ใช้ทุกวันใน ML: **NumPy** เก็บตัวเลขเป็น vector และ matrix ส่วน **pandas** เก็บตารางที่มีชื่อคอลัมน์ <mark>ถ้าอ่าน **shape** ออก โค้ด ML ส่วนใหญ่จะอ่านรู้เรื่อง</mark>
 
-- arrays, shapes, axis, broadcasting
-- loops vs vectorised code
-- DataFrame: load, filter, group, missing values
+เปิด Google Colab หรือ Jupyter แล้วพิมพ์ตามไปด้วย จะจำได้ดีกว่าอ่านอย่างเดียว
+
+## Arrays and shapes
+
+```python
+import numpy as np
+
+x = np.array([1, 2, 3])
+X = np.array([[1, 2, 3],
+              [4, 5, 6]])
+
+print(x.shape)     # (3,)
+print(X.shape)     # (2, 3)
+print(X[0, 2])     # 3
+print(X[:, 1])     # [2 5]
+```
+
+- `X.shape` คือ (แถว, คอลัมน์) และใน ML เกือบทุกที่คือ **(จำนวนข้อมูล, จำนวน feature)**
+- `X[:, 1]` อ่านว่า "ทุกแถว คอลัมน์ที่ 1" นับจาก 0
+
+<Warn title="(3,) ไม่ใช่ (3, 1)">
+
+`(3,)` คือ vector มิติเดียว `(3, 1)` คือ matrix ที่มี 3 แถว 1 คอลัมน์ บวกกันแล้วอาจได้ผลที่ไม่คาดคิด (ลองใน widget ด้านล่าง) เปลี่ยนรูปด้วย `x.reshape(-1, 1)` โดย `-1` แปลว่า "คำนวณให้หน่อย"
+
+</Warn>
+
+## Axis: which direction disappears
+
+<mark>`axis=0` ยุบ**แถว** เหลือค่าต่อคอลัมน์ · `axis=1` ยุบ**คอลัมน์** เหลือค่าต่อแถว</mark> จำว่า axis ที่ใส่คือ axis ที่**หายไป**จาก shape
+
+<AxisLab />
+
+```python
+print(X.sum())          # 21
+print(X.sum(axis=0))    # [5 7 9]
+print(X.mean(axis=1))   # [2. 5.]
+```
+
+## No loops: vectorised code
+
+แทนที่จะวนลูปทีละตัว ให้สั่งทั้ง array พร้อมกัน สั้นกว่า และเร็วกว่ามาก เพราะ NumPy วนลูปในโค้ดที่ compile แล้ว
+
+<Compare>
+
+<CompareItem title="แบบลูป">
+
+```python fragment
+total = 0
+for i in range(len(w)):
+    total += w[i] * x[i]
+```
+
+</CompareItem>
+
+<CompareItem title="แบบ vectorised">
+
+```python fragment
+total = w @ x
+```
+
+</CompareItem>
+
+</Compare>
+
+`@` คือ dot product หรือการคูณ matrix ส่วน `*` คือคูณ**ทีละตำแหน่ง** สองอันนี้ไม่เหมือนกัน
+
+```python
+import numpy as np
+
+w = np.array([0.5, -1.0, 2.0])
+x = np.array([1, 2, 3])
+
+print(w * x)          # [ 0.5 -2.   6. ]
+print(w @ x)          # 4.5
+print(x[x > 1])       # [2 3]
+print((x > 1).sum())  # 2
+```
+
+บรรทัดสุดท้ายเป็นท่าที่ใช้บ่อย: `True` นับเป็น 1 จึงใช้นับจำนวนที่ตรงเงื่อนไขได้ เช่น `(y_pred == y).mean()` คือ accuracy
+
+## Broadcasting: stretching to fit
+
+<Def title="Broadcasting">
+
+เมื่อ shape ไม่เท่ากัน NumPy จะยืดตัวที่เล็กกว่าให้เอง โดยเทียบ shape **จากขวาไปซ้าย** แต่ละตำแหน่งต้อง**เท่ากัน** หรือตัวใดตัวหนึ่ง**เป็น 1** ไม่อย่างนั้นจะ error
+
+</Def>
+
+<BroadcastLab />
+
+ตัวอย่างที่ใช้จริง: ลบค่าเฉลี่ยออกจากทุกคอลัมน์
+
+```python
+X = np.array([[1., 10.],
+              [2., 20.],
+              [3., 60.]])
+
+mean = X.mean(axis=0)
+print(mean)            # [ 2. 30.]
+print((X - mean)[2])   # [ 1. 30.]
+```
+
+`X` คือ `(3, 2)` และ `mean` คือ `(2,)` จึงยืดเป็น `(3, 2)` ให้เอง
+
+## pandas: a table with names
+
+```python
+import pandas as pd
+
+df = pd.DataFrame({
+    "area":  [30, 45, 28, 60, 35],
+    "rooms": [1, 2, 1, 2, None],
+    "zone":  ["A", "B", "A", "B", "A"],
+    "price": [2.1, 4.0, 1.9, 5.2, 2.4],
+})
+print(df.head(3))
+```
+
+```text
+   area  rooms zone  price
+0    30    1.0    A    2.1
+1    45    2.0    B    4.0
+2    28    1.0    A    1.9
+```
+
+(ราคาเป็นล้านบาท ข้อมูลสมมติ) ของจริงมักเริ่มจาก `pd.read_csv("file.csv")`
+
+| อยากทำ | เขียน |
+|---|---|
+| ดูภาพรวม | `df.info()` และ `df.describe()` |
+| หนึ่งคอลัมน์ | `df["price"]` |
+| หลายคอลัมน์ | `df[["area", "price"]]` |
+| กรองแถว | `df[df["area"] > 40]` |
+| คอลัมน์ใหม่ | `df["per_m2"] = df["price"] / df["area"]` |
+| เรียง | `df.sort_values("price")` |
+
+### Group and summarise
+
+```python
+print(df.groupby("zone")["price"].mean().round(2))
+```
+
+```text
+zone
+A    2.13
+B    4.60
+Name: price, dtype: float64
+```
+
+อ่านว่า "แบ่งกลุ่มตาม zone แล้วหาค่าเฉลี่ยราคาของแต่ละกลุ่ม" ท่านี้ใช้บ่อยมากในวิชา Data Science
+
+### Missing values
+
+```python
+print(df["rooms"].isna().sum())   # 1
+
+mid = df["rooms"].median()
+df["rooms"] = df["rooms"].fillna(mid)
+print(df["rooms"].tolist())       # [1.0, 2.0, 1.0, 2.0, 1.5]
+```
+
+ทางเลือกคือ**ลบแถวทิ้ง** (`df.dropna()`) หรือ**เติมค่า** (`fillna`) เลือกแบบไหนมีผลต่อ model เรื่องนี้ต่อในบท d1
+
+<Warn title="std ของ NumPy กับ pandas ไม่เท่ากัน">
+
+NumPy หารด้วย $n$ แต่ pandas หารด้วย $n-1$ ข้อมูลเดียวกันจึงได้คนละค่า
+
+```python
+s = [52, 58, 71, 79]
+print(round(float(np.std(s)), 2))         # 10.61
+print(round(float(pd.Series(s).std()), 2)) # 12.25
+```
+
+</Warn>
+
+## From table to model
+
+model ต้องการ `X` เป็นตัวเลขล้วน shape `(n, features)` และ `y` shape `(n,)`
+
+```python
+X = df[["area", "rooms"]].to_numpy()
+y = df["price"].to_numpy()
+print(X.shape, y.shape)   # (5, 2) (5,)
+```
+
+<Tip title="โค้ดพังเรื่อง shape ให้ print ก่อน">
+
+ใส่ `print(X.shape)` หลังทุกบรรทัดที่สงสัย เร็วกว่านั่งเดามาก
+
+</Tip>
+
+## Summary
+
+| Idea | Remember |
+|---|---|
+| shape | (ข้อมูล, feature) |
+| `axis=0` / `axis=1` | ยุบแถว / ยุบคอลัมน์ |
+| `*` / `@` | ทีละตำแหน่ง / dot product |
+| Broadcasting | เทียบจากขวา ต้องเท่ากันหรือเป็น 1 |
+| `groupby` | แบ่งกลุ่ม แล้วสรุป |
+| `isna().sum()` | นับค่าที่หาย |
+
+<Tip>
+
+บทถัดไป: **c1 Linear regression** model แรกของเรา ใช้ทุกอย่างที่ทบทวนมา
+
+</Tip>
+
+<QuizSet id="p1-numpy-pandas" />

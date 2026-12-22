@@ -5,12 +5,133 @@ group: lesson
 title: "Derivatives and gradients"
 subtitle: "m2 · Derivatives"
 blurb: "Refresher: slope, partial derivatives, the gradient and the chain rule"
-minutes: 35
-status: draft
+sources: [{ ref: mml-book, at: "5.1 Differentiation of Univariate Functions; 5.2 Partial Differentiation and Gradients" }]
+minutes: 40
+status: ready
 ---
 
-Not written yet. Planned:
+ตอน train เราอยากรู้คำตอบของคำถามเดียว: <mark>ถ้าขยับตัวเลขตัวนี้**นิดเดียว** loss จะเพิ่มหรือลด และมากแค่ไหน</mark> **อนุพันธ์ (derivative)** คือคำตอบนั้น
 
-- derivative = slope
-- partial derivatives and the gradient
-- chain rule, step by step
+## Derivative = slope
+
+<Def title="Derivative">
+
+ความชันของกราฟ ณ จุดหนึ่ง บอกว่า output เปลี่ยนเร็วแค่ไหนเมื่อ input ขยับ
+
+$$
+f'(x) = \frac{df}{dx} = \lim_{h\to0}\frac{f(x+h)-f(x)}{h}
+$$
+
+</Def>
+
+<SlopeLab />
+
+ถ้าอยากให้ค่า $f$ **ลดลง** ให้เดิน**สวนทางกับเครื่องหมายของความชัน** แค่นี้คือหัวใจของการ train ทั้งหมด (บท c2)
+
+### The rules you need
+
+| Function | Derivative | Example |
+|---|---|---|
+| ค่าคงที่ $c$ | $0$ | $7 \to 0$ |
+| $x^n$ | $n x^{n-1}$ | $x^2 \to 2x$ |
+| $c\,f(x)$ | $c\,f'(x)$ | $5x^2 \to 10x$ |
+| $f+g$ | $f'+g'$ | $x^2+3x \to 2x+3$ |
+| $e^x$ | $e^x$ | |
+| $\ln x$ | $1/x$ | |
+
+## Chain rule: slopes multiply
+
+ฟังก์ชันใน ML ซ้อนกันเป็นชั้น เช่น คูณ แล้วบวก แล้วยกกำลังสอง **chain rule** บอกให้หาความชันทีละชั้น แล้ว**คูณกัน**
+
+<Def title="Chain rule">
+
+ถ้า $y$ ขึ้นกับ $u$ และ $u$ ขึ้นกับ $x$
+
+$$
+\frac{dy}{dx} = \frac{dy}{du}\cdot\frac{du}{dx}
+$$
+
+</Def>
+
+คิดเหมือนเกียร์: หมุน $x$ หนึ่งหน่วย $u$ หมุน 3 หน่วย และทุกหนึ่งหน่วยของ $u$ ทำให้ $y$ หมุน 8 หน่วย รวมแล้ว $y$ หมุน $3\times8=24$ หน่วย
+
+<ChainRuleGraph />
+
+<Example title="Chain rule กับ loss จริง">
+
+model $\hat{y}=wx+b$ loss $L=(\hat{y}-y)^2$ ตอนนี้ $w=2,\ b=1$ ข้อมูลคือ $x=3,\ y=10$ หา $\dfrac{dL}{dw}$
+
+<Solution>
+
+1. ไปข้างหน้า: $\hat{y}=2(3)+1=7$ และ $L=(7-10)^2=9$
+2. ชั้นนอก: $\dfrac{dL}{d\hat{y}}=2(\hat{y}-y)=2(-3)=-6$
+3. ชั้นใน: $\dfrac{d\hat{y}}{dw}=x=3$
+4. คูณกัน: $\dfrac{dL}{dw}=-6\times3=-18$
+
+ค่าติดลบแปลว่า**เพิ่ม $w$ แล้ว loss ลด** สมเหตุสมผล เพราะเราทาย 7 ต่ำกว่าคำตอบ 10
+
+</Solution>
+
+</Example>
+
+## Partial derivatives: one knob at a time
+
+model มีตัวเลขให้ปรับหลายตัว **partial derivative** $\dfrac{\partial f}{\partial x}$ คืออนุพันธ์เทียบกับ $x$ โดย<mark>ทำเหมือนตัวแปรอื่น**เป็นค่าคงที่**</mark>
+
+สัญลักษณ์ $\partial$ อ่านว่า "partial" ใช้แทน $d$ เมื่อมีหลายตัวแปร
+
+<Example title="Partial derivatives">
+
+$f(x,y)=x^2+3y^2$ หา partial derivative ทั้งสองตัวที่จุด $(2,1)$
+
+<Solution>
+
+- มอง $y$ เป็นค่าคงที่: $\dfrac{\partial f}{\partial x}=2x=4$
+- มอง $x$ เป็นค่าคงที่: $\dfrac{\partial f}{\partial y}=6y=6$
+
+</Solution>
+
+</Example>
+
+## The gradient: all slopes in one vector
+
+<Def title="Gradient">
+
+เอา partial derivative ของทุกตัวแปรมารวมเป็น vector
+
+$$
+\nabla f = \left[\frac{\partial f}{\partial x},\ \frac{\partial f}{\partial y}\right]
+$$
+
+<mark>gradient ชี้ไปทางที่ $f$ **เพิ่มเร็วที่สุด** ดังนั้น $-\nabla f$ คือทางลงที่ชันที่สุด</mark>
+
+</Def>
+
+<GradientField />
+
+ลองแตะที่จุดกลาง: gradient เป็นศูนย์ เพราะอยู่ก้นหลุมแล้ว ไม่มีทางไหนลงได้อีก
+
+<Warn title="Gradient ไม่ได้ชี้ไปที่ก้นหลุมเสมอ">
+
+มันบอกแค่ทางที่ชันที่สุด**ตรงที่ยืนอยู่** ลองแตะที่ $(2,1)$ ลูกศรทางลงไม่ได้ชี้เข้าจุดกลางตรง ๆ จึงต้องเดินทีละก้าวเล็ก ๆ แล้ววัดใหม่
+
+</Warn>
+
+## Summary
+
+| Idea | Remember |
+|---|---|
+| Derivative | ความชัน: ขยับ input แล้ว output เปลี่ยนเร็วแค่ไหน |
+| $x^n$ | $n x^{n-1}$ |
+| Chain rule | คูณความชันของทุกชั้น |
+| $\partial f/\partial x$ | ให้ตัวแปรอื่นเป็นค่าคงที่ |
+| $\nabla f$ | รวมทุก partial เป็น vector ชี้ทางขึ้นที่ชันที่สุด |
+| อยากให้ลดลง | เดินไปทาง $-\nabla f$ |
+
+<Tip>
+
+บทถัดไป: **m3 Probability for ML** เพราะ model หลายตัวตอบเป็น "ความน่าจะเป็น" ไม่ใช่คำตอบเดียว
+
+</Tip>
+
+<QuizSet id="m2-derivatives-gradients" />

@@ -5,12 +5,131 @@ group: lesson
 title: "Probability for ML"
 subtitle: "m3 · Probability"
 blurb: "Refresher: conditional probability, Bayes, mean and variance, and log"
-minutes: 30
-status: draft
+sources: [{ ref: mml-book, at: "6.2 Discrete and Continuous Probabilities; 6.3 Sum Rule, Product Rule, and Bayes' Theorem; 6.4 Summary Statistics; 6.5 Gaussian Distribution" }]
+minutes: 35
+status: ready
 ---
 
-Not written yet. Planned:
+model ที่ดีไม่ได้ตอบแค่ "spam" แต่ตอบว่า "น่าจะเป็น spam **92%**" บทนี้ทบทวนความน่าจะเป็นเท่าที่ต้องใช้ในบท classification และ NLP
 
-- conditional probability and Bayes
-- mean, variance, normal distribution
-- why ML uses log
+## The basics
+
+ความน่าจะเป็น $P(A)$ อยู่ระหว่าง 0 ถึง 1 และทุกทางที่เป็นไปได้รวมกันได้ 1 เช่น $P(\text{spam}) = 0.2$ แปลว่า $P(\text{not spam}) = 0.8$
+
+<Def title="Conditional probability">
+
+$P(A \mid B)$ อ่านว่า "ความน่าจะเป็นของ $A$ **เมื่อรู้แล้วว่า** $B$ เกิด" คือมองเฉพาะกลุ่มที่ $B$ เกิด แล้วดูว่าในกลุ่มนั้นมี $A$ กี่ส่วน
+
+$$
+P(A\mid B) = \frac{P(A \text{ and } B)}{P(B)}
+$$
+
+</Def>
+
+<mark>การทำนายทุกอย่างใน ML คือ conditional probability: $P(\text{label} \mid \text{features})$</mark>
+
+## Bayes' theorem: turn the question around
+
+เรารู้จากข้อมูลเก่าว่า *ถ้าเป็น spam* จะมีคำว่า "free" บ่อยแค่ไหน แต่คำถามจริงคือ*ถ้ามีคำว่า "free"* จะเป็น spam หรือไม่ **Bayes' theorem** กลับด้านให้
+
+$$
+P(\text{spam}\mid\text{free}) = \frac{P(\text{free}\mid\text{spam})\;P(\text{spam})}{P(\text{free})}
+$$
+
+ถ้าสูตรทำให้งง ให้**นับหัว**แทน ลองกับอีเมล 1,000 ฉบับ
+
+<BayesGrid />
+
+<Example title="ทำด้วยมือ">
+
+อีเมล 20% เป็น spam คำว่า "free" อยู่ใน spam 60% และในอีเมลปกติ 5% (ตัวเลขสมมติ) เจออีเมลที่มีคำว่า "free" โอกาสเป็น spam เท่าไร
+
+<Solution>
+
+จาก 1,000 ฉบับ
+
+- spam 200 ฉบับ มีคำว่า "free" $0.6\times200=120$
+- ปกติ 800 ฉบับ มีคำว่า "free" $0.05\times800=40$
+
+ในกลุ่มที่มีคำว่า "free" ทั้งหมด $120+40=160$ ฉบับ เป็น spam $\dfrac{120}{160}=75\%$
+
+จากเดิม 20% พอเห็นหลักฐานหนึ่งคำ ความเชื่อขยับเป็น 75%
+
+</Solution>
+
+</Example>
+
+<Warn title="สลับ P(A|B) กับ P(B|A)">
+
+$P(\text{free}\mid\text{spam})=60\%$ แต่ $P(\text{spam}\mid\text{free})=75\%$ เป็นคนละคำถาม กดปุ่ม **Rare spam** ด้านบน: คำนี้อยู่ใน spam ถึง 90% แต่พอ spam มีน้อยมาก อีเมลที่มีคำนี้กลับเป็น spam แค่ราว 8%
+
+</Warn>
+
+## Mean, variance and the normal curve
+
+<Def title="Mean และ variance">
+
+**Mean** $\mu$ คือค่าเฉลี่ย **variance** $\sigma^2$ คือค่าเฉลี่ยของระยะห่างจาก mean ยกกำลังสอง ส่วน **standard deviation** $\sigma$ คือรากของ variance มีหน่วยเดียวกับข้อมูล
+
+</Def>
+
+<Example title="คะแนนสี่คน">
+
+คะแนน 52, 58, 71, 79 หา mean และ standard deviation
+
+<Solution>
+
+- mean $=(52+58+71+79)/4=65$
+- ห่างจาก mean: $-13,\,-7,\,6,\,14$ ยกกำลังสอง: $169,\,49,\,36,\,196$
+- variance $=450/4=112.5$ และ $\sigma=\sqrt{112.5}\approx10.6$
+
+(หารด้วย $n$ บางโปรแกรมหารด้วย $n-1$ ดูบท p1)
+
+</Solution>
+
+</Example>
+
+ข้อมูลหลายอย่างกระจุกรอบค่ากลางเป็นรูประฆัง เรียกว่า **normal distribution** (Gaussian)
+
+<NormalLab />
+
+ใน ML จะเจอตอนสุ่มน้ำหนักเริ่มต้น และตอนปรับ feature ให้มี mean 0 และ $\sigma$ 1 (บท d1)
+
+## Why ML loves log
+
+ความน่าจะเป็นของหลายเหตุการณ์ที่ไม่ขึ้นต่อกัน (independent) ต้อง**คูณกัน** ประโยค 200 คำ คำละ 0.01 ได้ $0.01^{200}$ เล็กจนคอมพิวเตอร์ปัดเป็น **0**
+
+<Def title="Log เปลี่ยนคูณเป็นบวก">
+
+$$
+\ln(a\times b) = \ln a + \ln b
+$$
+
+$0.01^{200}$ กลายเป็น $200\times\ln 0.01 \approx -921$ ซึ่งเก็บได้สบาย และ log ไม่เปลี่ยนอันดับ: ตัวที่มากกว่าก็ยังมากกว่า
+
+</Def>
+
+| $p$ | 1 | 0.9 | 0.5 | 0.1 | 0.01 |
+|---|---|---|---|---|---|
+| $-\ln p$ | 0 | 0.105 | 0.693 | 2.303 | 4.605 |
+
+<mark>$-\ln p$ คือ "ค่าปรับ": มั่นใจแล้วถูก ปรับเกือบ 0 แต่ให้ความน่าจะเป็นคำตอบจริงต่ำ ปรับหนัก</mark> นี่คือ **cross-entropy loss** ที่จะเจอในบท c3
+
+## Summary
+
+| Idea | Remember |
+|---|---|
+| $P(A\mid B)$ | มองเฉพาะกลุ่มที่ $B$ เกิด |
+| Bayes | กลับด้านเงื่อนไข: นับหัวจาก 1,000 คน |
+| Mean / variance | ค่ากลาง / การกระจาย |
+| $\sigma$ | $\mu\pm1\sigma$ ครอบคลุมราว 68% ของ normal |
+| Log | คูณกลายเป็นบวก ตัวเลขไม่เล็กจนหาย |
+| $-\ln p$ | ค่าปรับของคำทำนาย |
+
+<Tip>
+
+บทถัดไป: **p1 NumPy and pandas** เปลี่ยนคณิตศาสตร์ทั้งหมดนี้เป็นโค้ด
+
+</Tip>
+
+<QuizSet id="m3-probability" />

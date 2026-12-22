@@ -5,12 +5,127 @@ group: lesson
 title: "Vectors and matrices"
 subtitle: "m1 · Vectors, matrices"
 blurb: "Refresher: dot product, matrix multiplication and shapes, only the parts ML uses"
-minutes: 30
-status: draft
+sources: [{ ref: mml-book, at: "2.2 Matrices; 2.7 Linear Mappings; 3.1–3.4 norms, inner products, angles" }]
+minutes: 35
+status: ready
 ---
 
-Not written yet. Planned:
+ใน ML ข้อมูลหนึ่งแถวคือ **vector** ข้อมูลทั้งตารางคือ **matrix** และ<mark>เกือบทุก model ตั้งแต่เส้นตรงจนถึง neural network คือการ**คูณ matrix** แล้วทำอะไรต่ออีกนิดหน่อย</mark> บทนี้ทบทวนแค่ส่วนที่ใช้จริง ไม่มี determinant ไม่มี eigenvalue
 
-- vector, dot product and what it measures
-- matrix × vector, matrix × matrix
-- checking shapes
+## Vectors: a list of numbers
+
+<Def title="Vector">
+
+รายการตัวเลขที่เรียงลำดับ มองได้สองแบบ: **ข้อมูลหนึ่งรายการ** เช่น คอนโด $[45, 2, 7]$ = พื้นที่ 45 ตร.ม. 2 ห้องนอน ชั้น 7 หรือ**ลูกศร**จากจุดกำเนิดไปยังพิกัดนั้น
+
+</Def>
+
+บวกและคูณด้วยตัวเลขทำทีละตำแหน่ง: $[1,2]+[3,4]=[4,6]$ และ $2\,[1,2]=[2,4]$
+
+**ความยาว** (norm) มาจากพีทาโกรัส: $\lVert \mathbf{a} \rVert = \sqrt{a_1^2 + a_2^2 + \dots}$ เช่น $\lVert[3,4]\rVert = \sqrt{9+16} = 5$
+
+## Dot product: how much two vectors agree
+
+<Def title="Dot product">
+
+คูณตัวที่ตำแหน่งตรงกัน แล้วบวกทั้งหมด ได้**ตัวเลขตัวเดียว**
+
+$$
+\mathbf{a}\cdot\mathbf{b} = a_1b_1 + a_2b_2 + \dots + a_nb_n = \lVert\mathbf{a}\rVert\,\lVert\mathbf{b}\rVert\cos\theta
+$$
+
+</Def>
+
+สูตรซ้ายไว้คำนวณ สูตรขวาไว้เข้าใจ: เครื่องหมายบอกว่าสองลูกศรชี้ไปทางเดียวกันหรือไม่
+
+<DotProductLab />
+
+<Example title="Dot product สองแบบได้ค่าเท่ากัน">
+
+$\mathbf{a}=[3,4]$ และ $\mathbf{b}=[2,1]$ หา $\mathbf{a}\cdot\mathbf{b}$ และมุมระหว่างกัน
+
+<Solution>
+
+$\mathbf{a}\cdot\mathbf{b} = 3(2)+4(1) = 10$
+
+$\lVert\mathbf{a}\rVert = 5$ และ $\lVert\mathbf{b}\rVert = \sqrt{5} \approx 2.236$ ดังนั้น $\cos\theta = \dfrac{10}{5(2.236)} \approx 0.894$ ได้ $\theta \approx 26.6°$
+
+</Solution>
+
+</Example>
+
+### Where ML uses it
+
+- **ทำนาย:** ราคา = $w_1\times$พื้นที่ $+\,w_2\times$ห้องนอน $+\,\dots$ คือ dot product ของน้ำหนัก $\mathbf{w}$ กับ feature $\mathbf{x}$
+- **วัดความคล้าย:** $\cos\theta$ ของสอง vector เรียกว่า **cosine similarity** ใช้ใน NLP เพื่อดูว่าคำสองคำใกล้กันแค่ไหน (บท t1)
+
+## Matrix multiplication: many dot products
+
+<Def title="Matrix">
+
+ตารางตัวเลข ขนาด (shape) เขียนว่า **แถว × คอลัมน์** ตาราง 100 คอนโดที่มี 3 feature คือ matrix ขนาด $100\times3$
+
+</Def>
+
+<mark>ช่องที่แถว $i$ คอลัมน์ $j$ ของ $AB$ คือ dot product ของ**แถว $i$ ของ $A$** กับ**คอลัมน์ $j$ ของ $B$**</mark>
+
+<MatMulStepper />
+
+<Warn title="AB ไม่เท่ากับ BA">
+
+ลำดับสำคัญเสมอ $AB$ กับ $BA$ มักได้คนละค่า และบางครั้งคูณได้แค่แบบเดียว
+
+</Warn>
+
+## Check the shapes first
+
+ข้อผิดพลาดที่เจอบ่อยที่สุดตอนเขียน neural network คือ shape ไม่ตรง กฎมีข้อเดียว
+
+$$
+(m \times \underline{n})\,(\underline{n} \times p) \;\rightarrow\; (m \times p)
+$$
+
+**ตัวด้านในต้องเท่ากัน** แล้วจะหายไป เหลือตัวด้านนอก
+
+<Example title="Shape ของหนึ่งชั้นใน neural network">
+
+มีข้อมูล 32 แถว แถวละ 4 feature อยู่ใน $X$ ต้องการ output 10 ค่าต่อแถว น้ำหนัก $W$ ต้องมี shape อะไรใน $XW$
+
+<Solution>
+
+$X$ คือ $32\times4$ และผลลัพธ์คือ $32\times10$ ดังนั้น $W$ ต้องเป็น $4\times10$
+
+$(32\times\underline{4})(\underline{4}\times10) \rightarrow 32\times10$ ✔ ทั้งชั้นมีน้ำหนัก $4\times10=40$ ตัว
+
+</Solution>
+
+</Example>
+
+**Transpose** $A^\top$ คือสลับแถวเป็นคอลัมน์ ขนาด $m\times n$ กลายเป็น $n\times m$ ใช้บ่อยเวลาต้องจัด shape ให้ตรง และ dot product เขียนเป็นการคูณ matrix ได้ว่า $\mathbf{a}^\top\mathbf{b}$
+
+## A matrix is a machine that moves points
+
+คูณ vector ด้วย matrix แล้วได้ vector ใหม่ มองว่า matrix **ยืด หมุน หรือเอียง**ทั้งระนาบก็ได้ ลองดูว่าเส้นตรงยังเป็นเส้นตรงเสมอ
+
+<MatrixTransform />
+
+นี่คือเหตุผลที่ neural network ต้องมีมากกว่าการคูณ matrix: คูณกี่ชั้นก็ยังเป็นเส้นตรง ต้องมี activation function มาช่วยงอ (บท n2)
+
+## Summary
+
+| Idea | Remember |
+|---|---|
+| Vector | ข้อมูลหนึ่งแถว หรือลูกศร |
+| Dot product | คูณตำแหน่งเดียวกันแล้วบวก ได้ตัวเลขเดียว |
+| เครื่องหมาย | บวก = ทางเดียวกัน · 0 = ตั้งฉาก · ลบ = สวนทาง |
+| $AB$ | แถวของ $A$ dot คอลัมน์ของ $B$ |
+| Shape | $(m\times n)(n\times p)\rightarrow(m\times p)$ |
+| Transpose | สลับแถวกับคอลัมน์ |
+
+<Tip>
+
+บทถัดไป: **m2 Derivatives and gradients** เครื่องมือที่บอก model ว่าต้องปรับตัวเลขไปทางไหน
+
+</Tip>
+
+<QuizSet id="m1-vectors-matrices" />

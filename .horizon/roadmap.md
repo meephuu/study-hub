@@ -196,8 +196,8 @@ Page plan and Phu's level: src/subjects/ml/NOTES.md. Thai content with English t
 
 - [x] Subject config, roadmap, links, lesson 0 with quiz and deck {tags:ml}
 - [x] Phu: OK the page list {tags:ml}
-- [/] Math refresh and NumPy/pandas lessons (m1–m3, p1) {tags:ml}
-- [ ] Core ML lessons (c1–c6) with widgets {tags:ml,widget}
+- [x] Math refresh and NumPy/pandas lessons (m1–m3, p1) {tags:ml}
+- [/] Core ML lessons (c1–c6) with widgets {tags:ml,widget}
 - [ ] Neural network lessons (n1–n3) {tags:ml,widget}
 - [ ] Data and text warm-ups (d1, t1) {tags:ml}
 - [ ] Reference pages: formulas, code, playground, course map {tags:ml}

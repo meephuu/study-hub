@@ -1,0 +1,101 @@
+{
+  "id": "ml-math",
+  "title": "Math for ML",
+  "lang": "en",
+  "newPerDay": 8,
+  "tags": [
+    "math"
+  ],
+  "status": "ready",
+  "sources": [
+    {
+      "ref": "mml-book"
+    }
+  ],
+  "cards": [
+    {
+      "id": "dot-product",
+      "front": "dot product",
+      "back": "multiply matching positions, then add: one number; large and positive when the vectors point the same way",
+      "meaningTh": "คูณตำแหน่งเดียวกันแล้วบวก"
+    },
+    {
+      "id": "norm",
+      "front": "norm (length of a vector)",
+      "back": "the square root of the sum of the squares",
+      "meaningTh": "ความยาวของ vector"
+    },
+    {
+      "id": "shape-rule",
+      "front": "shape rule for AB",
+      "back": "(m × n)(n × p) gives m × p: the inner sizes must match",
+      "meaningTh": "ตัวด้านในต้องเท่ากันแล้วหายไป"
+    },
+    {
+      "id": "transpose",
+      "front": "transpose",
+      "back": "swap rows and columns: m × n becomes n × m",
+      "meaningTh": "สลับแถวกับคอลัมน์"
+    },
+    {
+      "id": "cosine-similarity",
+      "front": "cosine similarity",
+      "back": "dot product divided by both lengths; 1 = same direction, 0 = perpendicular",
+      "meaningTh": "ความคล้ายจากมุมระหว่าง vector"
+    },
+    {
+      "id": "derivative",
+      "front": "derivative",
+      "back": "the slope: how fast the output changes when the input moves a little",
+      "meaningTh": "ความชัน ณ จุดหนึ่ง"
+    },
+    {
+      "id": "chain-rule",
+      "front": "chain rule",
+      "back": "multiply the slopes of every step along the way",
+      "meaningTh": "คูณความชันของทุกชั้น"
+    },
+    {
+      "id": "partial-derivative",
+      "front": "partial derivative",
+      "back": "the slope for one variable while all others are held fixed",
+      "meaningTh": "อนุพันธ์ที่ให้ตัวแปรอื่นคงที่"
+    },
+    {
+      "id": "gradient",
+      "front": "gradient",
+      "back": "the vector of all partial derivatives; points in the steepest way up",
+      "meaningTh": "vector ของทุก partial ชี้ทางขึ้นที่ชันที่สุด"
+    },
+    {
+      "id": "conditional-probability",
+      "front": "P(A | B)",
+      "back": "the probability of A when we already know B happened",
+      "meaningTh": "ความน่าจะเป็นของ A เมื่อรู้ว่า B เกิด"
+    },
+    {
+      "id": "bayes-theorem",
+      "front": "Bayes' theorem",
+      "back": "P(A | B) = P(B | A) × P(A) / P(B): turns a condition around",
+      "meaningTh": "กลับด้านเงื่อนไข"
+    },
+    {
+      "id": "variance",
+      "front": "variance",
+      "back": "the average squared distance from the mean",
+      "meaningTh": "ค่าเฉลี่ยของระยะห่างจาก mean ยกกำลังสอง"
+    },
+    {
+      "id": "standard-deviation",
+      "front": "standard deviation",
+      "back": "the square root of the variance; same unit as the data",
+      "meaningTh": "รากของ variance"
+    },
+    {
+      "id": "log-rule",
+      "front": "ln(a × b)",
+      "back": "ln a + ln b: products become sums, so tiny probabilities do not vanish",
+      "meaningTh": "log เปลี่ยนคูณเป็นบวก"
+    }
+  ]
+}
