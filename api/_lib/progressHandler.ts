@@ -1,13 +1,13 @@
 /**
  * Cloud save (DESIGN §6.3): one progress file behind a passcode. Framework-free so the Vercel function
- * (api/progress.ts, Vercel Blob) and the Vite dev stand-in (scripts/vite/devCloudSave.ts, memory) share it.
+ * (api/progress.ts, Supabase) and the Vite dev stand-in (scripts/vite/devCloudSave.ts, memory) share it.
  * Files under api/_lib are not deployed as functions (leading underscore).
  *
  *   GET  → { file: ProgressFile | null, savedAt }      read what is saved
  *   PUT  → { file: ProgressFile, savedAt }             merge the upload into what is saved, return the result
  *
  * The passcode comes in the `x-sync-passcode` header and is compared in constant time with SYNC_PASSCODE.
- * Two limits on wrong passcodes: a cheap per-address one in memory, and a shared lockout saved in its own blob
+ * Two limits on wrong passcodes: a cheap per-address one in memory, and a shared lockout saved in its own row
  * (every address, every server instance): LOCK_MAX misses within LOCK_WINDOW_MS lock cloud save for LOCK_MS.
  * The shared one is what makes a short (6-digit) passcode safe: 10 guesses an hour ≈ 11 years for 10^6 codes.
  */
@@ -19,14 +19,14 @@ import type { ProgressFile } from '../../src/lib/store/types.js'
 export const MAX_BYTES = 4_000_000
 export const PASSCODE_HEADER = 'x-sync-passcode'
 
-export interface SavedBlob {
+export interface SavedText {
   text: string
   /** changes on every write; used for compare-and-swap */
   etag: string
 }
 
 export interface ProgressStorage {
-  read(): Promise<SavedBlob | null>
+  read(): Promise<SavedText | null>
   /** write if what is saved still has `etag` (null = nothing saved yet); false when someone else wrote first */
   write(text: string, etag: string | null): Promise<boolean>
 }
@@ -137,7 +137,7 @@ export async function handleProgress(
   deps: {
     passcode: string | undefined
     storage: ProgressStorage | null
-    /** the shared lockout's own blob */
+    /** the shared lockout's own saved file */
     lock: ProgressStorage | null
     limiter: Limiter
     now?: () => number
@@ -147,7 +147,7 @@ export async function handleProgress(
   if (req.method !== 'GET' && req.method !== 'PUT') return err(405, 'method', 'Use GET or PUT.', { allow: 'GET, PUT' })
   if (!req.secure) return err(403, 'https', 'Cloud save only works over HTTPS.')
   if (!deps.passcode || !deps.storage || !deps.lock) {
-    const missing = [!deps.passcode && 'SYNC_PASSCODE', (!deps.storage || !deps.lock) && 'Blob store'].filter(Boolean).join(' and ')
+    const missing = [!deps.passcode && 'SYNC_PASSCODE', (!deps.storage || !deps.lock) && 'SUPABASE_URL or SUPABASE_SECRET_KEY'].filter(Boolean).join(' and ')
     return err(503, 'not-configured', `Cloud save is not set up on the server (missing: ${missing}).`)
   }
 
@@ -199,7 +199,7 @@ export async function handleProgress(
 
 /** In-memory storage for the dev stand-in and tests. */
 export function createMemoryStorage(): ProgressStorage & { peek(): string | null } {
-  let saved: SavedBlob | null = null
+  let saved: SavedText | null = null
   let n = 0
   return {
     async read() {

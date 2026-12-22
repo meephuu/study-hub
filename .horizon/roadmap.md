@@ -172,7 +172,7 @@ Design approved by Phu 2026-12-21; built 2026-12-21 (local, not pushed). Full sp
 
 ## Cloud save (passcode) {status:active}
 
-Progress saved online (one private Vercel Blob file behind a passcode) and merged across laptop and phone; docs/DESIGN.md §6.3. Replaces the Supabase login plan for now (kept as §6.3b).
+Progress saved online (one private file in Supabase behind a passcode; moved off Vercel Blob 2026-12-22) and merged across laptop and phone; docs/DESIGN.md §6.3. Replaces the Supabase login plan for now (kept as §6.3b).
 
 - [x] /api/progress function: passcode check, rate limit, size limit, server-side merge with compare-and-swap {tags:sync}
 - [x] Dev stand-in for npm run dev (in-memory) {tags:sync}
@@ -180,7 +180,9 @@ Progress saved online (one private Vercel Blob file behind a passcode) and merge
 - [x] Settings → Cloud save box (passcode, status, errors) {tags:sync}
 - [x] Shared lockout for a 6-digit passcode (10 wrong an hour → 1 h lock) {tags:sync}
 - [x] Unit tests: two devices merging, wrong passcode, offline, not configured, race {tags:sync}
-- [ ] Phu: connect a Vercel Blob store and set SYNC_PASSCODE in Vercel {tags:sync}
+- [x] Phu: connect a Vercel Blob store and set SYNC_PASSCODE in Vercel {tags:sync}
+- [x] Move storage from Vercel Blob to a Supabase table; cap retries; scrolling no longer triggers saves {tags:sync}
+- [ ] Phu: create the Supabase project, run supabase/cloud-save.sql, add SUPABASE_URL and SUPABASE_SECRET_KEY in Vercel {tags:sync}
 - [ ] Push, then test on the live site: laptop + phone merging {tags:sync}
 
 ## TOEIC · Practice tests (later) {status:planned}

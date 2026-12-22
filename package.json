@@ -20,7 +20,6 @@
   },
   "dependencies": {
     "@fontsource/google-sans": "^5.3.5",
-    "@vercel/blob": "^3.0.1",
     "katex": "~0.16.47",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

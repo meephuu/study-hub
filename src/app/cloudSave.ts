@@ -3,7 +3,7 @@ import { useSyncExternalStore } from 'react'
 import { ProgressFileSchema } from '@/lib/content/schemas'
 import { store, type ProgressFile } from '@/lib/store'
 import { createCloudSave } from '@/lib/sync/cloudSave'
-import { SETTINGS_NS } from './ui'
+import { NAV_NS, SETTINGS_NS } from './ui'
 
 export const cloudSave = createCloudSave({
   store,
@@ -14,6 +14,8 @@ export const cloudSave = createCloudSave({
   },
   // "Last backup" describes this browser's own downloads
   keepLocal: [[SETTINGS_NS, 'lastBackupAt']],
+  // where you were (scroll position, last page, last chapter) changes all the time while reading
+  quiet: (ns, key) => ns === NAV_NS || (ns.endsWith('/summary') && (key === 'last' || key.startsWith('pos:'))),
 })
 
 /** save on open, when the tab comes back after a while, when back online; save a waiting change when hidden */

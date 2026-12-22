@@ -68,6 +68,12 @@ export interface ImportReport {
   logEntriesAdded: number
 }
 
+/** what changed, when known: one record's key; `external` = another tab wrote it */
+export interface StoreChange {
+  key?: string
+  external?: boolean
+}
+
 export interface ProgressStore {
   get<T>(ns: Namespace, key: string): T | undefined
   set<T>(ns: Namespace, key: string, value: T): void
@@ -76,8 +82,8 @@ export interface ProgressStore {
   append<T>(ns: Namespace, log: string, entry: T): LogRecord<T>
   readLog<T>(ns: Namespace, log: string): LogRecord<T>[]
   subscribe(ns: Namespace, listener: () => void): () => void
-  /** called (synchronously) whenever any namespace changes, this tab or another; used by cloud save */
-  onAnyChange(listener: (ns: string) => void): () => void
+  /** called (synchronously) whenever any namespace changes; used by cloud save */
+  onAnyChange(listener: (ns: string, change: StoreChange) => void): () => void
   /** changes each time anything in the namespace changes (for memoised selectors) */
   version(ns: Namespace): number
   batch(fn: () => void): void

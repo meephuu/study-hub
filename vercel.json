@@ -2,5 +2,6 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "framework": "vite",
+  "regions": ["sin1"],
   "rewrites": [{ "source": "/((?!assets/|api/).*)", "destination": "/index.html" }]
 }

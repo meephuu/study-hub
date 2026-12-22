@@ -1,46 +1,21 @@
 /**
  * Vercel function: cloud save of the progress file (DESIGN §6.3). Logic in ./_lib/progressHandler.ts.
- * Needs SYNC_PASSCODE (Phu's passcode) and a connected Vercel Blob store, which adds BLOB_READ_WRITE_TOKEN
- * (token) or BLOB_STORE_ID (newer stores, signed in with Vercel's OIDC token); @vercel/blob reads either. The file is a private blob; only this function can read it.
+ * Needs SYNC_PASSCODE (Phu's passcode), SUPABASE_URL and SUPABASE_SECRET_KEY, and the table from
+ * supabase/cloud-save.sql. The secret key stays on the server; browsers only ever talk to this function.
  */
-import { BlobPreconditionFailedError, get, put } from '@vercel/blob'
-import { createLimiter, handleProgress, PASSCODE_HEADER, type ProgressStorage } from './_lib/progressHandler.js'
+import { createLimiter, handleProgress, PASSCODE_HEADER } from './_lib/progressHandler.js'
+import { createSupabaseStorage } from './_lib/supabaseStorage.js'
 
 // preview deploys keep their own copy, like their own browser storage (DESIGN §8)
 const env = process.env.VERCEL_ENV ?? 'production'
 const suffix = env === 'production' ? '' : `-${env}`
-const PATHNAME = `study-hub/progress${suffix}.json`
-const LOCK_PATHNAME = `study-hub/lock${suffix}.json`
 const limiter = createLimiter()
 
-const blobStorage = (pathname: string): ProgressStorage => ({
-  async read() {
-    const res = await get(pathname, { access: 'private', useCache: false })
-    if (!res || res.statusCode !== 200) return null
-    return { text: await new Response(res.stream).text(), etag: res.blob.etag }
-  },
-  async write(text, etag) {
-    try {
-      await put(pathname, text, {
-        access: 'private',
-        contentType: 'application/json',
-        addRandomSuffix: false,
-        cacheControlMaxAge: 60,
-        ...(etag ? { ifMatch: etag } : { allowOverwrite: false }),
-      })
-      return true
-    } catch (e) {
-      // someone wrote first (etag changed), or the first file was created meanwhile
-      if (e instanceof BlobPreconditionFailedError) return false
-      if (!etag && e instanceof Error && /exist/i.test(e.message)) return false
-      throw e
-    }
-  },
-})
-const progressBlob = blobStorage(PATHNAME)
-const lockBlob = blobStorage(LOCK_PATHNAME)
-
-const hasBlob = () => !!(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID)
+const url = process.env.SUPABASE_URL
+const secretKey = process.env.SUPABASE_SECRET_KEY
+const file = (name: string) => (url && secretKey ? createSupabaseStorage({ url, secretKey, path: `study-hub/${name}${suffix}.json` }) : null)
+const progressFile = file('progress')
+const lockFile = file('lock')
 
 async function handle(request: Request): Promise<Response> {
   try {
@@ -63,8 +38,8 @@ async function respond(request: Request): Promise<Response> {
     },
     {
       passcode: process.env.SYNC_PASSCODE,
-      storage: hasBlob() ? progressBlob : null,
-      lock: hasBlob() ? lockBlob : null,
+      storage: progressFile,
+      lock: lockFile,
       limiter,
     },
   )

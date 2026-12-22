@@ -11,6 +11,7 @@ import type {
   ProgressFile,
   ProgressStore,
   StorageAdapter,
+  StoreChange,
   StoredRecord,
 } from './types'
 
@@ -57,7 +58,7 @@ export function createStore(adapter: StorageAdapter): ProgressStore {
   const logs = new Map<string, LogRecord[]>()
   const versions = new Map<string, number>()
   const listeners = new Map<string, Set<() => void>>()
-  const anyListeners = new Set<(ns: string) => void>()
+  const anyListeners = new Set<(ns: string, change: StoreChange) => void>()
   const dirtyNs = new Set<string>()
   const dirtyLogs = new Set<string>()
   const registry: [string, NamespaceMigrations][] = []
@@ -127,9 +128,9 @@ export function createStore(adapter: StorageAdapter): ProgressStore {
     dirtyLogs.clear()
   }
 
-  function notify(ns: string) {
+  function notify(ns: string, change: StoreChange = {}) {
     versions.set(ns, (versions.get(ns) ?? 0) + 1)
-    anyListeners.forEach((l) => l(ns))
+    anyListeners.forEach((l) => l(ns, change))
     if (batchDepth > 0) {
       pendingNotify.add(ns)
       return
@@ -137,24 +138,24 @@ export function createStore(adapter: StorageAdapter): ProgressStore {
     listeners.get(ns)?.forEach((l) => l())
   }
 
-  function changed(ns: string) {
+  function changed(ns: string, key?: string) {
     dirtyNs.add(ns)
     scheduleFlush()
-    notify(ns)
+    notify(ns, { key })
   }
 
   function writeRecord(ns: string, key: string, rec: StoredRecord) {
     const d = load(ns)
     // replace the records object so snapshots taken by React stay immutable
     d.records = { ...d.records, [key]: rec }
-    changed(ns)
+    changed(ns, key)
   }
 
   adapter.onExternalChange?.((ns) => {
     // another tab wrote this namespace: drop our copy and re-read
     cache.delete(ns)
     for (const k of [...logs.keys()]) if (k.startsWith(ns + '\u0000')) logs.delete(k)
-    notify(ns)
+    notify(ns, { external: true })
   })
 
   if (typeof window !== 'undefined') {
@@ -198,7 +199,7 @@ export function createStore(adapter: StorageAdapter): ProgressStore {
       set.add(listener)
       return () => set!.delete(listener)
     },
-    onAnyChange(listener: (ns: string) => void) {
+    onAnyChange(listener: (ns: string, change: StoreChange) => void) {
       anyListeners.add(listener)
       return () => anyListeners.delete(listener)
     },
