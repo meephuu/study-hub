@@ -1,0 +1,158 @@
+{
+  "id": "n3-pytorch",
+  "title": "PyTorch check",
+  "topic": "neural/pytorch",
+  "chapter": "n3-pytorch",
+  "status": "ready",
+  "sources": [
+    {
+      "ref": "pytorch-tutorials"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "ลำดับใดถูกต้องสำหรับหนึ่งก้าวของการ train",
+      "choices": [
+        "pred → loss → zero_grad → backward → step",
+        "backward → pred → step → zero_grad",
+        "pred → step → loss → backward",
+        "zero_grad → backward → pred → loss"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "ต้องทายและมี loss ก่อนจึง backward ได้ และต้องล้าง gradient เก่าก่อน backward\n\n- backward ก่อน pred ไม่มี loss ให้ย้อน\n- step ก่อน backward คือก้าวด้วย gradient เก่า",
+      "tags": [
+        "training loop"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q02",
+      "prompt": "ลืม `optimizer.zero_grad()` จะเกิดอะไร",
+      "choices": [
+        "โค้ด error ทันที",
+        "weight กลับเป็น 0",
+        "ไม่มีผลอะไร",
+        "gradient สะสมจากทุกก้าวก่อนหน้า ทำให้ก้าวผิด"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "PyTorch **บวก** gradient ใหม่เข้ากับของเก่าใน `.grad`\n\n- ไม่ error จึงหาบั๊กยาก\n- weight ไม่ถูกล้าง\n- มีผลชัดเจน เช่น loss แกว่ง",
+      "tags": [
+        "training loop"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q03",
+      "prompt": "`x = torch.tensor(2.0, requires_grad=True); y = x**3; y.backward()` ค่า `x.grad` คือเท่าไร",
+      "choices": [
+        "`8.`",
+        "`6.`",
+        "`12.`",
+        "`2.`"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "$3x^2=3(4)=12$\n\n- 8 คือค่า $y$\n- 6 คือ $3x$ ลืมยกกำลังสอง\n- 2 คือค่า $x$",
+      "tags": [
+        "autograd"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q04",
+      "prompt": "ใช้ `nn.CrossEntropyLoss` ชั้นสุดท้ายของ model ควรเป็นอะไร",
+      "choices": [
+        "`nn.Linear` ตามด้วย `nn.Softmax`",
+        "`nn.Linear` แล้วจบ",
+        "`nn.Linear` ตามด้วย `nn.ReLU`",
+        "`nn.Linear` ตามด้วย argmax"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "loss ตัวนี้รับ logit ดิบและทำ softmax ให้เอง\n\n- softmax ซ้ำทำให้ gradient เล็กลง เรียนช้า\n- ReLU ตัดคะแนนติดลบทิ้ง\n- argmax หา gradient ไม่ได้",
+      "tags": [
+        "loss"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q05",
+      "prompt": "`torch.no_grad()` ใช้ตอนไหน เพราะอะไร",
+      "choices": [
+        "ตอน train เพื่อให้เร็วขึ้น",
+        "ตอนทาย เพราะไม่ต้องเก็บค่าไว้หา gradient",
+        "ก่อน `backward()` เสมอ",
+        "เพื่อล้าง gradient เก่า"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "ประหยัดหน่วยความจำและเวลา\n\n- ใช้ตอน train แล้วจะไม่มี gradient ให้เรียน\n- `backward()` จะ error ถ้าไม่มีการเก็บค่า\n- การล้างคือ `zero_grad()`",
+      "tags": [
+        "inference"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q06",
+      "prompt": "`nn.Linear(100, 20)` มี parameter กี่ตัว",
+      "choices": [
+        "2,020",
+        "2,000",
+        "2,100",
+        "120"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "$100\\times20=2000$ weights บวก 20 biases\n\n- 2,000 ลืม bias\n- 2,100 บวก bias ตามจำนวน input\n- 120 คือ input + output",
+      "tags": [
+        "model"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q07",
+      "prompt": "model ที่มี dropout ให้คำตอบไม่เหมือนกันทุกครั้งที่ทายรูปเดิม ลืมอะไร",
+      "choices": [
+        "`model.train()`",
+        "`loss.backward()`",
+        "`optimizer.step()`",
+        "`model.eval()`"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "`eval()` ปิดการสุ่มของ dropout ตอนใช้งาน\n\n- `train()` คือโหมดที่เปิด dropout\n- อีกสองคำสั่งใช้ตอนเรียนเท่านั้น",
+      "tags": [
+        "inference"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q08",
+      "prompt": "ข้อมูล train 1,437 รูป batch size 64 หนึ่ง epoch มีกี่ก้าว (ใช้ batch สุดท้ายที่ไม่เต็มด้วย)",
+      "choices": [
+        "22",
+        "64",
+        "23",
+        "1,437"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "$1437/64\\approx22.45$ ปัดขึ้นเป็น 23\n\n- 22 คือเมื่อทิ้ง batch สุดท้าย\n- 64 คือ batch size\n- 1,437 คือจำนวนรูป",
+      "tags": [
+        "training loop"
+      ],
+      "difficulty": 1
+    }
+  ]
+}

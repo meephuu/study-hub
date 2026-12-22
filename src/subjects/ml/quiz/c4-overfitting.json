@@ -36,12 +36,12 @@
       "prompt": "train error 0.40 validation error 0.42 (เป้าคือ 0.10) ปัญหาคืออะไร",
       "choices": [
         "Overfitting",
-        "Underfitting",
         "ข้อมูลรั่ว",
+        "Underfitting",
         "ไม่มีปัญหา"
       ],
       "answer": [
-        1
+        2
       ],
       "explanation": "แย่ทั้งคู่และใกล้กัน คือ model **ง่ายเกินไป**\n\n- overfitting จะมี train error ต่ำ\n- ข้อมูลรั่วมักทำให้คะแนนดีเกินจริง\n- ยังไกลจากเป้ามาก",
       "tags": [
@@ -53,13 +53,13 @@
       "id": "q03",
       "prompt": "5-fold cross-validation train model กี่ครั้ง และแต่ละครั้งใช้ข้อมูลกี่ส่วนในการ train",
       "choices": [
+        "5 ครั้ง ใช้ 80%",
         "1 ครั้ง ใช้ 100%",
         "5 ครั้ง ใช้ 20%",
-        "5 ครั้ง ใช้ 80%",
         "4 ครั้ง ใช้ 80%"
       ],
       "answer": [
-        2
+        0
       ],
       "explanation": "แต่ละรอบเก็บ 1 ใน 5 ไว้ตรวจ train ด้วย 4 ใน 5\n\n- 20% คือส่วนที่ใช้ตรวจ\n- ทุกส่วนต้องได้เป็นตัวตรวจ จึงต้อง 5 ครั้ง ไม่ใช่ 4\n- ครั้งเดียว 100% ไม่เหลืออะไรให้ตรวจ",
       "tags": [
@@ -89,13 +89,13 @@
       "id": "q05",
       "prompt": "อยากให้ model ตัด feature ที่ไม่สำคัญทิ้งเอง (weight = 0) ใช้อะไร",
       "choices": [
-        "L2 (Ridge)",
         "L1 (Lasso)",
+        "L2 (Ridge)",
         "เพิ่ม learning rate",
         "เพิ่ม degree"
       ],
       "answer": [
-        1
+        0
       ],
       "explanation": "L1 ดันบาง weight ให้เป็น 0 พอดี\n\n- L2 ทำให้เล็กลง แต่มักไม่เป็น 0 พอดี\n- learning rate เปลี่ยนความเร็ว ไม่ได้เลือก feature\n- degree สูงขึ้นเพิ่ม feature",
       "tags": [
@@ -108,12 +108,12 @@
       "prompt": "ระหว่าง train validation loss ต่ำสุดที่ epoch 12 แล้วเพิ่มขึ้นเรื่อย ๆ ส่วน train loss ยังลด ควรใช้ weight จาก epoch ไหน",
       "choices": [
         "epoch สุดท้าย เพราะ train loss ต่ำสุด",
-        "epoch 12",
         "epoch 1",
-        "ค่าเฉลี่ยของทุก epoch"
+        "ค่าเฉลี่ยของทุก epoch",
+        "epoch 12"
       ],
       "answer": [
-        1
+        3
       ],
       "explanation": "นี่คือ early stopping: ใช้จุดที่ทำข้อมูลใหม่ได้ดีที่สุด\n\n- train loss ต่ำสุดไม่ได้แปลว่าดีกับข้อมูลใหม่\n- epoch 1 ยังเรียนไม่พอ\n- การเฉลี่ยรวมช่วงที่ overfit เข้าไปด้วย",
       "tags": [
@@ -126,12 +126,12 @@
       "prompt": "ใน `LogisticRegression(C=0.01)` ของ scikit-learn รุ่นก่อน 1.10 regularization แรงหรืออ่อนเมื่อเทียบกับ `C=100`",
       "choices": [
         "อ่อนกว่า",
-        "แรงกว่า",
         "เท่ากัน",
-        "C ไม่เกี่ยวกับ regularization"
+        "C ไม่เกี่ยวกับ regularization",
+        "แรงกว่า"
       ],
       "answer": [
-        1
+        3
       ],
       "explanation": "$C=1/\\lambda$ ดังนั้น $C=0.01$ คือ $\\lambda=100$ **แรงกว่า**มาก\n\n- กลับด้านกับ alpha จึงสับสนง่าย\n- ค่าต่างกันหมื่นเท่า ไม่เท่ากันแน่\n- C คือตัวคุม regularization โดยตรง",
       "tags": [
@@ -144,12 +144,12 @@
       "prompt": "ทำไมข้อมูล train ที่มากขึ้นช่วยลด overfitting",
       "choices": [
         "model มี weight น้อยลง",
-        "noise ของแต่ละจุดถูกเฉลี่ยกัน model จึงจำทีละจุดได้ยากขึ้น",
         "loss คำนวณเร็วขึ้น",
+        "noise ของแต่ละจุดถูกเฉลี่ยกัน model จึงจำทีละจุดได้ยากขึ้น",
         "ไม่ต้องมี test set"
       ],
       "answer": [
-        1
+        2
       ],
       "explanation": "เส้นที่จะผ่านทุกจุดทำได้ยาก model จึงต้องจับรูปแบบจริง\n\n- จำนวน weight ไม่เปลี่ยน\n- ข้อมูลมากขึ้นคำนวณช้าลง\n- ยังต้องมี test set เสมอ",
       "tags": [

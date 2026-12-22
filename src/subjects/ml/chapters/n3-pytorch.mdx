@@ -5,12 +5,165 @@ group: lesson
 title: "Your first network in PyTorch"
 subtitle: "n3 · PyTorch"
 blurb: "Tensors, autograd and the training loop, ending with handwritten digits"
-minutes: 45
-status: draft
+sources: [{ ref: pytorch-tutorials, at: "Learn the Basics: Tensors; Automatic Differentiation; Build the Neural Network; Optimizing Model Parameters" }, { ref: sklearn-docs, at: "Toy datasets: Optical recognition of handwritten digits" }]
+minutes: 50
+status: ready
 ---
 
-Not written yet. Planned:
+PyTorch คือ NumPy ที่**หา gradient ให้เอง** และใช้ GPU ได้ <mark>จำ**ห้าบรรทัด**ของ training loop ได้ ก็อ่านโค้ด deep learning ส่วนใหญ่ออก</mark>
 
-- tensors and autograd
-- the training loop, line by line
-- digits (MNIST)
+(ลองได้ใน Google Colab ซึ่งมี PyTorch ให้แล้ว)
+
+## Tensors
+
+```python
+import torch
+
+a = torch.tensor([[1., 2.], [3., 4.]])
+print(a.shape, a.dtype)
+print(a @ a.T)
+print(a.mean(dim=0))
+```
+
+```text
+torch.Size([2, 2]) torch.float32
+tensor([[ 5., 11.],
+        [11., 25.]])
+tensor([2., 3.])
+```
+
+เหมือน NumPy เกือบหมด ต่างที่ใช้ `dim` แทน `axis` และย้ายไป GPU ได้ด้วย `a.to("cuda")`
+
+## Autograd: slopes for free
+
+`requires_grad=True` บอกว่าต้องการความชันของตัวนี้ แล้ว `.backward()` จะเดินย้อนให้
+
+```python
+x = torch.tensor(3.0, requires_grad=True)
+y = x ** 2 + 2 * x
+y.backward()
+print(x.grad)        # tensor(8.)
+```
+
+ตรวจด้วยมือ: $y'=2x+2=8$ ถูกต้อง ลองกับตัวอย่างใน backpropagation บท n2
+
+```python
+w1, b1, w2, b2 = [torch.tensor(v, requires_grad=True) for v in (0.5, 1.0, 1.5, 0.0)]
+h = torch.relu(w1 * 2 + b1)
+loss = (w2 * h + b2 - 5) ** 2
+loss.backward()
+print([g.grad.item() for g in (w1, b1, w2, b2)])   # [-12.0, -6.0, -8.0, -4.0]
+```
+
+ตรงกับที่ทำด้วยมือทุกตัว
+
+## A model
+
+```python fragment
+from torch import nn
+
+model = nn.Sequential(
+    nn.Linear(64, 32),   # W x + b
+    nn.ReLU(),
+    nn.Linear(32, 10),   # ten scores, one per digit
+)
+```
+
+`nn.Linear(64, 32)` สร้าง weight แบบสุ่มไว้ให้แล้ว ชั้นสุดท้ายคืนค่า **logit** ดิบ ไม่ต้องใส่ softmax
+
+<Warn title="อย่าใส่ softmax ก่อน CrossEntropyLoss">
+
+`nn.CrossEntropyLoss` ทำ softmax ข้างในให้แล้ว ใส่ซ้ำจะไม่ error แต่ model เรียนช้าลง เป็นบั๊กที่หายากมาก
+
+</Warn>
+
+## The training loop
+
+ห้าบรรทัดนี้เหมือนกันแทบทุกโปรเจกต์ กดทีละบรรทัดดูว่าอะไรเปลี่ยน แล้วลอง **Forgot zero_grad**
+
+<TrainingLoopStepper />
+
+| บรรทัด | ทำอะไร |
+|---|---|
+| `pred = model(x)` | forward |
+| `loss = loss_fn(pred, y)` | วัดความผิด |
+| `optimizer.zero_grad()` | ล้าง gradient เก่า เพราะ PyTorch **บวกสะสม** |
+| `loss.backward()` | backpropagation |
+| `optimizer.step()` | ขยับ weight |
+
+## Reading handwritten digits
+
+ข้อมูล 1,797 รูป ขนาด 8 × 8 จุด มากับ scikit-learn (เป็นรุ่นจิ๋วของชุดดังชื่อ **MNIST** ซึ่งมีรูป 28 × 28 จำนวน 70,000 รูป)
+
+```python
+import torch
+from torch import nn
+from sklearn.datasets import load_digits
+from sklearn.model_selection import train_test_split
+
+X, y = load_digits(return_X_y=True)
+X_train, X_test, y_train, y_test = train_test_split(
+    X / 16, y, test_size=0.2, random_state=0, stratify=y)
+X_train, X_test = [torch.tensor(a, dtype=torch.float32) for a in (X_train, X_test)]
+y_train, y_test = torch.tensor(y_train), torch.tensor(y_test)
+
+torch.manual_seed(0)
+model = nn.Sequential(nn.Linear(64, 32), nn.ReLU(), nn.Linear(32, 10))
+loss_fn = nn.CrossEntropyLoss()
+optimizer = torch.optim.Adam(model.parameters(), lr=0.01)
+
+for epoch in range(20):
+    order = torch.randperm(len(X_train))
+    for i in range(0, len(X_train), 64):          # mini-batches of 64
+        batch = order[i:i + 64]
+        pred = model(X_train[batch])
+        loss = loss_fn(pred, y_train[batch])
+        optimizer.zero_grad()
+        loss.backward()
+        optimizer.step()
+
+with torch.no_grad():                             # no slopes needed now
+    guess = model(X_test).argmax(dim=1)
+print((guess == y_test).float().mean() > 0.94)    # tensor(True)
+```
+
+ถูกราว 96% บนรูปที่ไม่เคยเห็น (เลขอาจต่างกันเล็กน้อยตามเครื่องและรุ่น)
+
+ลองกับลายมือตัวเอง network นี้ขนาดเท่ากัน (2,410 parameters) train เพิ่มด้วยเส้นที่เอียงและหนาหลายแบบ ได้ 98% บนชุด test
+
+<DigitLab />
+
+มันอ่านผิดได้ โดยเฉพาะเมื่อวาดแปลกไปจากข้อมูล train และแม้วาดรูปหัวใจ มันก็ยังตอบเป็นตัวเลขอย่างมั่นใจ เพราะไม่มีตัวเลือก "ไม่รู้"
+
+## Two more switches
+
+- `model.eval()` ก่อนทาย และ `model.train()` ก่อน train จำเป็นเมื่อมี dropout หรือ batch normalization
+- `torch.no_grad()` ตอนทาย ประหยัดหน่วยความจำ เพราะไม่ต้องเก็บค่าไว้ย้อนกลับ
+
+## What comes next semester
+
+| Architecture | ไอเดียหนึ่งประโยค | เหมาะกับ |
+|---|---|---|
+| **CNN** | แว่นเล็ก ๆ อันเดียวเลื่อนดูทั้งรูป จึงใช้ weight น้อย | รูปภาพ |
+| **RNN / LSTM** | อ่านทีละตัว แล้วจำสรุปไว้ | ลำดับ, เสียง |
+| **Transformer** | ทุกคำมองทุกคำพร้อมกัน (attention) | ข้อความ, LLM |
+
+ทั้งหมดใช้ training loop ห้าบรรทัดเดิม เปลี่ยนแค่ `model`
+
+## Summary
+
+| Idea | Remember |
+|---|---|
+| Tensor | array ที่ใช้ GPU และหา gradient ได้ |
+| `backward()` | backpropagation ทั้งหมดในคำสั่งเดียว |
+| Loop | pred → loss → zero_grad → backward → step |
+| CrossEntropyLoss | ใส่ logit ดิบ |
+| ตอนทาย | `eval()` และ `no_grad()` |
+
+<Tip>
+
+บทถัดไป: **t1 Turning text into numbers** network กินได้แค่ตัวเลข แล้วข้อความล่ะ
+
+</Tip>
+
+<QuizSet id="n3-pytorch" />

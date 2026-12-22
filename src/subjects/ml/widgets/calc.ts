@@ -212,6 +212,14 @@ export class SmallNet {
     this.m = this.p.map(() => 0)
     this.v = this.p.map(() => 0)
   }
+  copy(): SmallNet {
+    const n = new SmallNet(this.hidden)
+    n.p = [...this.p]
+    n.m = [...this.m]
+    n.v = [...this.v]
+    n.t = this.t
+    return n
+  }
   unit(k: number, x: number, y: number): number {
     const i = k * 4
     return Math.tanh(this.p[i] * x + this.p[i + 1] * y + this.p[i + 2])

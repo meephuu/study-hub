@@ -5,12 +5,161 @@ group: lesson
 title: "Neural networks and backpropagation"
 subtitle: "n2 · Backprop"
 blurb: "Layers, activation functions, and the chain rule worked through a tiny network by hand"
+sources: [{ ref: google-mlcc, at: "Neural networks: Activation functions; Training using backpropagation" }, { ref: cs231n, at: "Backpropagation, Intuitions; Neural Networks Part 1" }, { ref: d2l, at: "5.1 Multilayer Perceptrons; 5.3 Forward Propagation, Backward Propagation, and Computational Graphs" }]
 minutes: 45
-status: draft
+status: ready
 ---
 
-Not written yet. Planned:
+network มี weight เป็นล้านตัว จะรู้ได้อย่างไรว่าแต่ละตัวต้องขยับไปทางไหน คำตอบคือ **backpropagation** ซึ่ง<mark>ไม่ใช่เวทมนตร์ มันคือ chain rule (บท m2) ที่ทำจากท้ายมาหน้า</mark>
 
-- layers and activations
-- forward pass
-- backward pass by hand
+## Layers
+
+<Def title="Multilayer perceptron (MLP)">
+
+เรียง neuron เป็นชั้น ทุกตัวในชั้นหนึ่งต่อกับทุกตัวในชั้นถัดไป (**fully connected**) หนึ่งชั้นคือ
+
+$$
+\mathbf{h}=f(W\mathbf{x}+\mathbf{b})
+$$
+
+$W$ คือตารางของ weight หนึ่งแถวต่อหนึ่ง neuron และ $f$ คือ **activation function**
+
+</Def>
+
+| ชั้น | ทำอะไร |
+|---|---|
+| **Input** | feature ที่ใส่เข้ามา |
+| **Hidden** | แปลงข้อมูลให้แบ่งง่ายขึ้น มีกี่ชั้นก็ได้ |
+| **Output** | คำตอบ: ตัวเลข, sigmoid หรือ softmax |
+
+<Example title="นับ parameters">
+
+network รับ 64 ตัวเลข มี hidden 32 ตัว และ output 10 ตัว มี parameter กี่ตัว
+
+<Solution>
+
+- ชั้นแรก: $64\times32$ weights $+\,32$ biases $=2{,}080$
+- ชั้นสอง: $32\times10$ weights $+\,10$ biases $=330$
+
+รวม **2,410** ตัว นี่คือ network ที่อ่านลายมือในบท n3
+
+</Solution>
+
+</Example>
+
+## Why we need an activation
+
+ลองต่อสองชั้นโดยไม่มี activation: $W_2(W_1\mathbf{x})=(W_2W_1)\mathbf{x}$ ยุบเหลือ matrix เดียว จะซ้อนร้อยชั้นก็ยังเป็น**เส้นตรง** activation คือตัวงอที่ทำให้ความลึกมีความหมาย
+
+<ActivationLab />
+
+| Function | ใช้ที่ไหน |
+|---|---|
+| **ReLU** | hidden layer ตัวเลือกแรก |
+| **Sigmoid** | output เมื่อมีสองหมวด |
+| **Softmax** | output เมื่อมีหลายหมวด |
+| **Tanh** | พบใน RNN |
+| ไม่ใช้ | output เมื่อทายตัวเลข |
+
+## See it learn
+
+ลอง **Ring** ด้วย hidden 1, 2, 3 ตัว แล้วดูว่าต้องใช้กี่เส้นจึงล้อมวงได้
+
+<TinyNetLab />
+
+## Backpropagation by hand
+
+network เล็กที่สุดที่ยังมีสองชั้น
+
+$$
+z=w_1x+b_1 \qquad h=\text{ReLU}(z) \qquad \hat{y}=w_2h+b_2 \qquad L=(\hat{y}-y)^2
+$$
+
+ทำสองรอบ: **ไปข้างหน้า** เก็บค่าทุกจุด แล้ว**ย้อนกลับ** คูณความชันทีละขั้น กดดูทีละก้าว
+
+<BackpropStepper />
+
+สังเกตสามอย่าง
+
+- ค่าที่ย้อนมาถึงจุดหนึ่ง **ใช้ซ้ำ**ได้ ไม่ต้องเริ่มใหม่ทุก weight จึงเร็ว
+- gradient ของ weight = **ความชันที่ย้อนมาถึง × input ของ weight นั้น**
+- ต้องเก็บค่าจากรอบไปข้างหน้าไว้ การ train จึงกินหน่วยความจำมากกว่าการทาย
+
+<Example title="ถ้า z ติดลบล่ะ">
+
+ใน network เดิม ถ้า $z=-1$ gradient ของ $w_1$ เป็นเท่าไร
+
+<Solution>
+
+$h=\text{ReLU}(-1)=0$ และ $\text{ReLU}'(-1)=0$
+
+$\partial L/\partial z=\partial L/\partial h\times0=0$ จึงได้ $\partial L/\partial w_1=0$
+
+weight นี้ไม่ขยับเลยสำหรับตัวอย่างนี้ ถ้าเป็นแบบนี้กับ**ทุก**ตัวอย่าง เรียกว่า **dead ReLU**
+
+</Solution>
+
+</Example>
+
+## The same thing for a whole batch
+
+แทนตัวเลขด้วย matrix สูตรหน้าตาเหมือนเดิม นี่คือ network ที่แก้ XOR ได้ เขียนด้วย NumPy ล้วน
+
+```python
+import numpy as np
+
+X = np.array([[0, 0], [0, 1], [1, 0], [1, 1]], dtype=float)
+y = np.array([[0], [1], [1], [0]], dtype=float)
+
+rng = np.random.default_rng(0)
+W1, b1 = rng.normal(size=(2, 8)), np.zeros(8)
+W2, b2 = rng.normal(size=(8, 1)), np.zeros(1)
+
+for step in range(2000):
+    # forward
+    h = np.tanh(X @ W1 + b1)                 # (4, 8)
+    p = 1 / (1 + np.exp(-(h @ W2 + b2)))     # (4, 1)
+    # backward
+    d2 = (p - y) / len(X)                    # slope at the output
+    d1 = (d2 @ W2.T) * (1 - h ** 2)          # chain rule through tanh
+    W2 -= 0.5 * h.T @ d2
+    b2 -= 0.5 * d2.sum(0)
+    W1 -= 0.5 * X.T @ d1
+    b1 -= 0.5 * d1.sum(0)
+
+print((p > 0.5).astype(int).ravel())   # [0 1 1 0]
+```
+
+<Tip title="ตรวจ shape ก่อนเสมอ">
+
+gradient ของ $W$ ต้องมี shape **เท่ากับ $W$** ถ้าไม่เท่าแปลว่าสูตรผิดหรือลืม transpose
+
+</Tip>
+
+## What can go wrong
+
+| อาการ | สาเหตุที่พบบ่อย | ลองแก้ |
+|---|---|---|
+| **Vanishing gradient** ชั้นแรก ๆ ไม่เรียน | คูณความชันเล็ก ๆ หลายชั้น | ReLU, batch normalization, ทางลัด (residual) |
+| **Exploding gradient** loss เป็น `nan` | คูณความชันใหญ่หลายชั้น | ลด $\eta$, ตัด gradient (clipping) |
+| ทุก neuron เหมือนกันหมด | เริ่ม weight ทุกตัวเท่ากัน | **เริ่มด้วยค่าสุ่ม** |
+| Overfitting | network ใหญ่เกินข้อมูล | **dropout** (ปิด neuron แบบสุ่มตอน train), ข้อมูลเพิ่ม, early stopping |
+
+## Summary
+
+| Idea | Remember |
+|---|---|
+| หนึ่งชั้น | $f(W\mathbf{x}+\mathbf{b})$ |
+| Activation | ไม่มีแล้วจะยุบเป็นเส้นตรง |
+| Forward | คำนวณและเก็บค่า |
+| Backward | chain rule จากท้ายมาหน้า |
+| Gradient ของ weight | ความชันที่ย้อนมา × input |
+| จำนวน parameters | $(\text{in}\times\text{out})+\text{out}$ ต่อชั้น |
+
+<Tip>
+
+บทถัดไป: **n3 PyTorch** ซึ่งทำรอบย้อนกลับให้ทั้งหมดในคำสั่งเดียว
+
+</Tip>
+
+<QuizSet id="n2-backpropagation" />

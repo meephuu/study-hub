@@ -44,6 +44,9 @@
               "chapter": "m1-vectors-matrices"
             },
             {
+              "quiz": "m1-vectors-matrices"
+            },
+            {
               "link": "3b1b-linear-algebra"
             }
           ]
@@ -57,6 +60,9 @@
               "chapter": "m2-derivatives-gradients"
             },
             {
+              "quiz": "m2-derivatives-gradients"
+            },
+            {
               "link": "3b1b-calculus"
             }
           ]
@@ -68,6 +74,12 @@
           "links": [
             {
               "chapter": "m3-probability"
+            },
+            {
+              "quiz": "m3-probability"
+            },
+            {
+              "deck": "ml-math"
             }
           ]
         },
@@ -78,6 +90,9 @@
           "links": [
             {
               "chapter": "p1-numpy-pandas"
+            },
+            {
+              "quiz": "p1-numpy-pandas"
             }
           ]
         }
@@ -95,6 +110,9 @@
           "links": [
             {
               "chapter": "c1-linear-regression"
+            },
+            {
+              "quiz": "c1-linear-regression"
             }
           ]
         },
@@ -105,6 +123,9 @@
           "links": [
             {
               "chapter": "c2-gradient-descent"
+            },
+            {
+              "quiz": "c2-gradient-descent"
             }
           ]
         },
@@ -115,6 +136,9 @@
           "links": [
             {
               "chapter": "c3-logistic-regression"
+            },
+            {
+              "quiz": "c3-logistic-regression"
             }
           ]
         },
@@ -125,6 +149,9 @@
           "links": [
             {
               "chapter": "c4-overfitting"
+            },
+            {
+              "quiz": "c4-overfitting"
             }
           ]
         },
@@ -135,6 +162,12 @@
           "links": [
             {
               "chapter": "c5-evaluation"
+            },
+            {
+              "quiz": "c5-evaluation"
+            },
+            {
+              "deck": "ml-models"
             }
           ]
         }
@@ -154,6 +187,9 @@
               "chapter": "n1-perceptron"
             },
             {
+              "quiz": "n1-perceptron"
+            },
+            {
               "link": "3b1b-neural-network"
             }
           ]
@@ -165,6 +201,9 @@
           "links": [
             {
               "chapter": "n2-backpropagation"
+            },
+            {
+              "quiz": "n2-backpropagation"
             },
             {
               "link": "3b1b-gradient-descent"
@@ -181,6 +220,12 @@
           "links": [
             {
               "chapter": "n3-pytorch"
+            },
+            {
+              "quiz": "n3-pytorch"
+            },
+            {
+              "deck": "ml-neural"
             }
           ]
         }
@@ -198,6 +243,9 @@
           "links": [
             {
               "chapter": "d1-data-pipeline"
+            },
+            {
+              "quiz": "d1-data-pipeline"
             }
           ]
         },
@@ -208,6 +256,12 @@
           "links": [
             {
               "chapter": "t1-text-to-numbers"
+            },
+            {
+              "quiz": "t1-text-to-numbers"
+            },
+            {
+              "deck": "ml-data-text"
             }
           ]
         },
@@ -218,6 +272,12 @@
           "links": [
             {
               "chapter": "c6-classic-models"
+            },
+            {
+              "quiz": "c6-classic-models"
+            },
+            {
+              "deck": "ml-models"
             }
           ]
         }

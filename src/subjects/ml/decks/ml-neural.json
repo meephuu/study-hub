@@ -1,0 +1,137 @@
+{
+  "id": "ml-neural",
+  "title": "Neural network terms",
+  "lang": "en",
+  "newPerDay": 8,
+  "tags": [
+    "neural"
+  ],
+  "status": "ready",
+  "sources": [
+    {
+      "ref": "d2l"
+    },
+    {
+      "ref": "cs231n"
+    },
+    {
+      "ref": "pytorch-tutorials"
+    }
+  ],
+  "cards": [
+    {
+      "id": "neuron",
+      "front": "neuron",
+      "back": "weighted sum of the inputs plus a bias, then an activation",
+      "meaningTh": "ผลรวมถ่วงน้ำหนัก บวก bias แล้วผ่าน activation"
+    },
+    {
+      "id": "perceptron",
+      "front": "perceptron",
+      "back": "one neuron with a step output; it can only draw a straight line",
+      "meaningTh": "neuron ตัวเดียวที่ตอบ 0 หรือ 1"
+    },
+    {
+      "id": "linearly-separable",
+      "front": "linearly separable",
+      "back": "one straight line (or plane) can split the classes",
+      "meaningTh": "แบ่งได้ด้วยเส้นตรงเส้นเดียว"
+    },
+    {
+      "id": "hidden-layer",
+      "front": "hidden layer",
+      "back": "a layer between input and output that re-describes the data",
+      "meaningTh": "ชั้นกลางที่แปลงข้อมูลให้แบ่งง่ายขึ้น"
+    },
+    {
+      "id": "activation",
+      "front": "activation function",
+      "back": "the bend between layers; without it the network is just a line",
+      "meaningTh": "ตัวงอระหว่างชั้น"
+    },
+    {
+      "id": "relu",
+      "front": "ReLU",
+      "back": "max(0, z): slope 1 for positive z, 0 for negative",
+      "meaningTh": "ค่าติดลบกลายเป็น 0"
+    },
+    {
+      "id": "forward-pass",
+      "front": "forward pass",
+      "back": "compute the answer layer by layer and keep the values",
+      "meaningTh": "คำนวณจากหน้าไปหลังและเก็บค่า"
+    },
+    {
+      "id": "backpropagation",
+      "front": "backpropagation",
+      "back": "the chain rule run from the loss back to every weight",
+      "meaningTh": "chain rule จากท้ายมาหน้า"
+    },
+    {
+      "id": "vanishing-gradient",
+      "front": "vanishing gradient",
+      "back": "many small slopes multiplied together become almost 0",
+      "meaningTh": "ความชันเล็ก ๆ คูณกันจนหายไป"
+    },
+    {
+      "id": "exploding-gradient",
+      "front": "exploding gradient",
+      "back": "many large slopes multiplied together blow up, often to nan",
+      "meaningTh": "ความชันใหญ่คูณกันจนพุ่ง"
+    },
+    {
+      "id": "dropout",
+      "front": "dropout",
+      "back": "switch off random neurons during training to fight overfitting",
+      "meaningTh": "ปิด neuron แบบสุ่มตอน train"
+    },
+    {
+      "id": "tensor",
+      "front": "tensor",
+      "back": "an array that can live on a GPU and track slopes",
+      "meaningTh": "array ที่ใช้ GPU และเก็บ gradient ได้"
+    },
+    {
+      "id": "autograd",
+      "front": "autograd",
+      "back": "PyTorch records the operations and works out the slopes itself",
+      "meaningTh": "ระบบหา gradient อัตโนมัติ"
+    },
+    {
+      "id": "zero-grad",
+      "front": "optimizer.zero_grad()",
+      "back": "clears old gradients; PyTorch adds new ones on top otherwise",
+      "meaningTh": "ล้าง gradient เก่า"
+    },
+    {
+      "id": "optimizer-step",
+      "front": "optimizer.step()",
+      "back": "moves every weight one step downhill",
+      "meaningTh": "ขยับ weight หนึ่งก้าว"
+    },
+    {
+      "id": "adam",
+      "front": "Adam",
+      "back": "gradient descent that adapts the step size of each weight",
+      "meaningTh": "ปรับความยาวก้าวให้แต่ละ weight"
+    },
+    {
+      "id": "logits",
+      "front": "logits",
+      "back": "raw scores before sigmoid or softmax",
+      "meaningTh": "คะแนนดิบก่อนแปลงเป็นความน่าจะเป็น"
+    },
+    {
+      "id": "cnn",
+      "front": "CNN",
+      "back": "small filters slide over a picture and share their weights",
+      "meaningTh": "แว่นเล็ก ๆ เลื่อนดูทั้งรูป"
+    },
+    {
+      "id": "transformer",
+      "front": "Transformer",
+      "back": "every token looks at every other token through attention",
+      "meaningTh": "ทุกคำมองทุกคำพร้อมกัน"
+    }
+  ]
+}

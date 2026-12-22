@@ -5,12 +5,87 @@ group: extra
 title: "Formula sheet"
 subtitle: "Formulas"
 blurb: "Every formula from the lessons on one page, with what each symbol means"
+sources: [{ ref: mml-book, at: "Ch. 2, 3, 5, 6, 7" }, { ref: google-mlcc }, { ref: d2l, at: "4.1 Softmax Regression; 5.3 Backward Propagation" }]
 minutes: 10
-status: draft
+status: ready
 ---
 
-Not written yet. Planned:
+สูตรทั้งหมดจากทุกบทในหน้าเดียว <mark>อ่านคอลัมน์ขวาก่อน ถ้าเข้าใจประโยคนั้น สูตรก็จำง่าย</mark>
 
-- math
-- losses and metrics
-- update rules
+## Symbols
+
+| Symbol | Meaning |
+|---|---|
+| $\mathbf{x},\ X$ | feature ของหนึ่งตัวอย่าง / ทั้งตาราง $(n\times d)$ |
+| $y,\ \hat{y},\ \hat{p}$ | คำตอบจริง / คำทำนาย / ความน่าจะเป็นที่ทาย |
+| $\mathbf{w},\ b$ | weights / bias |
+| $L$ | loss |
+| $\eta,\ \lambda$ | learning rate / ความแรงของ regularization |
+
+## Math
+
+| Formula | In words |
+|---|---|
+| $\mathbf{a}\cdot\mathbf{b}=\sum a_ib_i=\lVert\mathbf{a}\rVert\lVert\mathbf{b}\rVert\cos\theta$ | คูณคู่กันแล้วบวก วัดว่าไปทางเดียวกันไหม |
+| $\lVert\mathbf{a}\rVert=\sqrt{\sum a_i^2}$ | ความยาว |
+| $(m\times n)(n\times p)\to(m\times p)$ | ตัวในต้องเท่ากัน |
+| $(x^n)'=nx^{n-1}$ · $(e^x)'=e^x$ · $(\ln x)'=\frac1x$ | อนุพันธ์ที่ใช้บ่อย |
+| $\frac{dy}{dx}=\frac{dy}{du}\cdot\frac{du}{dx}$ | chain rule: คูณความชันตามทาง |
+| $\nabla L=\left[\frac{\partial L}{\partial w_1},\dots\right]$ | ชี้ทางที่ $L$ เพิ่มเร็วที่สุด |
+
+## Probability
+
+| Formula | In words |
+|---|---|
+| $P(A\mid B)=\frac{P(A,B)}{P(B)}$ | โอกาสของ A ในกลุ่มที่เกิด B |
+| $P(A\mid B)=\frac{P(B\mid A)P(A)}{P(B)}$ | Bayes: กลับเงื่อนไข |
+| $\mu=\frac1n\sum x_i$ · $\sigma^2=\frac1n\sum(x_i-\mu)^2$ | ค่าเฉลี่ย / ความกระจาย |
+| $z=\frac{x-\mu}{\sigma}$ | ห่างค่าเฉลี่ยกี่ส่วนเบี่ยงเบน |
+
+## Models
+
+| Formula | In words |
+|---|---|
+| $\hat{y}=\mathbf{w}\cdot\mathbf{x}+b$ | linear regression |
+| $\sigma(z)=\frac{1}{1+e^{-z}}$ | sigmoid บีบเป็น 0 ถึง 1 |
+| $p_k=\frac{e^{z_k}}{\sum_je^{z_j}}$ | softmax รวมกันได้ 1 |
+| $\text{ReLU}(z)=\max(0,z)$ | ติดลบเป็น 0 |
+| $\mathbf{h}=f(W\mathbf{x}+\mathbf{b})$ | หนึ่งชั้นของ network |
+| $\text{in}\times\text{out}+\text{out}$ | parameters ต่อชั้น |
+
+## Losses
+
+| Formula | Used for |
+|---|---|
+| $\frac1n\sum(y-\hat{y})^2$ | MSE: ทายตัวเลข |
+| $-[y\ln\hat{p}+(1-y)\ln(1-\hat{p})]$ | binary cross-entropy: สองหมวด |
+| $-\ln p_{\text{จริง}}$ | cross-entropy: หลายหมวด |
+| $L+\lambda\sum w_j^2$ | L2: weight เล็กลง |
+| $L+\lambda\sum\lvert w_j\rvert$ | L1: บาง weight เป็น 0 |
+
+## Learning
+
+| Formula | In words |
+|---|---|
+| $w\leftarrow w-\eta\frac{\partial L}{\partial w}$ | gradient descent: ก้าวสวนความชัน |
+| $\frac{\partial L}{\partial w}=\frac2n\sum(\hat{y}-y)x$ | linear regression กับ MSE |
+| $\frac{\partial L}{\partial w}=\frac1n\sum(\hat{p}-y)x$ | logistic regression |
+| $\mathbf{w}\leftarrow\mathbf{w}+\eta(y-\hat{y})\mathbf{x}$ | perceptron: ผิดค่อยขยับ |
+
+## Metrics
+
+| Formula | Question |
+|---|---|
+| $\frac{TP+TN}{\text{ทั้งหมด}}$ | accuracy: ถูกกี่เปอร์เซ็นต์ |
+| $\frac{TP}{TP+FP}$ | precision: ที่เตือนไป ถูกแค่ไหน |
+| $\frac{TP}{TP+FN}$ | recall: ของจริง จับได้แค่ไหน |
+| $\frac{2PR}{P+R}$ | F1: ดีทั้งคู่ไหม |
+| $1-\frac{\sum(y-\hat{y})^2}{\sum(y-\bar{y})^2}$ | $R^2$: ดีกว่าทายค่าเฉลี่ยแค่ไหน |
+
+## Text
+
+| Formula | In words |
+|---|---|
+| $\text{count}\times\ln\frac{N}{\text{df}}$ | TF-IDF: บ่อยที่นี่ หายากที่อื่น |
+| $\frac{\mathbf{a}\cdot\mathbf{b}}{\lVert\mathbf{a}\rVert\lVert\mathbf{b}\rVert}$ | cosine similarity |
+| $P(w_2\mid w_1)=\frac{\text{count}(w_1w_2)}{\text{count}(w_1)}$ | bigram |

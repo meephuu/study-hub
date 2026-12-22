@@ -1,0 +1,161 @@
+{
+  "id": "n1-perceptron",
+  "title": "Perceptron check",
+  "topic": "neural/perceptron",
+  "chapter": "n1-perceptron",
+  "status": "ready",
+  "sources": [
+    {
+      "ref": "sklearn-docs"
+    },
+    {
+      "ref": "d2l"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "perceptron $w_1=2,\\ w_2=-1,\\ b=-0.5$ รับ $(1,1)$ ให้ output อะไร (ทาย 1 เมื่อ $z\\ge0$)",
+      "choices": [
+        "$z=0.5$ ตอบ 1",
+        "$z=-0.5$ ตอบ 0",
+        "$z=2.5$ ตอบ 1",
+        "$z=1$ ตอบ 1"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "$2-1-0.5=0.5\\ge0$\n\n- $-0.5$ คือ bias อย่างเดียว\n- $2.5$ มาจากการบวก $w_2$ แทนที่จะลบ\n- $1$ ลืม bias",
+      "tags": [
+        "neuron"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q02",
+      "prompt": "ข้อใดที่ perceptron ตัวเดียวทำ**ไม่ได้**",
+      "choices": [
+        "AND",
+        "XOR",
+        "OR",
+        "NAND"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "XOR มีสองมุมที่เป็น 1 อยู่ทแยงกัน เส้นตรงเดียวแบ่งไม่ได้\n\n- AND, OR และ NAND ตัดมุมเดียวออกด้วยเส้นตรงได้ทั้งหมด",
+      "tags": [
+        "xor"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q03",
+      "prompt": "$\\mathbf{w}=(0,0),\\ b=0,\\ \\eta=1$ ตัวอย่าง $\\mathbf{x}=(1,0)$ คำตอบจริง 0 หลังอัปเดตหนึ่งครั้งได้อะไร",
+      "choices": [
+        "$\\mathbf{w}=(-1,0),\\ b=-1$",
+        "$\\mathbf{w}=(1,0),\\ b=1$",
+        "$\\mathbf{w}=(0,0),\\ b=0$",
+        "$\\mathbf{w}=(-1,-1),\\ b=-1$"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "$z=0$ จึงทาย 1 ซึ่งผิด $y-\\hat{y}=-1$ ได้ $\\mathbf{w}=0-1(1,0)$ และ $b=-1$\n\n- เครื่องหมายบวกใช้เมื่อจริงเป็น 1 แต่ทาย 0\n- ไม่เปลี่ยนเมื่อทายถูกเท่านั้น\n- $w_2$ ไม่ขยับ เพราะ $x_2=0$",
+      "tags": [
+        "learning rule"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q04",
+      "prompt": "ข้อมูลที่เส้นตรงแบ่งไม่ได้ ใช้กฎของ perceptron จะเกิดอะไร",
+      "choices": [
+        "หยุดเองเมื่อผิดน้อยที่สุด",
+        "weight เป็น 0 ทั้งหมด",
+        "ได้เส้นโค้ง",
+        "ขยับไปเรื่อย ๆ ไม่จบ"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "มีตัวอย่างที่ผิดเสมอ จึงมีการอัปเดตเสมอ\n\n- กฎไม่ได้รู้ว่าแบบไหนผิดน้อยที่สุด\n- weight ไม่ได้ถูกดึงเข้าหา 0\n- model ยังเป็นเส้นตรง",
+      "tags": [
+        "learning rule"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q05",
+      "prompt": "hidden layer ช่วยแก้ XOR ได้อย่างไร",
+      "choices": [
+        "เพิ่มข้อมูล train",
+        "ทำให้ learning rate ใหญ่ขึ้น",
+        "แปลงข้อมูลไปอยู่ในพื้นที่ใหม่ที่เส้นตรงแบ่งได้",
+        "ลบมุมที่ผิดทิ้ง"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "$h_1$ และ $h_2$ ย้ายสี่มุมไปตำแหน่งใหม่ ซึ่งสองหมวดอยู่คนละฝั่ง\n\n- ข้อมูลยังมีสี่จุดเท่าเดิม\n- learning rate ไม่เกี่ยวกับรูปร่างเส้นแบ่ง\n- ไม่มีข้อมูลถูกทิ้ง",
+      "tags": [
+        "hidden layer"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q06",
+      "prompt": "ความต่างหลักระหว่าง perceptron กับ logistic regression คือข้อใด",
+      "choices": [
+        "logistic regression ไม่มี bias",
+        "perceptron ใช้ขั้นบันได logistic regression ใช้ sigmoid",
+        "perceptron แบ่งเป็นเส้นโค้งได้",
+        "logistic regression ใช้ได้กับ input เดียว"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "ส่วน $\\mathbf{w}\\cdot\\mathbf{x}+b$ เหมือนกัน ต่างที่ฟังก์ชันสุดท้าย\n\n- ทั้งคู่มี bias\n- ทั้งคู่แบ่งด้วยเส้นตรง\n- ทั้งคู่รับหลาย feature ได้",
+      "tags": [
+        "neuron"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q07",
+      "prompt": "neuron มี $w_1=w_2=1$ ต้องตั้ง $b$ เท่าไรจึงเป็น OR ของ input 0/1",
+      "choices": [
+        "$-1.5$",
+        "$0.5$",
+        "$-2.5$",
+        "$-0.5$"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "$(0,0)$ ได้ $-0.5$ → 0 และกรณีอื่นได้อย่างน้อย $0.5$ → 1\n\n- $-1.5$ ได้ AND\n- $0.5$ ตอบ 1 เสมอ แม้แต่ $(0,0)$\n- $-2.5$ ตอบ 0 เสมอ",
+      "tags": [
+        "neuron"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q08",
+      "prompt": "ทำไมสร้าง gradient descent กับฟังก์ชันขั้นบันไดโดยตรงไม่ได้",
+      "choices": [
+        "เพราะคำนวณช้า",
+        "เพราะ output มากกว่า 1",
+        "เพราะความชันเป็น 0 แทบทุกจุด จึงไม่บอกว่าต้องไปทางไหน",
+        "เพราะไม่มี bias"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "ขั้นบันไดราบทั้งสองฝั่งและกระโดดที่จุดเดียว network จึงใช้ sigmoid หรือ ReLU แทน\n\n- คำนวณเร็วมาก\n- output เป็น 0 หรือ 1 เท่านั้น\n- มี bias ตามปกติ",
+      "tags": [
+        "neuron"
+      ],
+      "difficulty": 2
+    }
+  ]
+}

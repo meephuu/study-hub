@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { auc, growTree, margin, rocPoints, spread, treePredict, assign, bce, broadcast, confusion, cosine, fitLine, gradLine, matMul, metrics, moveCenters, mseLine, nearest, perceptronStep, polyFit, polyMse, SmallNet, softmax, tfIdf, tinyPass, tinyUpdate, fires, vote, words, type Labeled } from './calc'
+import { readDigit, SAMPLES, toCells } from './digits'
 
 const study = [
   { x: 1, y: 52 },
@@ -106,5 +107,28 @@ describe('ML widget maths', () => {
     expect(t.vocab).toEqual(['cat', 'dog', 'the'])
     expect(t.idf[2]).toBe(0)
     expect(cosine(t.tfidf[0], t.tfidf[1])).toBe(0)
+  })
+})
+
+describe('digit reader', () => {
+  const line = (...p: number[][]) => p.map(([x, y]) => ({ x, y }))
+  const round = (cx: number, cy: number, rx: number, ry: number) => Array.from({ length: 25 }, (_, i) => ({ x: cx + rx * Math.sin((i / 24) * 2 * Math.PI), y: cy - ry * Math.cos((i / 24) * 2 * Math.PI) }))
+  const best = (p: number[]) => p.indexOf(Math.max(...p))
+  it('reads the stored examples', () => {
+    expect(SAMPLES.filter((c, d) => best(readDigit(c)) === d).length).toBeGreaterThanOrEqual(9)
+  })
+  it.each([
+    [0, [round(50, 50, 22, 32)]],
+    [1, [line([42, 25], [52, 15], [52, 85])]],
+    [2, [line([28, 32], [35, 18], [52, 14], [67, 22], [66, 40], [48, 60], [28, 84], [72, 84])]],
+    [3, [line([30, 18], [50, 14], [66, 24], [62, 42], [46, 49], [64, 56], [68, 74], [50, 86], [30, 80])]],
+    [4, [line([45, 14], [25, 58], [72, 58]), line([58, 38], [55, 88])]],
+    [5, [line([68, 15], [36, 15], [33, 45], [52, 41], [67, 54], [64, 76], [47, 86], [29, 80])]],
+    [6, [line([60, 14], [40, 34], [31, 60], [38, 82], [56, 84], [66, 68], [56, 53], [38, 58], [32, 68])]],
+    [7, [line([28, 16], [70, 16], [52, 50], [42, 86])]],
+    [8, [round(50, 31, 15, 16), round(50, 67, 18, 19)]],
+    [9, [round(48, 33, 17, 18), line([65, 33], [63, 60], [50, 86])]],
+  ])('reads a hand-drawn %i', (d, strokes) => {
+    expect(best(readDigit(toCells(strokes)))).toBe(d)
   })
 })

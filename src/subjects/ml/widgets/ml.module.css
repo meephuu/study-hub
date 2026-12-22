@@ -322,3 +322,51 @@ button.cell:hover {
   gap: 12px;
   align-items: start;
 }
+
+/* draw a digit */
+.digit {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: start;
+  margin: 10px 0;
+}
+.digit .bars {
+  grid-column: 1 / -1;
+  gap: 4px;
+}
+.pad,
+.pixels {
+  width: 100%;
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.pad {
+  background: var(--surface-2);
+  cursor: crosshair;
+  touch-action: none;
+}
+.pad text {
+  font-size: 8px;
+  fill: var(--muted);
+  pointer-events: none;
+}
+.pad polyline {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.bar.slim {
+  grid-template-columns: 18px 1fr 46px;
+}
+@media (min-width: 700px) {
+  .digit {
+    grid-template-columns: 210px 210px 1fr;
+  }
+  .digit .bars {
+    grid-column: auto;
+  }
+}

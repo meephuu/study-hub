@@ -4,13 +4,70 @@ no: "W"
 group: extra
 title: "Playground"
 subtitle: "Playground"
-blurb: "All the interactive toys on one page: gradient descent, decision line, overfitting, threshold"
-minutes: 10
-status: draft
+blurb: "The best interactive toys on one page: gradient descent, overfitting, threshold, networks and a digit reader"
+sources: [{ ref: google-mlcc }, { ref: sklearn-docs }, { ref: d2l }]
+minutes: 15
+status: ready
 ---
 
-Not written yet. Planned:
+ของเล่นจากทุกบทในหน้าเดียว ไว้ทบทวนก่อนสอบหรือเล่นตอนว่าง <mark>แต่ละอันมี**ภารกิจ**ให้ลองทำ</mark>
 
-- gradient descent
-- perceptron decision line
-- overfitting and threshold
+## Learning
+
+**ภารกิจ:** หา learning rate ที่ใหญ่ที่สุดที่ยังไม่กระเด็นออก (บท c2)
+
+<GradientDescentLab />
+
+**ภารกิจ:** เทียบว่าแบบไหนเข้าใกล้จุดต่ำสุดโดย**อ่านข้อมูลน้อยที่สุด** (บท c2)
+
+<DescentPathLab />
+
+## Fitting
+
+**ภารกิจ:** ตั้ง degree 11 แล้วแก้ overfitting สองวิธี โดยไม่ลด degree (บท c4)
+
+<PolyFitLab />
+
+## Classifying
+
+**ภารกิจ:** หา threshold ที่ recall เป็น 100% โดยเตือนผิดน้อยที่สุด (บท c5)
+
+<ThresholdLab />
+
+**ภารกิจ:** หา $k$ ที่ทำให้เส้นแบ่งไม่มีเกาะ (บท c6)
+
+<KnnLab />
+
+**ภารกิจ:** ต้นไม้ต้องลึกแค่ไหนจึงถูกครบ 60 จุด แล้วคุ้มไหม (บท c6)
+
+<TreeLab />
+
+**ภารกิจ:** ทำถนนให้กว้างเกิน 1.0 โดยไม่กดปุ่มช่วย (บท c6)
+
+<MarginLab />
+
+## Finding structure
+
+**ภารกิจ:** ดูว่าการเริ่มที่ไม่ดีไปติดอยู่ตรงไหน (บท c6)
+
+<KMeansLab />
+
+**ภารกิจ:** หาทิศที่เก็บความกระจายได้**น้อย**ที่สุด แล้วสังเกตว่าตั้งฉากกับอะไร (บท c6)
+
+<PcaLab />
+
+## Neural networks
+
+**ภารกิจ:** ล้อม Ring ด้วย hidden neurons ให้น้อยที่สุด (บท n2)
+
+<TinyNetLab />
+
+**ภารกิจ:** วาดเลขที่คนอ่านออกแต่ network อ่านผิด (บท n3)
+
+<DigitLab />
+
+## Text
+
+**ภารกิจ:** ทำให้ประโยคไม่วนซ้ำ โดยปรับ temperature อย่างเดียว (บท t1)
+
+<NextWordLab />

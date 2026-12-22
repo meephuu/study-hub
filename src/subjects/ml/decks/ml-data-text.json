@@ -1,0 +1,123 @@
+{
+  "id": "ml-data-text",
+  "title": "Data and text terms",
+  "lang": "en",
+  "newPerDay": 8,
+  "tags": [
+    "data",
+    "text"
+  ],
+  "status": "ready",
+  "sources": [
+    {
+      "ref": "sklearn-docs"
+    },
+    {
+      "ref": "slp3"
+    }
+  ],
+  "cards": [
+    {
+      "id": "imputation",
+      "front": "imputation",
+      "back": "filling in missing values, for example with the median",
+      "meaningTh": "เติมช่องว่างในข้อมูล"
+    },
+    {
+      "id": "one-hot",
+      "front": "one-hot encoding",
+      "back": "one 0/1 column for each category",
+      "meaningTh": "หนึ่งคอลัมน์ต่อหนึ่งหมวด"
+    },
+    {
+      "id": "standardization",
+      "front": "standardization",
+      "back": "(x − mean) / standard deviation; mean 0, spread 1",
+      "meaningTh": "ปรับให้ค่าเฉลี่ย 0 ความกระจาย 1"
+    },
+    {
+      "id": "min-max",
+      "front": "min–max scaling",
+      "back": "squeezes values into 0 to 1; sensitive to outliers",
+      "meaningTh": "ปรับให้อยู่ระหว่าง 0 ถึง 1"
+    },
+    {
+      "id": "data-leakage",
+      "front": "data leakage",
+      "back": "test or future information sneaks into training; scores look too good",
+      "meaningTh": "ข้อมูล test แอบเข้าไปใน train"
+    },
+    {
+      "id": "pipeline",
+      "front": "pipeline",
+      "back": "preparation steps and model as one object, fitted on training data only",
+      "meaningTh": "รวมการเตรียมข้อมูลกับ model เป็นก้อนเดียว"
+    },
+    {
+      "id": "outlier",
+      "front": "outlier",
+      "back": "a value far away from the rest",
+      "meaningTh": "ค่าที่หลุดไปไกลจากกลุ่ม"
+    },
+    {
+      "id": "etl",
+      "front": "ETL",
+      "back": "extract, transform, load: move data from sources into storage",
+      "meaningTh": "ดึง แปลง แล้วเก็บข้อมูล"
+    },
+    {
+      "id": "token",
+      "front": "token",
+      "back": "the smallest piece of text a model sees",
+      "meaningTh": "ชิ้นเล็กที่สุดที่ model มองเห็น"
+    },
+    {
+      "id": "subword",
+      "front": "subword / BPE",
+      "back": "common pieces of words; rare words split into several",
+      "meaningTh": "ชิ้นส่วนของคำที่พบบ่อย"
+    },
+    {
+      "id": "bag-of-words",
+      "front": "bag of words",
+      "back": "count each word, forget the order",
+      "meaningTh": "นับคำ ไม่สนลำดับ"
+    },
+    {
+      "id": "tf-idf",
+      "front": "TF-IDF",
+      "back": "high when a word is frequent here and rare elsewhere",
+      "meaningTh": "บ่อยที่นี่ หายากที่อื่น"
+    },
+    {
+      "id": "embedding",
+      "front": "word embedding",
+      "back": "a short learned vector; similar words sit close together",
+      "meaningTh": "vector ของคำที่เรียนจากข้อความ"
+    },
+    {
+      "id": "n-gram",
+      "front": "n-gram",
+      "back": "n tokens in a row; a bigram is two",
+      "meaningTh": "token ติดกัน n ตัว"
+    },
+    {
+      "id": "language-model",
+      "front": "language model",
+      "back": "gives a probability to the next token",
+      "meaningTh": "ทายคำถัดไป"
+    },
+    {
+      "id": "temperature",
+      "front": "temperature",
+      "back": "low = safe and repetitive, high = varied and risky",
+      "meaningTh": "ต่ำ = มั่นใจ สูง = หลากหลาย"
+    },
+    {
+      "id": "attention",
+      "front": "attention",
+      "back": "each token decides how much to look at every other token",
+      "meaningTh": "แต่ละคำเลือกว่าจะสนใจคำไหน"
+    }
+  ]
+}

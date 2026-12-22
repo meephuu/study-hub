@@ -13,7 +13,7 @@ Cite a source for every ready chapter. Numbers in examples are made up, say so, 
 
 ## Page plan
 
-`00-what-is-ml` is written, with quiz `what-is-ml` (8 questions) and deck `ml-core-terms` (16 cards). Phu approved this list on 2026-12-22 and asked for many widgets and pictures. Pages still marked draft show "Coming soon" on the live site. Ids are permanent now.
+Phu approved this list on 2026-12-22 and asked for many widgets and pictures. **All 20 pages are written** (2026-12-22). Each of the 16 lessons has a quiz with the same id as its chapter (lesson 0: `what-is-ml`), 8–9 questions. Decks: `ml-core-terms`, `ml-math`, `ml-models`, `ml-neural`, `ml-data-text`. Ids are permanent now.
 
 | No | id | Title | What it covers |
 |---|---|---|---|
@@ -37,4 +37,15 @@ Cite a source for every ready chapter. Numbers in examples are made up, say so, 
 | W | `playground` | Playground | All the interactive toys on one page: gradient descent, decision line, overfitting, threshold |
 | M | `course-map` | Course map | Which lesson helps which topic in Neural Network, NLP Systems, and Data Science and Data Engineering |
 
-Widgets planned: gradient descent (c2), overfitting (c4), threshold and confusion matrix (c5), perceptron decision line (n1). The Playground page shows them all together.
+## Widgets
+
+`widgets/`: `calc.ts` (pure logic, tested), `kit.tsx` (canvas axes, chips, legend), `MathLabs` (m1–m3), `ArrayLabs` (p1), `RegressionLabs` (c1–c3), `ModelLabs` (c4–c6), `NeuralLabs` (n1–n3), `DataLabs` (d1, t1). The Playground page shows the 12 best together.
+
+`digits-net.json` is a 64–32–10 network (2,410 rounded weights) for "Draw a digit". Trained offline in PyTorch on scikit-learn's bundled UCI digits plus simple generated strokes; 98% on 360 held-out real digits. `digits.ts` turns strokes into the same 8 × 8 counts.
+
+## Before editing
+
+- The app does not shuffle choices: spread the right answers over the four positions.
+- Every Python block was run and its output compared (numpy 2.5, pandas 3.1, scikit-learn 1.10, torch 2.16). `python fragment` blocks were not run (PyThaiNLP is one).
+- The embedding map in t1 is placed by hand and says so.
+- 2110446 had no description, so its part of the course map is a guess from the course name. Check the map when the syllabuses arrive.

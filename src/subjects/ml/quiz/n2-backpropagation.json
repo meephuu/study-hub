@@ -1,0 +1,164 @@
+{
+  "id": "n2-backpropagation",
+  "title": "Backpropagation check",
+  "topic": "neural/backprop",
+  "chapter": "n2-backpropagation",
+  "status": "ready",
+  "sources": [
+    {
+      "ref": "google-mlcc"
+    },
+    {
+      "ref": "cs231n"
+    },
+    {
+      "ref": "d2l"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "network 10 → 5 → 1 แบบ fully connected (มี bias) มี parameter กี่ตัว",
+      "choices": [
+        "55",
+        "56",
+        "61",
+        "16"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "$(10\\times5+5)+(5\\times1+1)=55+6=61$\n\n- 55 คือชั้นแรกชั้นเดียว (หรือนับ weight ทั้งหมดโดยลืม bias)\n- 56 ลืม bias ของชั้นแรก\n- 16 คือจำนวน neuron รวม input",
+      "tags": [
+        "parameters"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q02",
+      "prompt": "ซ้อน 5 ชั้น linear โดยไม่มี activation เทียบได้กับอะไร",
+      "choices": [
+        "ชั้น linear ชั้นเดียว",
+        "network ลึก 5 ชั้นที่เก่งกว่า",
+        "decision tree",
+        "ไม่สามารถคำนวณได้"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "คูณ matrix ต่อกันได้ matrix เดียว จึงยังเป็นเส้นตรง\n\n- ความลึกมีผลเมื่อมีตัวงอคั่น\n- ไม่มีคำถามใช่/ไม่ใช่แบบ tree\n- คำนวณได้ปกติ แค่ไม่มีประโยชน์",
+      "tags": [
+        "activation"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q03",
+      "prompt": "$\\hat{y}=w\\,h$, $L=(\\hat{y}-y)^2$ เมื่อ $w=2,\\ h=3,\\ y=4$ ค่า $\\partial L/\\partial w$ คือเท่าไร",
+      "choices": [
+        "$4$",
+        "$8$",
+        "$36$",
+        "$12$"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "$\\hat{y}=6$, $\\partial L/\\partial\\hat{y}=2(6-4)=4$ คูณ $h=3$ ได้ 12\n\n- $4$ ยังไม่ได้คูณ $h$\n- $8$ คูณ $w$ แทน $h$ (นั่นคือ $\\partial L/\\partial h$)\n- $36$ คือ $\\hat{y}^2$",
+      "tags": [
+        "chain rule"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q04",
+      "prompt": "neuron ใช้ ReLU และ $z=-2$ gradient ที่ผ่าน neuron นี้ย้อนกลับไปเป็นเท่าไร",
+      "choices": [
+        "$0$",
+        "$-2$",
+        "$1$",
+        "เท่าเดิม"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "$\\text{ReLU}'(z)=0$ เมื่อ $z<0$ คูณแล้วเป็น 0\n\n- $-2$ คือค่า $z$ ไม่ใช่ความชัน\n- $1$ และเท่าเดิมใช้เมื่อ $z>0$",
+      "tags": [
+        "activation"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q05",
+      "prompt": "ทำไม sigmoid ในหลาย ๆ hidden layer ทำให้ชั้นแรกเรียนช้า",
+      "choices": [
+        "เพราะ output ติดลบ",
+        "เพราะไม่มี parameter",
+        "เพราะต้องใช้ GPU",
+        "เพราะความชันไม่เกิน 0.25 คูณกันหลายชั้นจึงเล็กมาก"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "เช่น $0.25^{5}\\approx0.001$ เรียกว่า vanishing gradient\n\n- sigmoid ให้ค่าบวกเสมอ\n- จำนวน parameter ไม่เปลี่ยนตาม activation\n- GPU เปลี่ยนความเร็วคำนวณ ไม่ได้เปลี่ยน gradient",
+      "tags": [
+        "vanishing"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q06",
+      "prompt": "ทำไมต้องเริ่ม weight ด้วยค่าสุ่ม ไม่ใช่ 0 ทั้งหมด",
+      "choices": [
+        "เพื่อให้ loss เริ่มต่ำ",
+        "เพื่อให้ neuron แต่ละตัวต่างกัน ไม่อย่างนั้นได้ gradient เหมือนกันตลอด",
+        "เพราะ PyTorch ไม่รับ 0",
+        "เพื่อให้ train จบใน 1 epoch"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "ถ้าเริ่มเหมือนกัน ทุก neuron ในชั้นจะเรียนสิ่งเดียวกัน มีหลายตัวก็เหมือนมีตัวเดียว\n\n- ค่าสุ่มไม่ได้ทำให้ loss เริ่มต่ำ\n- PyTorch รับ 0 ได้\n- จำนวน epoch ไม่เกี่ยว",
+      "tags": [
+        "initialization"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q07",
+      "prompt": "จำแนกรูปเป็น 10 หมวด hidden layer และ output ควรใช้อะไร",
+      "choices": [
+        "softmax และ ReLU",
+        "sigmoid และ tanh",
+        "ReLU และ softmax",
+        "ไม่ใช้ทั้งคู่"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "ReLU ทำให้ gradient ไหลดี softmax ให้ความน่าจะเป็นรวม 1\n\n- สลับกันแล้ว output จะไม่ใช่ความน่าจะเป็น\n- tanh ให้ค่าติดลบได้ จึงไม่ใช่ความน่าจะเป็น\n- ไม่มี activation เลยจะเป็นเส้นตรง",
+      "tags": [
+        "activation"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q08",
+      "prompt": "$X$ มี shape $(32, 20)$ และ $W$ มี shape $(20, 8)$ gradient ของ $W$ มี shape อะไร",
+      "choices": [
+        "$(32,8)$",
+        "$(20,8)$",
+        "$(8,20)$",
+        "$(32,20)$"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "gradient มีหนึ่งค่าต่อหนึ่ง weight จึงมี shape เท่า $W$ เสมอ\n\n- $(32,8)$ คือ shape ของ $XW$\n- $(8,20)$ คือ $W^T$\n- $(32,20)$ คือ $X$",
+      "tags": [
+        "shapes"
+      ],
+      "difficulty": 2
+    }
+  ]
+}

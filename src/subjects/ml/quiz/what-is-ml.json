@@ -53,13 +53,13 @@
       "id": "q03",
       "prompt": "งานใดเป็น **regression**",
       "choices": [
+        "ทายเวลาเดินทางเป็นนาที",
         "ทายว่าอีเมลเป็น spam หรือไม่",
         "ทายว่าภาพเป็นแมว หมา หรือนก",
-        "ทายเวลาเดินทางเป็นนาที",
         "จัดกลุ่มลูกค้าโดยไม่มีเฉลย"
       ],
       "answer": [
-        2
+        0
       ],
       "explanation": "Regression ทำนาย**ตัวเลข** เวลาเป็นนาทีคือตัวเลข\n\n- spam หรือไม่ คือ binary classification\n- แมว หมา นก คือ multiclass classification\n- จัดกลุ่มโดยไม่มีเฉลย คือ clustering (unsupervised)",
       "tags": [
@@ -72,12 +72,12 @@
       "prompt": "มีอุณหภูมิและความชื้นเป็นตัวเลข อยากทายว่าพรุ่งนี้ \"ฝนตก\" หรือ \"ไม่ตก\" เป็นงานแบบใด",
       "choices": [
         "Regression เพราะ input เป็นตัวเลข",
-        "Classification เพราะคำตอบเป็นหมวด",
         "Clustering เพราะมีสองกลุ่ม",
+        "Classification เพราะคำตอบเป็นหมวด",
         "Reinforcement learning เพราะเป็นเรื่องอนาคต"
       ],
       "answer": [
-        1
+        2
       ],
       "explanation": "ดูที่**คำตอบ**: \"ตก / ไม่ตก\" เป็นหมวด จึงเป็น **classification**\n\n- ชนิดของ input ไม่ได้กำหนดว่าเป็น regression\n- clustering ใช้เมื่อไม่มี label แต่ที่นี่มีคำตอบให้เรียน\n- reinforcement learning เรียนจาก reward ของการกระทำ ไม่เกี่ยวกับว่าเป็นเรื่องอนาคต",
       "tags": [
@@ -108,12 +108,12 @@
       "prompt": "ระหว่าง train สิ่งใดถูกปรับเพื่อให้ loss ลดลง",
       "choices": [
         "Label ของข้อมูล",
-        "Parameters ของ model",
         "Test set",
-        "จำนวน example"
+        "จำนวน example",
+        "Parameters ของ model"
       ],
       "answer": [
-        1
+        3
       ],
       "explanation": "การ train ปรับ **parameters** เช่น $w$ และ $b$\n\n- label คือคำตอบจริง ห้ามแก้ให้เข้ากับ model\n- test set เก็บไว้วัดผลตอนท้าย\n- จำนวน example คือข้อมูลที่มี ไม่ใช่สิ่งที่การ train ปรับ",
       "tags": [
@@ -126,12 +126,12 @@
       "prompt": "Model ได้ accuracy 99% บน training set แต่ 62% บนข้อมูลใหม่ เกิดอะไรขึ้น",
       "choices": [
         "Underfitting",
-        "Overfitting",
         "Generalize ได้ดี",
-        "Loss บน training set สูงเกินไป"
+        "Loss บน training set สูงเกินไป",
+        "Overfitting"
       ],
       "answer": [
-        1
+        3
       ],
       "explanation": "ทำได้ดีกับข้อมูลที่เคยเห็น แต่แย่กับข้อมูลใหม่ คือ **overfitting**\n\n- underfitting จะแย่ตั้งแต่ training set\n- generalize ได้ดี ต้องได้ผลใกล้เคียงกันบนข้อมูลใหม่\n- 99% บน training set ไม่ใช่อาการของ loss ที่สูง",
       "tags": [
@@ -143,13 +143,13 @@
       "id": "q08",
       "prompt": "ลอง model 20 แบบ ดูคะแนน **test set** ทุกครั้ง แล้วเลือกแบบที่คะแนนสูงสุด ปัญหาคืออะไร",
       "choices": [
-        "ไม่มีปัญหา เพราะไม่ได้ train บน test set",
         "คะแนน test ที่ได้อาจดีเกินจริง ควรเลือกด้วย validation set",
+        "ไม่มีปัญหา เพราะไม่ได้ train บน test set",
         "ต้องรวม test set เข้าไปใน training set ด้วย",
         "ต้องลองอย่างน้อย 100 แบบก่อน"
       ],
       "answer": [
-        1
+        0
       ],
       "explanation": "การเลือกจากคะแนน test ซ้ำ ๆ ทำให้เรา**เลือกแบบที่บังเอิญเข้ากับ test set** จึงควรเลือกด้วย **validation set** แล้วใช้ test set ตอนท้าย\n\n- แม้ไม่ได้ train บน test set แต่ข้อมูลของมันรั่วผ่านการตัดสินใจของเรา\n- รวมเข้า training set แล้วจะไม่เหลือข้อมูลใหม่ไว้วัดผล\n- ลองมากขึ้นยิ่งทำให้ปัญหานี้หนักขึ้น",
       "tags": [

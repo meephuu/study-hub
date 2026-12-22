@@ -5,12 +5,133 @@ group: lesson
 title: "The perceptron"
 subtitle: "n1 · Perceptron"
 blurb: "One artificial neuron, its decision line, and why it cannot do XOR"
+sources: [{ ref: sklearn-docs, at: "1.1 Linear Models (Perceptron)" }, { ref: d2l, at: "5.1 Multilayer Perceptrons" }, { ref: cs231n, at: "Neural Networks Part 1" }]
 minutes: 30
-status: draft
+status: ready
 ---
 
-Not written yet. Planned:
+neural network ฟังดูซับซ้อน แต่ชิ้นส่วนเล็กที่สุดคือสิ่งที่รู้จักแล้ว: <mark>**dot product บวก bias แล้วตัดสินใจ**</mark> บทนี้ดูว่า neuron ตัวเดียวทำอะไรได้ และทำอะไรไม่ได้
 
-- one neuron and its decision line (widget)
-- training a single perceptron
-- XOR and hidden nodes
+## One neuron
+
+<Def title="Perceptron">
+
+$$
+z=\mathbf{w}\cdot\mathbf{x}+b
+\qquad
+\hat{y}=\begin{cases}1 & z\ge0\\ 0 & z<0\end{cases}
+$$
+
+weight บอกว่า input แต่ละตัวสำคัญแค่ไหน bias บอกว่า "ติดง่าย" แค่ไหน
+
+</Def>
+
+เหมือน logistic regression (บท c3) ทุกอย่าง ต่างแค่ใช้**ขั้นบันได** (0 หรือ 1) แทน sigmoid
+
+<Example title="Neuron ที่ทำ AND">
+
+ใช้ $w_1=1,\ w_2=1,\ b=-1.5$ ตรวจครบทั้งสี่กรณี
+
+<Solution>
+
+| $x_1$ | $x_2$ | $z=x_1+x_2-1.5$ | $\hat{y}$ |
+|---|---|---|---|
+| 0 | 0 | $-1.5$ | 0 |
+| 0 | 1 | $-0.5$ | 0 |
+| 1 | 0 | $-0.5$ | 0 |
+| 1 | 1 | $0.5$ | **1** |
+
+ได้ 1 เฉพาะเมื่อทั้งคู่เป็น 1 คือ AND พอดี เปลี่ยน $b$ เป็น $-0.5$ จะกลายเป็น OR
+
+</Solution>
+
+</Example>
+
+## The perceptron rule
+
+เรียนทีละตัวอย่าง ทายถูกไม่ต้องทำอะไร ทายผิดค่อยขยับ
+
+<Def title="Perceptron learning rule">
+
+$$
+\mathbf{w}\leftarrow\mathbf{w}+\eta\,(y-\hat{y})\,\mathbf{x}
+\qquad
+b\leftarrow b+\eta\,(y-\hat{y})
+$$
+
+</Def>
+
+| จริง $y$ | ทาย $\hat{y}$ | $y-\hat{y}$ | ผล |
+|---|---|---|---|
+| เท่ากัน | | 0 | อยู่เฉย ๆ |
+| 1 | 0 | $+1$ | เพิ่ม weight ของ input ที่เปิดอยู่ |
+| 0 | 1 | $-1$ | ลด weight ของ input ที่เปิดอยู่ |
+
+ลองทีละก้าวกับ AND และ OR แล้วค่อยลอง **XOR**
+
+<PerceptronLab />
+
+ถ้าเส้นตรงแบ่งข้อมูลได้ (**linearly separable**) กฎนี้หาเส้นเจอแน่นอนในจำนวนก้าวจำกัด ถ้าแบ่งไม่ได้ จะขยับไปเรื่อย ๆ ไม่จบ
+
+## XOR: the wall
+
+XOR คือ "ต่างกันไหม": ได้ 1 เมื่อมี input เปิดแค่ตัวเดียว สองมุมสีส้มอยู่**ทแยงกัน** จึงไม่มีเส้นตรงเส้นเดียวที่แยกได้
+
+<Warn title="เพิ่มข้อมูลหรือ train นานขึ้นไม่ช่วย">
+
+ปัญหาไม่ได้อยู่ที่การเรียน แต่อยู่ที่**รูปร่างของ model** เส้นตรงทำได้แค่นี้ ต้องเปลี่ยน model
+
+</Warn>
+
+## The way out: hidden neurons
+
+ให้ neuron สองตัวขีดคนละเส้น แล้วให้ตัวที่สามรวมคำตอบ
+
+- $h_1$ = OR: "มีอย่างน้อยหนึ่งตัวเปิด"
+- $h_2$ = NAND: "ไม่ได้เปิดทั้งคู่"
+- output = $h_1$ AND $h_2$: "เปิด แต่ไม่ใช่ทั้งคู่" = **XOR**
+
+<XorLab />
+
+มองให้ดีว่าเกิดอะไรขึ้นในกราฟที่สอง: <mark>hidden layer **ย้ายข้อมูลไปอยู่ในที่ใหม่** ซึ่งเส้นตรงเส้นเดียวก็พอแล้ว</mark> นี่คือหัวใจของ deep learning ทั้งหมด network เรียนรู้วิธีมองข้อมูลให้ง่ายขึ้นเอง
+
+## In code
+
+```python
+import numpy as np
+
+X = np.array([[0, 0], [0, 1], [1, 0], [1, 1]])
+
+def train(y, epochs=20, lr=0.5):
+    w, b = np.zeros(2), 0.0
+    for _ in range(epochs):
+        for xi, yi in zip(X, y):
+            err = yi - int(w @ xi + b >= 0)
+            w += lr * err * xi
+            b += lr * err
+    return (X @ w + b >= 0).astype(int)
+
+print(train([0, 0, 0, 1]))   # [0 0 0 1]
+print(train([0, 1, 1, 1]))   # [0 1 1 1]
+
+xor = np.array([0, 1, 1, 0])
+print((train(xor) == xor).all())   # False
+```
+
+## Summary
+
+| Idea | Remember |
+|---|---|
+| Neuron | $\mathbf{w}\cdot\mathbf{x}+b$ แล้วตัดสินใจ |
+| เส้นแบ่ง | ตรงเสมอ |
+| Learning rule | ผิดค่อยขยับ: $\eta(y-\hat{y})\mathbf{x}$ |
+| XOR | neuron เดียวทำไม่ได้ |
+| Hidden layer | ย้ายข้อมูลให้แบ่งง่าย |
+
+<Tip>
+
+บทถัดไป: **n2 Neural networks and backpropagation** ในบทนี้ตั้ง weight ของ hidden layer ด้วยมือ บทหน้าให้ network หาเอง
+
+</Tip>
+
+<QuizSet id="n1-perceptron" />

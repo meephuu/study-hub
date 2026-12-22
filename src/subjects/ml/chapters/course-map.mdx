@@ -5,12 +5,67 @@ group: extra
 title: "Course map"
 subtitle: "Course map"
 blurb: "Which lesson helps which topic in Neural Network, NLP Systems, and Data Science and Data Engineering"
+sources: [{ ref: d2l }, { ref: slp3 }, { ref: sklearn-docs }]
 minutes: 5
-status: draft
+status: ready
 ---
 
-Not written yet. Planned:
+บทไหนช่วยวิชาไหน <mark>จับคู่จาก**คำอธิบายรายวิชา**เท่านั้น ยังไม่ได้ดูประมวลรายวิชา (syllabus) จริง</mark> ลำดับสอนและสิ่งที่ออกสอบอาจต่างไป เมื่อได้ syllabus แล้วจะปรับหน้านี้
 
-- 2110571 Neural Network
-- 2110572 NLP Systems
-- 2110446 Data Science and Data Engineering
+✓ = มีในบทเรียนแล้ว · **ต่อ** = จะเรียนในวิชา บทเรียนนี้ปูพื้นไว้ให้
+
+## 2110571 Neural Network
+
+| หัวข้อในคำอธิบายรายวิชา | บทที่ช่วย | |
+|---|---|---|
+| Artificial neuron, perceptron | n1 | ✓ |
+| Decision surface, geometry of a neuron | n1, m1 (dot product) | ✓ |
+| Hidden node usage | n1 (XOR), n2 | ✓ |
+| Single perceptron training | n1 | ✓ |
+| Backpropagation neural network | m2 (chain rule), n2 | ✓ |
+| Support vector machine | c6 | ✓ ไอเดีย · **ต่อ** คณิตศาสตร์เต็ม |
+| Convolutional neural network | n3 (หนึ่งบรรทัด) | **ต่อ** |
+| Associative memory | m1 (matrix) | **ต่อ** |
+| Neural network tools | n3 (PyTorch) | ✓ |
+
+## 2110572 NLP Systems
+
+| หัวข้อในคำอธิบายรายวิชา | บทที่ช่วย | |
+|---|---|---|
+| NLP pipeline, tokenization | t1 | ✓ |
+| Language model | t1 (bigram), m3 (ความน่าจะเป็น) | ✓ พื้นฐาน · **ต่อ** |
+| Word representation | t1 (TF-IDF, embedding) | ✓ พื้นฐาน · **ต่อ** |
+| Text classification | t1, c3, c5 | ✓ |
+| Part-of-speech tagging, parsing | c3 (softmax ทีละคำ) | **ต่อ** |
+| Machine translation, question answering, dialogue | n2, n3 | **ต่อ** |
+
+## 2110446 Data Science and Data Engineering
+
+ยังไม่มีคำอธิบายรายวิชา ตารางนี้จึงเดาจาก**ชื่อวิชา**
+
+| หัวข้อที่น่าจะเจอ | บทที่ช่วย |
+|---|---|
+| จัดการตารางด้วย pandas | p1 |
+| เตรียมข้อมูล, pipeline | d1 |
+| model พื้นฐานและการวัดผล | c1–c6 |
+| เครื่องมือ data engineering | d1 (คำศัพท์) แล้ว**ต่อ**ในวิชา |
+
+## Short on time?
+
+ถ้ามีเวลาแค่สัปดาห์เดียว เรียนตามนี้ก่อน
+
+1. **00** ภาพรวม
+2. **m2** gradient และ chain rule
+3. **c2** gradient descent
+4. **c3** sigmoid, softmax, cross-entropy
+5. **c4** overfitting
+6. **n1 → n2 → n3** neural network
+7. **t1** ข้อความ
+
+ที่เหลือเก็บไว้เรียนระหว่างเทอมได้
+
+<Tip>
+
+ได้ syllabus จริงเมื่อไร ส่งไฟล์มา แล้วหน้านี้จะจับคู่เป็นรายสัปดาห์ให้
+
+</Tip>

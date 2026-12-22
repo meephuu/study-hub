@@ -5,12 +5,186 @@ group: lesson
 title: "From raw data to a model"
 subtitle: "d1 · Data pipeline"
 blurb: "Cleaning, encoding, scaling and data leakage: the warm-up for Data Science and Data Engineering"
-minutes: 35
-status: draft
+sources: [{ ref: sklearn-docs, at: "Preprocessing data; Pipelines and composite estimators; Common pitfalls and recommended practices" }, { ref: google-mlcc, at: "Working with numerical data: Normalization; Working with categorical data: One-hot encoding" }, { ref: pandas-docs, at: "Working with missing data" }]
+minutes: 40
+status: ready
 ---
 
-Not written yet. Planned:
+ข้อมูลจริงมีช่องว่าง มีข้อความ และตัวเลขคนละขนาด ก่อนเข้า model ต้องแปลงให้เรียบร้อย <mark>งานส่วนนี้มักใช้เวลามากกว่าการ train และพลาดตรงนี้ model ดีแค่ไหนก็ช่วยไม่ได้</mark>
 
-- missing values, encoding, scaling
-- data leakage
-- one full scikit-learn pipeline
+## The path of the data
+
+$$
+\text{ข้อมูลดิบ}\to\text{แบ่ง train/test}\to\text{เติมช่องว่าง}\to\text{แปลงหมวด}\to\text{scale}\to\text{model}
+$$
+
+**แบ่งก่อน** แล้วค่อยทำอย่างอื่น เหตุผลอยู่ในหัวข้อ leakage
+
+## Missing values
+
+| วิธี | ใช้เมื่อ |
+|---|---|
+| ทิ้งแถว | ช่องว่างน้อย และข้อมูลเยอะ |
+| เติม **median** | ตัวเลข (ทนค่าสุดโต่งกว่าค่าเฉลี่ย) |
+| เติมค่าที่พบบ่อยที่สุด หรือหมวด "ไม่ทราบ" | หมวด |
+| เพิ่มคอลัมน์ "ช่องนี้ว่างไหม" | การที่ว่าง**มีความหมาย** เช่น ไม่กรอกรายได้ |
+
+ถามเสมอว่า**ทำไมมันว่าง** ถ้าคนรายได้สูงมักไม่กรอก การเติม median ก็ทำให้ข้อมูลเอียง
+
+## Categories: one-hot encoding
+
+model รับแต่ตัวเลข จะให้ Ari = 1, Asok = 2, Bang Na = 3 ได้ไหม **ไม่ได้** เพราะเท่ากับบอกว่า Bang Na เป็นสามเท่าของ Ari
+
+<Def title="One-hot encoding">
+
+สร้างหนึ่งคอลัมน์ต่อหนึ่งหมวด ใส่ 1 ในคอลัมน์ที่ใช่ นอกนั้น 0
+
+</Def>
+
+| zone | → | Ari | Asok | Bang Na |
+|---|---|---|---|---|
+| Asok | | 0 | **1** | 0 |
+| Ari | | **1** | 0 | 0 |
+| Bang Na | | 0 | 0 | **1** |
+
+ถ้าหมวดมีลำดับจริง (S < M < L) ใช้ 0, 1, 2 ได้
+
+## Scaling
+
+<Def title="Standardization (z-score)">
+
+$$
+x' = \frac{x-\mu}{\sigma}
+$$
+
+ได้ค่าเฉลี่ย 0 และส่วนเบี่ยงเบนมาตรฐาน 1 · อีกแบบคือ **min–max** $\dfrac{x-\min}{\max-\min}$ ได้ค่าระหว่าง 0 ถึง 1 แต่ outlier ตัวเดียวก็บีบค่าที่เหลือไปกองรวมกัน
+
+</Def>
+
+<ScalingLab />
+
+| ต้อง scale | ไม่ต้อง |
+|---|---|
+| k-NN, k-means, SVM, PCA (ใช้ระยะทาง) | decision tree, random forest |
+| logistic regression, neural network (ลงเขาเร็วขึ้น) | naive Bayes |
+
+## Data leakage: scores too good to be true
+
+<Def title="Data leakage">
+
+ข้อมูลจาก test (หรือจากอนาคต) แอบเข้าไปอยู่ในการ train คะแนนจึงดีเกินจริง แล้วพังเมื่อใช้งานจริง
+
+</Def>
+
+ดูของจริง: feature ทั้งหมดและคำตอบเป็น**เลขสุ่มล้วน** ไม่มีอะไรให้เรียน คะแนนที่ถูกต้องคือราว 0.5
+
+```python
+import numpy as np
+from sklearn.feature_selection import SelectKBest
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import cross_val_score
+from sklearn.pipeline import make_pipeline
+
+rng = np.random.default_rng(0)
+X = rng.normal(size=(200, 5000))
+y = rng.integers(0, 2, 200)
+
+# WRONG: pick the 20 "best" features using every row, then test
+X_best = SelectKBest(k=20).fit_transform(X, y)
+print(round(cross_val_score(LogisticRegression(), X_best, y, cv=5).mean(), 2))
+
+# RIGHT: pick them inside the pipeline, from the training part only
+model = make_pipeline(SelectKBest(k=20), LogisticRegression())
+print(round(cross_val_score(model, X, y, cv=5).mean(), 2))
+```
+
+```text
+0.8
+0.51
+```
+
+แบบแรกดูเหมือนเก่งมาก ทั้งที่**ไม่มีอะไรให้เรียนเลย** เพราะตอนเลือก feature มันเห็นคำตอบของข้อมูลที่ใช้ตรวจไปแล้ว
+
+<Warn title="จุดที่รั่วบ่อย">
+
+- `fit` ตัว scaler หรือตัวเติมช่องว่างกับข้อมูลทั้งหมดก่อนแบ่ง
+- feature ที่รู้**หลัง**เกิดเหตุ เช่น ใช้ "วันที่ออกจากโรงพยาบาล" ทายว่าจะป่วยไหม
+- คนเดียวกันมีหลายแถว อยู่ทั้งใน train และ test
+- สุ่มแบ่งข้อมูลตามเวลา
+
+</Warn>
+
+จำคู่นี้: **`fit_transform` กับ train · `transform` อย่างเดียวกับ test** หรือให้ pipeline ทำให้
+
+## One full pipeline
+
+ข้อมูลสมมติของคอนโด 300 ห้อง มีช่องว่างและหมวดปนกัน
+
+```python
+import numpy as np
+import pandas as pd
+from sklearn.compose import make_column_transformer
+from sklearn.impute import SimpleImputer
+from sklearn.linear_model import Ridge
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
+rng = np.random.default_rng(0)
+n = 300
+df = pd.DataFrame({
+    "area": rng.uniform(22, 80, n).round(1),
+    "walk": rng.integers(1, 21, n).astype(float),       # minutes to the train
+    "zone": rng.choice(["Ari", "Asok", "Bang Na"], n),
+})
+extra = df["zone"].map({"Ari": 1.2, "Asok": 2.0, "Bang Na": 0.0})
+df["price"] = 0.11 * df["area"] - 0.05 * df["walk"] + extra + rng.normal(0, 0.3, n)
+df.loc[rng.choice(n, 30, replace=False), "walk"] = np.nan
+
+X_train, X_test, y_train, y_test = train_test_split(
+    df.drop(columns="price"), df["price"], test_size=0.2, random_state=0)
+
+numbers = make_pipeline(SimpleImputer(strategy="median"), StandardScaler())
+prepare = make_column_transformer(
+    (numbers, ["area", "walk"]),
+    (OneHotEncoder(handle_unknown="ignore"), ["zone"]),
+)
+model = make_pipeline(prepare, Ridge())
+model.fit(X_train, y_train)
+
+print(prepare.fit_transform(X_train).shape)     # (240, 5)
+print(round(model.score(X_test, y_test), 2))    # 0.98
+```
+
+- 3 คอลัมน์กลายเป็น 5: ตัวเลข 2 + one-hot 3
+- $R^2$ สูงมากเพราะเราสร้างข้อมูลจากสูตรเส้นตรงเอง ข้อมูลจริงไม่สวยแบบนี้
+- `model` เป็นก้อนเดียว ใส่ `cross_val_score` ได้เลย และไม่มีทางรั่ว
+
+## Beyond one file: data engineering
+
+วิชา Data Science and Data Engineering น่าจะพาไปไกลกว่าไฟล์เดียวในเครื่อง คำที่ควรคุ้นไว้
+
+| คำ | แปลสั้น ๆ |
+|---|---|
+| **ETL** | ดึงข้อมูล (extract) → แปลง (transform) → เก็บ (load) |
+| **Batch / streaming** | ทำเป็นรอบ / ทำทันทีที่ข้อมูลเข้า |
+| **Data warehouse** | ที่เก็บข้อมูลที่จัดเรียบร้อยแล้ว ไว้วิเคราะห์ |
+| **Orchestration** | ตัวจัดลำดับงานให้รันตามเวลาและตามลำดับ |
+
+## Summary
+
+| Idea | Remember |
+|---|---|
+| ลำดับ | แบ่งก่อน แล้วค่อยแปลง |
+| ช่องว่าง | median / หมวดที่พบบ่อย และถามว่าทำไมว่าง |
+| หมวด | one-hot |
+| Scaling | $(x-\mu)/\sigma$ จำเป็นเมื่อใช้ระยะทาง |
+| Leakage | `fit` กับ train เท่านั้น ใช้ pipeline |
+
+<Tip>
+
+บทถัดไป: **n1 The perceptron** จุดเริ่มต้นของ neural network
+
+</Tip>
+
+<QuizSet id="d1-data-pipeline" />

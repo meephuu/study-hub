@@ -5,12 +5,176 @@ group: lesson
 title: "Turning text into numbers"
 subtitle: "t1 · Text"
 blurb: "Tokens, bag of words, TF-IDF and word embeddings: the warm-up for NLP Systems"
-minutes: 35
-status: draft
+sources: [{ ref: slp3, at: "Ch. 2 Words and Tokens; Ch. 3 N-gram Language Models; Ch. 5 Embeddings" }, { ref: sklearn-docs, at: "Feature extraction: Text feature extraction" }, { ref: pythainlp, at: "Tokenization" }]
+minutes: 45
+status: ready
 ---
 
-Not written yet. Planned:
+model กินได้แค่ตัวเลข บทนี้คือทางจากประโยคไปเป็นตัวเลข <mark>ตัดเป็นชิ้น → นับ → ให้น้ำหนัก → แล้วค่อยให้**ความหมาย**</mark>
 
-- tokenization, and why Thai is harder
-- bag of words and TF-IDF
-- word embeddings and a small text classifier
+## Step 1: tokenization
+
+<Def title="Token">
+
+ชิ้นเล็กที่สุดที่ model มองเห็น อาจเป็นคำ ส่วนของคำ หรือตัวอักษร
+
+</Def>
+
+<TokenizerLab />
+
+- **ภาษาอังกฤษ** ตัดที่ช่องว่างได้เกือบหมด แต่ `don't` และเครื่องหมายวรรคตอนยังเป็นปัญหา
+- **ภาษาไทย** ไม่มีช่องว่างระหว่างคำ ต้องใช้พจนานุกรมหรือ model ช่วย และบางคำตัดได้หลายแบบ
+
+<Example title="ตากลม">
+
+"แมวตากลมนั่งตากลม" มีกี่คำ
+
+<Solution>
+
+คนอ่านได้ **แมว | ตา | กลม | นั่ง | ตาก | ลม** (แมวที่มีตากลม นั่งรับลม)
+
+"ตากลม" สองครั้งเขียนเหมือนกันแต่ตัดไม่เหมือนกัน ต้องดู**ความหมายรอบ ๆ** ลองดูใน widget ว่าตัวตัดคำของเบราว์เซอร์แยกออกไหม
+
+</Solution>
+
+</Example>
+
+ในงานจริงใช้ PyThaiNLP สำหรับภาษาไทย
+
+```python fragment
+from pythainlp import word_tokenize
+word_tokenize("แมวตากลมนั่งตากลม")
+```
+
+**Subword**: LLM ไม่ได้ตัดเป็นคำเต็ม แต่ตัดเป็นชิ้นที่พบบ่อย คำหายากจึงแตกเป็นหลายชิ้น ไม่มีคำไหนที่ "ไม่รู้จัก" วิธีที่นิยมคือ **BPE** ซึ่งเริ่มจากตัวอักษร แล้วรวมคู่ที่พบบ่อยที่สุดซ้ำ ๆ
+
+## Step 2: count the words
+
+<Def title="Bag of words">
+
+หนึ่งข้อความ = หนึ่งแถว หนึ่งคำ = หนึ่งคอลัมน์ ใส่จำนวนครั้งที่พบ **ลำดับคำหายไปทั้งหมด**
+
+</Def>
+
+<TfIdfLab />
+
+ลองกด **TF-IDF** แล้วดูคอลัมน์ `the` และค่า similarity ของข้อความที่ 1 กับ 3
+
+## Step 3: weigh the words
+
+`the` พบทุกข้อความ จึงไม่บอกอะไร คำที่พบเฉพาะบางข้อความมีค่ามากกว่า
+
+<Def title="TF-IDF">
+
+$$
+\text{tf-idf}(w,d)=\underbrace{\text{count}(w,d)}_{\text{พบในข้อความนี้บ่อย}}\times\underbrace{\ln\frac{N}{\text{df}(w)}}_{\text{พบในข้อความอื่นน้อย}}
+$$
+
+$N$ = จำนวนข้อความทั้งหมด · $\text{df}(w)$ = จำนวนข้อความที่มีคำนี้
+
+</Def>
+
+<Example title="คำนวณด้วยมือ">
+
+มี 4 ข้อความ ในข้อความแรกพบ "the" 3 ครั้ง และ "robot" 2 ครั้ง "the" อยู่ในทุกข้อความ "robot" อยู่แค่ข้อความเดียว
+
+<Solution>
+
+- the: $3\times\ln\frac44=3\times0=0$
+- robot: $2\times\ln\frac41\approx2\times1.386=2.77$
+
+robot ชนะ แม้พบน้อยครั้งกว่า
+
+</Solution>
+
+</Example>
+
+(scikit-learn ใช้สูตรที่ปรับเล็กน้อยและทำให้แต่ละแถวยาว 1 ตัวเลขจึงไม่ตรงกับที่คิดมือ แต่แนวคิดเดียวกัน)
+
+**Cosine similarity** (บท m1) ของสองแถวบอกว่าสองข้อความคล้ายกันแค่ไหน search engine แบบคลาสสิกทำงานจากไอเดียนี้
+
+## A text classifier in five lines
+
+รีวิวสมมติ 12 ประโยค ครึ่งดีครึ่งไม่ดี
+
+```python
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import make_pipeline
+
+texts = [
+    "great food and kind staff", "loved the noodles, great price",
+    "delicious and fast", "kind staff, great place",
+    "best noodles in town", "fast service, loved it",
+    "cold food and rude staff", "terrible noodles, bad price",
+    "slow and rude", "bad place, cold soup",
+    "worst noodles in town", "slow service, hated it",
+]
+good = [1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0]
+
+model = make_pipeline(TfidfVectorizer(), LogisticRegression())
+model.fit(texts, good)
+print(model.predict(["great soup and kind service", "rude and slow", "not great"]))
+```
+
+```text
+[1 0 1]
+```
+
+สองประโยคแรกถูก แต่ **"not great" ถูกทายว่าดี** เพราะไม่เคยเห็น `not` และมองแต่ `great` นี่คือราคาของการทิ้งลำดับคำ (ใช้คู่คำช่วยได้: `TfidfVectorizer(ngram_range=(1, 2))` ถ้ามีข้อมูลพอ)
+
+## Step 4: give words meaning
+
+bag of words มองว่า "แมว" กับ "หมา" ต่างกันเท่ากับ "แมว" กับ "ภาษี" **embedding** แก้ตรงนี้
+
+<Def title="Word embedding">
+
+แทนแต่ละคำด้วย vector สั้น ๆ (หลักร้อยมิติ) ที่**เรียนมาจากข้อความ** คำที่ใช้ในบริบทคล้ายกันจะอยู่ใกล้กัน
+
+</Def>
+
+<EmbeddingMap />
+
+เรียนจากอะไร: จากไอเดียว่า**คำที่มีเพื่อนบ้านคล้ายกันมักมีความหมายคล้ายกัน** เช่น word2vec ฝึกทายคำรอบข้าง แล้วเก็บ weight ไว้เป็น vector
+
+<Warn title="Embedding แบบเก่ามีหนึ่ง vector ต่อหนึ่งคำ">
+
+"bank" ที่แปลว่าธนาคารกับริมแม่น้ำได้ vector เดียวกัน **Transformer** แก้โดยให้ vector เปลี่ยนตามประโยค นอกจากนี้ embedding ยังเรียน**อคติ**ในข้อความมาด้วย
+
+</Warn>
+
+## Step 5: guess the next word
+
+<Def title="Language model">
+
+model ที่ให้ความน่าจะเป็นกับ**คำถัดไป** เมื่อรู้คำก่อนหน้า
+
+$$
+P(\text{sat}\mid\text{cat})=\frac{\text{count}(\text{cat sat})}{\text{count}(\text{cat})}
+$$
+
+</Def>
+
+แบบง่ายที่สุดดูแค่คำก่อนหน้าคำเดียว (**bigram**) ลองให้มันแต่งประโยค
+
+<NextWordLab />
+
+ประโยคที่ได้ดูเกือบเป็นภาษา แต่ไม่มีใจความ เพราะจำได้แค่คำเดียว **LLM ทำงานเดียวกันนี้** คือทายคำถัดไป แต่มองย้อนได้ยาวมากด้วย attention และเรียนจากข้อความมหาศาล **temperature** ก็คือตัวเดียวกับที่ปรับใน chatbot: ต่ำ = เลือกคำที่มั่นใจ สูง = หลากหลายขึ้น
+
+## Summary
+
+| ขั้น | ได้อะไร | ยังขาดอะไร |
+|---|---|---|
+| Tokenize | ชิ้นส่วน | ยังไม่ใช่ตัวเลข |
+| Bag of words | จำนวนครั้ง | ลำดับ และความสำคัญ |
+| TF-IDF | คำเด่นของข้อความ | ลำดับ และความหมาย |
+| Embedding | ความหมาย ใกล้ = คล้าย | บริบท |
+| Transformer | ความหมายตามบริบท | เรียนต่อในวิชา NLP Systems |
+
+<Tip>
+
+จบทุกบทแล้ว ทบทวนด้วย **Formula sheet** และ **Python cheat sheet** แล้วดู **Course map** ว่าบทไหนช่วยวิชาไหน
+
+</Tip>
+
+<QuizSet id="t1-text-to-numbers" />
