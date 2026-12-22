@@ -282,3 +282,75 @@ export function gaussian(seed: number): () => number {
   const r = mulberry32(seed)
   return () => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(2 * Math.PI * r())
 }
+
+/* ---------------- decision tree ---------------- */
+
+export interface TreeNode {
+  /** majority class of the points here */
+  c: number
+  n: number
+  gini: number
+  /** the question, when this node splits: is `axis` < `at`? */
+  axis?: 'x' | 'y'
+  at?: number
+  yes?: TreeNode
+  no?: TreeNode
+}
+export function gini(pts: Labeled[]): number {
+  if (!pts.length) return 0
+  const n = new Map<number, number>()
+  for (const p of pts) n.set(p.c, (n.get(p.c) ?? 0) + 1)
+  return 1 - [...n.values()].reduce((s, v) => s + (v / pts.length) ** 2, 0)
+}
+/** greedy two-way splits that lower the weighted Gini impurity the most */
+export function growTree(pts: Labeled[], depth: number): TreeNode {
+  const node: TreeNode = { c: vote(pts, pts.map((_, i) => i)), n: pts.length, gini: gini(pts) }
+  if (depth === 0 || node.gini === 0) return node
+  let best = node.gini - 1e-9
+  for (const axis of ['x', 'y'] as const) {
+    const v = [...new Set(pts.map((p) => p[axis]))].sort((a, b) => a - b)
+    for (let i = 1; i < v.length; i++) {
+      const at = (v[i - 1] + v[i]) / 2
+      const l = pts.filter((p) => p[axis] < at)
+      const r = pts.filter((p) => p[axis] >= at)
+      const g = (l.length * gini(l) + r.length * gini(r)) / pts.length
+      if (g < best) {
+        best = g
+        node.axis = axis
+        node.at = at
+      }
+    }
+  }
+  if (node.axis && node.at !== undefined) {
+    const { axis, at } = node
+    node.yes = growTree(pts.filter((p) => p[axis] < at), depth - 1)
+    node.no = growTree(pts.filter((p) => p[axis] >= at), depth - 1)
+  }
+  return node
+}
+export function treePredict(t: TreeNode, p: Pt): number {
+  while (t.axis && t.yes && t.no) t = p[t.axis] < t.at! ? t.yes : t.no
+  return t.c
+}
+
+/* ---------------- margin and principal direction ---------------- */
+
+/** distance from the line (cos a)x + (sin a)y = d to the nearest point; negative when a point is on the wrong side */
+export const margin = (pts: Labeled[], a: number, d: number) => Math.min(...pts.map((p) => (Math.cos(a) * p.x + Math.sin(a) * p.y - d) * (p.c ? 1 : -1)))
+
+/** variance of the points along the direction `a` (radians) */
+export function spread(pts: Pt[], a: number): number {
+  const t = pts.map((p) => Math.cos(a) * p.x + Math.sin(a) * p.y)
+  const m = t.reduce((x, y) => x + y, 0) / t.length
+  return t.reduce((x, y) => x + (y - m) ** 2, 0) / t.length
+}
+
+/** [false-positive rate, true-positive rate] for every threshold, from "nobody" to "everybody" */
+export function rocPoints(items: { score: number; y: number }[]): [number, number][] {
+  const ts = [Infinity, ...items.map((i) => i.score).sort((a, b) => b - a)]
+  return ts.map((t) => {
+    const c = confusion(items, t)
+    return [c.fp / (c.fp + c.tn), c.tp / (c.tp + c.fn)]
+  })
+}
+export const auc = (r: [number, number][]) => r.reduce((s, p, i) => (i ? s + ((p[0] - r[i - 1][0]) * (p[1] + r[i - 1][1])) / 2 : 0), 0)

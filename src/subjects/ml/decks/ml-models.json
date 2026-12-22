@@ -1,0 +1,146 @@
+{
+  "id": "ml-models",
+  "title": "ML models and metrics",
+  "lang": "en",
+  "newPerDay": 8,
+  "tags": [
+    "core"
+  ],
+  "status": "ready",
+  "sources": [
+    {
+      "ref": "google-mlcc"
+    },
+    {
+      "ref": "sklearn-docs"
+    }
+  ],
+  "cards": [
+    {
+      "id": "mse",
+      "front": "MSE",
+      "back": "mean of the squared errors; big mistakes count much more",
+      "meaningTh": "ค่าเฉลี่ยความผิดกำลังสอง"
+    },
+    {
+      "id": "learning-rate",
+      "front": "learning rate",
+      "back": "how long each downhill step is; too small is slow, too big jumps away",
+      "meaningTh": "ความยาวของก้าว"
+    },
+    {
+      "id": "epoch",
+      "front": "epoch",
+      "back": "one full pass over the training data",
+      "meaningTh": "อ่านข้อมูลครบหนึ่งรอบ"
+    },
+    {
+      "id": "batch-size",
+      "front": "batch size",
+      "back": "how many examples are used for one update",
+      "meaningTh": "จำนวนตัวอย่างต่อการอัปเดตหนึ่งครั้ง"
+    },
+    {
+      "id": "hyperparameter",
+      "front": "hyperparameter",
+      "back": "a setting we choose before training, such as learning rate or depth",
+      "meaningTh": "ค่าที่เราตั้งเองก่อน train"
+    },
+    {
+      "id": "sigmoid",
+      "front": "sigmoid",
+      "back": "squeezes any number into 0 to 1; 0 becomes 0.5",
+      "meaningTh": "บีบตัวเลขให้อยู่ระหว่าง 0 ถึง 1"
+    },
+    {
+      "id": "softmax",
+      "front": "softmax",
+      "back": "turns several scores into probabilities that add up to 1",
+      "meaningTh": "แปลงคะแนนหลายหมวดเป็นความน่าจะเป็นรวม 1"
+    },
+    {
+      "id": "cross-entropy",
+      "front": "cross-entropy",
+      "back": "−ln of the probability given to the true class",
+      "meaningTh": "ค่าปรับจากความน่าจะเป็นที่ให้คำตอบจริง"
+    },
+    {
+      "id": "regularization",
+      "front": "regularization",
+      "back": "a penalty for large weights that fights overfitting",
+      "meaningTh": "ค่าปรับสำหรับ weight ใหญ่"
+    },
+    {
+      "id": "cross-validation",
+      "front": "k-fold cross-validation",
+      "back": "take turns: each part is the check set once, then average the scores",
+      "meaningTh": "ผลัดกันเป็นชุดตรวจแล้วเฉลี่ย"
+    },
+    {
+      "id": "precision",
+      "front": "precision",
+      "back": "TP / (TP + FP): of the alarms, how many were right",
+      "meaningTh": "ที่เตือนไป ถูกกี่เปอร์เซ็นต์"
+    },
+    {
+      "id": "recall",
+      "front": "recall",
+      "back": "TP / (TP + FN): of the real cases, how many were caught",
+      "meaningTh": "ของจริง จับได้กี่เปอร์เซ็นต์"
+    },
+    {
+      "id": "f1",
+      "front": "F1 score",
+      "back": "harmonic mean of precision and recall; high only when both are high",
+      "meaningTh": "สูงเมื่อ precision และ recall สูงทั้งคู่"
+    },
+    {
+      "id": "auc",
+      "front": "AUC",
+      "back": "chance that a random positive scores higher than a random negative",
+      "meaningTh": "โอกาสที่เรียงลำดับถูก"
+    },
+    {
+      "id": "knn",
+      "front": "k-NN",
+      "back": "the k closest known points vote",
+      "meaningTh": "ให้เพื่อนบ้านที่ใกล้ที่สุดโหวต"
+    },
+    {
+      "id": "decision-tree",
+      "front": "decision tree",
+      "back": "a chain of yes / no questions about the features",
+      "meaningTh": "ถามคำถามใช่/ไม่ใช่ทีละข้อ"
+    },
+    {
+      "id": "random-forest",
+      "front": "random forest",
+      "back": "many different trees vote",
+      "meaningTh": "ต้นไม้หลายต้นที่ต่างกันโหวต"
+    },
+    {
+      "id": "svm",
+      "front": "SVM",
+      "back": "picks the boundary with the widest margin",
+      "meaningTh": "เส้นแบ่งที่ถนนกว้างที่สุด"
+    },
+    {
+      "id": "support-vector",
+      "front": "support vector",
+      "back": "a point on the edge of the margin; only these decide the line",
+      "meaningTh": "จุดที่แตะขอบถนน"
+    },
+    {
+      "id": "k-means",
+      "front": "k-means",
+      "back": "points pick the nearest centre, centres move to the average, repeat",
+      "meaningTh": "จุดเลือกศูนย์กลาง ศูนย์กลางย้าย ทำซ้ำ"
+    },
+    {
+      "id": "pca",
+      "front": "PCA",
+      "back": "keeps the few directions where the data spreads the most",
+      "meaningTh": "เก็บทิศทางที่ข้อมูลกระจายมากที่สุด"
+    }
+  ]
+}

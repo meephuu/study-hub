@@ -5,12 +5,170 @@ group: lesson
 title: "Classic models"
 subtitle: "c6 · Classic models"
 blurb: "k-NN, naive Bayes, trees and forests, SVM, k-means and PCA: the idea of each and when to use it"
+sources: [{ ref: sklearn-docs, at: "1.4 Support Vector Machines; 1.6 Nearest Neighbors; 1.9 Naive Bayes; 1.10 Decision Trees; 1.11 Ensembles; 2.3 Clustering; 2.5 Decomposition (PCA)" }]
 minutes: 45
-status: draft
+status: ready
 ---
 
-Not written yet. Planned:
+ไม่ใช่ทุกปัญหาต้องใช้ neural network กับข้อมูลตาราง model คลาสสิกมักเร็วกว่า อธิบายง่ายกว่า และแม่นไม่แพ้กัน <mark>บทนี้จำแค่**ไอเดียหนึ่งประโยค**ของแต่ละตัว และรู้ว่าเมื่อไรควรใช้</mark>
 
-- k-NN, naive Bayes, decision tree, random forest
-- SVM and the margin
-- k-means and PCA
+## k-NN: ask your neighbours
+
+<Def title="k-nearest neighbours">
+
+ไม่ต้อง train แค่เก็บข้อมูลไว้ จะทายจุดใหม่ก็หา $k$ จุดที่**ใกล้ที่สุด** แล้วให้โหวต
+
+</Def>
+
+<KnnLab />
+
+- $k$ เล็ก → overfitting · $k$ ใหญ่ → underfitting ใช้เลขคี่กันเสมอ (เมื่อมีสองหมวด)
+- ใช้ระยะทาง จึง**ต้อง scale feature ก่อน** (บท d1)
+- ช้าตอนทาย เพราะต้องเทียบกับข้อมูลทั้งหมด
+
+## Naive Bayes: count the evidence
+
+ใช้ Bayes จากบท m3 กับ**ทุกคำ**ในอีเมล โดยสมมติว่าแต่ละคำไม่ขึ้นต่อกัน
+
+$$
+P(\text{spam}\mid \text{words}) \propto P(\text{spam})\prod_i P(\text{word}_i\mid\text{spam})
+$$
+
+"naive" เพราะสมมติฐานนี้ไม่จริง ("machine" กับ "learning" มักมาด้วยกัน) แต่ใช้งานได้ดีอย่างน่าแปลกใจกับข้อความ และเร็วมาก
+
+<Example title="ทำไมต้องบวก 1 (smoothing)">
+
+คำว่า "meeting" ไม่เคยอยู่ใน spam เลย $P(\text{meeting}\mid\text{spam})=0$ เกิดอะไรขึ้น
+
+<Solution>
+
+ผลคูณทั้งหมดกลายเป็น **0** ทันที ไม่ว่าคำอื่นจะเป็น spam แค่ไหน จึงบวก 1 ให้จำนวนทุกคำก่อนนับ เรียกว่า **Laplace smoothing** ความน่าจะเป็นจะเล็กแต่ไม่เป็น 0
+
+</Solution>
+
+</Example>
+
+## Decision trees and random forests
+
+<Def title="Decision tree">
+
+ถามคำถามใช่/ไม่ใช่ทีละข้อ แต่ละข้อเลือกให้สองกลุ่มที่ได้ **"บริสุทธิ์"** ที่สุด วัดด้วย Gini impurity: 0 = มีหมวดเดียวล้วน
+
+</Def>
+
+<TreeLab />
+
+- อ่านรู้เรื่อง อธิบายให้คนอื่นฟังได้
+- ไม่ต้อง scale feature
+- ลึกไปจะจำข้อมูล (overfitting ง่ายมาก)
+
+<Def title="Random forest">
+
+ปลูกต้นไม้หลายร้อยต้น แต่ละต้นเห็นข้อมูลและ feature **คนละส่วนที่สุ่มมา** แล้วให้ทุกต้นโหวต ความผิดของแต่ละต้นไม่เหมือนกันจึงหักล้างกัน
+
+</Def>
+
+**Gradient boosting** (เช่น XGBoost) ปลูกต้นไม้เล็ก ๆ **ทีละต้น** ต้นใหม่แก้ความผิดของต้นก่อน มักแม่นมากกับข้อมูลตาราง
+
+## SVM: the widest street
+
+<Def title="Support vector machine">
+
+เลือกเส้นแบ่งที่**ห่างจากจุดที่ใกล้ที่สุดของทั้งสองฝั่งมากที่สุด** ระยะนี้เรียกว่า **margin** จุดที่แตะขอบถนนคือ **support vectors**
+
+</Def>
+
+<MarginLab />
+
+ถนนกว้างแปลว่าจุดใหม่ที่ขยับนิดหน่อยยังอยู่ถูกฝั่ง ลบจุดที่ไม่ใช่ support vector ทิ้ง เส้นก็ไม่เปลี่ยน
+
+- **Soft margin**: ยอมให้บางจุดล้ำเส้นได้ ค่า `C` สูง = ไม่ค่อยยอม
+- **Kernel**: วัดความคล้ายแบบใหม่ เหมือนยกข้อมูลขึ้นมิติที่สูงกว่า ซึ่งเส้นตรงแบ่งได้ พอมองกลับในมิติเดิมจึงเห็นเป็น**เส้นโค้ง** ตัวที่นิยมคือ RBF
+
+SVM อยู่ในคำอธิบายรายวิชา Neural Network ของเทอมหน้าด้วย
+
+## k-means: groups without labels
+
+<Def title="k-means">
+
+ข้อมูลไม่มี label อยากแบ่งเป็น $k$ กลุ่ม ทำสองอย่างสลับกัน: **จุดเลือกศูนย์กลางที่ใกล้ที่สุด** → **ศูนย์กลางย้ายไปอยู่กลางกลุ่ม** จนไม่มีอะไรเปลี่ยน
+
+</Def>
+
+<KMeansLab />
+
+- ต้องบอก $k$ เอง
+- เริ่มไม่ดีก็ติด scikit-learn จึงเลือกจุดเริ่มอย่างฉลาด (k-means++) และลองหลายครั้งได้ด้วย `n_init`
+- ชอบกลุ่มกลม ๆ ขนาดใกล้กัน
+
+## PCA: fewer features, most of the information
+
+<Def title="Principal component analysis">
+
+หา**ทิศทางที่ข้อมูลกระจายมากที่สุด** แล้วเก็บแค่ไม่กี่ทิศ 100 feature อาจเหลือ 10 โดยเสียข้อมูลเพียงเล็กน้อย
+
+</Def>
+
+<PcaLab />
+
+ใช้วาดข้อมูลหลายมิติเป็นกราฟ 2 มิติ หรือลด feature ก่อน train ต้อง scale ก่อน เพราะ feature ที่ตัวเลขใหญ่จะดูกระจายมากทั้งที่ไม่ได้สำคัญกว่า
+
+## A small race
+
+ข้อมูลไวน์ 178 ขวด 13 feature 3 หมวด วัดด้วย 5-fold cross-validation
+
+```python
+from sklearn.datasets import load_wine
+from sklearn.model_selection import cross_val_score
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.naive_bayes import GaussianNB
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.svm import SVC
+
+X, y = load_wine(return_X_y=True)
+models = {
+    "k-NN, no scaling": KNeighborsClassifier(5),
+    "k-NN, scaled": make_pipeline(StandardScaler(), KNeighborsClassifier(5)),
+    "naive Bayes": GaussianNB(),
+    "one tree": DecisionTreeClassifier(random_state=0),
+    "random forest": RandomForestClassifier(random_state=0),
+    "SVM, scaled": make_pipeline(StandardScaler(), SVC()),
+}
+for name, m in models.items():
+    print(f"{name:18}{cross_val_score(m, X, y, cv=5).mean():.3f}")
+```
+
+```text
+k-NN, no scaling  0.691
+k-NN, scaled      0.949
+naive Bayes       0.966
+one tree          0.888
+random forest     0.983
+SVM, scaled       0.983
+```
+
+ดูสองเรื่อง: scaling อย่างเดียวพา k-NN จาก 69% เป็น 95% และป่าชนะต้นไม้ต้นเดียว (ข้อมูลเล็ก ต่างกัน 1–2% ยังไม่ได้แปลว่าดีกว่าจริง)
+
+## Which one?
+
+| Model | ใช้เมื่อ | ต้อง scale | ระวัง |
+|---|---|---|---|
+| Logistic regression | จุดเริ่มต้นเสมอ | ควร | เส้นแบ่งตรง |
+| k-NN | ข้อมูลเล็ก | **ต้อง** | ช้าตอนทาย |
+| Naive Bayes | ข้อความ ข้อมูลน้อย | ไม่ | สมมติว่าไม่ขึ้นต่อกัน |
+| Decision tree | ต้องอธิบายได้ | ไม่ | overfitting |
+| Random forest / boosting | ข้อมูลตารางทั่วไป | ไม่ | อธิบายยากกว่า |
+| SVM | ข้อมูลไม่ใหญ่มาก | **ต้อง** | ช้าเมื่อข้อมูลเยอะ |
+| k-means | ไม่มี label | **ต้อง** | เลือก $k$ เอง |
+| PCA | feature เยอะ | **ต้อง** | feature ใหม่อ่านความหมายยาก |
+
+<Tip>
+
+บทถัดไป: **d1 From raw data to a model** ทำไม scaling ถึงสำคัญขนาดนั้น และความผิดพลาดที่ทำให้คะแนนดีเกินจริง
+
+</Tip>
+
+<QuizSet id="c6-classic-models" />

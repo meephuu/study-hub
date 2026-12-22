@@ -5,12 +5,173 @@ group: lesson
 title: "Measuring a classifier"
 subtitle: "c5 · Evaluation"
 blurb: "Confusion matrix, precision, recall, F1, and why accuracy can mislead"
-minutes: 30
-status: draft
+sources: [{ ref: google-mlcc, at: "Classification: Thresholds and the confusion matrix; Accuracy, recall, precision, and related metrics; ROC and AUC" }]
+minutes: 35
+status: ready
 ---
 
-Not written yet. Planned:
+โรคหนึ่งพบ 5 คนใน 100 คน model ที่ตอบว่า "ไม่ป่วย" ทุกครั้งถูก **95%** แต่จับผู้ป่วยไม่ได้เลย <mark>ตัวเลขเดียวไม่พอ ต้องรู้ว่า**ผิดแบบไหน**</mark>
 
-- confusion matrix (widget: move the threshold)
-- accuracy, precision, recall, F1
-- unbalanced data
+## Four outcomes
+
+เรียกหมวดที่เราสนใจว่า **positive** (ป่วย, spam, โกง)
+
+| | ทายว่า positive | ทายว่า negative |
+|---|---|---|
+| **จริง positive** | **TP** จับได้ | **FN** พลาดไป |
+| **จริง negative** | **FP** เตือนผิด | **TN** ปล่อยถูก |
+
+ตัวหลัง (P/N) คือ**สิ่งที่ model ทาย** ตัวหน้า (T/F) คือ**ทายถูกหรือผิด** ตารางนี้คือ **confusion matrix**
+
+<ThresholdLab />
+
+ลองเลือก **5 sick, 95 healthy** แล้วกด **Always say healthy**
+
+## Precision and recall
+
+<Def title="Precision และ recall">
+
+$$
+\text{precision}=\frac{TP}{TP+FP}
+\qquad
+\text{recall}=\frac{TP}{TP+FN}
+$$
+
+- **Precision**: ที่เตือนไป ถูกกี่เปอร์เซ็นต์ (*เชื่อคำเตือนได้แค่ไหน*)
+- **Recall**: ของจริงทั้งหมด จับได้กี่เปอร์เซ็นต์ (*พลาดไปเท่าไร*)
+
+</Def>
+
+<Example title="คำนวณครบทุกตัว">
+
+ผู้ป่วยจริง 50 คน model จับได้ 40 คนปกติ 50 คน model เตือนผิด 5 คน หา accuracy, precision, recall, F1
+
+<Solution>
+
+$TP=40,\ FN=10,\ FP=5,\ TN=45$
+
+- accuracy $=(40+45)/100=0.85$
+- precision $=40/(40+5)\approx0.889$
+- recall $=40/(40+10)=0.80$
+- F1 $=\dfrac{2(0.889)(0.80)}{0.889+0.80}\approx0.842$
+
+</Solution>
+
+</Example>
+
+<Def title="F1">
+
+ค่าเฉลี่ยแบบ harmonic ของ precision กับ recall จะสูงได้ต่อเมื่อ**สูงทั้งคู่**
+
+$$
+F_1=\frac{2\cdot\text{precision}\cdot\text{recall}}{\text{precision}+\text{recall}}=\frac{2TP}{2TP+FP+FN}
+$$
+
+</Def>
+
+## The trade-off
+
+เลื่อน threshold ไปทางขวา model จะเตือนเฉพาะเมื่อมั่นใจ precision มักสูงขึ้น แต่ recall ลดลง
+
+| งาน | กลัวอะไรมากกว่า | เน้น |
+|---|---|---|
+| คัดกรองโรค | พลาดผู้ป่วย (FN) | **recall** → threshold ต่ำ |
+| กรอง spam | อีเมลสำคัญหาย (FP) | **precision** → threshold สูง |
+| ข้อมูลไม่สมดุล อยากได้เลขเดียว | ทั้งคู่ | **F1** |
+| ข้อมูลสมดุล ผิดแบบไหนก็เท่ากัน | | accuracy ก็พอ |
+
+<Warn title="0.5 ไม่ใช่กฎ">
+
+threshold เป็นการตัดสินใจของเรา ขึ้นกับว่าความผิดแบบไหนแพงกว่า และต้องเลือกด้วย **validation set** ไม่ใช่ test set
+
+</Warn>
+
+## ROC and AUC
+
+เส้น **ROC** ใน widget คือผลของ**ทุก threshold** พร้อมกัน แกนตั้งคือ recall แกนนอนคือสัดส่วนคนปกติที่ถูกเตือนผิด ยิ่งโค้งชิดมุมซ้ายบนยิ่งดี
+
+<Def title="AUC">
+
+พื้นที่ใต้เส้น ROC เท่ากับความน่าจะเป็นที่ model ให้คะแนน positive ตัวหนึ่ง**สูงกว่า** negative ตัวหนึ่งที่สุ่มมา · 1 = แยกได้สมบูรณ์ · 0.5 = เหมือนโยนเหรียญ
+
+</Def>
+
+## In code
+
+ข้อมูลเนื้องอกจริงใน scikit-learn ให้ positive คือเนื้อร้าย (malignant)
+
+```python
+from sklearn.datasets import load_breast_cancer
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import confusion_matrix, precision_score, recall_score
+
+X, y = load_breast_cancer(return_X_y=True)
+y = (y == 0).astype(int)              # 1 = malignant
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=0, stratify=y)
+
+model = make_pipeline(StandardScaler(), LogisticRegression())
+model.fit(X_train, y_train)
+pred = model.predict(X_test)
+
+print(confusion_matrix(y_test, pred))
+print(round(precision_score(y_test, pred), 3), round(recall_score(y_test, pred), 3))
+```
+
+```text
+[[71  1]
+ [ 2 40]]
+0.976 0.952
+```
+
+accuracy คือ 111/114 = 97% แต่ตารางบอกเรื่องสำคัญกว่า: **พลาดเนื้อร้ายไป 2 คน**
+
+<Warn title="scikit-learn เรียงตารางไม่เหมือนตารางด้านบน">
+
+แถวคือค่าจริง คอลัมน์คือค่าที่ทาย และเรียง 0 ก่อน 1 จึงเป็น `[[TN, FP], [FN, TP]]`
+
+</Warn>
+
+กลัวพลาดมากกว่าเตือนผิด จึงลองลด threshold เหลือ 0.2
+
+```python
+proba = model.predict_proba(X_test)[:, 1]
+print(confusion_matrix(y_test, proba >= 0.2))
+```
+
+```text
+[[62 10]
+ [ 1 41]]
+```
+
+จับผู้ป่วยเพิ่มได้ 1 คน (recall $40/42\to41/42$) แลกกับเตือนผิดเพิ่ม 9 คน (precision $40/41\to41/51\approx0.80$) คุ้มไหมขึ้นกับงาน ไม่ใช่คำถามที่ model ตอบแทนเราได้ (ตรงนี้ใช้ชุด test เพื่อให้เห็นภาพ งานจริงเลือก threshold ด้วย validation set)
+
+## More than two classes
+
+คำนวณ precision และ recall ทีละหมวด (หมวดนั้น = positive ที่เหลือ = negative) แล้วเฉลี่ย
+
+- **macro**: ทุกหมวดสำคัญเท่ากัน หมวดเล็กไม่ถูกกลืน
+- **weighted**: ถ่วงด้วยจำนวนข้อมูลของหมวด
+
+`classification_report(y_test, pred)` พิมพ์ครบทุกตัวในครั้งเดียว
+
+## Summary
+
+| Metric | คำถามที่ตอบ |
+|---|---|
+| Accuracy | ถูกกี่เปอร์เซ็นต์ทั้งหมด (ระวังข้อมูลไม่สมดุล) |
+| Precision | ที่เตือนไป ถูกแค่ไหน · FP ทำให้ลด |
+| Recall | ของจริง จับได้แค่ไหน · FN ทำให้ลด |
+| F1 | ดีทั้งคู่ไหม |
+| AUC | เรียงลำดับได้ดีไหม ไม่ขึ้นกับ threshold |
+
+<Tip>
+
+บทถัดไป: **c6 Classic models** หกวิธีที่ยังใช้จริงทุกวัน และ SVM ที่จะเจอในวิชา Neural Network
+
+</Tip>
+
+<QuizSet id="c5-evaluation" />

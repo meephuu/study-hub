@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { assign, bce, broadcast, confusion, cosine, fitLine, gradLine, matMul, metrics, moveCenters, mseLine, nearest, perceptronStep, polyFit, polyMse, SmallNet, softmax, tfIdf, tinyPass, tinyUpdate, fires, vote, words, type Labeled } from './calc'
+import { auc, growTree, margin, rocPoints, spread, treePredict, assign, bce, broadcast, confusion, cosine, fitLine, gradLine, matMul, metrics, moveCenters, mseLine, nearest, perceptronStep, polyFit, polyMse, SmallNet, softmax, tfIdf, tinyPass, tinyUpdate, fires, vote, words, type Labeled } from './calc'
 
 const study = [
   { x: 1, y: 52 },
@@ -86,6 +86,19 @@ describe('ML widget maths', () => {
     const big = new SmallNet(4, 2)
     for (let i = 0; i < 400; i++) big.step(xor)
     expect(big.accuracy(xor)).toBe(1)
+  })
+  it('trees: one question separates two sides', () => {
+    const side: Labeled[] = [{ x: 0, y: 0, c: 0 }, { x: 1, y: 5, c: 0 }, { x: 3, y: 1, c: 1 }, { x: 4, y: 4, c: 1 }]
+    expect(growTree(side, 1)).toMatchObject({ axis: 'x', at: 2 })
+    expect(side.every((p) => treePredict(growTree(side, 1), p) === p.c)).toBe(true)
+  })
+  it('margin, spread and AUC', () => {
+    const two: Labeled[] = [{ x: -2, y: 0, c: 0 }, { x: 2, y: 0, c: 1 }]
+    expect(margin(two, 0, 0)).toBe(2)
+    expect(margin(two, Math.PI, 0)).toBeLessThan(0)
+    expect(spread(two, 0)).toBe(4)
+    expect(auc(rocPoints([{ score: 0.9, y: 1 }, { score: 0.2, y: 0 }]))).toBe(1)
+    expect(auc(rocPoints([{ score: 0.9, y: 1 }, { score: 0.8, y: 0 }, { score: 0.7, y: 1 }, { score: 0.1, y: 0 }]))).toBeCloseTo(0.75)
   })
   it('tokenises and weighs words', () => {
     expect(words("Don't stop, NLP!")).toEqual(["don't", 'stop', 'nlp'])

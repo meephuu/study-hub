@@ -5,12 +5,160 @@ group: lesson
 title: "Overfitting and regularization"
 subtitle: "c4 · Overfitting"
 blurb: "Reading loss curves, cross-validation, L1/L2 and early stopping"
-minutes: 30
-status: draft
+sources: [{ ref: google-mlcc, at: "Overfitting; Dividing the original dataset; L2 regularization" }, { ref: sklearn-docs, at: "3.1 Cross-validation; 1.1 Linear Models (Ridge, Lasso)" }]
+minutes: 35
+status: ready
 ---
 
-Not written yet. Planned:
+เป้าหมายไม่ใช่ทำข้อมูล train ให้ถูกหมด แต่คือ<mark>ทำ**ข้อมูลที่ไม่เคยเห็น**ให้ถูก</mark> บทนี้คือวิธีรู้ว่า model กำลังท่องจำ และวิธีแก้
 
-- underfit, good fit, overfit (widget)
-- cross-validation
-- regularization and early stopping
+## Too simple, just right, too clever
+
+เลื่อน degree จาก 1 ไป 11 แล้วดูสองเส้นในกราฟ error
+
+<PolyFitLab />
+
+| | Train error | New-data error | แปลว่า |
+|---|---|---|---|
+| **Underfitting** | สูง | สูง | model ง่ายเกินไป |
+| **พอดี** | ต่ำ | ต่ำ ใกล้กัน | |
+| **Overfitting** | ต่ำมาก | สูง | model จำ noise |
+
+error บนข้อมูล train ลดลงเรื่อย ๆ เมื่อ model ซับซ้อนขึ้น **จึงใช้เลือก model ไม่ได้** ต้องดูข้อมูลใหม่
+
+<Def title="Bias และ variance">
+
+**Bias สูง** = ความคิดแข็งเกินไป ผิดแบบเดิมทุกครั้ง (underfitting) · **Variance สูง** = อ่อนไหวเกินไป เปลี่ยนข้อมูล train นิดเดียวเส้นก็เปลี่ยนไปมาก (overfitting)
+
+</Def>
+
+## Train, validation, test
+
+| Set | Used for | Typical size |
+|---|---|---|
+| **Train** | ปรับ weight | 60–80% |
+| **Validation** | เลือก degree, $\eta$, ชนิด model | 10–20% |
+| **Test** | รายงานผลครั้งสุดท้าย | 10–20% |
+
+(สัดส่วนเป็นแนวทาง ข้อมูลมากใช้ validation/test เป็นเปอร์เซ็นต์น้อยลงได้)
+
+```python
+from sklearn.datasets import load_breast_cancer
+from sklearn.model_selection import train_test_split
+
+X, y = load_breast_cancer(return_X_y=True)
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=0, stratify=y)
+print(X_train.shape, X_test.shape)   # (455, 30) (114, 30)
+```
+
+- `random_state` ทำให้แบ่งเหมือนเดิมทุกครั้ง ผลจึงทำซ้ำได้
+- `stratify=y` รักษาสัดส่วนหมวดให้เท่ากันทั้งสองชุด
+- ข้อมูลตามเวลา (เช่น ราคาหุ้น) ห้ามสุ่ม ให้ train ด้วยอดีต test ด้วยอนาคต
+
+## Cross-validation: use the data better
+
+ข้อมูลน้อย แบ่ง validation ครั้งเดียวอาจโชคดีหรือโชคร้าย
+
+<Def title="k-fold cross-validation">
+
+แบ่งข้อมูล train เป็น $k$ ส่วน ผลัดกันเป็น validation ทีละส่วน train ด้วยที่เหลือ แล้วเฉลี่ย $k$ คะแนน
+
+</Def>
+
+| รอบ | ส่วน 1 | ส่วน 2 | ส่วน 3 | ส่วน 4 | ส่วน 5 |
+|---|---|---|---|---|---|
+| 1 | **ตรวจ** | train | train | train | train |
+| 2 | train | **ตรวจ** | train | train | train |
+| 3 | train | train | **ตรวจ** | train | train |
+| 4 | train | train | train | **ตรวจ** | train |
+| 5 | train | train | train | train | **ตรวจ** |
+
+ดู overfitting ของจริงกับ decision tree (บท c6) บนข้อมูลเนื้องอก
+
+```python
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.model_selection import cross_val_score
+
+for depth in [1, 3, None]:
+    tree = DecisionTreeClassifier(max_depth=depth, random_state=0)
+    tree.fit(X_train, y_train)
+    cv = cross_val_score(tree, X_train, y_train, cv=5).mean()
+    print(depth, round(tree.score(X_train, y_train), 3), round(float(cv), 3))
+```
+
+```text
+1 0.927 0.899
+3 0.974 0.941
+None 1.0 0.938
+```
+
+ต้นไม้ที่ไม่จำกัดความลึกได้ **100% บน train** แต่บนข้อมูลใหม่ไม่ได้ดีไปกว่าต้นไม้ลึก 3 ชั้น
+
+## Regularization: keep the weights small
+
+เส้นที่แกว่งแรงมักมี weight ใหญ่มาก จึงเพิ่ม**ค่าปรับสำหรับ weight ใหญ่**เข้าไปใน loss
+
+<Def title="L2 regularization (Ridge / weight decay)">
+
+$$
+L_{\text{new}} = L + \lambda\sum_j w_j^2
+$$
+
+$\lambda$ (lambda) คือความเข้มงวด 0 = ไม่ปรับเลย · ใหญ่ไป = weight เกือบ 0 หมด กลายเป็น underfitting
+
+</Def>
+
+ลองใน widget: ตั้ง degree 11 แล้วเพิ่ม **regularization level** เส้นจะเรียบลงเอง
+
+| | ค่าปรับ | ผล |
+|---|---|---|
+| **L2** (Ridge) | $\lambda\sum w_j^2$ | weight ทุกตัวเล็กลง |
+| **L1** (Lasso) | $\lambda\sum\lvert w_j\rvert$ | weight บางตัวเป็น **0 พอดี** เหมือนเลือก feature ให้ |
+
+ใน scikit-learn: `Ridge(alpha=1.0)` และ `Lasso(alpha=0.1)` โดย `alpha` คือ $\lambda$
+
+<Warn title="LogisticRegression ใช้ C มาก่อน">
+
+โค้ดที่เจอทั่วไปมักเขียน `LogisticRegression(C=...)` โดย $C=1/\lambda$ คือ**กลับด้าน** $C$ เล็ก = ปรับหนัก ตั้งแต่ scikit-learn 1.10 เปลี่ยนมาใช้ `alpha` และ `C` จะถูกเอาออกในรุ่นหน้า ๆ เจอโค้ดเก่าอย่าสับสน
+
+</Warn>
+
+## Reading loss curves
+
+ตอน train neural network ให้วาด loss ของ train และ validation ทุก epoch
+
+| เห็นอะไร | แปลว่า | ทำอะไร |
+|---|---|---|
+| ทั้งคู่สูงและนิ่ง | underfitting | model ใหญ่ขึ้น feature ดีขึ้น train นานขึ้น |
+| ทั้งคู่ลดและใกล้กัน | ดี | |
+| train ลด แต่ validation **กลับขึ้น** | overfitting | หยุดตรงจุดที่ validation ต่ำสุด |
+
+<Def title="Early stopping">
+
+หยุด train เมื่อ validation loss ไม่ดีขึ้นหลายรอบติดกัน แล้วใช้ weight จากรอบที่ดีที่สุด
+
+</Def>
+
+## The fix list
+
+<mark>เจอ overfitting ให้ลองตามนี้: **ข้อมูลเพิ่ม** → model เล็กลง → regularization → early stopping</mark> ลองกด **80 training points** ใน widget: degree 11 เดิมแทบไม่ overfit แล้ว ข้อมูลมากคือยาที่ดีที่สุด
+
+## Summary
+
+| Idea | Remember |
+|---|---|
+| Overfitting | train ดี ข้อมูลใหม่แย่ |
+| Underfitting | แย่ทั้งคู่ |
+| Validation / test | เลือก model / รายงานผลครั้งเดียว |
+| k-fold | ผลัดกันตรวจ แล้วเฉลี่ย |
+| L2 / L1 | weight เล็กลง / บางตัวเป็น 0 |
+| Early stopping | หยุดเมื่อ validation เริ่มแย่ |
+
+<Tip>
+
+บทถัดไป: **c5 Measuring a classifier** ถูก 95% ฟังดูดี แต่อาจไม่มีประโยชน์เลย
+
+</Tip>
+
+<QuizSet id="c4-overfitting" />

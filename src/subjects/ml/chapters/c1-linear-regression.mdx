@@ -5,12 +5,145 @@ group: lesson
 title: "Linear regression"
 subtitle: "c1 · Linear regression"
 blurb: "Fit a line, measure it with MSE, and go from one feature to many"
+sources: [{ ref: google-mlcc, at: "Linear regression; Loss" }, { ref: sklearn-docs, at: "1.1 Linear Models" }]
 minutes: 30
-status: draft
+status: ready
 ---
 
-Not written yet. Planned:
+model ที่ง่ายที่สุด: **ลากเส้นตรงผ่านข้อมูล** แล้วใช้เส้นนั้นทาย ง่ายแต่สำคัญมาก เพราะ<mark>neural network คือ linear regression จำนวนมากต่อกัน โดยมีตัวงอคั่นกลาง</mark>
 
-- the line model and MSE
-- many features as a dot product
-- scikit-learn version
+## The model: a line
+
+$$
+\hat{y} = wx + b
+$$
+
+| Symbol | Name | Meaning |
+|---|---|---|
+| $w$ | **weight** | ความชัน: $x$ เพิ่ม 1 แล้วคำทำนายเพิ่มเท่าไร |
+| $b$ | **bias** | ค่าเริ่มต้นเมื่อ $x=0$ |
+| $\hat{y}$ | prediction | ค่าที่ทาย |
+
+ลองหาเส้นที่ดีที่สุดด้วยมือก่อน ข้อมูลคือชั่วโมงอ่านหนังสือกับคะแนนจากบท 0
+
+<LineFitLab />
+
+## The loss: MSE
+
+<Def title="Mean squared error (MSE)">
+
+$$
+L(w,b) = \frac{1}{n}\sum_{i=1}^{n}\big(y_i-(wx_i+b)\big)^2
+$$
+
+ค่าเฉลี่ยของพื้นที่สี่เหลี่ยมใน widget ด้านบน
+
+</Def>
+
+ทำไมต้องยกกำลังสอง
+
+- บวกกับลบจะไม่หักล้างกัน
+- ผิดมากโดนปรับ**หนักกว่ามาก**: ผิด 10 โดน 100 ผิด 1 โดนแค่ 1
+- กราฟเรียบ หาความชันได้ทุกจุด ซึ่ง gradient descent ต้องใช้
+
+<Warn title="จุดหลุด (outlier) ดึงเส้นได้">
+
+เพราะยกกำลังสอง ข้อมูลผิดปกติแค่จุดเดียวก็ลากทั้งเส้นไปหาตัวเองได้ ดูกราฟก่อนเสมอ ถ้ามีจุดหลุดเยอะ ใช้ **MAE** (เฉลี่ยของค่าสัมบูรณ์ $|y-\hat{y}|$) จะทนกว่า
+
+</Warn>
+
+## The best line
+
+สำหรับเส้นตรงมีสูตรที่ให้คำตอบทันที เรียกว่า **least squares** ให้ NumPy ทำแทน
+
+```python
+import numpy as np
+
+x = np.array([1, 2, 3, 4])
+y = np.array([52, 58, 71, 79])
+
+w, b = np.polyfit(x, y, 1)
+print(round(w, 2), round(b, 2))     # 9.4 41.5
+
+y_hat = w * x + b
+print(round(((y - y_hat) ** 2).mean(), 2))   # 2.05
+```
+
+อ่านว่า: อ่านเพิ่มหนึ่งชั่วโมง คะแนนเพิ่มราว 9.4 (ในข้อมูลสมมติชุดนี้)
+
+<Warn title="ความสัมพันธ์ไม่ใช่สาเหตุ">
+
+$w=9.4$ บอกว่าสองอย่างนี้**ไปด้วยกัน** ไม่ได้พิสูจน์ว่าการอ่านเป็นสาเหตุ และอย่าทายไกลเกินข้อมูล อ่าน 10 ชั่วโมงเส้นนี้ทาย 135 คะแนน ซึ่งเป็นไปไม่ได้ถ้าเต็ม 100
+
+</Warn>
+
+## Many features: a dot product
+
+ราคาคอนโดขึ้นกับหลายอย่าง ใช้ weight หนึ่งตัวต่อหนึ่ง feature
+
+$$
+\hat{y} = w_1x_1 + w_2x_2 + \dots + b = \mathbf{w}\cdot\mathbf{x} + b
+$$
+
+ทำทั้งตารางพร้อมกันได้ด้วยการคูณ matrix: $\hat{\mathbf{y}} = X\mathbf{w}+b$ โดย $(n\times d)(d\times1)\to(n\times1)$
+
+<Example title="ทายราคาด้วยมือ">
+
+model: ราคา (ล้านบาท) $=0.08\times$พื้นที่ $+\,0.3\times$ห้องนอน $+\,0.2$ คอนโด 40 ตร.ม. 2 ห้องนอน ราคาเท่าไร
+
+<Solution>
+
+$0.08(40)+0.3(2)+0.2 = 3.2+0.6+0.2 = 4.0$ ล้านบาท
+
+$w_1=0.08$ แปลว่าพื้นที่เพิ่ม 1 ตร.ม. ราคาเพิ่ม 0.08 ล้าน **ถ้าจำนวนห้องเท่าเดิม**
+
+</Solution>
+
+</Example>
+
+## The same thing in scikit-learn
+
+ทุก model ใน scikit-learn ใช้สามคำสั่งเหมือนกัน: **สร้าง → `fit` → `predict`**
+
+```python
+from sklearn.linear_model import LinearRegression
+
+X = np.array([[30, 1], [45, 2], [28, 1], [60, 2], [35, 1]])
+price = np.array([2.9, 4.4, 2.74, 5.6, 3.3])
+
+model = LinearRegression()
+model.fit(X, price)
+
+print(model.coef_.round(2), round(model.intercept_, 2))  # [0.08 0.3 ] 0.2
+print(model.predict([[40, 2]]).round(2))                 # [4.]
+```
+
+`X` ต้องเป็นสองมิติเสมอ `(n, features)` แม้มี feature เดียว (ใช้ `x.reshape(-1, 1)`)
+
+## How good is it?
+
+| Metric | Meaning | Good when |
+|---|---|---|
+| **MSE** | เฉลี่ยความผิดกำลังสอง | ใกล้ 0 (หน่วยเป็นกำลังสอง) |
+| **RMSE** | $\sqrt{\text{MSE}}$ | ใกล้ 0 หน่วยเดียวกับ $y$ อ่านง่ายกว่า |
+| **$R^2$** | ดีกว่าการทายค่าเฉลี่ยตลอดแค่ไหน | 1 = เป๊ะ · 0 = เท่ากับทายค่าเฉลี่ย · ติดลบได้ |
+
+ปุ่ม **Always guess the mean** ใน widget คือเส้นที่ $R^2=0$
+
+## Summary
+
+| Idea | Remember |
+|---|---|
+| Model | $\hat{y}=\mathbf{w}\cdot\mathbf{x}+b$ |
+| Weight | feature เพิ่ม 1 คำทำนายเปลี่ยนเท่าไร |
+| Loss | MSE ผิดมากโดนปรับหนัก |
+| scikit-learn | สร้าง → `fit(X, y)` → `predict(X)` |
+| $R^2$ | เทียบกับการทายค่าเฉลี่ย |
+
+<Tip>
+
+บทถัดไป: **c2 Gradient descent** วิธีหา $w$ และ $b$ ที่ใช้ได้กับ model ทุกแบบ ไม่ใช่แค่เส้นตรง
+
+</Tip>
+
+<QuizSet id="c1-linear-regression" />

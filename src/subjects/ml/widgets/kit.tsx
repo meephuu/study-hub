@@ -34,7 +34,7 @@ export interface AxesOptions {
 export function axes(g: CanvasRenderingContext2D, w: number, h: number, o: AxesOptions): Axes {
   const L = o.bare ? 8 : 42
   const R = 12
-  const T = 12
+  const T = o.yName && !o.bare ? 26 : 12
   const B = o.bare ? 8 : o.xName ? 40 : 26
   let { xlo, xhi, ylo, yhi } = o
   if (o.equal) {
@@ -85,7 +85,8 @@ export function axes(g: CanvasRenderingContext2D, w: number, h: number, o: AxesO
     if (o.xName) g.fillText(o.xName, (a.left + a.right) / 2, a.bottom + 22)
     if (o.yName) {
       g.textAlign = 'left'
-      label(g, o.yName, a.left + 4, a.top + 8, cssVar('--muted'))
+      g.textBaseline = 'middle'
+      g.fillText(o.yName, a.left - 4, 12)
     }
   }
   return a

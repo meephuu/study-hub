@@ -1,0 +1,158 @@
+{
+  "id": "c5-evaluation",
+  "title": "Evaluation check",
+  "topic": "core/evaluation",
+  "chapter": "c5-evaluation",
+  "status": "ready",
+  "sources": [
+    {
+      "ref": "google-mlcc"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "$TP=30,\\ FP=20,\\ FN=10,\\ TN=40$ precision เท่ากับเท่าไร",
+      "choices": [
+        "$0.75$",
+        "$0.60$",
+        "$0.70$",
+        "$0.67$"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "$30/(30+20)=0.60$\n\n- $0.75$ คือ recall $30/40$\n- $0.70$ คือ accuracy $70/100$\n- $0.67$ คือ F1",
+      "tags": [
+        "precision"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q02",
+      "prompt": "จากตัวเลขเดียวกัน ($TP=30,\\ FP=20,\\ FN=10,\\ TN=40$) recall เท่ากับเท่าไร",
+      "choices": [
+        "$0.60$",
+        "$0.70$",
+        "$0.75$",
+        "$0.80$"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "$30/(30+10)=0.75$\n\n- $0.60$ คือ precision\n- $0.70$ คือ accuracy\n- $0.80$ คือ $40/(40+10)=TN/(TN+FN)$ ซึ่งเป็นคนละตัว",
+      "tags": [
+        "recall"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q03",
+      "prompt": "ข้อมูลธุรกรรม 10,000 รายการ เป็นการโกง 20 รายการ model ได้ accuracy 99.8% สรุปได้ว่าอย่างไร",
+      "choices": [
+        "model ดีมาก",
+        "ยังสรุปไม่ได้ เพราะทายว่า \"ไม่โกง\" ทุกครั้งก็ได้ 99.8%",
+        "model แย่แน่นอน",
+        "recall ต้องสูงด้วย"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "$9980/10000=99.8\\%$ ได้โดยไม่จับการโกงเลย ต้องดู precision และ recall\n\n- \"ดีมาก\" และ \"แย่แน่นอน\" สรุปจาก accuracy อย่างเดียวไม่ได้\n- recall อาจเป็น 0 ก็ได้",
+      "tags": [
+        "accuracy"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q04",
+      "prompt": "ระบบคัดกรองมะเร็งเบื้องต้น ผู้ที่ถูกเตือนจะได้ตรวจซ้ำ ควรเน้นอะไร",
+      "choices": [
+        "precision",
+        "recall",
+        "accuracy",
+        "training loss"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "พลาดผู้ป่วย (FN) ร้ายแรงกว่าการให้คนปกติตรวจซ้ำ (FP)\n\n- เน้น precision จะเตือนน้อยลงและพลาดมากขึ้น\n- accuracy หลอกได้เมื่อผู้ป่วยมีน้อย\n- training loss ไม่ได้บอกผลบนคนใหม่",
+      "tags": [
+        "trade-off"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q05",
+      "prompt": "เพิ่ม threshold จาก 0.5 เป็น 0.9 recall จะเป็นอย่างไร",
+      "choices": [
+        "เพิ่มขึ้นเสมอ",
+        "ลดลงหรือเท่าเดิม",
+        "เท่าเดิมเสมอ",
+        "กลายเป็น 1"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "ทายว่า positive น้อยลง TP จึงเพิ่มไม่ได้ ส่วนจำนวน positive จริงคงที่\n\n- เพิ่มไม่ได้ เพราะคนที่ถูกเตือนเป็นกลุ่มย่อยของเดิม\n- มักลดลง จึงไม่ใช่เท่าเดิมเสมอ\n- recall = 1 ได้จากการลด threshold มากพอ",
+      "tags": [
+        "threshold"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q06",
+      "prompt": "precision 1.0 และ recall 0.1 F1 ประมาณเท่าไร",
+      "choices": [
+        "$0.55$",
+        "$0.18$",
+        "$0.10$",
+        "$1.0$"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "$\\frac{2(1)(0.1)}{1.1}\\approx0.18$ F1 ถูกดึงลงโดยตัวที่ต่ำ\n\n- $0.55$ คือค่าเฉลี่ยธรรมดา ซึ่งซ่อนปัญหา\n- $0.10$ คือ recall\n- $1.0$ คือ precision",
+      "tags": [
+        "f1"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q07",
+      "prompt": "AUC = 0.5 แปลว่าอะไร",
+      "choices": [
+        "ทายถูกครึ่งหนึ่งของผู้ป่วย",
+        "เรียงลำดับได้ไม่ดีกว่าการสุ่ม",
+        "threshold คือ 0.5",
+        "model สมบูรณ์แบบ"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "สุ่ม positive กับ negative มาอย่างละตัว โอกาสที่ให้คะแนนถูกลำดับคือ 50%\n\n- ไม่ได้บอก recall ที่ threshold ใด\n- AUC ไม่ขึ้นกับ threshold\n- สมบูรณ์แบบคือ 1.0",
+      "tags": [
+        "roc"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q08",
+      "prompt": "`confusion_matrix(y_test, pred)` ของ scikit-learn ให้ `[[50, 3], [7, 40]]` (1 = positive) มี false negative กี่ตัว",
+      "choices": [
+        "3",
+        "7",
+        "40",
+        "50"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "รูปแบบคือ `[[TN, FP], [FN, TP]]` ดังนั้น FN = 7\n\n- 3 คือ FP\n- 40 คือ TP\n- 50 คือ TN",
+      "tags": [
+        "confusion matrix"
+      ],
+      "difficulty": 2
+    }
+  ]
+}

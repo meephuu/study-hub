@@ -5,12 +5,161 @@ group: lesson
 title: "Logistic regression"
 subtitle: "c3 · Classification"
 blurb: "From a number to a probability: sigmoid, cross-entropy, softmax"
-minutes: 35
-status: draft
+sources: [{ ref: google-mlcc, at: "Logistic regression: sigmoid function; Loss and regularization; Neural networks: Multi-class classification" }, { ref: d2l, at: "4.1 Softmax Regression" }, { ref: sklearn-docs, at: "1.1 Linear Models (Logistic regression)" }]
+minutes: 40
+status: ready
 ---
 
-Not written yet. Planned:
+ชื่อมี regression แต่ใช้ทำ **classification**: สอบผ่านไหม เป็น spam ไหม <mark>แนวคิดคือใช้เส้นตรงเหมือนเดิม แล้ว**บีบ**ผลให้อยู่ระหว่าง 0 ถึง 1 เพื่ออ่านเป็นความน่าจะเป็น</mark>
 
-- sigmoid and the decision boundary
-- cross-entropy loss
-- softmax for many classes
+## Why not a straight line?
+
+ถ้าใช้ $wx+b$ ตรง ๆ จะได้ค่าอย่าง $-3$ หรือ $7$ ซึ่งเป็นความน่าจะเป็นไม่ได้ จึงต้องมีฟังก์ชันที่รับเลขอะไรก็ได้ แล้วคืนค่าระหว่าง 0 ถึง 1
+
+<Def title="Sigmoid">
+
+$$
+\sigma(z)=\frac{1}{1+e^{-z}}
+\qquad
+z = \mathbf{w}\cdot\mathbf{x}+b
+$$
+
+$z$ ใหญ่มาก → เกือบ 1 · $z=0$ → 0.5 · $z$ ติดลบมาก → เกือบ 0 ค่า $z$ ก่อนบีบเรียกว่า **logit**
+
+</Def>
+
+<SigmoidLab />
+
+<Example title="ทายว่าสอบผ่านไหม">
+
+ใช้ $w=2.6,\ b=-7.2$ คนที่อ่าน 4 ชั่วโมงมีโอกาสผ่านเท่าไร
+
+<Solution>
+
+$z=2.6(4)-7.2=3.2$
+
+$\sigma(3.2)=\dfrac{1}{1+e^{-3.2}}=\dfrac{1}{1+0.041}\approx0.96$
+
+โอกาสผ่านราว **96%** มากกว่า 0.5 จึงทายว่า "ผ่าน"
+
+</Solution>
+
+</Example>
+
+## The decision boundary
+
+ทาย 1 เมื่อความน่าจะเป็น $\ge0.5$ ซึ่งเกิดเมื่อ $z\ge0$ พอดี เส้นแบ่งจึงอยู่ที่
+
+$$
+\mathbf{w}\cdot\mathbf{x}+b=0
+$$
+
+มี feature เดียวเส้นแบ่งคือ**จุด** ($x=-b/w$) มีสอง feature เป็น**เส้นตรง** มากกว่านั้นเป็นระนาบ แม้ sigmoid จะโค้ง แต่<mark>เส้นแบ่งยัง**ตรง**เสมอ</mark> logistic regression จึงเป็น linear classifier
+
+(0.5 เป็นแค่ค่าเริ่มต้น บท c5 จะเลื่อนมัน)
+
+## The loss: cross-entropy
+
+<Def title="Binary cross-entropy (log loss)">
+
+$$
+L=-\big[\,y\ln \hat{p}+(1-y)\ln(1-\hat{p})\,\big]
+$$
+
+$y$ เป็น 0 หรือ 1 จึงเหลือแค่พจน์เดียวเสมอ: **$-\ln$ ของความน่าจะเป็นที่ให้กับคำตอบจริง**
+
+</Def>
+
+<CrossEntropyLab />
+
+ทำไมไม่ใช้ MSE: ถ้ามั่นใจ 99% แต่ผิด MSE ปรับแค่ราว 1 ส่วน cross-entropy ปรับ 4.6 และปรับหนักขึ้นไม่จำกัด model จึงรีบแก้ความผิดที่มั่นใจ อีกทั้ง loss ของ logistic regression ยังเป็นชามใบเดียว ลงง่าย
+
+## Training: a familiar gradient
+
+พอหา gradient ของ sigmoid กับ cross-entropy ต่อกัน พจน์ยุ่ง ๆ ตัดกันหมด เหลือ
+
+$$
+\frac{\partial L}{\partial w}=\frac{1}{n}\sum(\hat{p}_i-y_i)\,x_i
+$$
+
+หน้าตาเหมือน linear regression: **ผิดเท่าไร คูณ input** (ต่างแค่ไม่มีเลข 2)
+
+```python
+import numpy as np
+
+x = np.array([.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5])
+y = np.array([0, 0, 0, 0, 1, 0, 1, 1, 1, 1])
+w, b, lr = 0.0, 0.0, 0.3
+
+for step in range(20000):
+    p = 1 / (1 + np.exp(-(w * x + b)))
+    w -= lr * ((p - y) * x).mean()
+    b -= lr * (p - y).mean()
+
+print(round(w, 2), round(b, 2))         # 2.6 -7.16
+print(((p >= 0.5) == y).mean())         # 0.8
+```
+
+ถูก 8 จาก 10 เพราะข้อมูลสองจุดตรงกลางสลับกัน เส้นแบ่งเดียวทำให้ถูกทั้งหมดไม่ได้
+
+### With scikit-learn
+
+```python
+from sklearn.linear_model import LogisticRegression
+
+model = LogisticRegression()
+model.fit(x.reshape(-1, 1), y)
+print(model.predict([[4.0]]))                  # [1]
+print(model.predict_proba([[4.0]]).round(2))   # [[0.18 0.82]]
+```
+
+`predict_proba` ให้ [P(0), P(1)] ได้ 0.82 ไม่ใช่ 0.96 เพราะ scikit-learn ใส่ **regularization** ให้เองเพื่อไม่ให้มั่นใจเกินไป (บท c4)
+
+## More than two classes: softmax
+
+มีหลายหมวด ให้ model ออกคะแนน (logit) หมวดละตัว แล้วใช้ softmax แปลงเป็นความน่าจะเป็นที่รวมกันได้ 1
+
+<Def title="Softmax">
+
+$$
+p_k=\frac{e^{z_k}}{\sum_j e^{z_j}}
+$$
+
+</Def>
+
+<SoftmaxLab />
+
+<Example title="Softmax ด้วยมือ">
+
+คะแนน $[2,1,0]$ ได้ความน่าจะเป็นเท่าไร
+
+<Solution>
+
+$e^2=7.39,\ e^1=2.72,\ e^0=1$ รวม $11.11$
+
+$p=[7.39,\,2.72,\,1]/11.11\approx[0.665,\,0.245,\,0.090]$
+
+ถ้าคำตอบจริงคือหมวดแรก loss $=-\ln0.665\approx0.41$
+
+</Solution>
+
+</Example>
+
+## Summary
+
+| Idea | Remember |
+|---|---|
+| Logit | $z=\mathbf{w}\cdot\mathbf{x}+b$ |
+| Sigmoid | บีบเป็น 0–1 · $\sigma(0)=0.5$ |
+| เส้นแบ่ง | $z=0$ ตรงเสมอ |
+| Cross-entropy | $-\ln$ ของความน่าจะเป็นที่ให้คำตอบจริง |
+| Gradient | (ทาย − จริง) × input |
+| Softmax | หลายหมวด รวมกันได้ 1 |
+
+<Tip>
+
+บทถัดไป: **c4 Overfitting** model ที่ได้คะแนนเต็มบนข้อมูล train อาจเป็น model ที่แย่
+
+</Tip>
+
+<QuizSet id="c3-logistic-regression" />

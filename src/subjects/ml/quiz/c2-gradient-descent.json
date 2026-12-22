@@ -1,0 +1,161 @@
+{
+  "id": "c2-gradient-descent",
+  "title": "Gradient descent check",
+  "topic": "core/optimization",
+  "chapter": "c2-gradient-descent",
+  "status": "ready",
+  "sources": [
+    {
+      "ref": "google-mlcc"
+    },
+    {
+      "ref": "mml-book"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "prompt": "$w=2$, $\\frac{\\partial L}{\\partial w}=-5$, $\\eta=0.1$ ค่า $w$ ใหม่คือเท่าไร",
+      "choices": [
+        "$1.5$",
+        "$2.5$",
+        "$-3$",
+        "$7$"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "$w-\\eta\\cdot(-5)=2+0.5=2.5$\n\n- $1.5$ ลืมว่าลบของลบเป็นบวก\n- $-3$ คือ $2-5$ ไม่ได้คูณ $\\eta$ และผิดเครื่องหมาย\n- $7$ คือ $2+5$ ไม่ได้คูณ $\\eta$",
+      "tags": [
+        "update"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q02",
+      "prompt": "ระหว่าง train loss พุ่งขึ้นเรื่อย ๆ จนเป็น `nan` ควรทำอะไรก่อน",
+      "choices": [
+        "เพิ่ม learning rate",
+        "ลด learning rate",
+        "เพิ่มจำนวน epoch",
+        "เปลี่ยน test set"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "อาการ diverge: ก้าวยาวเกินจนข้ามก้นหลุมไกลขึ้นทุกครั้ง\n\n- เพิ่ม $\\eta$ จะยิ่งแย่\n- train นานขึ้นก็ยังพุ่ง\n- test set ไม่เกี่ยวกับการ train",
+      "tags": [
+        "learning rate"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q03",
+      "prompt": "ข้อมูล train 2,000 ตัว batch size 50 train 3 epoch มีการอัปเดต weight กี่ครั้ง",
+      "choices": [
+        "40",
+        "120",
+        "150",
+        "6,000"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "หนึ่ง epoch มี $2000/50=40$ ก้าว สาม epoch ได้ 120\n\n- 40 คือ epoch เดียว\n- 150 คือ $50\\times3$\n- 6,000 คือจำนวนตัวอย่างที่อ่าน ไม่ใช่จำนวนก้าว",
+      "tags": [
+        "batches"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q04",
+      "prompt": "ข้อใดเป็น **hyperparameter**",
+      "choices": [
+        "weight $w$",
+        "bias $b$",
+        "learning rate",
+        "ค่า loss"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "learning rate คือค่าที่**เราตั้ง**ก่อน train\n\n- $w$ และ $b$ เป็น parameter ที่ model หาเอง\n- loss เป็นผลที่วัดได้",
+      "tags": [
+        "learning rate"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q05",
+      "prompt": "ใกล้จุดต่ำสุด ก้าวของ gradient descent สั้นลงแม้ $\\eta$ คงที่ เพราะอะไร",
+      "choices": [
+        "เพราะ $\\eta$ ลดเอง",
+        "เพราะความชันเข้าใกล้ 0",
+        "เพราะข้อมูลหมด",
+        "เพราะ loss ติดลบ"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "ความยาวก้าวคือ $\\eta\\times$ความชัน และความชันเล็กลงใกล้ก้นหลุม\n\n- $\\eta$ คงที่ตามโจทย์\n- ข้อมูลใช้ซ้ำได้ทุก epoch\n- MSE ติดลบไม่ได้",
+      "tags": [
+        "update"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q06",
+      "prompt": "ข้อดีหลักของ mini-batch เทียบกับ batch เต็มเมื่อข้อมูลเยอะคืออะไร",
+      "choices": [
+        "loss ลดทุกก้าวแน่นอน",
+        "อัปเดตได้บ่อยขึ้นโดยอ่านข้อมูลน้อยต่อก้าว",
+        "ไม่ต้องตั้ง learning rate",
+        "รับประกันว่าได้จุดต่ำสุดที่ดีที่สุด"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "ความชันจากบางส่วนใกล้เคียงของจริงพอ จึงก้าวได้หลายครั้งในเวลาเท่ากัน\n\n- mini-batch ส่าย loss จึงขึ้นลงได้\n- ยังต้องตั้ง learning rate\n- ไม่มีวิธีไหนรับประกันเรื่องนี้กับพื้นผิวซับซ้อน",
+      "tags": [
+        "batches"
+      ],
+      "difficulty": 1
+    },
+    {
+      "id": "q07",
+      "prompt": "$L(w)=(w-4)^2$ เริ่มที่ $w=0$, $\\eta=0.25$ หลังสองก้าว $w$ เป็นเท่าไร",
+      "choices": [
+        "$2$",
+        "$3$",
+        "$4$",
+        "$1$"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "$L'=2(w-4)$ · ก้าวแรก: $0-0.25(-8)=2$ · ก้าวสอง: $2-0.25(-4)=3$\n\n- $2$ คือหลังก้าวเดียว\n- $4$ คือจุดต่ำสุด ยังไปไม่ถึง\n- $1$ ใช้อนุพันธ์ผิด ลืมคูณ 2 ในก้าวแรกแล้วหยุด",
+      "tags": [
+        "update"
+      ],
+      "difficulty": 2
+    },
+    {
+      "id": "q08",
+      "prompt": "ทำไม linear regression กับ MSE จึงไม่ติดใน local minimum",
+      "choices": [
+        "เพราะ learning rate เล็กเสมอ",
+        "เพราะ loss เป็นรูปชามที่มีก้นหลุมเดียว",
+        "เพราะใช้ข้อมูลน้อย",
+        "เพราะเริ่มจาก 0 เสมอ"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "MSE ของ model เส้นตรงเป็น convex มีหลุมเดียว\n\n- learning rate เปลี่ยนความยาวก้าว ไม่ได้เปลี่ยนรูปพื้นผิว\n- จำนวนข้อมูลไม่ได้ทำให้มีหลายหลุม\n- เริ่มที่ไหนก็ลงหลุมเดียวกัน",
+      "tags": [
+        "minima"
+      ],
+      "difficulty": 2
+    }
+  ]
+}
